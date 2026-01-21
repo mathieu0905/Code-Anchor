@@ -74,7 +74,7 @@ Everything needed to inject GhostTag annotations is already in this repo; no ext
 tarball is required. The workflow is:
 
 1. **Clone source repos**  
-   - Lite：复用 `workspace/swe_bench_lite/cloned_repos/`（或按需自行 `git clone`）。  
+   - Lite: Reuse `workspace/swe_bench_lite/cloned_repos/` (or `git clone` manually as needed).  
    - Verified：`python scripts/prepare_verified_repos.py --dataset dataset/swe_bence_verified.jsonl --dest-root workspace/swe_bench_verified/repos_by_commit`
 2. **Build dependency graphs (.pkl)**  
    ```bash
@@ -83,7 +83,7 @@ tarball is required. The workflow is:
        --output_dir index_data/SWE-bench_Verified/graph_index_v2.3 \
        --metadata_json dataset/swe_bence_verified.jsonl
    ```
-3. **Export graph JSON + annotate**（调用 `dependency_graph.annotate_repo_with_graph` 的包装脚本）  
+3. **Export graph JSON + annotate** (Wrapper script calling `dependency_graph.annotate_repo_with_graph`)  
    ```bash
    python scripts/process_repos_serial.py \
        --metadata_json dataset/swe_bence_verified.jsonl \
@@ -92,7 +92,7 @@ tarball is required. The workflow is:
        --json_dir index_data/SWE-bench_Verified/graph_index_v2.3_json \
        --dest_root workspace/swe_bench_verified/annotated_repos
    ```
-4. **更新 manifest**（`dataset/annotated_repo_pairs.json`）  
+4. **Update manifest** (`dataset/annotated_repo_pairs.json`)  
    ```bash
    python scripts/build_annotation_path_index.py \
        --output dataset/annotated_repo_pairs.json \
@@ -174,6 +174,6 @@ Each RQ mixes narrative and raw snippets (terminal output, JSON extracts) to eas
 - Follow `requirements.txt` and the coding style in `CONTRIBUTING.md`.
 - Include reproduction notes (scripts, configs) when adding new evaluation data.
 - Run relevant tests (`python -m pytest`) if you modify shared logic.
-- Update both English (`README.md`) docs when changing core workflows.
+- Update `README.md` documentation when changing core workflows.
 
 PRs/issues covering new datasets, heuristics for switching “Full” mode, or improved visualizations are welcome!
