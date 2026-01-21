@@ -1,8 +1,6 @@
-# LocAgent – GhostTag Localization & Evaluation
+# CodeAnchor – GhostTag Localization & Evaluation
 
-> 中文使用说明参见 [README.zh.md](README.zh.md)。
-
-LocAgent implements the GhostTag prompting strategy (explicit call/inherit topology +
+CodeAnchor implements the GhostTag prompting strategy (explicit call/inherit topology +
 optional data-flow annotations) for SWE-bench Lite/Verified. It ships with tooling to
 run the agent, collect traces/predictions, and reproduce four research questions (RQ1–RQ4).
 
@@ -176,6 +174,6 @@ Each RQ mixes narrative and raw snippets (terminal output, JSON extracts) to eas
 - Follow `requirements.txt` and the coding style in `CONTRIBUTING.md`.
 - Include reproduction notes (scripts, configs) when adding new evaluation data.
 - Run relevant tests (`python -m pytest`) if you modify shared logic.
-- Update both English (`README.md`) and Chinese (`README.zh.md`) docs when changing core workflows.
+- Update both English (`README.md`) docs when changing core workflows.
 
 PRs/issues covering new datasets, heuristics for switching “Full” mode, or improved visualizations are welcome!
