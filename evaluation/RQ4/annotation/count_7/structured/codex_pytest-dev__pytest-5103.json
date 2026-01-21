@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/assertion/rewrite.py\",\"confidence\":0.83,\"confidence_reason\":\"Assertion rewriting of expressions and calls (see lines 1017-1269) happens here; `visit_Call_*` currently treats `all/any` arguments as opaque iterables, which explains the poor error shown in the issue and is the obvious place to implement unrolling logic.\"},{\"path\":\"testing/test_assertrewrite.py\",\"confidence\":0.64,\"confidence_reason\":\"`TestAssertionRewrite` (around line 689) verifies how the rewriter formats failing calls via `getmsg`, so new behaviour for `assert all(...)`/`any(...)` needs regression tests here.\"},{\"path\":\"testing/test_assertion.py\",\"confidence\":0.55,\"confidence_reason\":\"This file holds end-to-end tests that execute pytest runs (e.g. lines 1444-1474) to assert the CLI output; adding an integration test for the improved report would belong here.\"],\"found_modules\":[{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter\",\"confidence\":0.84,\"confidence_reason\":\"The `AssertionRewriter` class encapsulates the AST transforms for asserts, including `visit_Call_*` and `visit_BoolOp` (lines 1017-1278), which must change to expand `all`/`any` iterables into per-element assertions.\"},{\"path\":\"testing/test_assertrewrite.py:TestAssertionRewrite\",\"confidence\":0.62,\"confidence_reason\":\"This class (beginning near line 153) houses the unit-level checks of rewritten asserts, so it is the natural module to extend with new `all`/`any` scenarios to prevent regressions.\"},{\"path\":\"testing/test_assertion.py:TestFormatExplanation\",\"confidence\":0.5,\"confidence_reason\":\"Formatting tests in this class (line 1158ff) cover how multi-line explanations render; once `all`/`any` start emitting nested messages, these helpers might require new expectations.\"],\"found_functions\":[{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35\",\"confidence\":0.83,\"confidence_reason\":\"Lines 1196-1225 build the explanation for every call on Py3.5+, which is where builtin `all`/`any` calls should be detected and rewritten into loop-style assertions to produce detailed failures.\"},{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy\",\"confidence\":0.69,\"confidence_reason\":\"The legacy variant (lines 1242-1270) needs equivalent handling so that older Python versions also benefit from the improved `all`/`any` reporting.\"},{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_BoolOp\",\"confidence\":0.61,\"confidence_reason\":\"Lines 1136-1169 already implement short-circuit logging for `and`/`or`; unrolling `all`/`any` likely reuses or extends this logic to track each predicate result in the iterable.\"},{\"path\":\"testing/test_assertrewrite.py:TestAssertionRewrite.test_call\",\"confidence\":0.58,\"confidence_reason\":\"This method (lines 689-730) asserts the current behaviour of rewritten calls; once `all`/`any` are special-cased the expected message strings must be updated or expanded here.\"],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "testing/test_assertion.py"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestFormatExplanation"
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:visit_BoolOp",
+    "testing/test_assertrewrite.py:test_call"
+  ]
+}

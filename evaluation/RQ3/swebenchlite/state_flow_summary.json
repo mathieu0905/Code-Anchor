@@ -1,0 +1,199 @@
+{
+  "base": {
+    "state_counts": [
+      {
+        "Target": 206,
+        "Neighbor": 47,
+        "Noise": 21
+      },
+      {
+        "Target": 147,
+        "Neighbor": 75,
+        "Noise": 47
+      },
+      {
+        "Neighbor": 87,
+        "Target": 113,
+        "Noise": 63
+      },
+      {
+        "Target": 85,
+        "Neighbor": 94,
+        "Noise": 70
+      },
+      {
+        "Neighbor": 95,
+        "Target": 61,
+        "Noise": 68
+      },
+      {
+        "Neighbor": 90,
+        "Target": 51,
+        "Noise": 61
+      }
+    ],
+    "transition_counts": [
+      {
+        "Target->Target": 126,
+        "Target->Neighbor": 41,
+        "Neighbor->Target": 15,
+        "Target->Noise": 34,
+        "Noise->Target": 6,
+        "Noise->Noise": 13,
+        "Neighbor->Neighbor": 32,
+        "Noise->Neighbor": 2
+      },
+      {
+        "Target->Neighbor": 38,
+        "Neighbor->Neighbor": 44,
+        "Target->Target": 89,
+        "Noise->Neighbor": 5,
+        "Neighbor->Noise": 13,
+        "Noise->Noise": 31,
+        "Target->Noise": 19,
+        "Noise->Target": 8,
+        "Neighbor->Target": 16
+      },
+      {
+        "Neighbor->Target": 15,
+        "Neighbor->Neighbor": 59,
+        "Target->Target": 64,
+        "Noise->Target": 6,
+        "Noise->Noise": 44,
+        "Target->Noise": 18,
+        "Target->Neighbor": 27,
+        "Noise->Neighbor": 8,
+        "Neighbor->Noise": 8
+      },
+      {
+        "Neighbor->Neighbor": 62,
+        "Target->Target": 42,
+        "Noise->Neighbor": 8,
+        "Neighbor->Noise": 12,
+        "Noise->Noise": 44,
+        "Noise->Target": 7,
+        "Target->Noise": 12,
+        "Target->Neighbor": 25,
+        "Neighbor->Target": 12
+      },
+      {
+        "Neighbor->Neighbor": 65,
+        "Target->Target": 34,
+        "Neighbor->Noise": 13,
+        "Target->Noise": 8,
+        "Noise->Noise": 40,
+        "Target->Neighbor": 14,
+        "Noise->Target": 7,
+        "Neighbor->Target": 10,
+        "Noise->Neighbor": 11
+      }
+    ],
+    "average_distance": [
+      0.3248175182481752,
+      0.6282527881040892,
+      0.8098859315589354,
+      0.9397590361445783,
+      1.03125,
+      1.0495049504950495
+    ]
+  },
+  "ghost": {
+    "state_counts": [
+      {
+        "Target": 195,
+        "Neighbor": 47,
+        "Noise": 32
+      },
+      {
+        "Target": 156,
+        "Neighbor": 66,
+        "Noise": 51
+      },
+      {
+        "Neighbor": 76,
+        "Target": 125,
+        "Noise": 61
+      },
+      {
+        "Neighbor": 92,
+        "Target": 94,
+        "Noise": 66
+      },
+      {
+        "Neighbor": 87,
+        "Target": 79,
+        "Noise": 68
+      },
+      {
+        "Neighbor": 87,
+        "Target": 66,
+        "Noise": 60
+      }
+    ],
+    "transition_counts": [
+      {
+        "Target->Target": 131,
+        "Target->Neighbor": 33,
+        "Neighbor->Neighbor": 28,
+        "Target->Noise": 30,
+        "Noise->Target": 7,
+        "Noise->Noise": 20,
+        "Neighbor->Target": 18,
+        "Noise->Neighbor": 5,
+        "Neighbor->Noise": 1
+      },
+      {
+        "Target->Neighbor": 29,
+        "Neighbor->Neighbor": 44,
+        "Target->Target": 105,
+        "Neighbor->Target": 14,
+        "Target->Noise": 18,
+        "Noise->Noise": 39,
+        "Noise->Neighbor": 3,
+        "Noise->Target": 6,
+        "Neighbor->Noise": 4
+      },
+      {
+        "Neighbor->Neighbor": 55,
+        "Target->Neighbor": 33,
+        "Target->Target": 72,
+        "Target->Noise": 17,
+        "Noise->Noise": 39,
+        "Neighbor->Noise": 10,
+        "Noise->Target": 11,
+        "Neighbor->Target": 11,
+        "Noise->Neighbor": 4
+      },
+      {
+        "Neighbor->Neighbor": 61,
+        "Neighbor->Target": 11,
+        "Target->Target": 59,
+        "Noise->Target": 9,
+        "Noise->Noise": 40,
+        "Target->Noise": 15,
+        "Target->Neighbor": 19,
+        "Neighbor->Noise": 13,
+        "Noise->Neighbor": 7
+      },
+      {
+        "Neighbor->Neighbor": 58,
+        "Target->Target": 44,
+        "Noise->Noise": 38,
+        "Target->Noise": 14,
+        "Noise->Target": 7,
+        "Noise->Neighbor": 14,
+        "Target->Neighbor": 15,
+        "Neighbor->Target": 15,
+        "Neighbor->Noise": 8
+      }
+    ],
+    "average_distance": [
+      0.4051094890510949,
+      0.6153846153846154,
+      0.7557251908396947,
+      0.8888888888888888,
+      0.9529914529914529,
+      0.971830985915493
+    ]
+  }
+}

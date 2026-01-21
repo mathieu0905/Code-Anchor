@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/compiler.py\",\"confidence\":0.87,\"confidence_reason\":\"`SQLCompiler` builds the GROUP BY list from `order_by`; Meta.ordering entries aren't filtered here, so this file is where default ordering leaks into aggregations.\"},{\"path\":\"tests/aggregation/tests.py\",\"confidence\":0.63,\"confidence_reason\":\"Regression coverage for aggregation/GROUP BY behavior belongs in this suite; new tests can assert that Meta.ordering doesn't affect grouped annotations.\"},{\"path\":\"tests/queries/models.py\",\"confidence\":0.54,\"confidence_reason\":\"Defines models like `Ranking` with complex `Meta.ordering`, which are ideal fixtures for reproducing and testing the bug.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler\",\"confidence\":0.85,\"confidence_reason\":\"`SQLCompiler` orchestrates select/order/group logic; it already tracks `_meta_ordering` for ORDER BY suppression and needs updates to stop passing those columns into GROUP BY.\"},{\"path\":\"tests/aggregation/tests.py:AggregateTestCase\",\"confidence\":0.62,\"confidence_reason\":\"This test case already targets annotation/group-by edge cases, so extending it to cover Meta.ordering regressions is natural.\"},{\"path\":\"tests/queries/models.py:Ranking\",\"confidence\":0.53,\"confidence_reason\":\"`Ranking` carries `Meta.ordering=('author__extra__note', ...)`, making it the model most likely used in a repro and thus touched by new regression tests.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.pre_sql_setup\",\"confidence\":0.83,\"confidence_reason\":\"This method wires `order_by` into both `get_extra_select()` and `get_group_by()`; filtering out default Meta ordering here prevents those fields from entering GROUP BY.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_group_by\",\"confidence\":0.79,\"confidence_reason\":\"Iterates through the `order_by` expressions and appends their columns to the GROUP BY set; needs logic to skip entries originating from Meta.ordering.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_order_by\",\"confidence\":0.77,\"confidence_reason\":\"Sets the `_meta_ordering` flag when default ordering is used; augmenting this to flag/order expressions for downstream filtering ensures GROUP BY ignores Meta.ordering.\"}],\"raw_output_loc\":[\"Ticket 14357 / PR 14122 context: default Meta.ordering should not affect ORDER BY or GROUP BY in aggregation queries.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "tests/aggregation/tests.py",
+    "tests/queries/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/aggregation/tests.py:AggregateTestCase",
+    "tests/queries/models.py:Ranking"
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:pre_sql_setup",
+    "django/db/models/sql/compiler.py:get_group_by",
+    "django/db/models/sql/compiler.py:get_order_by"
+  ]
+}

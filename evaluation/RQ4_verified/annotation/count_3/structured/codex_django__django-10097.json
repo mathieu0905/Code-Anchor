@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/tests.py",
+    "tests/forms_tests/tests/test_validators.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators",
+    "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests",
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests.test_value_placeholder_with_char_field"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "After the regex check, __call__ reprocesses URLs (IDN/punycode, IPv6 validation). Adding explicit userinfo character validation or tweaking how matches are retried will likely go here."
+    },
+    {
+      "path": "tests/validators/tests.py:TestValidators.test_validators",
+      "confidence": 0.6,
+      "confidence_reason": "This method consumes the updated invalid URL cases, so it ensures that URLs with disallowed user/password characters now raise ValidationError."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests.test_value_placeholder_with_char_field",
+      "confidence": 0.4,
+      "confidence_reason": "This test explicitly enumerates URLValidator failure cases for form fields; adding a case with an illegal username/password is the straightforward way to assert the new behavior propagates to forms."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 1738 §3.1 referenced in the issue description"
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests.test_value_placeholder_with_char_field",
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators",
+    "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests"
+  ]
+}

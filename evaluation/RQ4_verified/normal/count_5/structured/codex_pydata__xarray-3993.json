@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "doc/api.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "doc/api.rst:DataArray.integrate",
+    "doc/api.rst:integrate",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.83,
+      "confidence_reason": "Actual method whose argument list and validation still mention `dim`; change must happen here to accept/alias coord consistently."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.64,
+      "confidence_reason": "Covers user-visible API of integrate including warnings for the `dim` kwarg; requires updates to assert the new signature."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_trapz_datetime",
+      "confidence": 0.52,
+      "confidence_reason": "Integrates over datetime coordinates via DataArray.integrate, so any signature change or rename must be reflected to keep these tests targeting the right kwarg."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime",
+    "xarray/core/dataarray.py:DataArray",
+    "doc/api.rst:integrate"
+  ]
+}

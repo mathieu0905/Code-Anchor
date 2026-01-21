@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/python_api.py",
+    "testing/code/test_excinfo.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:RaisesContext",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "src/_pytest/python_api.py:RaisesContext.__enter__"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.82,
+      "confidence_reason": "Directly responsible for the undesired output by building a ReprFileLocation and returning its string; updating this method to mirror str(self.value) would align behavior with normal exception handling."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+      "confidence": 0.6,
+      "confidence_reason": "This routine truncates the stored message at the first newline before writing `path:lineno: message`; changing that would also allow multiline exception text to flow through str(excinfo)."
+    },
+    {
+      "path": "src/_pytest/python_api.py:RaisesContext.__enter__",
+      "confidence": 0.56,
+      "confidence_reason": "Returns ExceptionInfo.for_later(); if a different proxy (or wrapper) is desired to satisfy str() expectations, this is where such an adjustment would originate."
+    }
+  ],
+  "raw_output_loc": [
+    "src/_pytest/_code/code.py:816-826 (ExceptionInfo.__str__ building ReprFileLocation)",
+    "src/_pytest/_code/code.py:1377-1393 (ReprFileLocation truncating message in toterminal)",
+    "testing/code/test_excinfo.py:641-648 (test_excinfo_str asserting the current `<path>:line: ValueError` format)"
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "src/_pytest/python_api.py:RaisesContext.__enter__",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:RaisesContext"
+  ]
+}

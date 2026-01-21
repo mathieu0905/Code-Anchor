@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/physics/units/unitsystem.py\",\"confidence\":0.87,\"confidence_reason\":\"The failure comes from UnitSystem._collect_factor_and_dimension (lines ~152-210) where Pow/Add/Function cases decide when something is dimensionless; these branches currently compare Dimension objects by equality and never normalize Dimensionless expressions, so exp(second/(ohm*farad)) is treated as having dimension time/(capacitance*impedance).\"},{\"path\":\"sympy/physics/units/dimensions.py\",\"confidence\":0.44,\"confidence_reason\":\"DimensionSystem.is_dimensionless (around line 447) is the helper that tells UnitSystem whether something is dimensionless. Any fix that normalizes or simplifies dimensionless expressions will likely rely on this class or need adjustments here to map dimensionless Dimension objects to Dimension(1).\"},{\"path\":\"sympy/physics/units/tests/test_quantities.py\",\"confidence\":0.36,\"confidence_reason\":\"Existing regression tests (e.g. test_issue_20288, lines ~520+) already cover exp with abstract quantities; reproducing this bug requires adding a test with concrete SI units like second/(ohm*farad), so updates should be placed here to guard the fix.\"],\"found_modules\":[{\"path\":\"sympy/physics/units/unitsystem.py:UnitSystem\",\"confidence\":0.87,\"confidence_reason\":\"UnitSystem orchestrates scale-factor/dimension collection; its handling of Add and Function nodes determines whether exponentials are allowed, so the bug manifests inside this class.\"},{\"path\":\"sympy/physics/units/dimensions.py:DimensionSystem\",\"confidence\":0.44,\"confidence_reason\":\"DimensionSystem is responsible for determining whether a Dimension is dimensionless; any canonicalization step or helper used by UnitSystem will involve this module.\"},{\"path\":\"sympy/physics/units/tests/test_quantities.py:test_issue_20288\",\"confidence\":0.36,\"confidence_reason\":\"This test already asserts that exp(u**2/v**2) behaves dimensionlessly; extending or adding a nearby test using actual SI units will demonstrate the regression and confirm the fix.\"],\"found_functions\":[{\"path\":\"sympy/physics/units/unitsystem.py:UnitSystem._collect_factor_and_dimension\",\"confidence\":0.87,\"confidence_reason\":\"Handles conversion of arbitrary SymPy expressions into (factor, dimension); currently the Function and Add branches never collapse dimensionless expressions to Dimension(1), so exp(second/(ohm*farad)) yields a noncanonical Dimension and addition fails.\"},{\"path\":\"sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless\",\"confidence\":0.44,\"confidence_reason\":\"UnitSystem already queries this helper; ensuring it is used (or extended) to normalize dimensionless expressions is key to letting dimensionless exponents pass through exp and comparisons in Add.\"},{\"path\":\"sympy/physics/units/tests/test_quantities.py:test_issue_20288\",\"confidence\":0.36,\"confidence_reason\":\"Nearby tests demonstrate expected exp behavior; adding a new test function here for the concrete SI expression will reproduce the reported ValueError and validate the change.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/tests/test_quantities.py:test_issue_20288"
+  ],
+  "found_entities": [
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:is_dimensionless",
+    "sympy/physics/units/tests/test_quantities.py:test_issue_20288"
+  ]
+}

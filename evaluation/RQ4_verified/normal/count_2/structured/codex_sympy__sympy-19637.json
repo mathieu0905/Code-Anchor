@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.84,
+      "confidence_reason": "Primary logic for inserting/removing the temporary kern symbol; the uninitialized `kern` variable originates at lines 511‑516, so the fix belongs directly in this function."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.52,
+      "confidence_reason": "Regression should be added to this test function to cover kernS inputs like '(2*x)/(x-1)', which currently trigger the UnboundLocalError."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:511-516",
+    "sympy/core/tests/test_sympify.py:486-513"
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

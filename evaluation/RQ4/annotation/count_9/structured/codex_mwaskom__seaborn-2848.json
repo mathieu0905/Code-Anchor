@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/axisgrid.py\",\"confidence\":0.82,\"confidence_reason\":\"PairGrid/pairplot live here; this is where the hue ordering logic is set up before any histplot/kde calls, so filtering the dataset to the requested hue levels must happen in this file to restore the 0.10 behaviour.\"},{\"path\":\"seaborn/distributions.py\",\"confidence\":0.38,\"confidence_reason\":\"The diagonal/off-diagonal plots now call the new histplot/kdeplot implementations defined here; these functions currently choke when given hue data that contain categories not present in the supplied hue_order, so defensive handling could also be done here if not in PairGrid.\"},{\"path\":\"seaborn/_oldcore.py\",\"confidence\":0.23,\"confidence_reason\":\"PairGrid imports categorical_order/HueMapping utilities from this module; if filtering is done centrally, the helpers that interpret hue levels may also need tweaks to tolerate user-specified hue_order subsets.\"],\"found_modules\":[{\"path\":\"seaborn/axisgrid.py:PairGrid\",\"confidence\":0.84,\"confidence_reason\":\"PairGrid stores hue metadata and delegates plotting to histplot/kdeplot without ever dropping observations outside hue_order, which differs from the <0.11 behaviour and directly causes the failure.\"},{\"path\":\"seaborn/distributions.py:_DistributionPlotter\",\"confidence\":0.36,\"confidence_reason\":\"This plotter powers histplot/kdeplot and assumes hue_order covers all values in the hue column; either it needs to ignore extra categories or expect pre-filtered data.\"},{\"path\":\"seaborn/_oldcore.py:HueMapping\",\"confidence\":0.22,\"confidence_reason\":\"HueMapping/categorical_order determine which hue levels exist; ensuring that the legend/lookup tables ignore levels outside hue_order may also be required if the filtering is handled there.\"],\"found_functions\":[{\"path\":\"seaborn/axisgrid.py:PairGrid.__init__\",\"confidence\":0.86,\"confidence_reason\":\"Here hue_order is resolved via categorical_order but the grid never filters self.data/self.hue_vals to those levels; adding that filter before storing self.data would make every downstream map_* call see only the requested hue categories.\"},{\"path\":\"seaborn/axisgrid.py:PairGrid._plot_bivariate\",\"confidence\":0.71,\"confidence_reason\":\"This method builds the DataFrame passed to histplot/kdeplot when they accept hue; adding a mask to drop hue values not in self._hue_order before calling func would prevent histplot from receiving categories it can’t map.\"},{\"path\":\"seaborn/axisgrid.py:PairGrid.map_diag\",\"confidence\":0.64,\"confidence_reason\":\"For diagonal plots with hue, this method passes the full hue series directly into histplot/kdeplot; filtering the vector/hue pair to hue_order (or ensuring the kwargs enforce that) is necessary for the subset hue_order behaviour.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "seaborn/axisgrid.py",
+    "seaborn/distributions.py",
+    "seaborn/_oldcore.py"
+  ],
+  "found_modules": [
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/distributions.py:_DistributionPlotter",
+    "seaborn/_oldcore.py:HueMapping"
+  ],
+  "found_entities": [
+    "seaborn/axisgrid.py:__init__",
+    "seaborn/axisgrid.py:_plot_bivariate",
+    "seaborn/axisgrid.py:map_diag"
+  ]
+}

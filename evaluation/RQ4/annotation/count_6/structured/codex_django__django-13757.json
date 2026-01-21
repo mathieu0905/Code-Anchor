@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/json.py",
+    "tests/model_fields/test_jsonfield.py",
+    "tests/model_fields/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "django/db/models/fields/json.py:HasKey",
+    "tests/model_fields/test_jsonfield.py:TestQuerying",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+      "confidence": 0.82,
+      "confidence_reason": "Needs to return NOT(HasKey(...)) when rhs=True so Oracle stops matching rows where the key exists but stores JSON null."
+    },
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+      "confidence": 0.82,
+      "confidence_reason": "Needs to mimic the Oracle change using SQLite’s JSON_TYPE output so that isnull=True only matches missing keys."
+    },
+    {
+      "path": "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+      "confidence": 0.64,
+      "confidence_reason": "The test change described in the issue happens here; switching from value__a to value__j will fail on SQLite/Oracle until the lookup is fixed."
+    }
+  ],
+  "raw_output_loc": [
+    "Bug repro/expectation detailed in tests/model_fields/test_jsonfield.py:915."
+  ],
+  "found_entities": [
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "django/db/models/fields/json.py:HasKey",
+    "tests/model_fields/test_jsonfield.py:TestQuerying"
+  ]
+}

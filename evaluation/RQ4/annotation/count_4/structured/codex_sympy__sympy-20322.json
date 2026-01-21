@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mul.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/functions/elementary/integers.py"
+  ],
+  "found_modules": [
+    "sympy/core/mul.py:Mul",
+    "sympy/simplify/radsimp.py:fraction",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/core/mul.py:Mul._eval_is_integer",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mul.py:Mul._eval_is_integer",
+      "confidence": 0.76,
+      "confidence_reason": "Direct inspection shows Mul(-1,3/4) built via evaluate=False returns is_integer=True because fraction(..., exact=True) returns (-3/4,1); fixing this prevents ceil from dropping fractional shifts."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:fraction",
+      "confidence": 0.63,
+      "confidence_reason": "fraction(expr, exact=True) fails to split rational factors when they remain as Mul(Integer, Pow(Integer,-1)), so callers like Mul._eval_is_integer conclude the denominator is 1 and mark such terms integral."
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.51,
+      "confidence_reason": "This method pulls ipart out of the argument by checking t.is_integer; due to the above misclassification it extracts -3/4 from ceil(), producing the wrong simplified expression exactly as reported."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/core/mul.py:Mul._eval_is_integer",
+    "sympy/simplify/radsimp.py:fraction",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/core/mul.py:Mul",
+    "sympy/functions/elementary/integers.py:RoundFunction"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colors.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:LogNorm",
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.norm",
+    "lib/matplotlib/colors.py:LogNorm.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar._process_values",
+      "confidence": 0.66,
+      "confidence_reason": "When values/boundaries are recomputed this function explicitly sets self.norm.vmin/vmax to 0 and 1 whenever the norm appears unscaled, which immediately breaks a LogNorm attached after the fact."
+    },
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+      "confidence": 0.63,
+      "confidence_reason": "Triggered by ScalarMappable.changed when plot.norm is reassigned; it assigns the new norm to the colorbar and calls _reset_locator_formatter_scale/_process_values, so guarding this code is key to preventing the invalid LogNorm state."
+    },
+    {
+      "path": "lib/matplotlib/cm.py:ScalarMappable.norm",
+      "confidence": 0.45,
+      "confidence_reason": "The property setter disconnects/reconnects norm callbacks and calls self.changed(); deferring the callback until the new norm has valid vmin/vmax (or copying the norm) would keep Colorbar from forcing 0–1 on LogNorm."
+    },
+    {
+      "path": "lib/matplotlib/colors.py:LogNorm.__call__",
+      "confidence": 0.32,
+      "confidence_reason": "This is where the exception is raised after the colorbar has pushed the shared norm to non-positive bounds; a defensive check here may also be part of the solution."
+    }
+  ],
+  "raw_output_loc": [
+    "Colorbar mutates the shared norm at lib/matplotlib/colorbar.py:1065-1140",
+    "ScalarMappable norm setter and callbacks at lib/matplotlib/cm.py:421-488",
+    "LogNorm validation raising the error at lib/matplotlib/colors.py:1659-1721"
+  ],
+  "found_entities": [
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.norm",
+    "lib/matplotlib/colors.py:LogNorm.__call__",
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:LogNorm"
+  ]
+}

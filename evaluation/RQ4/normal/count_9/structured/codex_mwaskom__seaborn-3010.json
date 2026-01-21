@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.85,\"confidence_reason\":\"Contains the PolyFit stat whose `_fit_predict` routine (lines 22-34) calls `np.polyfit` without filtering out NA values, matching the traceback path.\"},{\"path\":\"seaborn/_core/plot.py\",\"confidence\":0.36,\"confidence_reason\":\"`Plotter._compute_stats` (around lines 1073-1134) assembles the data passed to every stat; dropping rows with missing x/y there would prevent PolyFit and similar stats from seeing invalid rows.\"},{\"path\":\"seaborn/_core/groupby.py\",\"confidence\":0.33,\"confidence_reason\":\"`GroupBy.apply` (lines 74-115) is the last layer before a stat runs; it could sanitize each subgroup before invoking the stat, keeping PolyFit from receiving None values.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.85,\"confidence_reason\":\"Class encapsulates the failing PolyFit stat; its implementation directly triggers the linear algebra error when input data has None values.\"},{\"path\":\"seaborn/_core/plot.py:Plotter\",\"confidence\":0.36,\"confidence_reason\":\"`Plotter` controls `_compute_stats`, the method that prepares and passes data to `PolyFit`; enhancing it to remove NA rows would globally fix the issue.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy\",\"confidence\":0.33,\"confidence_reason\":\"`GroupBy.apply` feeds each stat with grouped data; this class is the natural place to enforce NA handling before calling stat functions like `PolyFit`.\"],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.87,\"confidence_reason\":\"Function (lines 22-34) reads `x`/`y` vectors and immediately calls `np.polyfit` without dropping NAs, which will fail when `None` appears in the inputs.\"},{\"path\":\"seaborn/_core/plot.py:Plotter._compute_stats\",\"confidence\":0.36,\"confidence_reason\":\"Method (around lines 1073-1134) iterates through layers, renames coordinates, and hands DataFrames to stats; adding NA filtering here would prevent PolyFit and other stats from receiving invalid rows.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy.apply\",\"confidence\":0.33,\"confidence_reason\":\"Method (lines 74-115) loops over each group and calls the stat function; it currently passes raw `part_df` DataFrames, so dropping rows with missing x/y before invoking `func` would make PolyFit robust to missing data.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "seaborn/_core/plot.py",
+    "seaborn/_core/groupby.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "seaborn/_core/groupby.py:GroupBy"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "seaborn/_core/plot.py:_compute_stats",
+    "seaborn/_core/groupby.py:apply"
+  ]
+}

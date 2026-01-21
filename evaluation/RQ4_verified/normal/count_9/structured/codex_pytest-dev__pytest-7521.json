@@ -1,0 +1,22 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.9,\"confidence_reason\":\"All capfd plumbing lives here; FDCapture uses a TextIO wrapper that currently normalizes newlines, which is exactly what is stripping the trailing '\\\\r' seen in the regression.\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.6,\"confidence_reason\":\"Existing FDCapture regression tests (class TestFDCapture around lines 877+) live here; a new test reproducing the capfd carriage-return behavior should be added nearby.\"},{\"path\":\"doc/en/capture.rst\",\"confidence\":0.35,\"confidence_reason\":\"If the capture semantics change, this user-facing guide should mention that capfd preserves raw '\\\\r' again; issue reporter looked for this in the capture docs.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:EncodedFile\",\"confidence\":0.87,\"confidence_reason\":\"EncodedFile (lines ~177-210) wraps TemporaryFile with TextIOWrapper defaults; without newline=\\\"\\\" it converts '\\\\r' to '\\\\n', so tweaking this class or how it is instantiated will restore raw carriage returns.\"},{\"path\":\"src/_pytest/capture.py:FDCaptureBinary\",\"confidence\":0.8,\"confidence_reason\":\"Its __init__ (lines ~360-410) builds the EncodedFile used by capfd; this is where the newline/decoding policy is chosen before MultiCapture hands data to the fixture.\"},{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.74,\"confidence_reason\":\"The text FDCapture (lines ~432-470) reads from EncodedFile via .read(), which currently returns newline-normalized strings; the snap() implementation may need to decode bytes manually to keep '\\\\r' unaltered.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture\",\"confidence\":0.55,\"confidence_reason\":\"The readouterr() method combines data from MultiCapture for capfd and is the final place data flows before user assertions; if normalization must be undone centrally, this is the hook.\"},{\"path\":\"testing/test_capture.py:TestFDCapture\",\"confidence\":0.5,\"confidence_reason\":\"This test class already asserts various capfd behaviors (lines ~877-1010); adding a regression that writes end='\\\\r' will ensure the restored behavior remains covered.\"}],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:FDCaptureBinary.__init__\",\"confidence\":0.78,\"confidence_reason\":\"Responsible for constructing the EncodedFile used by capfd; passing newline=\\\"\\\" or switching to a binary read here would prevent '\\\\r' from being translated before readouterr().\"},{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.74,\"confidence_reason\":\"Currently calls self.tmpfile.read(), which yields text with universal newline translation; adjusting this to read bytes from tmpfile.buffer and decode manually would retain carriage returns.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture.readouterr\",\"confidence\":0.55,\"confidence_reason\":\"This method (around line 820) returns what capfd users see; if lower layers still normalize newlines, this is the last chance to preserve or reinsert raw '\\\\r' before exposing the output.\"}],\"raw_output_loc\":[\"Issue reproducer: calling capfd.readouterr() after print(..., end='\\\\r') now returns '\\\\n'; see user-provided test in description.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:CaptureFixture",
+    "testing/test_capture.py:TestFDCapture"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:__init__",
+    "src/_pytest/capture.py:snap",
+    "src/_pytest/capture.py:readouterr"
+  ]
+}

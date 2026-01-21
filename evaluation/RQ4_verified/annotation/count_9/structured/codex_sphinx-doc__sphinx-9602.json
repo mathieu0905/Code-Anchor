@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:_parse_annotation.unparse",
+    "sphinx/domains/python.py:type_to_xref"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.86,
+      "confidence_reason": "This parser builds the signature nodes for Python objects; its final loop currently converts `nodes.literal` (used for Literal arguments) into plain `nodes.Text`, causing the literal tokens to be handed to `type_to_xref` and resolved as `py:class` targets (triggering nitpicky failures)."
+    },
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation.unparse",
+      "confidence": 0.73,
+      "confidence_reason": "Within `_parse_annotation`, this helper wraps Literal subscription arguments in `nodes.literal` (lines ~315–330), but the returned values are later collapsed; fixing the Literal handling likely means adjusting this helper’s output or how it signals literal nodes so that they survive cross-reference generation."
+    },
+    {
+      "path": "sphinx/domains/python.py:type_to_xref",
+      "confidence": 0.61,
+      "confidence_reason": "All textual tokens from `_parse_annotation` flow through here to become pending `py:class`/`py:obj` references; adding guards for literal values (e.g., booleans, ints, strings coming from `Literal[...]`) or skipping cross references when the caller flags a literal would prevent nitpicky checks from looking for nonexistent classes."
+    }
+  ],
+  "raw_output_loc": [
+    "See sphinx/domains/python.py around lines 262–340 where `_parse_annotation` and its inner `unparse` function handle Literal subscripts but later feed literal tokens back into `type_to_xref`."
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:_parse_annotation.unparse",
+    "sphinx/domains/python.py:type_to_xref"
+  ]
+}

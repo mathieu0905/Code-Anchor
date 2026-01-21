@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/changelog.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:TestTempdirHandler",
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+      "confidence": 0.88,
+      "confidence_reason": "The failing path is constructed inside getbasetemp (lines ~96-136); sanitizing or escaping the username before joining with temproot is the concrete code change needed."
+    },
+    {
+      "path": "src/_pytest/tmpdir.py:get_user",
+      "confidence": 0.73,
+      "confidence_reason": "Since get_user feeds getbasetemp, modifying this function to strip/replace path separators (or provide a sanitized alternative) directly prevents illegal directory names."
+    },
+    {
+      "path": "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env",
+      "confidence": 0.52,
+      "confidence_reason": "This existing test (around lines 90-110) already monkeypatches env vars to exercise get_user fallbacks; extending it—or adding a sibling test—to mock getpass.getuser returning 'contoso\\\\john_doe' would reproduce the reported failure and guard against regressions."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env",
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "testing/test_tmpdir.py:TestTempdirHandler"
+  ]
+}

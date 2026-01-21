@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/topics/class-based-views/index.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_update_method_wrapper",
+    "django/utils/decorators.py:method_decorator"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.74,
+      "confidence_reason": "Creates the partial passed to decorators; needs to call update_wrapper or similar on that partial so decorator(func) sees __name__."
+    },
+    {
+      "path": "django/utils/decorators.py:_update_method_wrapper",
+      "confidence": 0.63,
+      "confidence_reason": "Responsible for copying decorator-added attributes; enhancing it to also copy base method metadata is necessary to keep wrapper assignments intact."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.58,
+      "confidence_reason": "Entry point; might need to ensure class-level decoration uses updated wrappers and to expose metadata-preserving behavior to callers."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_update_method_wrapper",
+    "django/utils/decorators.py:method_decorator"
+  ]
+}

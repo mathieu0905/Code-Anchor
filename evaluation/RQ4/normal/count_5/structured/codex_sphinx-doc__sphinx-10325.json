@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py",
+    "tests/test_ext_autodoc_autoclass.py",
+    "sphinx/ext/autodoc/directive.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/directive.py:AutodocDirective",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.9,
+      "confidence_reason": "This option converter (≈line 112) still returns a single string; it must parse comma-separated ancestor names into a collection so multiple bases can be ignored."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.78,
+      "confidence_reason": "The helper is_filtered_inherited_member() inside filter_members (≈lines 685–736) compares cls.__name__ to a single option value and needs to accept multiple names."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.57,
+      "confidence_reason": "This override (≈lines 1688–1721) chooses whether to include inherited members at all based on options.inherited_members, so it should understand list/None semantics."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+      "confidence": 0.46,
+      "confidence_reason": "Base implementation (≈lines 621–667) also uses the inherited-members flag when deciding to include indirect members for non-class documenters."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:246 details current singular :inherited-members: semantics.",
+    "tests/test_ext_autodoc.py:764–808 contains regression tests for :inherited-members: and :inherited-members: Base/None behavior."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/directive.py:AutodocDirective"
+  ]
+}

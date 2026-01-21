@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/calibration.py\",\"confidence\":0.76,\"confidence_reason\":\"The broadcast error arises inside this module when _CalibratedClassifier inserts calibrator outputs into the numpy buffer; this file hosts both the calibrator pipeline and the helper factory that instantiates isotonic calibrators.\"},{\"path\":\"sklearn/isotonic.py\",\"confidence\":0.55,\"confidence_reason\":\"IsotonicRegression lives here and its predict implementation simply calls transform, so the global transform_output='pandas' setting propagates a DataFrame all the way to the calibrator pipeline.\"},{\"path\":\"sklearn/utils/_set_output.py\",\"confidence\":0.32,\"confidence_reason\":\"This utility controls how transformers wrap outputs when transform_output='pandas'; understanding whether we need to override or bypass auto-wrapping for calibrator regressors requires looking at this file.\"],\"found_modules\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier\",\"confidence\":0.72,\"confidence_reason\":\"predict_proba preallocates a numpy array and directly assigns calibrator outputs; it must coerce pandas Series/DataFrame coming from IsotonicRegression before assignment.\"},{\"path\":\"sklearn/calibration.py:_fit_calibrator\",\"confidence\":0.6,\"confidence_reason\":\"This helper constructs each IsotonicRegression calibrator; forcing set_output(transform='default') or reshaping predictions at creation time would prevent downstream pandas containers.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression\",\"confidence\":0.5,\"confidence_reason\":\"Its predict method currently aliases transform so it inherits the pandas wrapping, even though set_config is meant only for transform outputs; predict should explicitly return a 1-D numpy array.\"}],\"found_functions\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier.predict_proba\",\"confidence\":0.72,\"confidence_reason\":\"Line ~763 performs `proba[:, class_idx] = calibrator.predict(this_pred)`; with pandas outputs this raises the reported broadcast ValueError, so this method must squeeze/coerce calibrator predictions.\"},{\"path\":\"sklearn/calibration.py:_fit_calibrator\",\"confidence\":0.6,\"confidence_reason\":\"Lines ~666-694 instantiate IsotonicRegression objects when method='isotonic'; hooking `_safe_set_output(..., transform=\\\"default\\\")` or otherwise ensuring calibrator.predict stays numpy needs to happen here.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression.predict\",\"confidence\":0.5,\"confidence_reason\":\"Lines ~400-419 just return `self.transform(T)` so under transform_output='pandas' the predict path now emits a DataFrame of shape (n_samples,1); predict should instead convert the wrapped output to a flat ndarray before returning.\"}],\"raw_output_loc\":[\"Issue reproduction snippet provided in problem statement demonstrates the crash under set_config(transform_output='pandas').\"]}"
+  ],
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:_fit_calibrator",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:predict_proba"
+  ]
+}

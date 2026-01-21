@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/valid_urls.txt",
+    "tests/validators/tests.py",
+    "docs/ref/validators.txt"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestSimpleValidators",
+    "docs/ref/validators.txt:URLValidator",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:create_simple_test_method"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.66,
+      "confidence_reason": "Method (lines 110-149) already parses URLs via `urlsplit` and is the obvious hook to reject netloc credentials containing unencoded reserved characters if regex changes alone aren’t sufficient."
+    },
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.41,
+      "confidence_reason": "URLValidator relies on this inherited method to evaluate its regex; ensuring the updated regex is enforced happens through this code path."
+    },
+    {
+      "path": "tests/validators/tests.py:create_simple_test_method",
+      "confidence": 0.32,
+      "confidence_reason": "Helper (lines 321-343) materializes per-URL tests from the fixture lists, so updating the fixtures for the bug fix depends on this function to assert the new behavior."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 1738 §3.1 quoted in issue; URLValidator definition shown in django/core/validators.py:73-149."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:create_simple_test_method",
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestSimpleValidators",
+    "docs/ref/validators.txt:URLValidator"
+  ]
+}

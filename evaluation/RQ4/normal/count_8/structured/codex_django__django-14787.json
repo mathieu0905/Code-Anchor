@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.83,
+      "confidence_reason": "Exports the decorator that users employ in the failing scenario; ensuring it preserves wrapper assignments likely requires edits here (e.g., how `_dec` combines decorators and methods)."
+    },
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.78,
+      "confidence_reason": "Responsible for creating the callable passed through user decorators; replacing the `functools.partial` with a real function or assigning metadata here would prevent `functools.wraps` from exploding."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.63,
+      "confidence_reason": "This test already asserts attribute preservation for decorated methods; extending or mirroring it with a decorator that uses `functools.wraps` will reproduce the reported AttributeError and verify the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Inspected django/utils/decorators.py via `sed -n 1,200p`",
+    "Reviewed tests/decorators/tests.py via `sed -n 150,450p`",
+    "Searched docs with `rg -n \"method_decorator\" docs/ref/utils.txt`"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

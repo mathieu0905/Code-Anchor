@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\",\"confidence\":0.92,\"confidence_reason\":\"Bug stems from _multi_decorate() passing a functools.partial lacking __name__/__module__ when decorators are applied; fix must change how method_decorator constructs bound callables here.\"},{\"path\":\"tests/decorators/tests.py\",\"confidence\":0.63,\"confidence_reason\":\"Need regression coverage in MethodDecoratorTests to assert decorators can access func.__name__/__module__ when using method_decorator.\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.31,\"confidence_reason\":\"Method decorator behavior is documented here; change may require noting that wrapper metadata is preserved, so docs likely need updating.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.9,\"confidence_reason\":\"This helper builds the per-instance wrapper and currently returns partial objects without metadata; updating it resolves the AttributeError described.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.7,\"confidence_reason\":\"Top-level API that exposes _multi_decorate; any change to metadata handling must ensure method_decorator still returns sensible descriptors and names.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\",\"confidence\":0.58,\"confidence_reason\":\"Existing suite verifies attributes and wrappers; adding a new test here ensures decorators that inspect func.__name__ keep working.\"],\"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate._wrapper\",\"confidence\":0.9,\"confidence_reason\":\"The inner wrapper generates functools.partial objects passed to each decorator; it must copy __name__/__module__/__wrapped__ from the original method so decorators using wraps() or func.__name__ work.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.69,\"confidence_reason\":\"Ensures decorator conversion keeps method metadata (the __name__ adjustment happens here) and may need tweaks if _multi_decorate signature changes.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_wrapper_assignments\",\"confidence\":0.58,\"confidence_reason\":\"New regression test should call method_decorator with a decorator that inspects func.__name__ (like the logger example) verifying no AttributeError occurs.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_wrapper",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:test_preserve_wrapper_assignments"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py",
+    "tests/admin_scripts/tests.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.86,
+      "confidence_reason": "Contains the problematic call self.validate_name(os.path.basename(target), 'directory'); needs to strip os.sep/os.altsep before validation."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.54,
+      "confidence_reason": "If the fix is centralized, this validator could defensively handle names with trailing separators or empty strings derived from paths."
+    },
+    {
+      "path": "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+      "confidence": 0.41,
+      "confidence_reason": "Current test ensures bad directory names raise CommandError; extending it with a 'directory/' case will capture the regression described."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp"
+  ]
+}

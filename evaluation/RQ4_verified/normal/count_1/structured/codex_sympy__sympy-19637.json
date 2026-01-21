@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.9,
+      "confidence_reason": "The bug is triggered because kernS assigns ‘kern’ only inside a branch that runs when the input string contains spaces, yet later code assumes it exists; fixing the initialization logic belongs here."
+    },
+    {
+      "path": "sympy/core/sympify.py:kernS._clear",
+      "confidence": 0.56,
+      "confidence_reason": "Once kernS is adjusted to avoid referencing an uninitialized sentinel, the nested _clear helper—which substitutes Symbol(kern) out of lists/tuples—must be reviewed so it remains consistent with the new sentinel-handling logic."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.67,
+      "confidence_reason": "A new assertion demonstrating kernS('(2*x)/(x-1)') should be added to this test to reproduce and guard against the reported UnboundLocalError."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:442",
+    "sympy/core/tests/test_sympify.py:486"
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ]
+}

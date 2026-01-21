@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/solvers/polysys.py\",\"confidence\":0.86,\"confidence_reason\":\"The failure arises in the Groebner-based solver when a single-variable basis is encountered despite multiple generators; logic around lines 282-337 chooses the univariate polynomial without verifying the generator count, so this file houses the buggy behaviour.\"},{\"path\":\"sympy/solvers/tests/test_polysys.py\",\"confidence\":0.58,\"confidence_reason\":\"`test_solve_poly_system` (lines 35-74) already exercises edge cases and should gain regression tests asserting that systems with more generators than equations raise `NotImplementedError`.\"},{\"path\":\"doc/src/modules/solvers/solvers.rst\",\"confidence\":0.33,\"confidence_reason\":\"The documentation for `solve_poly_system` describes zero-dimensional requirements; after tightening validation it may need clarification about the NotImplemented error when variables outnumber constraints.\"],\"found_modules\":[{\"path\":\"sympy/solvers/polysys.py:solve_generic\",\"confidence\":0.84,\"confidence_reason\":\"`solve_generic` (lines 200ff) drives the Groebner-based approach and defines `_solve_reduced_system`, so the dimensionality check must be strengthened here.\"},{\"path\":\"sympy/solvers/polysys.py:solve_poly_system\",\"confidence\":0.56,\"confidence_reason\":\"This is the public entry point where validation of the polynomial list vs. generator tuple occurs, so it may require additional guarding for univariate inputs with extra generators.\"},{\"path\":\"sympy/solvers/tests/test_polysys.py:test_solve_poly_system\",\"confidence\":0.49,\"confidence_reason\":\"The failing scenario is part of the generic solver tests; adding asserts here ensures the solver now raises for infinite families.\"}],\"found_functions\":[{\"path\":\"sympy/solvers/polysys.py:solve_generic._solve_reduced_system\",\"confidence\":0.88,\"confidence_reason\":\"Lines 282-337 inspect univariate Groebner basis elements and currently allow them even when `len(gens) > 1`, producing a spurious point solution; gating this logic fixes the bug.\"},{\"path\":\"sympy/solvers/polysys.py:solve_generic._is_univariate\",\"confidence\":0.57,\"confidence_reason\":\"This helper determines which basis elements qualify as univariate; it works in tandem with `_solve_reduced_system`, so adjustments (such as ensuring only the last generator is involved) may be needed.\"},{\"path\":\"sympy/solvers/tests/test_polysys.py:test_solve_poly_system\",\"confidence\":0.5,\"confidence_reason\":\"Adding regression calls like `solve_poly_system((y - 1,), x, y)` to confirm `NotImplementedError` is raised will prevent regressions in the future.\"}],\"raw_output_loc\":[\"Repro example from issue: `solve_poly_system((y - 1,), x, y)` currently returns `[(1,)]` even though infinitely many solutions exist, whereas `solve_poly_system((x - 1,), x, y)` already raises `NotImplementedError`.\"]}"
+  ],
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py",
+    "doc/src/modules/solvers/solvers.rst"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:_is_univariate",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ]
+}

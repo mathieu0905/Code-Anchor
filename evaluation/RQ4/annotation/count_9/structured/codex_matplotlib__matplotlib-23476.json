@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backend_bases.py",
+    "src/_macosx.m"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "src/_macosx.m:View",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "src/_macosx.m:View.updateDevicePixelRatio"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.84,
+      "confidence_reason": "Lines 3581-3605 recreate the canvas via FigureCanvasBase(self); because that call overwrites _original_dpi, this method must save/restore the logical DPI to avoid the doubling observed on unpickled figures."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.78,
+      "confidence_reason": "Lines 2210-2230 set figure._original_dpi = figure.dpi every time a canvas attaches, which erases the stored logical DPI when a pickled figure is restored; guarding or reusing the serialized value here would prevent repeated scaling."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.73,
+      "confidence_reason": "Lines 2777-2813 compute dpi = ratio * figure._original_dpi; once _original_dpi has been reset during unpickling, this multiplication leads to the exponential DPI growth reported on macOS."
+    },
+    {
+      "path": "src/_macosx.m:View.updateDevicePixelRatio",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 1302-1316 call canvas._set_device_pixel_ratio whenever the window attaches or backing scale changes, so understanding this entry point is necessary when ensuring DPI is only scaled once after figure unpickling."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/figure.py#L3556-L3605 (Figure.__getstate__/__setstate__ and the call to FigureCanvasBase)",
+    "lib/matplotlib/backend_bases.py#L2210-L2230 and #L2764-L2813 (FigureCanvasBase.__init__ plus _set_device_pixel_ratio computation)",
+    "src/_macosx.m#L1290-L1316 (View.updateDevicePixelRatio invoking canvas._set_device_pixel_ratio)"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "src/_macosx.m:View.updateDevicePixelRatio",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "src/_macosx.m:View"
+  ]
+}

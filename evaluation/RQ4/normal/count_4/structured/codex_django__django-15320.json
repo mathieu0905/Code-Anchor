@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/expressions.py:Subquery.__init__",
+      "confidence": 0.71,
+      "confidence_reason": "Constructor currently just stores queryset; setting self.query.subquery = True here would prevent as_sql() from seeing unparenthesized SQL, matching the user’s suggested fix."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery.as_sql",
+      "confidence": 0.7,
+      "confidence_reason": "This method slices subquery_sql[1:-1], which removes the first/last characters when the inner Query wasn’t marked as a subquery; logic here needs adjustment once the Query is forced into subquery mode."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.as_sql",
+      "confidence": 0.52,
+      "confidence_reason": "Only wraps generated SQL in parentheses when self.subquery is True; ensuring Subquery flags its Query before compilation is required so this function returns '(SELECT ...)' instead of a bare SELECT."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query"
+  ]
+}

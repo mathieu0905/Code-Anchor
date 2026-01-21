@@ -1,0 +1,68 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "doc/src/modules/polys/internals.rst",
+    "sympy/polys/compatibility.py",
+    "sympy/polys/rings.py"
+  ],
+  "found_modules": [
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/rings.py:PolyRing",
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.95,
+      "confidence_reason": "Currently returns K.sqrt(K(n+1))*2**n*a*b (lines 272-278) which is explicitly the Mignotte bound for univariate polynomials; this is the primary function that must be replaced by the Knuth–Cohen computation."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.92,
+      "confidence_reason": "Lines 285-291 implement the multivariate Mignotte bound using dmp_max_norm and degree list sums; the issue explicitly asks for this to become the multivariate Knuth–Cohen bound."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.78,
+      "confidence_reason": "This regression test (lines 80-83) hard-codes the old bound value 32 for 2*x**2+3*x+4, so it must be updated to the new Knuth–Cohen result."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.76,
+      "confidence_reason": "The multivariate test (lines 89-91) also asserts 32 for the same polynomial; once the algorithm changes, this expected result will change and the test must be revised."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+      "confidence": 0.56,
+      "confidence_reason": "Wrapper method (lines 1833-1835) adapts PolyRing objects to the bound routine; any argument or return-value adjustments resulting from the Knuth–Cohen formula must be handled here."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+      "confidence": 0.55,
+      "confidence_reason": "Similarly, this method (lines 1836-1841) passes u = self.ngens-1 into the multivariate bound; if the new implementation needs different degree accounting, this is where to feed it."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/polys/factortools.py:272-291 shows the explicit Mignotte formulas to be replaced by the Knuth–Cohen bound.",
+    "sympy/polys/tests/test_factortools.py:80-91 hard-code the old bound value (32) that will change with the new algorithm.",
+    "sympy/polys/compatibility.py:1833-1841 expose the bound routines through IPolys; keep consistent with any signature changes.",
+    "doc/src/modules/polys/internals.rst:647-673 documents dmp_zz_mignotte_bound under factorization; text should mention Knuth–Cohen after the change."
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/rings.py:PolyRing"
+  ]
+}

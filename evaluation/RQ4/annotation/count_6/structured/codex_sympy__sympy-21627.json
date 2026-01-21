@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py\",\"confidence\":0.72,\"confidence_reason\":\"`expr.is_zero` triggers `cosh._eval_is_nonnegative` (stack shows line 789) which performs `y % (2*pi)` and kicks off the failing recursion; changes must start in this file.\"},{\"path\":\"sympy/functions/elementary/complexes.py\",\"confidence\":0.58,\"confidence_reason\":\"The recursion occurs while evaluating `Abs(im(acos(...)))`, and the traceback repeatedly enters `Abs.eval` (line 943) from this file.\"},{\"path\":\"sympy/core/mod.py\",\"confidence\":0.45,\"confidence_reason\":\"`cosh._eval_is_nonnegative` builds `y % (2*pi)`; `Mod.eval` (lines ~130-200) immediately calls `abs(p)` and keeps re-entering `Abs`, so its heuristics likely need tightening.\"],\"found_modules\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh\",\"confidence\":0.72,\"confidence_reason\":\"`cosh` is the expression whose `is_zero` is queried; its `_eval_is_nonnegative` logic is the first frame in the failing stack trace.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs\",\"confidence\":0.58,\"confidence_reason\":\"`Abs` keeps calling itself when its argument is `im(...)`; `Abs.im` handling must change to prevent the recursion affecting `cosh.is_zero`.\"},{\"path\":\"sympy/core/mod.py:Mod\",\"confidence\":0.45,\"confidence_reason\":\"`Mod` created by `y % (2*pi)` uses symbolic `abs` comparisons that invoke `Abs` on `im(acos(...))`, precipitating the recursion.\"],\"found_functions\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative\",\"confidence\":0.72,\"confidence_reason\":\"This method computes `y % (2*pi)` for the imaginary part; for complicated `y` (like `im(acos(...))`) it unnecessarily builds `Mod` objects and causes the failure, so it needs defensive logic or an early `None` result.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs.eval\",\"confidence\":0.58,\"confidence_reason\":\"`Abs(im(acos(...)))` alone crashes—`Abs.eval` rewrites to `sqrt(arg*conj)` and re-enters `Abs`, yielding the recursion seen in the trace; this evaluator needs a guard for purely real-but-unknown arguments such as `im(...)`.\"},{\"path\":\"sympy/core/mod.py:Mod.eval\",\"confidence\":0.45,\"confidence_reason\":\"Within `Mod.eval.doit` the magnitude-based shortcut subtracts `abs(q)` from `abs(p)` even when `p` is symbolic, which forces the problematic `Abs` evaluation; this code should skip those branches for such inputs.\"],\"raw_output_loc\":[\"Replicated failure: `python -c \\\"from sympy import sympify; expr=sympify('cosh(acos(-i + acosh(-g + i)))'); print(expr.is_zero)\\\"` → RecursionError highlighting `cosh._eval_is_nonnegative`, `Mod.eval`, and `Abs.eval`.\"]}"
+  ],
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/core/mod.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/core/mod.py:Mod"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_nonnegative",
+    "sympy/functions/elementary/complexes.py:eval",
+    "sympy/core/mod.py:eval"
+  ]
+}

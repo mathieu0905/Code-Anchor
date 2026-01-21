@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.9,
+      "confidence_reason": "Inside `coth.eval` the branch handling `arg.is_Add` assigns `cothm = coth(m)` but then compares `cotm` (typo) to `S.ComplexInfinity`, causing the NameError for many inputs."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/functions/elementary/hyperbolic.py:573-600 handle coth Add arguments and contain the undefined `cotm` reference."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule",
+    "sphinx/ext/autodoc/mock.py:MockFinder",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockModule.__getattr__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.9,
+      "confidence_reason": "The stack trace shows the crash occurs when this helper builds mock subclasses and concatenates `module + '.' + name`; when `name` is a `TypeVar` the concatenation fails, so this function must be hardened (e.g., coercing to `str`)."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.73,
+      "confidence_reason": "Generically typed classes trigger `MockObject.__getitem__` to simulate `Generic[...]`; this method forwards the `TypeVar` key to `_make_subclass`, so it may need to normalize or guard inputs before calling the helper."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockModule.__getattr__",
+      "confidence": 0.58,
+      "confidence_reason": "When autodoc accesses attributes on a mocked module (common with `typing` constructs), `__getattr__` returns a `_MockObject` subclass via `_make_subclass`, so ensuring it plays nicely with `TypeVar`-based names is part of the same fix."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx-ext/autodoc/mock.py stack trace shows `TypeError: can only concatenate str (not \"TypeVar\") to str` in `_make_subclass`."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockModule.__getattr__",
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule",
+    "sphinx/ext/autodoc/mock.py:MockFinder"
+  ]
+}

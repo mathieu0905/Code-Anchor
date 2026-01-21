@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "doc/en/assert.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "doc/en/assert.rst:Assertionintrospection",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "testing/test_assertrewrite.py:TestAssertionRewrite.test_call"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+      "confidence": 0.84,
+      "confidence_reason": "On Python 3.5+ every function call within asserts is rewritten here; this is where we can recognize names 'all'/'any' and inject the AST for the equivalent per-item asserts."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+      "confidence": 0.7,
+      "confidence_reason": "Older Python versions still reach this method, so any special casing for all()/any() must also be provided here to keep behavior consistent across interpreters."
+    },
+    {
+      "path": "testing/test_assertrewrite.py:TestAssertionRewrite.test_call",
+      "confidence": 0.52,
+      "confidence_reason": "This test method already validates how function-call asserts are reported; extending or adding nearby tests for builtin all()/any() ensures the rewrite change is validated."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue demonstrates assert all(is_even(number) for number in even_stevens) producing only 'assert False'; new rewrite logic needs to expand that call."
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "testing/test_assertrewrite.py:TestAssertionRewrite.test_call",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "doc/en/assert.rst:Assertionintrospection"
+  ]
+}

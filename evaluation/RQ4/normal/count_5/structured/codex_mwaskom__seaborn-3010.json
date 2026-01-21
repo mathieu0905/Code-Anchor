@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.84,\"confidence_reason\":\"PolyFit is defined here and its _fit_predict method currently sends Series containing None/NaN directly into np.polyfit, which triggers the LinAlgError shown in the report; this file must change to sanitize the input.\"},{\"path\":\"seaborn/_core/plot.py\",\"confidence\":0.48,\"confidence_reason\":\"Plotter._compute_stats orchestrates the data passed to every stat; adding a generic drop of rows with missing x/y before calling stats would harden PolyFit (and future stats) against the reported failure.\"},{\"path\":\"tests/_stats/test_regression.py\",\"confidence\":0.41,\"confidence_reason\":\"The regression tests for PolyFit live here; adding a case with None/NaN ensures the fix is covered and prevents future regressions.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.84,\"confidence_reason\":\"This class encapsulates the polynomial fit logic; handling missing data belongs to it or its helper methods.\"},{\"path\":\"seaborn/_core/plot.py:Plotter\",\"confidence\":0.48,\"confidence_reason\":\"Plotter handles stat execution via _compute_stats; it is the upstream module where input filtering could be centralized so PolyFit doesn’t see None values.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit\",\"confidence\":0.41,\"confidence_reason\":\"Existing PolyFit tests reside in this test class; extend it to assert that PolyFit handles missing observations without raising.\"}],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.9,\"confidence_reason\":\"This function (lines ~17–37) extracts x/y and calls np.polyfit; it must drop rows with missing coordinates before fitting to prevent the SVD failure.\"},{\"path\":\"seaborn/_core/plot.py:Plotter._compute_stats\",\"confidence\":0.52,\"confidence_reason\":\"Responsible for iterating stat computations; adding a guard to remove NaNs from df (especially x/y columns) ahead of stat invocation would make PolyFit robust without touching each stat individually.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit.test_missing_data\",\"confidence\":0.41,\"confidence_reason\":\"A new test method in this class should construct the Plot example with a None value and assert PolyFit returns a curve instead of raising, capturing the regression.\"}],\"raw_output_loc\":[\"Issue reproduces through seaborn/_stats/regression.py:30 inside PolyFit when np.polyfit sees NaN values\"]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "seaborn/_core/plot.py",
+    "tests/_stats/test_regression.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "tests/_stats/test_regression.py:TestPolyFit"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "seaborn/_core/plot.py:_compute_stats",
+    "tests/_stats/test_regression.py:test_missing_data"
+  ]
+}

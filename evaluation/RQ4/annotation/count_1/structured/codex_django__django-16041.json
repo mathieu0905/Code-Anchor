@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/forms/formsets.py\",\"confidence\":0.88,\"confidence_reason\":\"BaseFormSet.empty_form (around lines 318-332) explicitly passes empty_permitted=True while also unpacking form_kwargs; this is the code path triggered when a template renders formset.empty_form and explains the KeyError/duplicate kwarg crash.\"},{\"path\":\"tests/forms_tests/tests/test_formsets.py\",\"confidence\":0.64,\"confidence_reason\":\"FormsFormsetTestCase already exercises form_kwargs propagation (see test_form_kwargs_empty_form near lines 316-324), so this is the natural place to add a regression test covering empty_permitted in form_kwargs.\"},{\"path\":\"docs/topics/forms/formsets.txt\",\"confidence\":0.31,\"confidence_reason\":\"Documentation on form_kwargs (around lines 735-747) states that kwargs are passed to each form/empty_form; after ignoring empty_permitted, the docs likely need a note to avoid confusion.\"],\"found_modules\":[{\"path\":\"django/forms/formsets.py:BaseFormSet\",\"confidence\":0.87,\"confidence_reason\":\"This class manages form instantiation for formsets, including empty_form creation; its handling of form_kwargs directly causes the failure when empty_permitted is supplied.\"},{\"path\":\"tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase\",\"confidence\":0.62,\"confidence_reason\":\"This suite holds the targeted tests for BaseFormSet form_kwargs behavior; it will need updates to capture expectations around empty_form ignoring empty_permitted.\"}],\"found_functions\":[{\"path\":\"django/forms/formsets.py:BaseFormSet.empty_form\",\"confidence\":0.89,\"confidence_reason\":\"The property hardcodes empty_permitted=True and immediately expands form_kwargs, so any user-provided empty_permitted results in duplicate keyword errors when rendering empty_form; filtering or overriding must occur here.\"},{\"path\":\"django/forms/formsets.py:BaseFormSet.get_form_kwargs\",\"confidence\":0.67,\"confidence_reason\":\"This helper returns a copy of form_kwargs for both regular forms and the empty form; adjusting it (e.g., popping empty_permitted when index is None) is another plausible fix location tied to the reported crash.\"},{\"path\":\"tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form\",\"confidence\":0.6,\"confidence_reason\":\"Extending this existing test (or adding a sibling) to cover empty_permitted in form_kwargs will reproduce the failure and verify the fix.\"}],\"raw_output_loc\":[\"See django/forms/formsets.py lines 308-332 for BaseFormSet.get_form_kwargs/empty_form and tests/forms_tests/tests/test_formsets.py lines 270-324 for current form_kwargs coverage; docs/topics/forms/formsets.txt lines 735-747 describe form_kwargs usage.\"]}"
+  ],
+  "found_files": [
+    "django/forms/formsets.py",
+    "tests/forms_tests/tests/test_formsets.py",
+    "docs/topics/forms/formsets.txt"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase"
+  ],
+  "found_entities": [
+    "django/forms/formsets.py:empty_form",
+    "django/forms/formsets.py:get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:test_form_kwargs_empty_form"
+  ]
+}

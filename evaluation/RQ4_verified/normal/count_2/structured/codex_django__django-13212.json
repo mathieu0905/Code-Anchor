@@ -1,0 +1,92 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/tests.py",
+    "docs/ref/validators.txt"
+  ],
+  "found_modules": [
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:DecimalValidator",
+    "django/core/validators.py:FileExtensionValidator",
+    "django/core/validators.py:ProhibitNullCharactersValidator",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:validate_ipv46_address",
+    "django/core/validators.py:DecimalValidator.__call__",
+    "django/core/validators.py:FileExtensionValidator.__call__",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.88,
+      "confidence_reason": "Primary ValidationError emission at lines 43‑51; adding `params={'value': value}` here enables %(value)s for every RegexValidator-derived check."
+    },
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "Contains numerous `raise ValidationError(...)` statements (lines 101‑145) when schemes/netloc parsing fail; they must include the rejected URL value."
+    },
+    {
+      "path": "django/core/validators.py:EmailValidator.__call__",
+      "confidence": 0.74,
+      "confidence_reason": "Raises ValidationError when parts fail regex (lines 209‑229); must attach params/value so substitutions like “%(value)s is not valid” work."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv4_address",
+      "confidence": 0.67,
+      "confidence_reason": "Function (lines 271‑276) raises ValidationError without params; to mention the IP in errors, include `value` when raising."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv6_address",
+      "confidence": 0.64,
+      "confidence_reason": "Similar to IPv4 (lines 278‑280); needs value parameterization for custom messages referencing the invalid IPv6 string."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv46_address",
+      "confidence": 0.61,
+      "confidence_reason": "Fallback function (lines 283‑290) emits a combined ValidationError without including the provided input; must carry the `value` too."
+    },
+    {
+      "path": "django/core/validators.py:DecimalValidator.__call__",
+      "confidence": 0.6,
+      "confidence_reason": "Each ValidationError in lines 459‑476 should include params with the submitted `value` alongside existing `max` data."
+    },
+    {
+      "path": "django/core/validators.py:FileExtensionValidator.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "When extension not allowed (lines 505‑514), add `value` to params so custom error templates can embed the filename."
+    },
+    {
+      "path": "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+      "confidence": 0.5,
+      "confidence_reason": "Line 551‑553 raises a simple ValidationError; to report the actual string containing nulls, pass the `value` in params."
+    }
+  ],
+  "raw_output_loc": [
+    "Docs reference for value placeholder: https://docs.djangoproject.com/en/3.0/ref/validators/#writing-validators (mirrored in docs/ref/validators.txt)."
+  ],
+  "found_entities": [
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:validate_ipv46_address",
+    "django/core/validators.py:DecimalValidator.__call__",
+    "django/core/validators.py:FileExtensionValidator.__call__",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:DecimalValidator",
+    "django/core/validators.py:FileExtensionValidator",
+    "django/core/validators.py:ProhibitNullCharactersValidator"
+  ]
+}

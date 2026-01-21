@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/template/defaultfilters.py",
+    "tests/template_tests/filter_tests/test_join.py",
+    "docs/ref/templates/builtins.txt"
+  ],
+  "found_modules": [
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests",
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests.test_autoescape_off"
+  ],
+  "found_functions": [
+    {
+      "path": "django/template/defaultfilters.py:join",
+      "confidence": 0.86,
+      "confidence_reason": "The filter unconditionally wraps the joining string with conditional_escape(), causing joiners to be escaped even inside {% autoescape off %} blocks; the fix belongs directly in this function."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+      "confidence": 0.58,
+      "confidence_reason": "This template test covers autoescape off behavior and should be adapted to use a context-supplied joiner (as in the bug report) so it asserts the corrected output."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:FunctionTests.test_autoescape_off",
+      "confidence": 0.52,
+      "confidence_reason": "This unit test asserts that join(..., autoescape=False) still escapes the join string; its expected value must change to reflect the new semantics once join respects autoescape."
+    }
+  ],
+  "raw_output_loc": [
+    "django/template/defaultfilters.py lines 584-600 (join filter logic)",
+    "tests/template_tests/filter_tests/test_join.py lines 1-90 (JoinTests definitions)",
+    "docs/ref/templates/builtins.txt lines 2026-2045 (join filter documentation)"
+  ],
+  "found_entities": [
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests.test_autoescape_off",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests"
+  ]
+}

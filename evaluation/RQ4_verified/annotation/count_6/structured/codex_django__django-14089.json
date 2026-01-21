@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:OrderedSetsection",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.94,
+      "confidence_reason": "Implementing this dunder method (likely by iterating over self.dict keys in reverse) is the core change required to support the built-in reversed()."
+    },
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__iter__",
+      "confidence": 0.56,
+      "confidence_reason": "Existing iteration exposes insertion order via self.dict; the new __reversed__ implementation will mirror this logic, so this method is the template to follow or at least verify while adding the reverse iteration."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+      "confidence": 0.74,
+      "confidence_reason": "A new test method is needed here to assert that reversed(OrderedSet([1,2,3])) yields [3,2,1] and works for empty sets, ensuring the feature behaves as expected."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue: Allow calling reversed() on OrderedSet by adding __reversed__ to django/utils/datastructures.py and corresponding tests/docs."
+  ],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:OrderedSetsection"
+  ]
+}

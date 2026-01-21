@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/query.py",
+    "tests/queries/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests",
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/expressions.py:Subquery.__init__",
+      "confidence": 0.83,
+      "confidence_reason": "Setting self.query.subquery=True during initialization would ensure Query.as_sql() includes parentheses so the subsequent [1:-1] slicing is safe, directly addressing the bug."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery.as_sql",
+      "confidence": 0.82,
+      "confidence_reason": "This method currently slices subquery_sql[1:-1]; either it must verify parentheses exist before slicing or stop slicing entirely, so it is central to the fault."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.as_sql",
+      "confidence": 0.6,
+      "confidence_reason": "Understanding how and when this method wraps SQL in parentheses via the subquery flag is necessary; the fix might involve ensuring Subquery triggers this behavior or adjusting the wrapping expectations."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: q = Subquery(App.objects.all()); q.as_sql(...) drops the leading 'S' and trailing quote because query.subquery stays False, so query.as_sql() doesn’t wrap the SQL before Subquery slices off the ends."
+  ],
+  "found_entities": [
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests"
+  ]
+}

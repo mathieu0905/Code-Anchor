@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.9,
+      "confidence_reason": "The code at lines ~92-120 builds the functools.partial object that lacks metadata; this is where update_wrapper or equivalent must be applied."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.89,
+      "confidence_reason": "Controls whether _multi_decorate is used for functions vs classes and sets wrapper attributes; may need adjustments to ensure metadata is propagated when decorators are iterables."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.74,
+      "confidence_reason": "Near lines ~330-400 it asserts metadata preservation; enhancing this test (or adding a sibling) to use a decorator that wraps with functools.wraps will catch the reported failure."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

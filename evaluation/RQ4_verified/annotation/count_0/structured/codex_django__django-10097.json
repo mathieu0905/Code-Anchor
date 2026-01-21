@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/tests.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators",
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "After the regex match it re-processes URLs with urlsplit and punycode. This is the method to enforce additional userinfo checks if regex changes alone are insufficient."
+    },
+    {
+      "path": "tests/validators/tests.py:TestValidators.test_validators",
+      "confidence": 0.57,
+      "confidence_reason": "Runs every validator/value pair from TEST_DATA; once new invalid URL strings are added, this method confirms URLValidator raises ValidationError."
+    }
+  ],
+  "raw_output_loc": [
+    "django/core/validators.py:156-205",
+    "tests/validators/tests.py:340-380",
+    "tests/validators/invalid_urls.txt:1-40"
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators"
+  ]
+}

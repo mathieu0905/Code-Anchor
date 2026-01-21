@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqAdd",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqMul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+      "confidence": 0.94,
+      "confidence_reason": "This method is the direct source of the string \"\\left\\[...\\right\\]\" and needs to drop the redundant escaping so Notebook-generated LaTeX renders correctly."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+      "confidence": 0.78,
+      "confidence_reason": "Alias to _print_SeqFormula (line 2451), so periodic sequences inherit the same escaped bracket bug and will be fixed by adjusting this hook."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqAdd",
+      "confidence": 0.74,
+      "confidence_reason": "Also aliased to _print_SeqFormula (line 2452); sum of sequences currently prints with the problematic brackets and must share the correction."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqMul",
+      "confidence": 0.72,
+      "confidence_reason": "Product sequences reuse the same printer (line 2453); they will continue to emit escaped brackets until this alias path is updated."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:2436-2453 shows the SeqFormula printer building strings with r\"\\left\\[\" and r\"\\right\\]\".",
+    "sympy/printing/tests/test_latex.py:888-927 encodes test expectations containing the same r\"\\left\\[...\\right\\]\" pattern."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqAdd",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqMul",
+    "sympy/printing/latex.py:LatexPrinter"
+  ]
+}

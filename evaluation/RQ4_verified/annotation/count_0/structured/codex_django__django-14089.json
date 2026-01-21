@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/releases/3.2.txt",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:django.utils",
+    "docs/ref/utils.txt:utils",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.9,
+      "confidence_reason": "Adding this dunder is the direct fix: it should yield keys in reverse insertion order so reversed(OrderedSet(...)) works."
+    },
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__iter__",
+      "confidence": 0.5,
+      "confidence_reason": "__reversed__ will likely lean on the same dict-backed ordering exposed by __iter__, so this method/context must be considered when implementing reversal."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+      "confidence": 0.64,
+      "confidence_reason": "A new test method asserting list(reversed(OrderedSet([...]))), empty-set handling, etc., will validate the added behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:utils"
+  ]
+}

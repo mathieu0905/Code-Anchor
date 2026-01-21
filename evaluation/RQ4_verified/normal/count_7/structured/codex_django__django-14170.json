@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/functions/datetime.py",
+    "tests/db_functions/datetime/test_extract_trunc.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:YearLookup",
+    "django/db/models/lookups.py:YearExact",
+    "django/db/models/functions/datetime.py:ExtractIsoYear",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests",
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:YearLookup.as_sql",
+      "confidence": 0.77,
+      "confidence_reason": "Method that replaces iso_year filters with BETWEEN ranges when rhs is a literal; must be bypassed or specialized for ISO-week calculations."
+    },
+    {
+      "path": "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+      "confidence": 0.6,
+      "confidence_reason": "Hardcodes 'BETWEEN %s AND %s' for year equality comparisons, which becomes wrong for ISO-week years and likely needs decoupling."
+    },
+    {
+      "path": "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func",
+      "confidence": 0.45,
+      "confidence_reason": "This test currently only checks annotation behavior; it should be extended to cover filtering via __iso_year so the regression is caught."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func",
+    "django/db/models/lookups.py:YearLookup",
+    "django/db/models/lookups.py:YearExact",
+    "django/db/models/functions/datetime.py:ExtractIsoYear",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests"
+  ]
+}

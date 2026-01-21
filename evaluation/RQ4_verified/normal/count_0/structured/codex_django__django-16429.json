@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "tests/template_tests/filter_tests/test_timesince.py",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/timesince.py:django.utils.timesince",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests",
+    "django/utils.py:timesince",
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.91,
+      "confidence_reason": "Function constructs the pivot datetime without propagating d.tzinfo (lines ~70-110), causing subtraction between aware and naive datetimes once months/years are involved."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.58,
+      "confidence_reason": "Thin wrapper around timesince with reversed arguments; relies on the same pivot logic and will exhibit the same failure for aware datetimes until the shared code is corrected."
+    },
+    {
+      "path": "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz",
+      "confidence": 0.55,
+      "confidence_reason": "Issue description includes a concrete regression test for >1 month aware datetimes; this method (to be added alongside existing timezone tests) verifies the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro snippet: tests/utils_tests/test_timesince.py future @requires_tz_support test as described in problem statement."
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz",
+    "django/utils.py:timesince",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests"
+  ]
+}

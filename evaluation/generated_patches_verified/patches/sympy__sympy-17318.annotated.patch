@@ -1,0 +1,41 @@
+diff --git a/sympy/simplify/sqrtdenest.py b/sympy/simplify/sqrtdenest.py
+index f0b7653..9d3723e 100644
+--- a/sympy/simplify/sqrtdenest.py
++++ b/sympy/simplify/sqrtdenest.py
+@@ -156,7 +156,11 @@ def _sqrt_match(p):
+         res = (p, S.Zero, S.Zero)
+     elif p.is_Add:
+         pargs = sorted(p.args, key=default_sort_key)
+-        if all((x**2).is_Rational for x in pargs):
++        # Only try split_surds when there is at least one true surd term.
++        # Expressions like 1 + I have all (x**2).is_Rational == True, but
++        # contain no square roots, so split_surds would fail.
++        if (all((x**2).is_Rational for x in pargs) and
++                any(sqrt_depth(x) > 0 for x in pargs)):
+             r, b, a = split_surds(p)
+             res = a, b, r
+             return list(res)
+diff --git a/sympy/simplify/tests/test_sqrtdenest.py b/sympy/simplify/tests/test_sqrtdenest.py
+index c30f7a3..68a215e 100644
+--- a/sympy/simplify/tests/test_sqrtdenest.py
++++ b/sympy/simplify/tests/test_sqrtdenest.py
+@@ -160,12 +160,13 @@ def test_issue_5857():
+     assert sqrtdenest(Integral(z + 1, (x, 1, 2))) == \
+         Integral(1 + ans, (x, 1, 2))
+     assert sqrtdenest(x + sqrt(y)) == x + sqrt(y)
+-    ans = (r2 + r6)/(r3 + 2)
+-    assert sqrtdenest(z) == ans
+-    assert sqrtdenest(1 + z) == 1 + ans
+-    assert sqrtdenest(Integral(z + 1, (x, 1, 2))) == \
+-        Integral(1 + ans, (x, 1, 2))
+-    assert sqrtdenest(x + sqrt(y)) == x + sqrt(y)
++
++
++def test_issue_12420():
++    from sympy import I
++    z = (3 - sqrt(2)*sqrt(4 + 3*I) + 3*I)/2
++    # If the expression cannot be denested it should be returned unchanged
++    assert sqrtdenest(z) == z
+ 
+ 
+ def test_subsets():

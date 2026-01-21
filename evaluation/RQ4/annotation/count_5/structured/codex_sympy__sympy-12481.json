@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/combinatorics/permutations.py\",\"confidence\":0.92,\"confidence_reason\":\"The constructor logic around lines 986‑1056 currently rejects cycle-form inputs whenever any element appears in more than one cycle (see duplicate check at 1036‑1041), which directly causes the reported ValueError and therefore needs to change.\"},{\"path\":\"sympy/combinatorics/tests/test_permutations.py\",\"confidence\":0.66,\"confidence_reason\":\"The regression is visible in test_args (≈lines 364‑396), where it explicitly asserts that Permutation([[1],[1,2]]) raises ValueError; the test suite must be updated to capture the new allowed behavior for overlapping cycles.\"},{\"path\":\"doc/src/modules/combinatorics/permutations.rst\",\"confidence\":0.35,\"confidence_reason\":\"This page auto-documents Permutation/Cycle usage; once non-disjoint cycles are supported via list-of-cycles input, the documentation should mention the left-to-right application order so users understand the change.\"],\"found_modules\":[{\"path\":\"sympy/combinatorics/permutations.py:Permutation\",\"confidence\":0.9,\"confidence_reason\":\"The Permutation class constructor enforces the disjoint-cycle restriction and constructs the array form; adjusting this class (especially its __new__ docstring/logic) is essential for accepting overlapping cycles.\"},{\"path\":\"sympy/combinatorics/permutations.py:Cycle\",\"confidence\":0.62,\"confidence_reason\":\"Permutation.__new__ uses Cycle() and its __call__ to compose user-supplied cycles, so verifying that Cycle handles sequential composition correctly (and documenting left-to-right application) is important for the fix.\"},{\"path\":\"sympy/combinatorics/tests/test_permutations.py\",\"confidence\":0.58,\"confidence_reason\":\"This module hosts both test_Permutation and test_args, which assert the current ValueError; updating it ensures the new constructor semantics are covered by unit tests.\"],\"found_functions\":[{\"path\":\"sympy/combinatorics/permutations.py:Permutation.__new__\",\"confidence\":0.93,\"confidence_reason\":\"Lines 986‑1056 parse the constructor arguments; the duplicate-flattening block at 1036‑1041 is exactly what throws the ValueError for non-disjoint cycles, so this method must be modified to compose cycles in order instead of rejecting them.\"},{\"path\":\"sympy/combinatorics/permutations.py:Cycle.__call__\",\"confidence\":0.6,\"confidence_reason\":\"Permutation.__new__ relies on Cycle.__call__ (≈lines 340‑365) to multiply successive cycles; ensuring this method applies cycles in the documented left-to-right order is necessary when non-disjoint cycles are permitted.\"},{\"path\":\"sympy/combinatorics/tests/test_permutations.py:test_args\",\"confidence\":0.59,\"confidence_reason\":\"This test function (≈lines 364‑396) contains the `raises(ValueError, lambda: Permutation([[1], [1, 2]]))` assertion that currently enforces the broken behavior, so it must be updated to assert the correct resulting permutation.\"],\"raw_output_loc\":[\"sympy/combinatorics/permutations.py:1036-1056 duplicate check and cycle composition\",\"sympy/combinatorics/tests/test_permutations.py:364-396 legacy ValueError assertion in test_args\"]}"
+  ],
+  "found_files": [
+    "sympy/combinatorics/permutations.py",
+    "sympy/combinatorics/tests/test_permutations.py"
+  ],
+  "found_modules": [
+    "sympy/combinatorics/permutations.py:Permutation",
+    "sympy/combinatorics/permutations.py:Cycle",
+    "sympy/combinatorics/tests.py:test_permutations"
+  ],
+  "found_entities": [
+    "sympy/combinatorics/permutations.py:__new__",
+    "sympy/combinatorics/permutations.py:__call__",
+    "sympy/combinatorics/tests/test_permutations.py:test_args"
+  ]
+}

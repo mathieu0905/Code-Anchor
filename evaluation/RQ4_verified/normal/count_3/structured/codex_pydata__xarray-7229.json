@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/computation.py\",\"confidence\":0.87,\"confidence_reason\":\"`xr.where` and the `apply_ufunc` stack live here; the current `keep_attrs=True` branch rewrites the flag into a lambda that always returns `x.attrs`, which is exactly what triggers coordinate metadata to be overwritten.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.63,\"confidence_reason\":\"Coordinate variables are merged through `merge_coordinates_without_align`/`merge_attrs`, both of which now receive the `keep_attrs` callable coming from `where`, so any fix must adjust how those routines treat callable `combine_attrs` arguments.\"},{\"path\":\"xarray/tests/test_computation.py\",\"confidence\":0.34,\"confidence_reason\":\"A regression test for `xr.where(..., keep_attrs=True)` preserving coordinate attrs should live alongside the other `apply_ufunc`/`where` tests to lock in the bug fix behavior.\"],\"found_modules\":[{\"path\":\"xarray/core/computation.py:module\",\"confidence\":0.87,\"confidence_reason\":\"The computation module orchestrates `apply_ufunc`, `build_output_coords_and_indexes`, and exposes top-level `xr.where`; changes are needed here to stop the new lambda-based `keep_attrs` logic (from #6461) leaking into coordinate merges.\"},{\"path\":\"xarray/core/merge.py:module\",\"confidence\":0.63,\"confidence_reason\":\"This module owns coordinate merging and attribute combination; modifying it (or how it’s invoked) is required so callable `combine_attrs` targets only data variables rather than coordinates.\"},{\"path\":\"xarray/tests/test_computation.py:module\",\"confidence\":0.34,\"confidence_reason\":\"The computation test module already exercises `apply_ufunc` attr handling, making it the natural home for a regression test covering coordinate attrs when calling `xr.where` with `keep_attrs=True`.\"]],\"found_functions\":[{\"path\":\"xarray/core/computation.py:where\",\"confidence\":0.92,\"confidence_reason\":\"This function now rewrites `keep_attrs=True` into `lambda attrs, context: getattr(x, \\\"attrs\\\", {})`, which propagates into coordinate merging and overwrites coordinate attrs; it needs to be updated so that only the output variable’s attrs come from `x`.\"},{\"path\":\"xarray/core/computation.py:build_output_coords_and_indexes\",\"confidence\":0.68,\"confidence_reason\":\"It currently forwards the `keep_attrs` (possibly callable) argument directly to `merge_coordinates_without_align`, so any callable supplied by `where` is also used to combine coordinate metadata; the fix likely involves changing this hand-off or adding context so coordinates keep their own attrs.\"},{\"path\":\"xarray/core/merge.py:merge_coordinates_without_align\",\"confidence\":0.6,\"confidence_reason\":\"This helper merges coordinate variables and passes their attrs through `merge_attrs`; with the new callable combine function it ends up substituting data-variable attrs for coordinate attrs, so the merge logic needs to avoid obeying `keep_attrs` meant for the final variable.\"},{\"path\":\"xarray/core/merge.py:merge_attrs\",\"confidence\":0.55,\"confidence_reason\":\"All attr merging funnels through this helper; enhancing it (e.g., by using the `context` parameter to distinguish coordinate merges) is a plausible way to keep coordinate attrs intact when `keep_attrs` is a callable.\"}],\"raw_output_loc\":[\"Repro: `xr.where(True, ds.air, ds.air, keep_attrs=True).time.attrs` now returns the data variable attrs instead of the coordinate attrs expected (`{'standard_name': 'time', 'long_name': 'Time'}`).\"]}"
+  ],
+  "found_files": [
+    "xarray/core/computation.py",
+    "xarray/core/merge.py",
+    "xarray/tests/test_computation.py"
+  ],
+  "found_modules": [
+    "xarray/core/computation.py:module",
+    "xarray/core/merge.py:module",
+    "xarray/tests/test_computation.py:module"
+  ],
+  "found_entities": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/merge.py:merge_coordinates_without_align",
+    "xarray/core/merge.py:merge_attrs"
+  ]
+}

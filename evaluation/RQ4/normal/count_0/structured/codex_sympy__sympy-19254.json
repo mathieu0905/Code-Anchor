@@ -1,0 +1,23 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/polys/factortools.py\",\"confidence\":0.87,\"confidence_reason\":\"Contains the implementation of both mignotte bound helpers used throughout factoring; replacing the algorithm with the Knuth–Cohen bound must happen here.\"},{\"path\":\"sympy/polys/tests/test_factortools.py\",\"confidence\":0.68,\"confidence_reason\":\"Multiple tests assert the exact numeric output of the current Mignotte bound (32, 6291469, …); expectations must change once the bound is updated.\"},{\"path\":\"doc/src/modules/polys/internals.rst\",\"confidence\":0.36,\"confidence_reason\":\"Documentation section explicitly references dmp_zz_mignotte_bound; text should be revised to describe the new Knuth–Cohen bound behavior.\"],\"found_modules\":[{\"path\":\"sympy/polys/factortools.py:module\",\"confidence\":0.82,\"confidence_reason\":\"The sympy.polys.factortools module exposes the dup/dmp mignotte helpers and is where the algorithm swap to Knuth–Cohen belongs.\"},{\"path\":\"sympy/polys/tests/test_factortools.py:module\",\"confidence\":0.6,\"confidence_reason\":\"This test module drives all regression checks for the factoring tools, including direct assertions on the mignotte bound routines; it must be updated to the new bound.\"},{\"path\":\"doc/src/modules/polys/internals.rst:Polynomial factorization in characteristic zero\",\"confidence\":0.34,\"confidence_reason\":\"The docs’ factorization section lists dmp_zz_mignotte_bound; the surrounding narrative should mention Knuth–Cohen rather than Mignotte.\"],\"found_functions\":[{\"path\":\"sympy/polys/factortools.py:dup_zz_mignotte_bound\",\"confidence\":0.9,\"confidence_reason\":\"Lines 126‑132 compute the current Mignotte bound for univariates; this is the entry point needing the Knuth–Cohen implementation.\"},{\"path\":\"sympy/polys/factortools.py:dmp_zz_mignotte_bound\",\"confidence\":0.85,\"confidence_reason\":\"Lines 135‑142 extend the bound to multivariates (via dmp); the algorithm and docstring must switch to the Knuth–Cohen bound as well.\"},{\"path\":\"sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound\",\"confidence\":0.65,\"confidence_reason\":\"Lines 28‑31 assert the old value 32; the expected result must change to whatever the Knuth–Cohen bound yields for that polynomial.\"},{\"path\":\"sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound\",\"confidence\":0.63,\"confidence_reason\":\"Lines 33‑36 mirror the univariate test for the multivariate helper; its expected value also depends on the new bound.\"},{\"path\":\"sympy/polys/tests/test_factortools.py:test_dmp_zz_wang\",\"confidence\":0.58,\"confidence_reason\":\"Lines 240‑296 compute `p = nextprime(R.dmp_zz_mignotte_bound(w_1))` and assert the exact prime 6291469; this will change when the bound changes.\"},{\"path\":\"sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail\",\"confidence\":0.55,\"confidence_reason\":\"Lines 298‑326 likewise fix the prime generated from dmp_zz_mignotte_bound; expectations must be updated to match the Knuth–Cohen bound output.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "doc/src/modules/polys/internals.rst"
+  ],
+  "found_modules": [
+    "sympy/polys/factortools.py:module",
+    "sympy/polys/tests/test_factortools.py:module",
+    "doc/src/modules/polys/internals.rst:Polynomialfactorizationincharacteristiczero"
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail"
+  ]
+}

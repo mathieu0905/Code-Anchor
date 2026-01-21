@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.86,
+      "confidence_reason": "Calls handler.reset(); needs to ensure get_records() views stay in sync when clearing logs."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.81,
+      "confidence_reason": "Currently reassigns self.records = []; should instead clear in-place so references returned earlier remain valid."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.66,
+      "confidence_reason": "Returns lists associated with each phase; may need adjustments (or at least awareness) to ensure it tracks the handler state after clearing."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler"
+  ]
+}

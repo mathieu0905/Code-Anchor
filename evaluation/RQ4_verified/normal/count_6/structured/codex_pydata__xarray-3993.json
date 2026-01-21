@@ -1,0 +1,55 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/tests/test_units.py",
+    "doc/user-guide/computation.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataarray.py:DataArray.cumulative_integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_cumulative_integrate",
+    "xarray/tests/test_units.py:test_differentiate_integrate"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.85,
+      "confidence_reason": "This method still accepts dim=, causing the inconsistency reported in the issue; its signature, kwargs handling, and docstring need to be changed to coord=."
+    },
+    {
+      "path": "xarray/core/dataarray.py:DataArray.cumulative_integrate",
+      "confidence": 0.66,
+      "confidence_reason": "This companion method mirrors integrate’s signature and forwards the dim= kwarg, so it also has to adopt coord= to remain consistent."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.61,
+      "confidence_reason": "Covers the public integrate API by calling da.integrate(...); updating this test ensures the coord= kwarg is exercised and prevents regressions."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_cumulative_integrate",
+      "confidence": 0.54,
+      "confidence_reason": "Validates DataArray.cumulative_integrate with explicit dim= usage; it must be updated to coord= so the test suite documents the new API."
+    },
+    {
+      "path": "xarray/tests/test_units.py:test_differentiate_integrate",
+      "confidence": 0.53,
+      "confidence_reason": "Parametrized pint unit tests invoke da.integrate(dim=...); the helper must be switched to coord= to keep unit-aware integrations passing."
+    }
+  ],
+  "raw_output_loc": [
+    "Repository checkout only contains .git metadata; inspected sibling xarray snapshots in workspace to identify the relevant files/symbols."
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataarray.py:DataArray.cumulative_integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_cumulative_integrate",
+    "xarray/tests/test_units.py:test_differentiate_integrate",
+    "xarray/core/dataarray.py:DataArray"
+  ]
+}

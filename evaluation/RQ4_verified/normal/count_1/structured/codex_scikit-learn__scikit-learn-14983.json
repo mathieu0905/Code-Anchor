@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py",
+    "doc/modules/cross_validation.rst"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+      "confidence": 0.86,
+      "confidence_reason": "Implementing __repr__ (using _build_repr) in the shared base is the natural place to make RepeatedKFold/RepeatedStratifiedKFold print their parameters, matching other splitters which already override __repr__."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+      "confidence": 0.77,
+      "confidence_reason": "Needs to persist n_splits (and potentially other ctor args) as attributes so the new __repr__ can access them; currently only n_repeats/random_state are stored by the parent."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__",
+      "confidence": 0.76,
+      "confidence_reason": "Same change as RepeatedKFold.__init__; without explicitly setting self.n_splits the repr would still show None even after adding __repr__."
+    }
+  ],
+  "raw_output_loc": [
+    "sklearn/model_selection/_split.py:1167-1296 (RepeatedKFold/RepeatedStratifiedKFold definitions lack __repr__)",
+    "sklearn/model_selection/tests/test_split.py:1515-1540 (existing _build_repr test illustrates how reprs are verified)"
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__",
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:<module>",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/query.py:get_order_dir"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+      "confidence": 0.9,
+      "confidence_reason": "This method recursively expands related-field ordering and unconditionally calls get_order_dir(name,...); when opts.ordering supplies an OrderBy expression (common in Meta.ordering with expressions) it passes that object instead of a string, triggering the crash."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.72,
+      "confidence_reason": "get_order_by() determines the initial ordering list and already handles expressions at the top level; it likely needs to ensure related-model ordering (and its recursive calls to find_ordering_name) also respects expression objects."
+    },
+    {
+      "path": "django/db/models/sql/query.py:get_order_dir",
+      "confidence": 0.64,
+      "confidence_reason": "This helper currently indexes into the first character of the field name, so receiving an OrderBy instance from Meta.ordering on related models causes a type error; the fix must either guard this function or ensure only strings reach it."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproduction indicates multi-table inheritance triggers SQLCompiler.find_ordering_name() to pull parent's Meta.ordering expressions into get_order_dir(), leading to the failure described."
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:<module>",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

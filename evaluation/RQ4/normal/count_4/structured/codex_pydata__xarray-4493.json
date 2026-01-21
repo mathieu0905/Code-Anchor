@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/variable.py\",\"confidence\":0.79,\"confidence_reason\":\"Tuple-based variables ultimately flow through this file; `as_variable` and `as_compatible_data` currently call `np.asarray` on DataArray inputs, forcing dask-backed data to compute when Dataset.update merges dicts.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.64,\"confidence_reason\":\"`Dataset.update` delegates to `dataset_update_method`/`merge_core`, and `collect_variables_and_indexes` is where mapping entries are normalized before conversion—this is the choke point where tuple entries with DataArrays could be handled differently to retain chunking.\"},{\"path\":\"xarray/core/dataset.py\",\"confidence\":0.41,\"confidence_reason\":\"`Dataset.update` (lines 3883-3911) is the public API showing the regression; any fix may need coordination here to ensure the merge pipeline is invoked with the right options or alternate conversion path.\"],\"found_modules\":[{\"path\":\"xarray/core/variable.py:<module>\",\"confidence\":0.79,\"confidence_reason\":\"Module-level helpers (`as_variable`, `as_compatible_data`) govern how arbitrary objects become Variables; their current logic eagerly realizes dask-backed DataArrays when dims/data tuples are provided.\"},{\"path\":\"xarray/core/merge.py:<module>\",\"confidence\":0.64,\"confidence_reason\":\"This module contains the machinery (`collect_variables_and_indexes`, `dataset_update_method`, `merge_core`) used by `Dataset.update` and `Dataset` construction, so it’s the staging area for altering how tuple inputs are processed.\"},{\"path\":\"xarray/core/dataset.py:Dataset\",\"confidence\":0.41,\"confidence_reason\":\"The Dataset class owns the user-visible update call; even if the low-level fix sits elsewhere, the method may need adjustments/tests to ensure chunked arrays remain lazy after updates.\"],\"found_functions\":[{\"path\":\"xarray/core/variable.py:as_variable\",\"confidence\":0.79,\"confidence_reason\":\"When `other` supplies entries like `(dims, DataArray)` this function instantiates `Variable(*obj)` without `fastpath`, so `as_compatible_data` grabs `.values`, eagerly computing dask arrays—adjusting this conversion (e.g., using the DataArray’s `variable` or enabling fastpath) would keep chunking intact.\"},{\"path\":\"xarray/core/variable.py:as_compatible_data\",\"confidence\":0.67,\"confidence_reason\":\"This helper directly converts inputs to numpy via `np.asarray` once `fastpath` is False; teaching it to recognize DataArray-like objects and extract their lazy `.data` instead of `.values` would prevent forced computation.\"},{\"path\":\"xarray/core/merge.py:collect_variables_and_indexes\",\"confidence\":0.58,\"confidence_reason\":\"This formatter routes every mapping value through `as_variable`; it could detect tuple values whose payloads are DataArrays/Variables and unwrap them before the costly conversion, ensuring Dataset.update doesn’t drop chunking.\"},{\"path\":\"xarray/core/dataset.py:Dataset.update\",\"confidence\":0.41,\"confidence_reason\":\"The method wires user input into `dataset_update_method`; any fix may require adjusting how update dictionaries are normalized (or documenting new behavior), so the public method is directly implicated in the regression.\"}],\"raw_output_loc\":[\"xarray/core/dataset.py:3840-3920\",\"xarray/core/merge.py:320-680\",\"xarray/core/variable.py:80-330\"]}"
+  ],
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/variable.py:<module>",
+    "xarray/core/merge.py:<module>",
+    "xarray/core/dataset.py:Dataset"
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/dataset.py:update"
+  ]
+}

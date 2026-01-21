@@ -1,0 +1,60 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_inlines/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "tests/admin_inlines/tests.py:TestInlinePermissions.test_inline_change_m2m_view_only_perm"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+      "confidence": 0.74,
+      "confidence_reason": "Determines which concrete model’s perms gate auto-created through models; currently checking the wrong perms would grant edit access despite only having view rights."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+      "confidence": 0.7,
+      "confidence_reason": "Uses _has_any_perms_for_target_model when opts.auto_created; needs to ensure that view-only users can’t add/remove ManyToMany relations yet still see read-only data."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.64,
+      "confidence_reason": "Responsible for zeroing formset extras and propagating has_add/change/delete depending on parent edit rights; regression likely stems from not disabling inline edits when only view permission is present."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+      "confidence": 0.5,
+      "confidence_reason": "Chooses whether to render inputs or readonly blocks for existing/extra inline forms based on the permission flags; may require adjustment if auto-created ManyToMany flags are mis-set."
+    },
+    {
+      "path": "tests/admin_inlines/tests.py:TestInlinePermissions.test_inline_change_m2m_view_only_perm",
+      "confidence": 0.38,
+      "confidence_reason": "Closest existing test to the reported scenario; needs to be extended (e.g., covering auto-created through inlines with view-only parent) to reproduce and guard against the bug."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reference: regression described in ticket 8060 comment 34 about auto-created ManyToMany TabularInline remaining editable for view-only users."
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "tests/admin_inlines/tests.py:TestInlinePermissions.test_inline_change_m2m_view_only_perm",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions"
+  ]
+}

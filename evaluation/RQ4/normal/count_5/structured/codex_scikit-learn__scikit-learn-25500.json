@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/calibration.py:CalibratedClassifierCV.fit",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/calibration.py:CalibratedClassifierCV.fit",
+      "confidence": 0.65,
+      "confidence_reason": "During fitting (e.g., lines 335-446) isotonic calibrators are instantiated but never have `set_output(transform=\"default\")` applied, so with `set_config(transform_output=\"pandas\")` they will later emit DataFrames and trigger the failure—this is the natural place to coerce the calibrator’s output type."
+    },
+    {
+      "path": "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+      "confidence": 0.93,
+      "confidence_reason": "Lines 755-764 explicitly do `proba[:, class_idx] = calibrator.predict(this_pred)` assuming a flat ndarray; when an isotonic calibrator returns a `(n,1)` pandas object the slice assignment raises the reported broadcasting `ValueError`, so the fix likely needs to coerce or reshape here."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.predict",
+      "confidence": 0.72,
+      "confidence_reason": "Defined at lines 400-413, this method simply returns `self.transform(T)`; because `transform` is auto-wrapped to output pandas under the global config, `predict` now violates its documented ndarray contract, causing downstream callers like `_CalibratedClassifier` to fail—ensuring `predict` always returns a 1-D ndarray would prevent the issue at the source."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro snippet from the issue hits the ValueError thrown at sklearn/calibration.py:763 when `calibrator.predict` yields a pandas object."
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:CalibratedClassifierCV.fit",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ]
+}

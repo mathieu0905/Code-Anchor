@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/validators.py\",\"confidence\":0.86,\"confidence_reason\":\"URLValidator.__call__ directly invokes urllib.parse.urlsplit multiple times (e.g., IPv6 verification and hostname length checks) without wrapping ValueError, exactly matching the stack trace that bubbles out of URLField.clean.\"},{\"path\":\"django/forms/fields.py\",\"confidence\":0.58,\"confidence_reason\":\"Field.run_validators and URLField’s default setup call URLValidator; any fix may also involve ensuring the form field or validator runner converts unexpected errors into ValidationError.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py\",\"confidence\":0.41,\"confidence_reason\":\"Regression coverage for malformed IPv6 URLs belongs in the existing URLFieldTest cases so the ValueError-to-ValidationError behavior is enforced.\"],\"found_modules\":[{\"path\":\"django/core/validators.py:URLValidator\",\"confidence\":0.86,\"confidence_reason\":\"This class implements URL validation logic and already has partial ValueError handling for IDN normalization; extending it to cover later urlsplit usages would prevent the observed crash.\"},{\"path\":\"django/forms/fields.py:Field\",\"confidence\":0.55,\"confidence_reason\":\"Field.run_validators funnels exceptions from validators; depending on the chosen fix it might need to guard against non-ValidationError exceptions.\"},{\"path\":\"django/forms/fields.py:URLField\",\"confidence\":0.44,\"confidence_reason\":\"URLField wires Field.clean/to_python with URLValidator defaults, so adjustments or additional validation hooks here could also ensure ValueError isn’t exposed.\"],\"found_functions\":[{\"path\":\"django/core/validators.py:URLValidator.__call__\",\"confidence\":0.87,\"confidence_reason\":\"The ValueError originates when this method reuses urlsplit after regex validation (IPv6 netloc parsing and hostname length checks) without catching it; wrapping these calls to raise ValidationError fixes the bug.\"},{\"path\":\"django/forms/fields.py:Field.run_validators\",\"confidence\":0.52,\"confidence_reason\":\"This loop assumes validators raise ValidationError; if URLValidator isn’t updated, a fallback try/except here could convert ValueError into ValidationError, so it’s a candidate review spot.\"},{\"path\":\"django/forms/fields.py:URLField.to_python\",\"confidence\":0.43,\"confidence_reason\":\"URLField.clean normalizes URLs via to_python using urlsplit/urlunsplit; ensuring its error handling remains consistent (or centralizing urlsplit results to reuse in URLValidator) may be part of the remedy.\"}],\"raw_output_loc\":[\"forms.URLField().clean invokes URLValidator via Field.run_validators; ValueError arises from django/core/validators.py:URLValidator.__call__ when urllib.parse.urlsplit raises “Invalid IPv6 URL.”\"]}"
+  ],
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:Field",
+    "django/forms/fields.py:URLField"
+  ],
+  "found_entities": [
+    "django/core/validators.py:__call__",
+    "django/forms/fields.py:run_validators",
+    "django/forms/fields.py:to_python"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/sqlite3/creation.py",
+    "django/test/utils.py",
+    "tests/test_runner/tests.py"
+  ],
+  "found_modules": [
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "django/test/utils.py:setup_databases",
+    "tests/test_runner/tests.py:SetupDatabasesTests",
+    "django/db/backends/sqlite3/creation.py:test_db_signature",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/test_runner/tests.py:SetupDatabasesTests.test_setup_aliased_databases"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/sqlite3/creation.py:test_db_signature",
+      "confidence": 0.84,
+      "confidence_reason": "Needs to include the resolved TEST database name (not just NAME='') so distinct SQLite aliases aren’t collapsed, preventing shared connections that lock the database."
+    },
+    {
+      "path": "django/test/utils.py:get_unique_databases_and_mirrors",
+      "confidence": 0.53,
+      "confidence_reason": "This function groups aliases by signature; verifying its behavior with the corrected SQLite signature ensures aliases with different TEST['NAME'] stay separate."
+    },
+    {
+      "path": "tests/test_runner/tests.py:SetupDatabasesTests.test_setup_aliased_databases",
+      "confidence": 0.38,
+      "confidence_reason": "Nearby tests should be extended (or a sibling added) to assert that SQLite aliases with unique TEST names aren’t treated as mirrors, preventing regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "admin_views/test_multidb.MultiDatabaseTests fails with sqlite3.OperationalError: database is locked when both 'default' and 'other' use persistent TEST['NAME']; root cause traced to sqlite creation signature allowing setup_databases to mirror them."
+  ],
+  "found_entities": [
+    "django/db/backends/sqlite3/creation.py:test_db_signature",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/test_runner/tests.py:SetupDatabasesTests.test_setup_aliased_databases",
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "django/test/utils.py:setup_databases",
+    "tests/test_runner/tests.py:SetupDatabasesTests"
+  ]
+}

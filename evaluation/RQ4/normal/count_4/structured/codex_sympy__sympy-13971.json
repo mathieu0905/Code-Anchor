@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/series/sequences.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/series/sequences.py:SeqFormula",
+    "sympy/printing/latex.py:_print_SeqFormula",
+    "sympy/printing/latex.py:_print_SeqPer",
+    "sympy/printing/latex.py:_print_SeqMul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_SeqFormula",
+      "confidence": 0.91,
+      "confidence_reason": "Directly concatenates the problematic `\\left\\[`/`\\right\\]` delimiters; replacing them with `\\left[`/`\\right]` resolves the markdown copy issue."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_SeqPer",
+      "confidence": 0.7,
+      "confidence_reason": "Alias of `_print_SeqFormula`, so fixing the base formatter automatically corrects periodic sequence rendering as well."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_SeqMul",
+      "confidence": 0.62,
+      "confidence_reason": "Also aliases `_print_SeqFormula`; verifying these aliases ensures every sequence operation inherits the corrected bracket output."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:1647-1665 shows `_print_SeqFormula` returning `r\"\\left\\[...\\right\\]`",
+    "sympy/printing/tests/test_latex.py:620-654 asserts `latex(SeqFormula(...)) == r'\\left\\[0, 1, 4, 9, \\ldots\\right\\]'"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_SeqFormula",
+    "sympy/printing/latex.py:_print_SeqPer",
+    "sympy/printing/latex.py:_print_SeqMul",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/series/sequences.py:SeqFormula"
+  ]
+}

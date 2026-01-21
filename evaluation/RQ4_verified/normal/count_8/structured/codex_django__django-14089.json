@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/ref/utils.txt",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:django.utils.datastructures",
+    "django/utils.py:datastructures",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.92,
+      "confidence_reason": "New special method must be added so Python’s reversed() can operate on OrderedSet instances."
+    },
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__iter__",
+      "confidence": 0.63,
+      "confidence_reason": "This method currently defines the iteration order, so its implementation is relevant/contextual when adding a corresponding reversed() implementation."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+      "confidence": 0.78,
+      "confidence_reason": "A new unit test method verifying reversed(OrderedSet([...])) yields reversed insertion order should be added here to lock in the behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "django/utils.py:datastructures"
+  ]
+}

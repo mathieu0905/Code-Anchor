@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.82,
+      "confidence_reason": "Currently assigns a brand-new list (`self.records = []`), severing the shared reference with the stash; clearing in place here would keep get_records in sync."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.74,
+      "confidence_reason": "This method delegates to handler.reset; if reset keeps replacing the list, clear() is the entry point that needs to ensure stash-backed lists stay consistent."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.71,
+      "confidence_reason": "Returns the list stored in `item.stash[caplog_records_key]`; since clear() currently mutates a different list, logic here (or the data it reads) must change to maintain alignment."
+    },
+    {
+      "path": "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+      "confidence": 0.64,
+      "confidence_reason": "This hook stores `caplog_handler.records` into the stash per phase; because clear() later replaces `records`, ensuring the stash still points to the active list likely involves updating this wiring or how reset behaves."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ]
+}

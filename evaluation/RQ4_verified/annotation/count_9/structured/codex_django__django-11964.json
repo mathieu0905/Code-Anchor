@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/base.py:Model.save_base",
+    "django/db/models/fields/__init__.py:Field.get_prep_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.88,
+      "confidence_reason": "This method loops through args/kwargs and calls setattr() for each field. Injecting an enum-to-value conversion here prevents brand-new objects from holding enum members in their __dict__."
+    },
+    {
+      "path": "django/db/models/base.py:Model.save_base",
+      "confidence": 0.68,
+      "confidence_reason": "save_base() is the last step before returning from Model.save()/QuerySet.create; after fields go through get_prep_value, this method can push the normalized value back onto the instance so post-save access matches what’s stored in the DB."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:Field.get_prep_value",
+      "confidence": 0.63,
+      "confidence_reason": "Currently this simply returns enum members untouched; updating it to detect enum.Enum and use .value ensures both DB writes and any subsequent assignment/refresh logic will operate on primitive types."
+    }
+  ],
+  "raw_output_loc": [
+    "Reported scenario: issue description in prompt about TextChoices fields returning enum members instead of their string values for freshly-created objects."
+  ],
+  "found_entities": [
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/base.py:Model.save_base",
+    "django/db/models/fields/__init__.py:Field.get_prep_value",
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/query_utils.py:DeferredAttribute"
+  ]
+}

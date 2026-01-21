@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/functions/elementary/exponential.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/functions/elementary/exponential.py:ExpBase",
+    "sympy/printing/latex.py:LatexPrinter._print_Mul",
+    "sympy/printing/latex.py:LatexPrinter._print_Pow",
+    "sympy/printing/latex.py:LatexPrinter._print_ExpBase",
+    "sympy/simplify/radsimp.py:fraction"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Mul",
+      "confidence": 0.8,
+      "confidence_reason": "This method (lines 473‑564) rewrites any product via radsimp.fraction and chooses whether to emit \\frac; it is directly responsible for rendering exp(-x)*log(x) as (1/e^{x})log(x) and 1/(x+y)/2 as 1/(2x+2y)."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Pow",
+      "confidence": 0.66,
+      "confidence_reason": "The power printer (lines 604‑650) routes negative rational exponents to _print_Mul, so cases like (exp(x))**-1 become fractions instead of e^{-x}; aligning this logic with the pretty printer would fix the inconsistency."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_ExpBase",
+      "confidence": 0.5,
+      "confidence_reason": "Handles exp/exp_polar rendering (lines 1189‑1195); ensuring this path is taken even when assumptions mark the exponent negative would keep output as e^{-x}."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:fraction",
+      "confidence": 0.48,
+      "confidence_reason": "This helper (lines 1017‑1105) decides when to push terms to the denominator using is_negative; with positive assumptions it rewrites exp(-x) to 1/exp(x), propagating directly into LatexPrinter."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:473-620",
+    "sympy/simplify/radsimp.py:1017-1105",
+    "sympy/functions/elementary/exponential.py:109-205"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Mul",
+    "sympy/printing/latex.py:LatexPrinter._print_Pow",
+    "sympy/printing/latex.py:LatexPrinter._print_ExpBase",
+    "sympy/simplify/radsimp.py:fraction",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/functions/elementary/exponential.py:ExpBase"
+  ]
+}

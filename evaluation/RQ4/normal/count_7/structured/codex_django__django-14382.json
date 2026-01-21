@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.92,
+      "confidence_reason": "line ~77 does self.validate_name(os.path.basename(target),'directory'); needs adjustment to strip trailing os.sep before validation."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.67,
+      "confidence_reason": "Receives sanitized names; any change to trimming or validation logic must be compatible with this method that raises CommandError when names aren’t valid identifiers."
+    },
+    {
+      "path": "django/core/management/commands/startapp.py:Command.handle",
+      "confidence": 0.46,
+      "confidence_reason": "Provides entry point forwarding directory argument from CLI into TemplateCommand; verifying behaviour here ensures trailing slash directories reach the fix in TemplateCommand."
+    }
+  ],
+  "raw_output_loc": [
+    "django/core/management/templates.py:64-86"
+  ],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command"
+  ]
+}

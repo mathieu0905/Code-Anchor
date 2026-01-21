@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/simplify.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:_TR56._f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:_f"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56._f",
+      "confidence": 0.82,
+      "confidence_reason": "Actual location of the comparisons that crash when the exponent is complex; rewriting logic should short-circuit here."
+    },
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.78,
+      "confidence_reason": "Wrapper around `_TR56._f` invoked by TR5/TR6; any additional argument checks or option handling should live at this level."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.6,
+      "confidence_reason": "Entry point used by futrig (`trigsimp`); needs to ensure the helper isn’t called for exponents (like `I`) that can’t be ordered."
+    }
+  ],
+  "raw_output_loc": [
+    "TypeError seen in stack trace arises from sympy/simplify/fu.py around line 504 (`if (rv.exp < 0) == True`).",
+    "TR6 is invoked from the futrig transformation tree in sympy/simplify/trigsimp.py around lines 1320–1340 before `_TR56` is called."
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56._f",
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:_f"
+  ]
+}

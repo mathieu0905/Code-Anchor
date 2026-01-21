@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.81,\"confidence_reason\":\"User-level `sqf_list` relies on `_generic_factor_list`/`_symbolic_factor_list`, and those helpers treat each multiplicative term independently, so products like `(x-2)**3*(x-3)**3` never have their multiplicity‑3 factors multiplied into a single square-free block.\"},{\"path\":\"sympy/polys/tests/test_polytools.py\",\"confidence\":0.62,\"confidence_reason\":\"`test_sqf` already validates `sqf`/`sqf_list`; adding a regression for unexpanded products (the failing example) is essential to lock in the canonical grouping once the fix lands.\"},{\"path\":\"doc/src/modules/polys/basics.rst\",\"confidence\":0.42,\"confidence_reason\":\"The documentation’s square-free factorization example currently shows separate factors for the same multiplicity, so it should be refreshed if the behavior changes to return combined factors.\"],\"found_modules\":[{\"path\":\"sympy/polys/polytools.py:_symbolic_factor_list\",\"confidence\":0.80,\"confidence_reason\":\"This helper decomposes multiplicative arguments into `(Poly, exp)` pairs and simply appends them; adding logic here to combine factors sharing the same multiplicity (or to construct a single `Poly` before factoring) would directly resolve the duplicated exponent entries.\"},{\"path\":\"sympy/polys/polytools.py:_generic_factor_list\",\"confidence\":0.64,\"confidence_reason\":\"Controls how expressions are converted into numerator/denominator polys before delegating to `_symbolic_factor_list`; a method-specific branch (for `sqf`/`sqf_list`) is likely needed to merge factors or force full polynomial conversion.\"},{\"path\":\"sympy/polys/polytools.py:sqf_list\",\"confidence\":0.55,\"confidence_reason\":\"Public API returning the incorrect tuple, so once the helper logic changes this function must ensure its output collapses all multiplicity‑i contributions, and it also needs tests to cover that behavior.\"],\"found_functions\":[{\"path\":\"sympy/polys/polytools.py:_symbolic_factor_list\",\"confidence\":0.80,\"confidence_reason\":\"Current implementation iterates over each Pow term individually and never multiplies factors that share the same exponent, which is exactly why the reported input yields two `(…, 3)` entries instead of `(x**2 - 5*x + 6, 3)`.\"},{\"path\":\"sympy/polys/polytools.py:_generic_factor_list\",\"confidence\":0.64,\"confidence_reason\":\"Provides the numerator/denominator factoring pipeline for `sqf_list`/`sqf`; enhancing it to call the polynomial square-free routine on the combined expression (or to post-process the factor list) is necessary for consistent results.\"},{\"path\":\"sympy/polys/polytools.py:sqf_list\",\"confidence\":0.55,\"confidence_reason\":\"This wrapper exposes the buggy output; after fixing the helpers it may still need tweaks to coerce expressions into a single `Poly` or to merge duplicate multiplicity entries before returning.\"],\"raw_output_loc\":[\"python - <<'PY'\\\\nfrom sympy import symbols, sqf_list\\\\nx = symbols('x')\\\\nprint(sqf_list((x**2 + 1)*(x - 1)**2*(x - 2)**3*(x - 3)**3))\\\\nPY  # reproduces (1, [(x**2 + 1, 1), (x - 1, 2), (x - 3, 3), (x - 2, 3)])\"]}"
+  ],
+  "found_files": [
+    "sympy/polys/polytools.py",
+    "sympy/polys/tests/test_polytools.py",
+    "doc/src/modules/polys/basics.rst"
+  ],
+  "found_modules": [
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:sqf_list"
+  ],
+  "found_entities": [
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:sqf_list"
+  ]
+}

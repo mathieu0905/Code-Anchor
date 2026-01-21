@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/simplify/fu.py\",\"confidence\":0.93,\"confidence_reason\":\"Stack trace ends inside this file at _TR56 (sympy/simplify/fu.py:674) where rv.exp is compared against integers, triggering the TypeError for cos(x)**I.\"},{\"path\":\"sympy/simplify/trigsimp.py\",\"confidence\":0.64,\"confidence_reason\":\"_futrig (sympy/simplify/trigsimp.py:1289+) orchestrates the TR6/TR5 passes that invoke _TR56, so adjustments here may be needed to skip non-integer powers before calling the helper.\"},{\"path\":\"sympy/simplify/tests/test_fu.py\",\"confidence\":0.52,\"confidence_reason\":\"Existing TR6 regression tests (sympy/simplify/tests/test_fu.py:180+) should be extended with a cos(x)**I case to lock in the fix.\"],\"found_modules\":[{\"path\":\"sympy/simplify/fu.py:_TR56\",\"confidence\":0.91,\"confidence_reason\":\"This helper wraps all TR5/TR6 rewrites and currently compares rv.exp to integers (lines 674-691), so guarding against non-real/non-integer exponents must happen here.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.78,\"confidence_reason\":\"TR6 (sympy/simplify/fu.py:726-744) is the specific entry point used when trigsimp sees cos powers; it may need extra filtering before delegating to _TR56.\"},{\"path\":\"sympy/simplify/trigsimp.py:_futrig\",\"confidence\":0.6,\"confidence_reason\":\"_futrig (sympy/simplify/trigsimp.py:1289+) builds the strategy tree that applies TR6 indiscriminately; it is the upstream caller that could avoid dispatching to TR6 for complex powers.\"}],\"found_functions\":[{\"path\":\"sympy/simplify/fu.py:_TR56._f\",\"confidence\":0.93,\"confidence_reason\":\"Lines 666-693 perform `(rv.exp < 0)`/`% 2`/`perfect_power` on any exponent, which fails for complex I; this function needs the actual fix.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.78,\"confidence_reason\":\"TR6 (lines 726-744) funnels cos powers into _TR56 and may need to bail early when the exponent isn’t a nonnegative integer so that _TR56._f is never called with I.\"},{\"path\":\"sympy/simplify/trigsimp.py:_futrig\",\"confidence\":0.58,\"confidence_reason\":\"_futrig (around line 1293) composes the simplifying passes and could be updated to guard TR6/TR5 calls based on exponent properties, preventing problematic expressions from reaching _TR56.\"}],\"raw_output_loc\":[\"Traceback reproduced in the issue points to sympy/simplify/fu.py:504→TR6→_TR56 where `(rv.exp < 0)` with rv.exp=I raises `TypeError: Invalid comparison of complex I`.\"]}"
+  ],
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/tests/test_fu.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:_is_univariate"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:_solve_reduced_system",
+      "confidence": 0.93,
+      "confidence_reason": "The nested helper within solve_generic (lines 282-337) selects univariate Groebner basis elements without checking len(gens); updating this condition prevents treating infinite-solution systems as zero-dimensional."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:_is_univariate",
+      "confidence": 0.65,
+      "confidence_reason": "Used to filter Groebner basis elements in _solve_reduced_system; any stricter criteria (e.g., requiring len(gens)==1 for the univariate case) are coordinated with this helper."
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.64,
+      "confidence_reason": "Adding the failing cases from the issue description to this test ensures solve_poly_system now raises NotImplemented when only one equation is provided for multiple generators."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/solvers/polysys.py:282-337",
+    "sympy/solvers/tests/test_polysys.py:35-75"
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:_is_univariate",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system"
+  ]
+}

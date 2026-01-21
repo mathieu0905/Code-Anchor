@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/blockmatrix.py",
+    "sympy/matrices/dense.py",
+    "sympy/matrices/expressions/matadd.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/dense.py:DenseMatrix",
+    "sympy/matrices/expressions/matadd.py:MatAdd",
+    "sympy/matrices/expressions/blockmatrix.py:_blockmul",
+    "sympy/matrices/dense.py:_eval_matrix_mul",
+    "sympy/matrices/expressions/matadd.py:canonicalize"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:_blockmul",
+      "confidence": 0.86,
+      "confidence_reason": "This helper performs block-by-block multiplication (`return BlockMatrix(self.blocks*other.blocks)`), so it is the immediate source of the malformed blocks that later lack `.cols`. It likely needs to post-process or avoid scalar zeros."
+    },
+    {
+      "path": "sympy/matrices/dense.py:_eval_matrix_mul",
+      "confidence": 0.74,
+      "confidence_reason": "When multiplying the underlying `ImmutableDenseMatrix` of blocks, this function sums products via `Add(*vec)`. That sum turns multiple `ZeroMatrix` terms into scalar `0`, so adjusting this aggregator would keep the block entries as `ZeroMatrix`."
+    },
+    {
+      "path": "sympy/matrices/expressions/matadd.py:canonicalize",
+      "confidence": 0.63,
+      "confidence_reason": "The canonicalization pipeline (rules including `rm_id(lambda x: x == 0 or isinstance(x, ZeroMatrix))`) strips all zero-matrix terms, which is why `Add(ZeroMatrix, ZeroMatrix)` becomes scalar `0`. Tweaking this logic is key to preserving matrix zeros during multiplication."
+    }
+  ],
+  "raw_output_loc": [
+    "Python check: (BlockMatrix([[A,Z],[Z,Z]]).blocks * …)[0,1] produced `0` of type `sympy.core.numbers.Zero`, confirming zero blocks lose shape.",
+    "Python check: `Add(ZeroMatrix(2,2), ZeroMatrix(2,2))` returned scalar `0`, showing MatAdd/zero handling is discarding matrix zeros."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/blockmatrix.py:_blockmul",
+    "sympy/matrices/dense.py:_eval_matrix_mul",
+    "sympy/matrices/expressions/matadd.py:canonicalize",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/dense.py:DenseMatrix",
+    "sympy/matrices/expressions/matadd.py:MatAdd"
+  ]
+}

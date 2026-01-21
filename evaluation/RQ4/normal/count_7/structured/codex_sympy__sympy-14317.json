@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/polys/polytools.py",
+    "sympy/printing/printer.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/printer.py:Printer",
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/printing/printer.py:Printer._as_ordered_terms"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_Poly",
+      "confidence": 0.9,
+      "confidence_reason": "This method prints Poly objects by delegating to `poly.as_expr()`, so altering it to iterate over `poly.terms()` (like str/pretty do) would directly resolve the ordering discrepancy."
+    },
+    {
+      "path": "sympy/polys/polytools.py:Poly.as_expr",
+      "confidence": 0.58,
+      "confidence_reason": "Changing `as_expr` to construct the expression from already ordered `terms()` would ensure any printer using expressions (latex included) respects the intended monomial order."
+    },
+    {
+      "path": "sympy/printing/printer.py:Printer._as_ordered_terms",
+      "confidence": 0.41,
+      "confidence_reason": "If the fix opts to enhance general Add-term ordering, this helper would need updates to accept a polynomial-style ordering directive that latex could pass down."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:1855-1867 – `_print_Poly` prints `poly.as_expr()` directly, which causes Add-based reordering before LaTeX conversion.",
+    "sympy/printing/str.py:435-499 – StrPrinter’s `_print_Poly` iterates `expr.terms()` to emit terms from highest to lowest degree, showing the desired behavior latex should mimic.",
+    "sympy/polys/polytools.py:980-1015 – `Poly.as_expr` routes through `basic_from_dict` without preserving the monomial sequence, explaining why every expression-based printer loses order.",
+    "sympy/printing/printer.py:280-288 – `_as_ordered_terms` defines how Add terms are sorted when printing; extending this would enable printer-wide control of polynomial term ordering."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/printing/printer.py:Printer._as_ordered_terms",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/printer.py:Printer"
+  ]
+}

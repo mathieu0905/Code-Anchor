@@ -1,0 +1,50 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "src/flask/app.py",
+    "tests/test_blueprints.py",
+    "docs/blueprints.rst"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask",
+    "src/flask/blueprints.py:BlueprintSetupState",
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+    "src/flask/app.py:Flask.register_blueprint"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.92,
+      "confidence_reason": "This constructor (src/flask/blueprints.py:171-201) captures the blueprint name and is the earliest place to raise a ValueError when '.' appears, preventing invalid objects from being created."
+    },
+    {
+      "path": "src/flask/blueprints.py:Blueprint.register",
+      "confidence": 0.78,
+      "confidence_reason": "When registering (src/flask/blueprints.py:255-351) the blueprint name is used to namespace error handlers, view functions, and child blueprint prefixes; adding a sanity check here ensures existing blueprints with dots can't be attached."
+    },
+    {
+      "path": "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+      "confidence": 0.6,
+      "confidence_reason": "This helper (src/flask/blueprints.py:77-105) constructs endpoint names via f\"{self.name_prefix}{self.blueprint.name}.{endpoint}\", so it must assume no '.' is already present; adding validation here would prevent malformed endpoint identifiers."
+    },
+    {
+      "path": "src/flask/app.py:Flask.register_blueprint",
+      "confidence": 0.68,
+      "confidence_reason": "The application-level registration method (src/flask/app.py:1004-1023) already asserts name uniqueness; extending it to reject names containing '.' would catch invalid third-party blueprints before they mutate app.blueprints."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+    "src/flask/app.py:Flask.register_blueprint",
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask",
+    "src/flask/blueprints.py:BlueprintSetupState"
+  ]
+}

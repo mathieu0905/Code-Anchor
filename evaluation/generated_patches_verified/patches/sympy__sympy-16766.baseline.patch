@@ -1,0 +1,48 @@
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index a3f0310..e509751 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -357,6 +357,14 @@ def _print_Not(self, expr):
+         PREC = precedence(expr)
+         return self._operators['not'] + self.parenthesize(expr.args[0], PREC)
+ 
++    def _print_Indexed(self, expr):
++        # Render tensor-style indexing using Python's square bracket syntax.
++        inds = [self._print(i) for i in expr.indices]
++        return "%s[%s]" % (self._print(expr.base.label), ", ".join(inds))
++
++    def _print_Idx(self, expr):
++        return self._print(expr.label)
++
+ 
+ for k in PythonCodePrinter._kf:
+     setattr(PythonCodePrinter, '_print_%s' % k, _print_known_func)
+diff --git a/sympy/printing/tests/test_pycode.py b/sympy/printing/tests/test_pycode.py
+index f1a9a37..cea209c 100644
+--- a/sympy/printing/tests/test_pycode.py
++++ b/sympy/printing/tests/test_pycode.py
+@@ -8,6 +8,7 @@
+ from sympy.functions import acos, Piecewise, sign
+ from sympy.logic import And, Or
+ from sympy.matrices import SparseMatrix, MatrixSymbol
++from sympy.tensor import IndexedBase, Idx
+ from sympy.printing.pycode import (
+     MpmathPrinter, NumPyPrinter, PythonCodePrinter, pycode, SciPyPrinter
+ )
+@@ -36,6 +37,16 @@ def test_PythonCodePrinter():
+     assert prntr.doprint(sign(x)) == '(0.0 if x == 0 else math.copysign(1, x))'
+ 
+ 
++def test_PythonCodePrinter_Indexed():
++    prntr = PythonCodePrinter()
++    p = IndexedBase("p")
++    i, j = Idx('i'), Idx('j')
++
++    assert prntr.doprint(p[0]) == 'p[0]'
++    assert prntr.doprint(p[i]) == 'p[i]'
++    assert prntr.doprint(p[i, j]) == 'p[i, j]'
++
++
+ def test_MpmathPrinter():
+     p = MpmathPrinter()
+     assert p.doprint(sign(x)) == 'mpmath.sign(x)'

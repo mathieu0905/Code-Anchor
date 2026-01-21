@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/plot.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit._fit_predict",
+      "confidence": 0.91,
+      "confidence_reason": "Exact function in traceback; needs to drop rows where x or y is NA before np.polyfit and guard against insufficient data."
+    },
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit.__call__",
+      "confidence": 0.42,
+      "confidence_reason": "Wraps GroupBy.apply; may need to skip empty groups after filtering NAs or update how results are combined."
+    },
+    {
+      "path": "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper",
+      "confidence": 0.37,
+      "confidence_reason": "Closest existing test entry point for PolyFit without grouping; likely spot to extend/add assertions covering missing-value handling."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: so.Plot([1,2,3,None,4],[1,2,3,4,5]).add(so.Line(), so.PolyFit()) -> numpy.linalg.LinAlgError in seaborn/_stats/regression.py:PolyFit._fit_predict."
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper",
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter"
+  ]
+}

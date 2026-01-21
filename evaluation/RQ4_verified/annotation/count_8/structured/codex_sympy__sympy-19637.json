@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.9,
+      "confidence_reason": "Lines 671-677 attempt `hit = kern in s` even when no spaces were introduced, causing the UnboundLocalError that the issue reports."
+    },
+    {
+      "path": "sympy/core/sympify.py:kernS._clear",
+      "confidence": 0.55,
+      "confidence_reason": "Once `rep = {Symbol(kern): 1}` is guarded, this helper must continue to work when `kern` was never created; it may need adjustment depending on how the guard is implemented."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.61,
+      "confidence_reason": "Extend this test to cover expressions like '(2*x)/(x-1)' so that `kernS` is validated for inputs where no spaces are introduced and the previous bug manifested."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: `from sympy.core.sympify import kernS; kernS('(2*x)/(x-1)')` -> UnboundLocalError at sympy/core/sympify.py:677 because `kern` was never assigned."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ]
+}

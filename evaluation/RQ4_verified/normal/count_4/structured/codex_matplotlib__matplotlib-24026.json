@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py",
+    "lib/matplotlib/axes/_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.91,
+      "confidence_reason": "Function around lines 60-130 sets the Axes prop cycle from the provided colors and then pulls colors via axes._get_lines.get_next_color; it must be updated to consume colors directly without mutating the cycler so CN aliases succeed."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:set_prop_cycle",
+      "confidence": 0.5,
+      "confidence_reason": "Method enforces rcsetup.validate_color_for_prop_cycle, which rejects 'C#' references; stackplot currently invokes it, so the fix must avoid or safely work around this call to keep the cycler intact."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.42,
+      "confidence_reason": "Existing smoke test for stackplot should be extended to supply colors like ['C2','C3'] and verify the Axes color cycle is not changed, preventing regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/stackplot.py lines ~60-125 show stackplot() calling axes.set_prop_cycle(color=colors) before fill_between, which throws ValueError for 'C*' entries and alters the Axes cycler.",
+    "lib/matplotlib/axes/_base.py lines ~1550-1620 define Axes.set_prop_cycle() and perform the validation that rejects cycle references like 'C2', explaining the observed failure.",
+    "lib/matplotlib/tests/test_axes.py lines ~2850-2870 contain the current stackplot regression test, which lacks assertions about user-supplied colors or cycler preservation and needs enhancement."
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module"
+  ]
+}

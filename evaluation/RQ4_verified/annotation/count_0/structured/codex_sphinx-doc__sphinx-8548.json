@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.81,
+      "confidence_reason": "Lines 992‑1105 only test `(namespace, membername)` against the analyzer cache where `namespace='.'.join(self.objpath)`, so inherited attributes whose docs live under a base-class namespace are skipped when :inherited-members: is used."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.63,
+      "confidence_reason": "Around lines 900‑924 the routine tries to inject attribute comments before emitting docstrings by using `key = ('.'.join(self.objpath[:-1]), self.objpath[-1])`; this ignores base-class namespaces and therefore misses inherited data members."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members",
+      "confidence": 0.57,
+      "confidence_reason": "The member collector at lines 285‑352 only copies analyzer.attr_docs entries whose namespace exactly matches the class being walked; inherited attributes never get their cached comments propagated to the derived class’ member list, so autodoc can’t display them."
+    }
+  ],
+  "raw_output_loc": [
+    "Key code paths: sphinx/ext/autodoc/__init__.py:901-1110, 1235-1450; sphinx/ext/autodoc/importer.py:214-360; sphinx/pycode/__init__.py:41-210."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer"
+  ]
+}

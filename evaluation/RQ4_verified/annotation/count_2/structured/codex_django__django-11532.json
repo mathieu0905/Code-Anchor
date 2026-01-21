@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/mail/message.py\",\"confidence\":0.83,\"confidence_reason\":\"`EmailMessage.message()` builds the Message-ID header using `DNS_NAME` without forcing punycode (django/core/mail/message.py:356-381), which matches the failure when the hostname contains non-ASCII characters and the message encoding is ISO-8859-1.\"},{\"path\":\"django/core/mail/utils.py\",\"confidence\":0.62,\"confidence_reason\":\"`CachedDnsName` caches and returns the hostname (django/core/mail/utils.py:28-45); ensuring this helper always yields an IDNA-safe string or exposes an explicit punycoded value would prevent non-ASCII hostnames from leaking into headers.\"},{\"path\":\"tests/mail/tests.py\",\"confidence\":0.44,\"confidence_reason\":\"Mail tests around `test_non_ascii_dns_non_unicode_email` (tests/mail/tests.py:585-590) already target punycoding of DNS names; they likely need adjustments or new assertions to guard against regressions highlighted in the issue.\"],\"found_modules\":[{\"path\":\"django/core/mail/message.py:EmailMessage\",\"confidence\":0.8,\"confidence_reason\":\"This class is responsible for constructing outgoing MIME messages, and its `message()` method (django/core/mail/message.py:356-381) inserts the `Message-ID` that currently causes encoding crashes.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName\",\"confidence\":0.61,\"confidence_reason\":\"`CachedDnsName` (django/core/mail/utils.py:28-45) abstracts hostname lookup; ensuring it returns punycoded output or exposes a safe accessor would directly address the bug cause described in the issue.\"},{\"path\":\"tests/mail/tests.py:MailTests\",\"confidence\":0.42,\"confidence_reason\":\"`MailTests` (tests/mail/tests.py:560-620) contains the regression test for non-ASCII DNS names, so enhancements here are needed to cover the failing scenario and confirm the fix.\"],\"found_functions\":[{\"path\":\"django/core/mail/message.py:EmailMessage.message\",\"confidence\":0.84,\"confidence_reason\":\"Constructs the MIME message and sets `msg['Message-ID'] = make_msgid(domain=DNS_NAME)` (django/core/mail/message.py:356-377); punycoding should happen here if `DNS_NAME` might be non-ASCII.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName.get_fqdn\",\"confidence\":0.58,\"confidence_reason\":\"Returns the cached hostname (django/core/mail/utils.py:42-45); updating this to guarantee an IDNA-safe value prevents downstream headers from receiving raw Unicode domains.\"},{\"path\":\"tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email\",\"confidence\":0.4,\"confidence_reason\":\"This test (tests/mail/tests.py:585-590) mocks a Unicode hostname and checks for punycoded Message-IDs; it might need to be expanded or corrected to reproduce the reported crash and validate the solution.\"}],\"raw_output_loc\":[\"Related regression test reference: tests/mail/tests.py:585-590\"]}"
+  ],
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests"
+  ],
+  "found_entities": [
+    "django/core/mail/message.py:message"
+  ]
+}

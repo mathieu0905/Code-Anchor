@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.95,
+      "confidence_reason": "This method contains the buggy branch: after `_peeloff_ipi`, it defines `cothm` but checks `cotm`, causing the NameError when x substitution leads into that block."
+    }
+  ],
+  "raw_output_loc": [
+    "coth.eval block near line 980 uses `_peeloff_ipi` and mistakenly references `cotm` instead of `cothm`, triggering the observed failure."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

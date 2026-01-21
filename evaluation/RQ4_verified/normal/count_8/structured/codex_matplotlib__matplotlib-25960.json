@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/gridspec.py",
+    "lib/matplotlib/tests/test_figure.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/gridspec.py:GridSpec",
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:Figure.subfigures",
+    "lib/matplotlib/gridspec.py:GridSpec.get_grid_positions"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+      "confidence": 0.84,
+      "confidence_reason": "The method recomputes the subfigure bbox only from width/height ratios without consulting subplot parameters, leaving no hook for wspace/hspace to adjust positions."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.subfigures",
+      "confidence": 0.64,
+      "confidence_reason": "This is where wspace/hspace are accepted from the API and passed to GridSpec; if additional bookkeeping or propagation is needed, it must happen here."
+    },
+    {
+      "path": "lib/matplotlib/gridspec.py:GridSpec.get_grid_positions",
+      "confidence": 0.55,
+      "confidence_reason": "Implements the canonical conversion of subplotparams (including wspace/hspace) into concrete coordinates; SubFigure should likely call or mimic this logic instead of duplicating a reduced version."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/figure.py:1545-1605 documents that Figure.subfigures accepts wspace/hspace and should honor them, highlighting the discrepancy."
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:Figure.subfigures",
+    "lib/matplotlib/gridspec.py:GridSpec.get_grid_positions",
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/gridspec.py:GridSpec"
+  ]
+}

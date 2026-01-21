@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py",
+    "doc/usage/extensions/napoleon.rst"
+  ],
+  "found_modules": [
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:GoogleDocstringTest",
+    "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_format_docutils_params"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+      "confidence": 0.93,
+      "confidence_reason": "Lines 684-685 always call `_format_fields(_('Other Parameters'), ...)` and ignore `napoleon_use_param`, directly causing the bug; it needs to mirror `_parse_parameters_section`."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+      "confidence": 0.79,
+      "confidence_reason": "Lines 687-694 show the intended behavior (switch between `_format_docutils_params` with `multiple=True` and `_format_fields`), so this function serves as the blueprint for the Other Parameters fix."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_format_docutils_params",
+      "confidence": 0.63,
+      "confidence_reason": "Lines 391-405 implement the `:param`/`:type` formatting used when `napoleon_use_param=True`; ensuring Other Parameters routes through this helper is necessary to match expected output."
+    }
+  ],
+  "found_entities": [
+    "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_format_docutils_params",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:GoogleDocstringTest"
+  ],
+  "raw_output_loc": []
+}

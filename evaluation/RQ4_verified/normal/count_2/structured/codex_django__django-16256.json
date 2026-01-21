@@ -1,0 +1,68 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "django/db/models/query.py",
+    "django/db/models/manager.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+    "django/db/models/query.py:QuerySet.acreate",
+    "django/db/models/query.py:QuerySet.aget_or_create",
+    "django/db/models/query.py:QuerySet.aupdate_or_create",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager",
+      "confidence": 0.86,
+      "confidence_reason": "Builds the ReverseManyToOne RelatedManager; adding acreate()/aget_or_create()/aupdate_or_create() wrappers here will keep async calls aligned with the manager’s relation-aware logic."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+      "confidence": 0.78,
+      "confidence_reason": "Constructs ManyRelatedManager for both M2M directions; async counterparts should be added alongside the existing create/get_or_create/update_or_create implementations."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.acreate",
+      "confidence": 0.55,
+      "confidence_reason": "Current async create implementation that related managers fall back to; understanding it highlights why overriding in related managers is necessary to inject FK/M2M bookkeeping."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.aget_or_create",
+      "confidence": 0.52,
+      "confidence_reason": "Generic async get_or_create now exposed on related managers but ignores relation constraints; needs to be superseded by manager-specific wrappers."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.aupdate_or_create",
+      "confidence": 0.52,
+      "confidence_reason": "Same issue for async update_or_create—without overrides it bypasses relation filter injection."
+    },
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods",
+      "confidence": 0.44,
+      "confidence_reason": "This helper copies QuerySet methods (including async ones) to managers, illustrating the propagation path that the fix must counteract through explicit overrides."
+    }
+  ],
+  "raw_output_loc": [
+    "Key manager definitions: django/db/models/fields/related_descriptors.py:630-1180",
+    "QuerySet async methods: django/db/models/query.py:678-1010"
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+    "django/db/models/query.py:QuerySet.acreate",
+    "django/db/models/query.py:QuerySet.aget_or_create",
+    "django/db/models/query.py:QuerySet.aupdate_or_create",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/manager.py:BaseManager"
+  ]
+}

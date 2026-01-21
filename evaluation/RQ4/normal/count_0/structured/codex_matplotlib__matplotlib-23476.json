@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.83,
+      "confidence_reason": "Lines 1656-1673 assign `figure._original_dpi = figure.dpi` every time a canvas is attached; after unpickling, this overwrites the logical DPI with the already scaled value."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.72,
+      "confidence_reason": "Lines 2071-2108 recompute `figure.dpi = ratio * self.figure._original_dpi`; if `_original_dpi` has already been overwritten, this multiplies by the Retina ratio again."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.65,
+      "confidence_reason": "Lines 3035-3060 call `FigureCanvasBase(self)` when unpickling, which triggers the DPI reset path; preventing `_original_dpi` from being clobbered likely needs coordination here."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ]
+}

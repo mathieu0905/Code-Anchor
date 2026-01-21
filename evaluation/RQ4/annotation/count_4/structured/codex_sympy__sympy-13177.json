@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/core/mod.py\",\"confidence\":0.87,\"confidence_reason\":\"Issue triggered by the simplification rules inside Mod.eval (lines ~49-80) where p.is_Pow and p.base==q are enough to return 0 even when the base/divisor is not known to be integer.\"},{\"path\":\"sympy/core/tests/test_arit.py\",\"confidence\":0.56,\"confidence_reason\":\"Contains the regression tests for Mod (test_Mod around lines 1877+) and would need a new case demonstrating that Mod(x**2, x) should stay unevaluated/non-zero unless x is proven integer.\"},{\"path\":\"sympy/core/tests/test_assumptions.py\",\"confidence\":0.42,\"confidence_reason\":\"Holds assumption-oriented checks for Mod (e.g., test_issue_10024 near line 1322) and should gain coverage ensuring Mod(x**2, x).is_zero remains unknown when x has no integer assumption.\"],\"found_modules\":[{\"path\":\"sympy/core/mod.py:Mod\",\"confidence\":0.9,\"confidence_reason\":\"Mod’s constructor/eval logic currently drops to zero when the dividend is a power with base equal to the divisor; this class must enforce an integer constraint on the base/divisor before simplifying.\"}],\"found_functions\":[{\"path\":\"sympy/core/mod.py:Mod.eval\",\"confidence\":0.92,\"confidence_reason\":\"The eval method contains the flawed zero-check condition; it needs to require q.is_integer (or similar) before returning zero for p=q-based powers.\"},{\"path\":\"sympy/core/mod.py:doit\",\"confidence\":0.78,\"confidence_reason\":\"Helper inside Mod.eval that actually performs the early simplification; the p.is_Pow branch here must be tightened to numeric/integer bases.\"},{\"path\":\"sympy/core/mod.py:Mod._eval_is_integer\",\"confidence\":0.4,\"confidence_reason\":\"While primarily an assumptions helper, it interacts with when Mod can claim integer results; after changing eval it should be reviewed to ensure consistency about requiring integer divisors.\"}],\"raw_output_loc\":[\"sympy/core/mod.py:49-74 -> zero-return logic lacking base.is_integer check\",\"sympy/core/tests/test_arit.py:1877-1970 -> Mod regression tests where new case should live\",\"sympy/core/tests/test_assumptions.py:1318-1325 -> Mod assumption behavior ensuring .is_zero stays None\"]}"
+  ],
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_assumptions.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod"
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:eval",
+    "sympy/core/mod.py:doit",
+    "sympy/core/mod.py:_eval_is_integer"
+  ]
+}

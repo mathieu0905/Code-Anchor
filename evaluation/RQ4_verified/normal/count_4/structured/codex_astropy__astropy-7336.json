@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/py3_test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.82,
+      "confidence_reason": "Inside the wrapper the return value is coerced via return_.to(...) whenever a return annotation exists; this logic must special-case None annotations or None return values."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.75,
+      "confidence_reason": "The nested wrapper controls argument/return processing and is the specific block where the annotation check and conversion happen."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput"
+  ]
+}

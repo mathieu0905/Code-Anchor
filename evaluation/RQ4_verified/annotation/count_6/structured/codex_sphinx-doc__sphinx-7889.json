@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/mock.py\",\"confidence\":0.86,\"confidence_reason\":\"Issue manifests when autodoc mocks missing modules; the TypeError occurs directly in this file at _make_subclass (lines 152-160) where module and name are concatenated without guarding against TypeVar inputs.\"},{\"path\":\"tests/test_ext_autodoc_mock.py\",\"confidence\":0.52,\"confidence_reason\":\"Existing unit tests (e.g., test_MockObject around lines 70-112) already cover basic TypeVar use, so extending them to reproduce the failing generic+mock scenario is the natural place to codify the regression.\"},{\"path\":\"tests/roots/test-ext-autodoc/autodoc_dummy_module.py\",\"confidence\":0.41,\"confidence_reason\":\"This doctree root is executed with autodoc_mock_imports=['dummy']; updating it (and related rst files) to define a generic class that pulls TypeVars from the mocked module would exercise the crash path end-to-end.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/mock.py\",\"confidence\":0.82,\"confidence_reason\":\"The module implements the mock importer/context used by autodoc; any change to handle generically typed classes has to happen here.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject\",\"confidence\":0.78,\"confidence_reason\":\"_MockObject is the stand-in returned for mocked attributes and subscription (lines 60-140) and is heavily involved in how TypeVars flow into _make_subclass, so adjustments to its behavior may accompany the fix.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockModule\",\"confidence\":0.62,\"confidence_reason\":\"When a mocked module is accessed, __getattr__ (lines 168-185) immediately delegates to _make_subclass; ensuring this pathway handles TypeVars or other typing constructs is key to avoiding the reported TypeError.\"],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/mock.py:_make_subclass\",\"confidence\":0.9,\"confidence_reason\":\"Lines 152-160 build __display_name__ via module + '.' + name; with generics that name can be a TypeVar, which directly triggers the crash, so this helper must normalize non-strings.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject.__getitem__\",\"confidence\":0.63,\"confidence_reason\":\"Subscription of mocked generics funnels through __getitem__ (lines 119-121); ensuring it always converts keys/type arguments into safe strings before calling _make_subclass is essential for the fix.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockModule.__getattr__\",\"confidence\":0.58,\"confidence_reason\":\"Module attribute access (lines 183-185) is how TypeVars or base classes from mocked modules are created; adding guards here to normalize attribute names before passing them to _make_subclass would prevent the TypeError for mocked generics.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py",
+    "tests/test_ext_autodoc_mock.py",
+    "tests/roots/test-ext-autodoc/autodoc_dummy_module.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc.py:mock",
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:__getitem__",
+    "sphinx/ext/autodoc/mock.py:__getattr__"
+  ]
+}

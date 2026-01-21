@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/http.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains parse_http_date(), whose hard-coded mapping of two-digit years (00-69→2000s, 70-99→1900s) directly contradicts the RFC7231 rule that comparisons must be relative to the current year.\"},{\"path\":\"tests/utils_tests/test_http.py\",\"confidence\":0.72,\"confidence_reason\":\"HttpDateProcessingTests already cover parse_http_date behavior and will need updates/new cases to assert the 50-year rule for RFC850 dates and protect against regressions.\"},{\"path\":\"django/views/static.py\",\"confidence\":0.44,\"confidence_reason\":\"was_modified_since() parses If-Modified-Since headers via parse_http_date; conditional GET handling is affected by the incorrect two-digit-year interpretation and should be exercised to ensure the fix works end-to-end.\"],\"found_modules\":[{\"path\":\"django/utils/http.py:module\",\"confidence\":0.9,\"confidence_reason\":\"Module hosts the HTTP date parsing utilities; parse_http_date is defined here and must adopt the dynamic 50-year comparison mandated by RFC7231.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests\",\"confidence\":0.69,\"confidence_reason\":\"This test class validates RFC1123/850/asctime parsing and already asserts behavior for years <70; it’s the natural place to encode the new 50-year future rule and mock the current year for deterministic checks.\"},{\"path\":\"django/views/static.py:module\",\"confidence\":0.4,\"confidence_reason\":\"The static serving helpers (was_modified_since) rely on parse_http_date for If-Modified-Since headers; ensuring this module sees correct timestamps may require adjustments or new coverage.\"],\"found_functions\":[{\"path\":\"django/utils/http.py:parse_http_date\",\"confidence\":0.93,\"confidence_reason\":\"Core parsing routine currently adds 1900/2000 based solely on the numeric value; it needs to detect RFC850 two-digit years and compare them against datetime.utcnow().year to shift dates that would land >50 years in the future back one century.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850\",\"confidence\":0.64,\"confidence_reason\":\"Exercise of two-digit RFC850 dates; expectations should reflect the new relative-century logic (e.g., ensure a value that would fall >50 years ahead is moved to the previous century).\"},{\"\npath\":\"django/views/static.py:was_modified_since\",\"confidence\":0.41,\"confidence_reason\":\"This helper parses incoming If-Modified-Since headers and will behave incorrectly when the header uses RFC850 dates with two-digit years; after updating parse_http_date, this function (and callers such as the static serve view) should be verified against the new rule.\"}],\"raw_output_loc\":[\"RFC7231 §7.1.1.1: two-digit years in rfc850-date fields must be interpreted as the most recent past year if the naive interpretation lies >50 years in the future.\"]}"
+  ],
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "django/views/static.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:module",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/views/static.py:module"
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "tests/utils_tests/test_http.py:test_parsing_rfc850"
+  ]
+}

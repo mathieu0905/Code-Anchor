@@ -1,0 +1,28 @@
+digraph Navigation {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f5f5f5"];
+  subgraph cluster_0 {
+    label="base (steps=6)";
+    color="#c62828";
+    base_1 [label="1. django/db/migrations/writer.py\n(step 2)", fillcolor="#c628281A"];
+    base_2 [label="2. django/db/migrations/serializer.py\n(step 4)", fillcolor="#c628281A"];
+    base_1 -> base_2 [color="#c62828"];
+    base_3 [label="3. django/db/migrations/operations/models.py\n(step 6)", fillcolor="#c628281A"];
+    base_2 -> base_3 [color="#c62828"];
+    base_4 [label="4. django/db/migrations/serializer.py\n(step 7)", fillcolor="#c628281A"];
+    base_3 -> base_4 [color="#c62828"];
+    base_5 [label="5. django/db/migrations/writer.py\n(step 8)", fillcolor="#c628281A"];
+    base_4 -> base_5 [color="#c62828"];
+    base_6 [label="6. django/db/migrations/operations/models.py\n(step 9)", fillcolor="#c628281A"];
+    base_5 -> base_6 [color="#c62828"];
+  }
+  subgraph cluster_1 {
+    label="ghost (steps=3)";
+    color="#283593";
+    ghost_1 [label="1. django/db/migrations/writer.py\n(step 3)", fillcolor="#2835931A"];
+    ghost_2 [label="2. django/db/migrations/serializer.py\n(step 5)", fillcolor="#2835931A"];
+    ghost_1 -> ghost_2 [color="#283593"];
+    ghost_3 [label="3. tests/migrations/test_writer.py\n(step 8)", fillcolor="#2835931A"];
+    ghost_2 -> ghost_3 [color="#283593"];
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py",
+    "tests/test_ext_autodoc_autoclass.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.89,
+      "confidence_reason": "The option converter at sphinx/ext/autodoc/__init__.py:295-302 normalizes the :inherited-members: argument to a single string ('object' by default), so it must be extended to parse multiple class names."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.8,
+      "confidence_reason": "Documenter.filter_members (sphinx/ext/autodoc/__init__.py:1003-1188) uses the helper is_filtered_inherited_member to drop members originating from one named base, so this function has to iterate over a collection of base names."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.63,
+      "confidence_reason": "When :inherited-members: is set, ClassDocumenter.get_object_members (sphinx/ext/autodoc/__init__.py:2288-2310) returns the full inheritance chain and relies on downstream filtering; any change to support multiple ignored bases must coordinate here to ensure classes still request all members."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:246-280 outlines the current single-ancestor behavior of :inherited-members:.",
+    "tests/test_ext_autodoc.py:1112-1154 and tests/test_ext_autodoc_autoclass.py:115-205 show the existing coverage for the option."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter"
+  ]
+}

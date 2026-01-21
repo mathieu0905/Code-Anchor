@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.86,
+      "confidence_reason": "The bound_method = partial(...) statement is the root cause because the partial lacks function metadata; updating this function to call update_wrapper on the partial or avoid partial entirely fixes the issue."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.65,
+      "confidence_reason": "It orchestrates converting function decorators to method decorators; it may need to propagate metadata or adjust how decorators are applied after _multi_decorate changes."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.54,
+      "confidence_reason": "This existing test is closest to covering the regression; modifying/augmenting it (or adding a similar test) to decorate with a functools.wraps-based decorator will ensure metadata preservation works."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

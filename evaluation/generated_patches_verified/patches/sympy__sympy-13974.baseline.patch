@@ -1,0 +1,89 @@
+diff --git a/sympy/core/power.py b/sympy/core/power.py
+index 02ec648..ce096c8 100644
+--- a/sympy/core/power.py
++++ b/sympy/core/power.py
+@@ -940,6 +940,27 @@ def pred(x):
+             rv *= self.func(Mul(*other), e, evaluate=False)
+         return rv
+ 
++    def _eval_expand_tensorproduct(self, **hints):
++        """Expand powers of tensor products.
++
++        When the base is a tensor product and the exponent is a positive
++        integer, distribute the power over the tensor product factors::
++
++            (A x B x ...)**n -> A**n x B**n x ...
++
++        This allows expressions like ``TensorProduct(1, a)**2`` (or products
++        that are automatically represented as such) to simplify when
++        ``expand(tensorproduct=True)`` is used.
++        """
++        b, e = self.as_base_exp()
++
++        if e.is_Integer and e.is_positive:
++            base_func = getattr(b, 'func', None)
++            if base_func is not None and base_func.__name__ == 'TensorProduct':
++                return base_func(*[arg**e for arg in b.args])
++
++        return self
++
+     def _eval_expand_multinomial(self, **hints):
+         """(a+b+..) ** n -> a**n + n*a**(n-1)*b + .., n is nonzero integer"""
+ 
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 9dd10d2..6852e06 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -382,7 +382,14 @@ def tensor_product_simp(e, **hints):
+     if isinstance(e, Add):
+         return Add(*[tensor_product_simp(arg) for arg in e.args])
+     elif isinstance(e, Pow):
+-        return tensor_product_simp(e.base) ** e.exp
++        base, exp = e.as_base_exp()
++        # Handle powers of tensor products explicitly:
++        # (A x B x ...)**n  ->  (A**n x B**n x ...) for positive integer n.
++        # This covers cases like TensorProduct(1, a)*TensorProduct(1, a)
++        # which are automatically represented as a power.
++        if isinstance(base, TensorProduct) and exp.is_Integer and exp.is_positive:
++            return TensorProduct(*[arg**exp for arg in base.args])
++        return tensor_product_simp(base) ** exp
+     elif isinstance(e, Mul):
+         return tensor_product_simp_Mul(e)
+     elif isinstance(e, Commutator):
+diff --git a/sympy/physics/quantum/tests/test_tensorproduct.py b/sympy/physics/quantum/tests/test_tensorproduct.py
+index 9f65844..56db35c 100644
+--- a/sympy/physics/quantum/tests/test_tensorproduct.py
++++ b/sympy/physics/quantum/tests/test_tensorproduct.py
+@@ -9,6 +9,7 @@
+ from sympy.physics.quantum.operator import OuterProduct
+ from sympy.physics.quantum.density import Density
+ from sympy.core.trace import Tr
++from sympy.physics.paulialgebra import Pauli
+ 
+ A, B, C = symbols('A,B,C', commutative=False)
+ x = symbols('x')
+@@ -49,6 +50,24 @@ def test_tensor_product_simp():
+     assert tensor_product_simp(TP(A, B)*TP(B, C)) == TP(A*B, B*C)
+ 
+ 
++def test_tensor_product_powers():
++    # Products of identical tensor products are represented as powers
++    # and should simplify correctly using tensor_product_simp as well
++    # as expand(tensorproduct=True).
++    t1 = TP(1, 1)*TP(1, 1)
++    assert tensor_product_simp(t1) == TP(1, 1)
++    assert t1.expand(tensorproduct=True) == TP(1, 1)
++
++    t2 = TP(1, Pauli(3))*TP(1, Pauli(3))
++    assert tensor_product_simp(t2) == TP(1, 1)
++    assert t2.expand(tensorproduct=True) == TP(1, 1)
++
++    # Direct powers of tensor products behave the same way
++    t3 = TP(1, 1)**2
++    assert tensor_product_simp(t3) == TP(1, 1)
++    assert t3.expand(tensorproduct=True) == TP(1, 1)
++
++
+ def test_issue_5923():
+     # most of the issue regarding sympification of args has been handled
+     # and is tested internally by the use of args_cnc through the quantum

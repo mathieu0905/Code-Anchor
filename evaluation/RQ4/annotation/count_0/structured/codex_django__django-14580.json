@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.82,
+      "confidence_reason": "The function explicitly maps `models.Model` to the string `\"models.Model\"` but returns an empty import set, which is why migrations referencing `models.Model` lack the import."
+    },
+    {
+      "path": "django/db/migrations/writer.py:MigrationWriter.as_string",
+      "confidence": 0.56,
+      "confidence_reason": "This method combines collected imports and only merges `models` into `from django.db` when the imports set already includes it; verifying/adjusting this logic is key once the serializer emits the proper import."
+    },
+    {
+      "path": "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+      "confidence": 0.38,
+      "confidence_reason": "Located near the existing import-related assertions, this function highlights where a complementary test for ‘models import included when needed’ should be added to cover the reported regression."
+    }
+  ],
+  "raw_output_loc": [
+    "Key snippet: django/db/migrations/serializer.py: TypeSerializer special cases (lines ~600+) show `models.Model` mapped without adding `from django.db import models`.",
+    "Import merging logic: django/db/migrations/writer.py lines ~220-260 rely on imports set containing `from django.db import models` before merging with migrations import."
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "sympy/functions/elementary/miscellaneous.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/functions/elementary/miscellaneous.py:Max",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.86,
+      "confidence_reason": "This method should convert any known SymPy function into Mathematica syntax using square brackets; extending it or ensuring it handles `Max`/`Min` fixes the incorrect output."
+    },
+    {
+      "path": "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+      "confidence": 0.56,
+      "confidence_reason": "When MCodePrinter does not intercept a function, this fallback produces `Max(2, x)` style output, so reviewing how it consults `known_functions` is key to diagnosing the defect."
+    },
+    {
+      "path": "sympy/printing/tests/test_mathematica.py:test_Function",
+      "confidence": 0.44,
+      "confidence_reason": "This test currently verifies general function printing; adding a regression asserting `mathematica_code(Max(x, 2)) == \"Max[x, 2]\"` here will capture the reported problem and confirm the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/functions/elementary/miscellaneous.py:Max"
+  ]
+}

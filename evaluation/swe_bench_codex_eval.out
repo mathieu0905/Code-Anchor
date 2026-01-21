@@ -1,0 +1,14 @@
+Swe_Bench_Lite-Annotated: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Lite-Annotated_Full: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Lite-Original: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Verified-Annotated: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Swe_Bench_Verified-Annotated_Full: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Swe_Bench_Verified-Original: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Mode                  Instances     File Acc@1     File Acc@3     File Acc@5   Module Acc@5  Module Acc@10 Function Acc@5 Function Acc@10 Function Hit@Any
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+swe_bench_lite-annotated        274         0.8978         0.9745         0.9745         0.8066         0.8723         0.8540          0.8577           0.9489
+swe_bench_lite-annotated_full        274         0.8869         0.9672         0.9672         0.7810         0.8650         0.8540          0.8577           0.9270
+swe_bench_lite-original        274         0.9124         0.9672         0.9672         0.7810         0.8504         0.8321          0.8358           0.9197
+swe_bench_verified-annotated        500         0.8480         0.8620         0.8640         0.5520         0.6220         0.6308          0.6369           0.8560
+swe_bench_verified-annotated_full        500         0.8620         0.8700         0.8760         0.5620         0.6300         0.6288          0.6389           0.8600
+swe_bench_verified-original        500         0.8520         0.8680         0.8720         0.5280         0.6080         0.6187          0.6227           0.8357

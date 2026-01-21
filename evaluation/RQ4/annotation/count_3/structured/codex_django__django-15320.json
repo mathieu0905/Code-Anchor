@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/query.py",
+    "tests/queries/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests",
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/expressions.py:Subquery.__init__",
+      "confidence": 0.81,
+      "confidence_reason": "Needs to ensure `self.query.subquery = True` (or similar) when wrapping a queryset so downstream compilation produces the expected parentheses."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery.as_sql",
+      "confidence": 0.78,
+      "confidence_reason": "Currently strips the first/last characters assuming the inner query is parenthesized; the logic must either guard that assumption or ensure the inner query was marked as a subquery before slicing."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.as_sql",
+      "confidence": 0.6,
+      "confidence_reason": "Controls whether parenthesis wrapping happens when `subquery` is true; confirming how this interacts with `Subquery.as_sql()` is key to preventing the truncation."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests"
+  ]
+}

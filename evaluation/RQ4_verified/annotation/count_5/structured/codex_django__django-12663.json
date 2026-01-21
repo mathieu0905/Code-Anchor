@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/expressions.py",
+    "tests/expressions/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/expressions.py:Subquery",
+    "tests/expressions/tests.py:BasicExpressionsTests",
+    "django/db/models/sql/query.py:Query.add_fields",
+    "django/db/models/sql/query.py:Query.resolve_ref",
+    "django/db/models/expressions.py:Subquery._resolve_output_field"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.add_fields",
+      "confidence": 0.72,
+      "confidence_reason": "values()/annotate Subquery chains ultimately call add_fields to populate Query.select; this method currently calls transform_function without passing the relational field as output_field, causing Subquery output_field to become an AutoField instead of a ForeignKey with proper lookup handling."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_ref",
+      "confidence": 0.41,
+      "confidence_reason": "resolve_ref also uses the transform_function path for annotations and needs to preserve the ForeignKey output_field when a related column is referenced inside Subquery expressions, otherwise filters on the annotation see only the plain AutoField."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery._resolve_output_field",
+      "confidence": 0.35,
+      "confidence_reason": "If the fix chooses to override the output field for Subqueries whose source query selects a single related column, this helper is where the expression would swap in the ForeignKey field so RelatedLookupMixin is used."
+    }
+  ],
+  "raw_output_loc": [
+    "docs/releases/3.0.6.txt"
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.add_fields",
+    "django/db/models/sql/query.py:Query.resolve_ref",
+    "django/db/models/expressions.py:Subquery._resolve_output_field",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/expressions.py:Subquery",
+    "tests/expressions/tests.py:BasicExpressionsTests"
+  ]
+}

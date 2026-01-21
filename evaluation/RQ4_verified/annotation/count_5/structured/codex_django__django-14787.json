@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.9,
+      "confidence_reason": "At lines 81-113, builds partial bound methods without __name__/__module__; assigning wrapper attributes here is necessary to stop functools.wraps from crashing."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.69,
+      "confidence_reason": "Wrapper returned to users (lines 120-157); may need to ensure update_wrapper/_multi_decorate behavior preserves metadata when decorator applied to classes or functions."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.63,
+      "confidence_reason": "Existing assertions (tests/decorators/tests.py:439-546) inspect __doc__/__name__; extend or add similar test using a decorator with functools.wraps to reproduce reported failure."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue: method_decorator() should preserve wrapper assignments when decorators rely on functools.wraps; current bound functools.partial lacks __name__ leading to AttributeError."
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

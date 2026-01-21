@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.78,\"confidence_reason\":\"All capture fixtures share this module; fd-level capturing uses TextIO wrappers here, the only place where CR characters might be translated into LF before reaching capfd.readouterr().\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.43,\"confidence_reason\":\"Regression should be codified by adding/adjusting tests in the capture suite to assert capfd preserves carriage returns.\"},{\"path\":\"doc/en/capture.rst\",\"confidence\":0.22,\"confidence_reason\":\"Capture docs currently imply raw output is returned; may need tweaks or release notes once the behavior is corrected.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:EncodedFile\",\"confidence\":0.74,\"confidence_reason\":\"This TextIOWrapper backs fd-capture; it currently uses the default newline handling, which likely normalizes '\\\\r' into '\\\\n' when reading captured data.\"},{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.71,\"confidence_reason\":\"The capfd fixture instantiates this class, whose read/write logic (snap/read) determines what text capfd.readouterr() returns.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture\",\"confidence\":0.36,\"confidence_reason\":\"capfd is implemented via CaptureFixture; any buffering/reset logic here might also need to preserve untouched output when combining fixture/global capture.\"}],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:FDCapture.__init__\",\"confidence\":0.74,\"confidence_reason\":\"This constructor creates the TemporaryFile wrapped by EncodedFile for stdout/stderr; setting the wrapper’s newline/encoding parameters here controls whether '\\\\r' is normalized.\"},{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.7,\"confidence_reason\":\"snap() reads from the EncodedFile using text mode, which is where newline translation happens; adjusting it to read bytes/raw text would preserve carriage returns.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture.readouterr\",\"confidence\":0.36,\"confidence_reason\":\"This method assembles what tests see from capfd.readouterr(); if newline preservation requires bypassing conversions, this aggregation layer must copy through the raw strings.\"}],\"raw_output_loc\":[\"Issue repro: capfd fixture converts '\\\\r' to '\\\\n' when printing with end='\\\\r'; behavior introduced between pytest 5.4 and 6.0.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:CaptureFixture"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:__init__",
+    "src/_pytest/capture.py:snap",
+    "src/_pytest/capture.py:readouterr"
+  ]
+}

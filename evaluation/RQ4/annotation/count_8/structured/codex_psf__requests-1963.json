@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py",
+    "test_requests.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest",
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy"
+  ],
+  "found_functions": [
+    {
+      "path": "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+      "confidence": 0.94,
+      "confidence_reason": "The loop begins with `prepared_request = req.copy()`, so it always resets to the original request. Updating this logic to copy `resp.request` (or to mutate the previous prepared request) will prevent the incorrect POST resend."
+    },
+    {
+      "path": "requests/sessions.py:Session.send",
+      "confidence": 0.51,
+      "confidence_reason": "Controls how the first request and subsequent redirects are produced; adjustments may be required so that `resolve_redirects` receives the proper request object for each hop."
+    },
+    {
+      "path": "requests/models.py:PreparedRequest.copy",
+      "confidence": 0.41,
+      "confidence_reason": "If redirect handling needs to clone the latest prepared request, this method must support copying all relevant attributes (method/body/headers) without losing the state changes made by prior redirects."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy",
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ]
+}

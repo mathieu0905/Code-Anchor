@@ -1,0 +1,30 @@
+diff --git a/tests/roots/test-ext-autodoc/target/private_members.py b/tests/roots/test-ext-autodoc/target/private_members.py
+new file mode 100644
+index 0000000..b1be30f
+--- /dev/null
++++ b/tests/roots/test-ext-autodoc/target/private_members.py
+@@ -0,0 +1,24 @@
++def public_function():
++    """A public function."""
++
++
++def _private_function_one():
++    """First private function."""
++
++
++def _private_function_two():
++    """Second private function."""
++
++
++class PrivateMembersClass:
++    """Class with multiple private members."""
++
++    def public_method(self):
++        """A public method."""
++
++    def _private_method_one(self):
++        """First private method."""
++
++    def _private_method_two(self):
++        """Second private method."""
++

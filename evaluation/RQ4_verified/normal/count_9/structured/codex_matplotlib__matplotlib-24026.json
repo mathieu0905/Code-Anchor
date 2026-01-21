@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py",
+    "lib/matplotlib/tests/test_pyplot.py",
+    "matplotlib/tests.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:matplotlib.stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:matplotlib.tests.test_axes",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "matplotlib/tests.py:test_axes",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.92,
+      "confidence_reason": "Function body lines 60-110 explicitly call axes.set_prop_cycle(color=colors), triggering the ValueError from rcsetup.validate_color_for_prop_cycle; this is the core logic that must stop mutating the cycler and instead handle user colors locally."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.52,
+      "confidence_reason": "The Axes.stackplot wrapper (≈line 8201) is how users reach the feature; it may need doc tweaks or to ensure it passes through any new keyword controlling color reuse without upsetting the cycler."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.46,
+      "confidence_reason": "This regression test (≈line 2851) already validates stackplot output; extending it with explicit CN colors will directly catch the reported failure and ensure the cycler stays untouched."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke",
+      "confidence": 0.4,
+      "confidence_reason": "The pyplot smoke test at the top of this file is the minimal reproduction point; adding CN colors here will quickly fail without the fix, so the function likely needs updates alongside the implementation change."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle – shows why passing 'C2' through set_prop_cycle raises the observed ValueError."
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "matplotlib/tests.py:test_axes"
+  ]
+}

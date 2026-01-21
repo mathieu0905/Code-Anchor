@@ -1,0 +1,16 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/mathematica.py\",\"confidence\":0.86,\"confidence_reason\":\"Top-level parser and MathematicaParser live here; the tokenizer regex at sympy/parsing/mathematica.py:589 only matches ASCII letters so `_from_mathematica_to_tokens` (lines 622‑667) drops Greek symbols, producing the SyntaxError seen when reproducing the issue.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py\",\"confidence\":0.57,\"confidence_reason\":\"Parser regression tests (e.g. `test_mathematica`, `test_parser_mathematica_tokenizer`) sit here, so any fix for Unicode identifiers should be covered with new cases like `parse_mathematica(\\\"λ\\\")` and tokenizer expectations.\"},{\"path\":\"doc/src/modules/parsing.rst\",\"confidence\":0.33,\"confidence_reason\":\"The user-facing documentation for `parse_mathematica` (doc/src/modules/parsing.rst:18) should reflect the parser’s ability to handle Unicode symbols once the tokenizer is fixed, so this doc likely needs an example or clarification.\"],\"found_modules\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser\",\"confidence\":0.84,\"confidence_reason\":\"The MathematicaParser class drives the new parser; its `_literal` regex and tokenization pipeline must be adjusted to recognize Unicode symbol names so parsing `λ` no longer fails.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer\",\"confidence\":0.81,\"confidence_reason\":\"Builds the combined regex using `_literal`; currently the pattern `r\\\"[A-Za-z][A-Za-z0-9]*\\\"` is embedded here (lines 589‑618), so expanding it to include Unicode letters is essential for Greek symbols to become tokens.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens\",\"confidence\":0.79,\"confidence_reason\":\"Uses the tokenizer to split code and returns the token list (lines 622‑667); because Greek letters produce no matches, this method yields an empty list causing the downstream SyntaxError—needs to accommodate Unicode identifiers.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._is_op\",\"confidence\":0.72,\"confidence_reason\":\"Determines whether a token is treated as an operator (lines 669‑676) via `re.match(self._literal, token)`; once `_literal` changes, this method must correctly classify Unicode identifiers as non-operators to keep parsing logic consistent.\"}],\"raw_output_loc\":[\"python - <<'PY' ... parse_mathematica('λ') ... SyntaxError raised at sympy/parsing/mathematica.py:82 and 909, showing tokens list empty for Greek identifiers.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py",
+    "doc/src/modules/parsing.rst"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:_get_tokenizer"
+  ]
+}

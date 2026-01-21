@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/servers/basehttp.py\",\"confidence\":0.76,\"confidence_reason\":\"Defines ThreadedWSGIServer (lines 130-134) which currently just mixes in ThreadingMixIn and never closes Django DB connections per request thread, matching the report about lingering connections from LiveServerTestCase.\"},{\"path\":\"django/test/testcases.py\",\"confidence\":0.67,\"confidence_reason\":\"LiveServerThread (around lines 2019-2079) spins up ThreadedWSGIServer and only calls connections.close_all() in the parent thread’s finally block, so any worker threads spawned by ThreadedWSGIServer can leave the database open; understanding or adjusting this class is needed.\"},{\"path\":\"tests/servers/test_liveserverthread.py\",\"confidence\":0.43,\"confidence_reason\":\"Contains LiveServerThreadTest.test_closes_connections (lines 1-42), the regression test ensuring LiveServerThread cleans up DB connections; it likely needs to be expanded to cover threaded request handling to prevent regressions like the reported issue.\"],\"found_modules\":[{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer\",\"confidence\":0.76,\"confidence_reason\":\"This class inherits ThreadingMixIn, sets daemon_threads=True, and is the threaded server used by LiveServerTestCase; adding per-thread connection cleanup (e.g., overriding process_request_thread or shutdown_request) here would directly address the leak.\"},{\"path\":\"django/test/testcases.py:LiveServerThread\",\"confidence\":0.67,\"confidence_reason\":\"This helper class instantiates ThreadedWSGIServer and manages the server lifecycle; it currently only closes DB connections for the controlling thread, so coordinating shutdown or server class selection here may be part of the fix.\"},{\"path\":\"tests/servers/test_liveserverthread.py:LiveServerThreadTest\",\"confidence\":0.43,\"confidence_reason\":\"Provides the test suite that currently asserts LiveServerThread closes DB connections; updating this module ensures the new behavior (closing per request thread) is covered by tests to prevent future regressions.\"],\"found_functions\":[{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread\",\"confidence\":0.75,\"confidence_reason\":\"ThreadedWSGIServer doesn’t override process_request_thread; adding logic here to call connections.close_all() after each worker thread completes would directly stop the lingering connections mentioned in the issue.\"},{\"path\":\"django/test/testcases.py:LiveServerThread.run\",\"confidence\":0.66,\"confidence_reason\":\"Run() (lines 2035-2060) sets up the server and only closes connections in its finally block, so adjusting this method to coordinate cleanup (or to ensure worker threads are shut down) is a natural touchpoint.\"},{\"path\":\"django/test/testcases.py:LiveServerThread._create_server\",\"confidence\":0.6,\"confidence_reason\":\"This method (line 2067) hardcodes ThreadedWSGIServer; any fix that changes the type of server or configuring it to clean up connections (e.g., injecting a custom subclass) would involve modifying this function.\"},{\"path\":\"tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections\",\"confidence\":0.43,\"confidence_reason\":\"The regression test that ensures LiveServerThread closes DB connections currently doesn’t exercise threaded request handling; expanding this test to issue actual HTTP requests and ensure per-thread connections are closed will validate the fix.\"}],\"raw_output_loc\":[\"django/core/servers/basehttp.py:120-134\",\"django/test/testcases.py:2019-2079\",\"tests/servers/test_liveserverthread.py:1-42\"]}"
+  ],
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ],
+  "found_entities": [
+    "django/core/servers/basehttp.py:process_request_thread",
+    "django/test/testcases.py:run",
+    "django/test/testcases.py:_create_server",
+    "tests/servers/test_liveserverthread.py:test_closes_connections"
+  ]
+}

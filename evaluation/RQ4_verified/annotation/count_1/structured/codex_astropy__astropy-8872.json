@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/quantity.py",
+    "astropy/units/core.py",
+    "astropy/units/tests/test_quantity.py"
+  ],
+  "found_modules": [
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation",
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/quantity.py:Quantity.__new__",
+      "confidence": 0.94,
+      "confidence_reason": "All dtype coercion happens here (default dtype np.inexact, integer/object promotion); the float16→float64 upgrade must originate inside this constructor."
+    },
+    {
+      "path": "astropy/units/core.py:UnitBase.__rmul__",
+      "confidence": 0.54,
+      "confidence_reason": "np.float16 * u.km triggers this method, which immediately calls Quantity(...)—any logic needed to preserve the scalar’s dtype or pass additional hints would be added here."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype",
+      "confidence": 0.48,
+      "confidence_reason": "Existing assertions that float16 arrays keep their dtype live in this test; expanding it (or neighboring tests) to cover scalar float16 inputs will guard against regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "CHANGES.rst:6886-6895 references this bug (#8872), confirming the work belongs in the units/quantity subsystem."
+  ],
+  "found_entities": [
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype",
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation"
+  ]
+}

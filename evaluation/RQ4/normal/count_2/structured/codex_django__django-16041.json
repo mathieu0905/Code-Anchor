@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "django/forms/models.py",
+    "tests/forms_tests/tests/test_formsets.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "django/forms/models.py:BaseModelFormSet",
+    "django/forms/models.py:BaseInlineFormSet",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "django/forms/formsets.py:BaseFormSet._construct_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.9,
+      "confidence_reason": "Property instantiates the template form and currently forwards **self.get_form_kwargs(None); filtering empty_permitted here would prevent the crash."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.68,
+      "confidence_reason": "Method returns the raw form_kwargs dict; adding logic to drop empty_permitted when index is None (empty_form) would fix the issue cleanly."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet._construct_form",
+      "confidence": 0.45,
+      "confidence_reason": "Constructs normal forms using get_form_kwargs; any change to how empty_permitted is handled must ensure regular forms still respect user-specified empty_permitted values."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/forms_tests/tests/test_formsets.py already holds empty_form tests; extend it with a case covering form_kwargs={'empty_permitted': True/False}."
+  ],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "django/forms/formsets.py:BaseFormSet._construct_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "django/forms/models.py:BaseModelFormSet",
+    "django/forms/models.py:BaseInlineFormSet"
+  ]
+}

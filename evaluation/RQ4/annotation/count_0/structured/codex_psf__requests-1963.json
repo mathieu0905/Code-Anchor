@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py",
+    "test_requests.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/models.py:PreparedRequest",
+    "test_requests.py:RequestsTestCase",
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/models.py:PreparedRequest.copy",
+    "test_requests.py:RequestsTestCase.test_HTTP_302_ALLOW_REDIRECT_GET"
+  ],
+  "found_functions": [
+    {
+      "path": "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+      "confidence": 0.91,
+      "confidence_reason": "While loop currently clones the original request (lines 145-157), causing method resets after the first redirect; logic must instead start from the last PreparedRequest before each send"
+    },
+    {
+      "path": "requests/models.py:PreparedRequest.copy",
+      "confidence": 0.55,
+      "confidence_reason": "Ensures that copying a PreparedRequest retains mutated attributes; verifying or adjusting this helper is necessary if resolve_redirects should carry forward later changes"
+    },
+    {
+      "path": "test_requests.py:RequestsTestCase.test_HTTP_302_ALLOW_REDIRECT_GET",
+      "confidence": 0.4,
+      "confidence_reason": "Nearest existing redirect test; extending or adding a sibling test here for POST→303→307 ensures the fix is validated"
+    }
+  ],
+  "raw_output_loc": [
+    "requests/sessions.py:145-239",
+    "requests/models.py:423-431",
+    "test_requests.py:220-225"
+  ],
+  "found_entities": [
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/models.py:PreparedRequest.copy",
+    "test_requests.py:RequestsTestCase.test_HTTP_302_ALLOW_REDIRECT_GET",
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/models.py:PreparedRequest",
+    "test_requests.py:RequestsTestCase"
+  ]
+}

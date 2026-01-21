@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+      "confidence": 0.79,
+      "confidence_reason": "This helper blindly rsplit()s the dotted path provided by deconstruct(), so nested classes wind up with an invalid import (module=test1.models.Outer, name=Inner). It must be updated to detect the true module and keep the class qualname (e.g., Outer.Inner)."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+      "confidence": 0.64,
+      "confidence_reason": "serialize_deconstructed() calls _serialize_path() and stitches the class reference into the migration string. Once _serialize_path() handles nested classes, this method may need corresponding adjustments to ensure the returned name/import pair matches the new logic."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.76,
+      "confidence_reason": "When a migrations arg is a class (e.g., an Enum defined inside a model), this method currently outputs module + __name__, which is why enum=test1.models.State appears instead of Thing.State. It needs to output module + __qualname__ so inner classes are referenced correctly."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/migrations/serializer.py:TypeSerializer"
+  ]
+}

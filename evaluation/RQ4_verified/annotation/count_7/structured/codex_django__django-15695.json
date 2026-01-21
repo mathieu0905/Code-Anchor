@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "django/db/backends/base/schema.py",
+    "tests/migrations/test_operations.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "tests/migrations/test_operations.py:OperationTests",
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+      "confidence": 0.73,
+      "confidence_reason": "When reversing a RenameIndex on an unnamed unique_together index, this method must rename the index back to the auto-generated name so that reapplying doesn’t hit “relation already exists” on PostgreSQL."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+      "confidence": 0.6,
+      "confidence_reason": "Forward migrations must capture the auto-generated old name (when the original index is unnamed) and pass both names to the schema editor so that subsequent backward runs know what to restore."
+    },
+    {
+      "path": "tests/migrations/test_operations.py:OperationTests.test_rename_index",
+      "confidence": 0.46,
+      "confidence_reason": "A regression test exercising RenameIndex forwards/backwards on an unnamed unique_together index should be added/extended here to ensure the operation can be reapplied without hitting duplicate index errors."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue example references tests/migrations/test_operations.py lines ~2988-2997 showing the failing scenario when reapplying RenameIndex."
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index",
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "tests/migrations/test_operations.py:OperationTests"
+  ]
+}

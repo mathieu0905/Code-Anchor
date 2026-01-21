@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mul.py",
+    "sympy/parsing/sympy_parser.py",
+    "sympy/functions/elementary/integers.py"
+  ],
+  "found_modules": [
+    "sympy/core/mul.py:Mul",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:ceiling",
+    "sympy/core/mul.py:_eval_is_integer",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mul.py:_eval_is_integer",
+      "confidence": 0.71,
+      "confidence_reason": "Demonstrated via python shell that _eval_is_integer returns True for Mul(-1, Mul(3, Pow(4,-1))), even though the numeric value is -3/4. Correcting this check (e.g. inspecting the numerator’s .is_integer when the denominator is 1) would stop ceiling from misbehaving."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.52,
+      "confidence_reason": "When evaluate=False, visit_BinOp rewrites subtraction into Mul(-1, right) without flattening. That new Mul structure is what lets Mul._eval_is_integer fail. Updating visit_BinOp to flatten or pass evaluate keywords differently would prevent the malformed product from being created."
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.43,
+      "confidence_reason": "This method iterates over Add terms and moves any with .is_integer into ipart. Because it doesn’t double-check (e.g., via as_int) that a term truly represents an integer, the unevaluated −3/4 term gets pulled out. Adjusting this routine is another viable fix location."
+    }
+  ],
+  "raw_output_loc": [
+    "Experiments (python shell) reproduced the issue: parse_expr('ceiling(x/4 - 3/4)', evaluate=False) produced Add(ceiling(x/4), -3/4) while the evaluate=True case stayed as ceiling(x/4 - 3/4). Inspection of Mul(-1, Mul(3, Pow(4, -1))) showed .is_integer == True even though its numeric value is -3/4, confirming Mul/_eval_is_integer as a root cause."
+  ],
+  "found_entities": [
+    "sympy/core/mul.py:_eval_is_integer",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/core/mul.py:Mul",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:ceiling"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/logging.py\",\"confidence\":0.87,\"confidence_reason\":\"Contains LogCaptureHandler.reset (src/_pytest/logging.py:319-321) and LogCaptureFixture.clear/get_records (src/_pytest/logging.py:369-448), the code responsible for clearing/storing caplog records; the bug description matches the logic that replaces the records list during caplog.clear().\"},{\"path\":\"testing/logging/test_fixture.py\",\"confidence\":0.63,\"confidence_reason\":\"Existing tests such as test_clear and test_caplog_captures_for_all_stages (testing/logging/test_fixture.py:162-198) exercise caplog, so this file is the natural place to add a regression covering caplog.get_records vs caplog.clear.\"},{\"path\":\"doc/en/logging.rst\",\"confidence\":0.41,\"confidence_reason\":\"The logging how-to already documents caplog.clear() and caplog.get_records() (doc/en/logging.rst:137-170); once behavior is fixed the documentation should reflect the guarantee that both stay in sync.\"],\"found_modules\":[{\"path\":\"src/_pytest/logging.py:LogCaptureFixture\",\"confidence\":0.83,\"confidence_reason\":\"LogCaptureFixture exposes caplog.clear(), records, and get_records (src/_pytest/logging.py:369-448); ensuring these APIs stay synchronized is central to the reported inconsistency.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureHandler\",\"confidence\":0.8,\"confidence_reason\":\"LogCaptureHandler.reset (src/_pytest/logging.py:319-321) currently replaces the records list, which explains why caplog.get_records becomes frozen after a clear; the class needs to preserve list identity.\"},{\"path\":\"src/_pytest/logging.py:LoggingPlugin\",\"confidence\":0.45,\"confidence_reason\":\"LoggingPlugin._runtest_for_main (src/_pytest/logging.py:728-755) owns the creation and storage of per-phase LogCaptureHandlers in item.catch_log_handlers, so any fix must ensure these references continue to match what caplog.clear()/get_records expect.\"],\"found_functions\":[{\"path\":\"src/_pytest/logging.py:LogCaptureHandler.reset\",\"confidence\":0.86,\"confidence_reason\":\"reset (src/_pytest/logging.py:319-321) rebinds self.records to a new list; changing it to clear the existing list would keep references returned by caplog.get_records in sync with caplog.records.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureFixture.clear\",\"confidence\":0.8,\"confidence_reason\":\"clear (src/_pytest/logging.py:446-448) directly calls handler.reset(); it must ensure that clearing one phase’s handler also maintains consistency for caplog.get_records.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureFixture.get_records\",\"confidence\":0.71,\"confidence_reason\":\"get_records (src/_pytest/logging.py:369-385) fetches handler.records for a stage; verifying that it always returns the live list and doesn’t cache stale references is essential to resolving the issue.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ],
+  "found_entities": [
+    "src/_pytest/logging.py:reset",
+    "src/_pytest/logging.py:clear",
+    "src/_pytest/logging.py:get_records"
+  ]
+}

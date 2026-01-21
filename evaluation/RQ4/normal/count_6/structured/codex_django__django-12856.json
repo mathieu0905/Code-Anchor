@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "django/db/models/constraints.py",
+    "tests/invalid_models_tests/test_models.py",
+    "docs/ref/checks.txt"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "django/db/models/constraints.py:UniqueConstraint",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_check_constraints"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model._check_constraints",
+      "confidence": 0.9,
+      "confidence_reason": "Currently only emits warnings about DB support; it must be enhanced to iterate over UniqueConstraint instances and verify their referenced fields exist/local, mirroring unique_together/index checks."
+    },
+    {
+      "path": "django/db/models/base.py:Model._check_local_fields",
+      "confidence": 0.78,
+      "confidence_reason": "This helper builds the models.E012/E013/E016 errors for options; UniqueConstraint validation should reuse or extend it to ensure consistent error messages."
+    },
+    {
+      "path": "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_check_constraints",
+      "confidence": 0.5,
+      "confidence_reason": "Existing constraint tests here verify warning behavior; adding a new test method (modeled on index/unique_together E012 tests) ensures makemigrations/system check fails when UniqueConstraint fields don’t exist."
+    }
+  ],
+  "raw_output_loc": [
+    "Docs: update docs/ref/checks.txt entries for models.E012/E013/E016 to mention UniqueConstraint/constraints so the new behavior is discoverable."
+  ],
+  "found_entities": [
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_check_constraints",
+    "django/db/models/base.py:Model",
+    "django/db/models/constraints.py:UniqueConstraint",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests"
+  ]
+}

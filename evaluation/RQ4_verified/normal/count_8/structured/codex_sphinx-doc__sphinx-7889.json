@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.93,
+      "confidence_reason": "The crash occurs when this helper builds __display_name__ by concatenating module + '.' + name; when name is a TypeVar this raises TypeError, so it is the primary fix site."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.74,
+      "confidence_reason": "Generic subscription handling (`mocked_class[TypeVar]`) runs through this method, which passes the TypeVar directly as `name`; ensuring it normalizes the key or defers correctly is critical to preventing the TypeError before _make_subclass runs."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+      "confidence": 0.66,
+      "confidence_reason": "Attribute access on mocked objects also feeds arbitrary descriptors into _make_subclass; TypeVars referenced as attributes (e.g., typing constructs) would follow this path, so guarding/normalizing `key` values here may also be part of the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule"
+  ]
+}

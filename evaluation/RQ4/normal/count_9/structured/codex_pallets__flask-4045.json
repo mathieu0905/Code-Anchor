@@ -1,0 +1,56 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "src/flask/app.py",
+    "tests/test_blueprints.py",
+    "docs/blueprints.rst",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask",
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/app.py:Flask.register_blueprint",
+    "src/flask/app.py:Flask._request_blueprints"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.9,
+      "confidence_reason": "This constructor receives the blueprint name (lines 171-202) and currently accepts dotted names; adding a ValueError here prevents invalid objects from ever being created."
+    },
+    {
+      "path": "src/flask/blueprints.py:Blueprint.register",
+      "confidence": 0.65,
+      "confidence_reason": "During registration (lines 300-351) the blueprint name is concatenated with '.' to build endpoint/error-handler scopes, so this method should either rely on or double-check the no-dot invariant when merging nested blueprints."
+    },
+    {
+      "path": "src/flask/app.py:Flask.register_blueprint",
+      "confidence": 0.58,
+      "confidence_reason": "This method (lines 1004-1023) is the public API for attaching blueprints; adding a guard here ensures third-party Blueprint subclasses or modified names also trigger the new error."
+    },
+    {
+      "path": "src/flask/app.py:Flask._request_blueprints",
+      "confidence": 0.5,
+      "confidence_reason": "The method at lines 2072-2076 splits request.blueprint on '.', so it demonstrates why the invariant is necessary and is impacted if dotted names slip through."
+    }
+  ],
+  "raw_output_loc": [
+    "nl -ba src/flask/blueprints.py | sed -n \"100,220p\"",
+    "nl -ba src/flask/blueprints.py | sed -n \"300,370p\"",
+    "nl -ba src/flask/app.py | sed -n \"980,1045p\"",
+    "nl -ba src/flask/app.py | sed -n \"2060,2080p\"",
+    "nl -ba tests/test_blueprints.py | sed -n \"860,900p\"",
+    "nl -ba docs/blueprints.rst | sed -n \"90,150p\""
+  ],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/app.py:Flask.register_blueprint",
+    "src/flask/app.py:Flask._request_blueprints",
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "tests/admin_inlines/tests.py",
+    "tests/admin_inlines/admin.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "tests/admin_inlines/tests.py:TestInline",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+      "confidence": 0.9,
+      "confidence_reason": "Currently mirrors `has_view_permission()` for auto-created through models, directly enabling view-only users to add rows; needs to require actual change perms."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+      "confidence": 0.9,
+      "confidence_reason": "Similarly returns True for anyone with view permission on the related model, so inline forms remain editable; must distinguish viewing from modifying."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission",
+      "confidence": 0.85,
+      "confidence_reason": "Deletion of through objects is also gated only by view permission for auto-created models, so view-only users can remove M2M relations; should align with real change/delete checks."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "tests/admin_inlines/tests.py:TestInline"
+  ]
+}

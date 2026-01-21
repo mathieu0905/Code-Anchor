@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "django/db/models/lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/lookups.py:In",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/lookups.py:In.process_rhs"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.has_select_fields",
+      "confidence": 0.83,
+      "confidence_reason": "This property now returns True after alias() adjusts annotation_select_mask, preventing __in from clearing the RHS select clause; updating its logic (e.g., to consider default_cols) directly targets the root cause."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.7,
+      "confidence_reason": "alias() calls this with select=False, which invokes set_annotation_mask(set(annotation_select) - {alias}); the resulting mask flip is what makes has_select_fields true, so this function likely needs to handle alias-specific masking differently."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.alias",
+      "confidence": 0.67,
+      "confidence_reason": "This public API method chain-calls _annotate(select=False) and is the source of the problematic annotation state; tweaking its behavior (or guarding against the annotate+alias order) would address the reported error."
+    },
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.6,
+      "confidence_reason": "The logic that decides when to clear the RHS select clause lives here; it currently only runs when has_select_fields is false, so it may need to be more discerning or react differently when annotations/aliases are present."
+    }
+  ],
+  "raw_output_loc": [
+    "Test case for regression fits naturally into tests/annotations/tests.py as suggested by reporter."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/lookups.py:In"
+  ]
+}

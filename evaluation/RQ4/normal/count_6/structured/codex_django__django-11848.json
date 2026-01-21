@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "django/views/static.py"
+  ],
+  "found_modules": [
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/utils/http.py:parse_http_date",
+    "django/views/static.py:was_modified_since",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/http.py:parse_http_date",
+      "confidence": 0.9,
+      "confidence_reason": "Contains the buggy two-digit year handling (lines 176-188) and must be rewritten to compare against the current year per RFC 7231/2822."
+    },
+    {
+      "path": "django/views/static.py:was_modified_since",
+      "confidence": 0.42,
+      "confidence_reason": "Parses the If-Modified-Since header with parse_http_date (lines 122-133); tests or guard logic here may need updates to reflect the corrected year normalization."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70",
+      "confidence": 0.55,
+      "confidence_reason": "This test currently enforces the hard-coded 0-69→2000-2069 mapping (lines 327-329); it must change to verify the new 50-year window behavior."
+    }
+  ],
+  "raw_output_loc": [
+    "django/utils/http.py:158-188 – parse_http_date() currently adds 1900/2000 based on a fixed threshold.",
+    "tests/utils_tests/test_http.py:310-329 – HttpDateProcessingTests encode the old assumptions about two-digit years.",
+    "django/views/static.py:108-135 – was_modified_since() relies on parse_http_date for header parsing."
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/views/static.py:was_modified_since",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests"
+  ]
+}

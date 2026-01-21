@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/variable.py:module",
+    "xarray/core/variable.py:Variable",
+    "xarray/core/merge.py:module",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:Variable.__init__",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/dataset.py:Dataset.update"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/variable.py:as_compatible_data",
+      "confidence": 0.86,
+      "confidence_reason": "This function currently calls getattr(data, \"values\", data); when data is a DataArray it triggers .values and computes the dask graph, so it must be changed to use .data or another lazy-safe attribute."
+    },
+    {
+      "path": "xarray/core/variable.py:Variable.__init__",
+      "confidence": 0.74,
+      "confidence_reason": "Variable.__init__ always feeds incoming data (including DataArray instances supplied via tuples) into as_compatible_data; adding a check here to extract .variable/.data before coercion would prevent eager evaluation."
+    },
+    {
+      "path": "xarray/core/merge.py:collect_variables_and_indexes",
+      "confidence": 0.62,
+      "confidence_reason": "This function handles tuple entries from Dataset.update (e.g., (('x','y'), ds.foo[1:,:])) and immediately calls as_variable, so enhancing it to unwrap DataArray inputs before Variable construction is another logical fix point."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.update",
+      "confidence": 0.45,
+      "confidence_reason": "The public method orchestrates dataset_update_method/merge_core; ensuring it preserves dask-backed DataArray chunks (perhaps by preprocessing the mapping before merge) is required to address the user-visible regression."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/merge.py: lines ~120-165 show collect_variables_and_indexes funneling tuple inputs into as_variable.",
+    "xarray/core/variable.py: lines ~299-360 demonstrate as_compatible_data converting arbitrary objects via getattr(..., 'values'), causing DataArray values to compute."
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:Variable.__init__",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/dataset.py:Dataset.update",
+    "xarray/core/variable.py:module",
+    "xarray/core/variable.py:Variable",
+    "xarray/core/merge.py:module",
+    "xarray/core/dataset.py:Dataset"
+  ]
+}

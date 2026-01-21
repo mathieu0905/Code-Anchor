@@ -1,0 +1,57 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/fields/__init__.py",
+    "django/utils/functional.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/sql/query.py:Query.build_filter",
+    "django/db/models/fields/__init__.py:Field.get_prep_value",
+    "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+    "django/utils/functional.py:SimpleLazyObject",
+    "django/db/models/sql/query.py:resolve_lookup_value",
+    "django/db/models/sql/query.py:build_filter",
+    "django/db/models/fields/__init__.py:get_prep_value",
+    "django/utils/functional.py:SimpleLazyObject.__init__/__repr__/__class__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:resolve_lookup_value",
+      "confidence": 0.73,
+      "confidence_reason": "Call stack shows resolve_lookup_value preparing the RHS before it reaches build_lookup. Adding SimpleLazyObject unwrapping/conversion here would stop invalid RHS values from reaching IntegerField.get_prep_value."
+    },
+    {
+      "path": "django/db/models/sql/query.py:build_filter",
+      "confidence": 0.68,
+      "confidence_reason": "build_filter is where RHS values tied to annotations get resolved and checked; adjusting it (or its call to check_related_objects) to coerce SimpleLazyObject/model instances would prevent the downstream TypeError."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:get_prep_value",
+      "confidence": 0.65,
+      "confidence_reason": "This function currently only special-cases Promise objects. Extending it to recognize LazyObject/SimpleLazyObject and to evaluate or reduce model instances would prevent int() from seeing a lazy wrapper."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+      "confidence": 0.54,
+      "confidence_reason": "This concrete method is where the TypeError is thrown. Adding handling for lazy/model inputs or delegating to target fields more carefully would fix the immediate crash."
+    },
+    {
+      "path": "django/utils/functional.py:SimpleLazyObject.__init__/__repr__/__class__",
+      "confidence": 0.44,
+      "confidence_reason": "SimpleLazyObject lacks numeric proxy methods, so int() raises immediately. Adding __int__ (and related numeric dunder methods) would let int(SimpleLazyObject) defer to the wrapped object, addressing the regression cause noted in the stack trace."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reference: regression after commit 35431298226165986ad07e91f9d3aca721ff38ec when filtering annotations with SimpleLazyObject RHS."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:resolve_lookup_value",
+    "django/db/models/sql/query.py:build_filter",
+    "django/db/models/fields/__init__.py:get_prep_value",
+    "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+    "django/utils/functional.py:SimpleLazyObject.__init__/__repr__/__class__",
+    "django/utils/functional.py:SimpleLazyObject"
+  ]
+}

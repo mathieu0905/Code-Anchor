@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_simple_migration"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.78,
+      "confidence_reason": "Returns 'models.Model' with an empty import set, which leads to the NameError; this method needs to add 'from django.db import models' when serializing models.Model."
+    },
+    {
+      "path": "django/db/migrations/writer.py:MigrationWriter.as_string",
+      "confidence": 0.51,
+      "confidence_reason": "Collects and consolidates imports. If any additional detection of models usage is implemented (or to ensure future compatibility), it must happen inside as_string."
+    },
+    {
+      "path": "tests/migrations/test_writer.py:WriterTests.test_simple_migration",
+      "confidence": 0.38,
+      "confidence_reason": "Existing serialization tests live here; a new test method adjacent to test_simple_migration (or an updated version of it) should assert that migrations with models.Model bases but no other model references still include the models import."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_simple_migration",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ]
+}

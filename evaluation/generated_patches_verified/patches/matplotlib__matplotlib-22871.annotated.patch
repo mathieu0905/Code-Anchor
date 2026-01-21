@@ -1,0 +1,54 @@
+diff --git a/lib/matplotlib/dates.py b/lib/matplotlib/dates.py
+index 4d8ddf3..90719a5 100644
+--- a/lib/matplotlib/dates.py
++++ b/lib/matplotlib/dates.py
+@@ -797,8 +797,19 @@ class ConciseDateFormatter(ticker.Formatter):
+         # 3: hours, 4: minutes, 5: seconds, 6: microseconds
+         for level in range(5, -1, -1):
+             if len(np.unique(tickdate[:, level])) > 1:
+-                if level < 2:
+-                    show_offset = False
++                if level < 2 and show_offset:
++                    if level == 0:
++                        # Varying years: the year is always shown in the
++                        # tick labels, so an offset would be redundant.
++                        show_offset = False
++                    elif level == 1:
++                        # Varying months: normally the year is shown on
++                        # the "zero" month (January) tick via the
++                        # zero-format.  If there is no January tick in
++                        # view, keep the offset so the year still appears
++                        # somewhere (e.g., for Feb–Aug ranges).
++                        if 1 in tickdate[:, 1]:
++                            show_offset = False
+                 break
+             elif level == 0:
+                 # all tickdate are the same, so only micros might be different
+diff --git a/lib/matplotlib/tests/test_dates.py b/lib/matplotlib/tests/test_dates.py
+index a78c39c..fdc45da 100644
+--- a/lib/matplotlib/tests/test_dates.py
++++ b/lib/matplotlib/tests/test_dates.py
+@@ -613,6 +613,23 @@ def test_concise_formatter_show_offset(t_delta, expected):
+     assert formatter.get_offset() == expected
+ 
+ 
++def test_concise_formatter_show_offset_non_january_range():
++    # When plotting a sub-year range that does not include January, the year
++    # should still appear somewhere, so the offset must not be empty.
++    d1 = datetime.datetime(2021, 2, 14)
++    d2 = d1 + datetime.timedelta(days=199)
++
++    fig, ax = plt.subplots()
++    locator = mdates.AutoDateLocator()
++    formatter = mdates.ConciseDateFormatter(locator)
++    ax.xaxis.set_major_locator(locator)
++    ax.xaxis.set_major_formatter(formatter)
++
++    ax.plot([d1, d2], [0, 0])
++    fig.canvas.draw()
++    assert '2021' in formatter.get_offset()
++
++
+ def test_offset_changes():
+     fig, ax = plt.subplots()
+ 

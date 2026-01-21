@@ -1,0 +1,50 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "tests/template_tests/filter_tests/test_timesince.py",
+    "django/template/defaultfilters.py"
+  ],
+  "found_modules": [
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests",
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.83,
+      "confidence_reason": "timesince() converts inputs to bare datetime.datetime objects (lines 72–75) and constructs the month-calculation pivot without tzinfo, which directly triggers the TypeError when aware datetimes more than a month apart are compared."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.52,
+      "confidence_reason": "timeuntil() simply calls timesince(..., reversed=True); once timesince handles tz-aware pivots properly, this wrapper must be checked so the reversed code path doesn’t reintroduce naive/aware arithmetic."
+    },
+    {
+      "path": "django/template/defaultfilters.py:timesince_filter",
+      "confidence": 0.35,
+      "confidence_reason": "The template filter funnels template arguments into timesince(); if the core function starts accepting tz-aware pivots, this wrapper must ensure it still passes aware datetime arguments (and optional ‘arg’) without stripping tzinfo."
+    },
+    {
+      "path": "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones",
+      "confidence": 0.5,
+      "confidence_reason": "This method is where timezone-aware behavior is currently asserted; extending it or adding the proposed test_long_interval_with_tz alongside it provides the failing reproduction and validates the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: tests/utils_tests/test_timesince.py TimesinceTests.test_long_interval_with_tz (per description)"
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests"
+  ]
+}

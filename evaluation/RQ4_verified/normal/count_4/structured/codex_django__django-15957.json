@@ -1,0 +1,55 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/query.py",
+    "django/db/models/fields/related_descriptors.py",
+    "tests/prefetch_related/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:ReverseManyToOneDescriptor.related_manager_cls",
+    "django/db/models/fields/related_descriptors.py:ManyToManyDescriptor/create_forward_many_to_many_manager",
+    "django/db/models/fields/related_descriptors.py:related_manager_cls",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+    "django/db/models/query.py:_filter_or_exclude",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseManyToOneDescriptor.related_manager_cls.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.<locals>.RelatedManager.get_prefetch_queryset"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query.py:_filter_or_exclude",
+      "confidence": 0.71,
+      "confidence_reason": "Directly raises \"Cannot filter a query once a slice has been taken\"; must be updated to honor an internal flag (e.g., _defer_next_filter) set by prefetch-related managers."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+      "confidence": 0.56,
+      "confidence_reason": "When a Prefetch supplies a sliced queryset for a forward FK, this method calls queryset.filter() and currently triggers the assertion; it needs to set the flag before filtering."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ReverseManyToOneDescriptor.related_manager_cls.get_prefetch_queryset",
+      "confidence": 0.54,
+      "confidence_reason": "Handles reverse FK prefetching and performs the problematic filter call; same adjustment as forward FK is required."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.<locals>.RelatedManager.get_prefetch_queryset",
+      "confidence": 0.51,
+      "confidence_reason": "Prefetching across M2M relations also filters the supplied queryset; slices will fail here unless this method marks the queryset for safe filtering."
+    }
+  ],
+  "raw_output_loc": [
+    "Error reproduces when Prefetch(queryset=Post.objects.all()[:3]) reaches queryset.filter() inside related_descriptors get_prefetch_queryset(), which routes through QuerySet._filter_or_exclude() and raises TypeError."
+  ],
+  "found_entities": [
+    "django/db/models/query.py:_filter_or_exclude",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseManyToOneDescriptor.related_manager_cls.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.<locals>.RelatedManager.get_prefetch_queryset",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:related_manager_cls",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.82,
+      "confidence_reason": "This helper builds the fake classes and presently sets `__display_name__ = module + '.' + name`; when `name` is a `typing.TypeVar` it triggers the reported `TypeError`, so logic here must coerce or format non‑strings safely."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.68,
+      "confidence_reason": "Generic subscriptions like `MockedClass[TypeVar(\"T\")]` invoke this method, which passes the raw key into `_make_subclass`; it likely needs to detect `typing` objects and convert them to strings before passing them along."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+      "confidence": 0.64,
+      "confidence_reason": "Attribute access also funnels through `_make_subclass` and may receive non-string inputs during autodoc’s inspection of generics, meaning it shares the same normalization responsibility as `__getitem__`."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+    "sphinx/ext/autodoc/mock.py:_MockObject"
+  ]
+}

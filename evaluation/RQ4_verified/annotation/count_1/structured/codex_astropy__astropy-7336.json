@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.as_decorator"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.9,
+      "confidence_reason": "Method around lines 199‑270 constructs the wrapper, reads the function signature, and enforces return annotations; the faulty `.to` call for `None` annotations must be guarded here."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.88,
+      "confidence_reason": "Inner function defined inside `__call__` actually executes the wrapped callable and currently does `return_ <<= valid_targets[0]`/`.to(...)`; this is where returning `None` blows up and needs explicit handling."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.as_decorator",
+      "confidence": 0.46,
+      "confidence_reason": "Classmethod near lines 56‑115 provides the user-facing `@u.quantity_input` decorator; any changes to the wrapper behavior (e.g., respecting `-> None`) must propagate through this entry point for constructors to benefit."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.as_decorator",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations"
+  ]
+}

@@ -1,0 +1,70 @@
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index af4b47b..8542b1b 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -123,7 +123,7 @@ def modify_field_list(node: nodes.field_list, annotations: Dict[str, str]) -> No
+     if 'return' in annotations and 'return' not in arguments:
+         field = nodes.field()
+         field += nodes.field_name('', 'rtype')
+-        field += nodes.field_body('', nodes.paragraph('', annotation))
++        field += nodes.field_body('', nodes.paragraph('', annotations['return']))
+         node += field
+ 
+ 
+@@ -149,7 +149,7 @@ def augment_descriptions_with_types(
+         elif parts[0] == 'type':
+             name = ' '.join(parts[1:])
+             has_type.add(name)
+-        elif parts[0] == 'return':
++        elif parts[0] in ('return', 'returns'):
+             has_description.add('return')
+         elif parts[0] == 'rtype':
+             has_type.add('return')
+diff --git a/tests/roots/test-ext-autodoc/target/typehints.py b/tests/roots/test-ext-autodoc/target/typehints.py
+index 9e15043..06c590e 100644
+--- a/tests/roots/test-ext-autodoc/target/typehints.py
++++ b/tests/roots/test-ext-autodoc/target/typehints.py
+@@ -88,3 +88,16 @@ class _ClassWithDocumentedInit:
+ 
+         :param x: Some integer
+         """
++
++
++def napoleon_google_doc(param1: int, param2: int) -> int:
++    """Description.
++
++    Parameters:
++        param1: First parameter.
++        param2: Second parameter.
++
++    Returns:
++        The returned value.
++    """
++    return param1 + param2
+diff --git a/tests/test_ext_autodoc_configs.py b/tests/test_ext_autodoc_configs.py
+index f6436f5..6235d45 100644
+--- a/tests/test_ext_autodoc_configs.py
++++ b/tests/test_ext_autodoc_configs.py
+@@ -866,6 +866,22 @@ def test_autodoc_typehints_description_no_undoc(app):
+             in context)
+ 
+ 
++@pytest.mark.sphinx('text', testroot='ext-autodoc',
++                    confoverrides={'extensions': ['sphinx.ext.autodoc',
++                                                  'sphinx.ext.napoleon'],
++                                   'autodoc_typehints': "description",
++                                   'autodoc_typehints_description_target': 'documented',
++                                   'napoleon_numpy_docstring': False})
++def test_autodoc_typehints_description_with_napoleon(app):
++    (app.srcdir / 'index.rst').write_text(
++        '.. autofunction:: target.typehints.napoleon_google_doc\n'
++    )
++    app.build()
++    context = (app.outdir / 'index.txt').read_text()
++    assert '   Return type:\n' \
++           '      int\n' in context
++
++
+ @pytest.mark.sphinx('text', testroot='ext-autodoc',
+                     confoverrides={'autodoc_typehints': "description"})
+ def test_autodoc_typehints_description_with_documented_init(app):

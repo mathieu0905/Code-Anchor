@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.86,
+      "confidence_reason": "New dunder method required so reversed() can iterate over OrderedSet in reverse insertion order."
+    },
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__iter__",
+      "confidence": 0.44,
+      "confidence_reason": "Defines the forward iteration order; any __reversed__ implementation must stay consistent with this iterator and may reuse its underlying storage."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+      "confidence": 0.63,
+      "confidence_reason": "A dedicated test (to be added) should verify reversed(OrderedSet([...])) returns items in reverse insertion order and keeps the set unmodified."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests"
+  ]
+}

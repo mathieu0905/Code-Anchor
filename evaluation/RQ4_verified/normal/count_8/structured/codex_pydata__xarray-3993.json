@@ -1,0 +1,50 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/tests/test_dataset.py",
+    "doc/api.rst",
+    "doc/whats-new.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:<module>",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_dataset.py:test_integrate"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.9,
+      "confidence_reason": "Method currently accepts both `coord` and `dim`, raising warnings; it is the exact method that must be rewritten to expose only the `coord` argument described in the issue."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.integrate",
+      "confidence": 0.6,
+      "confidence_reason": "DataArray.integrate converts to a Dataset and invokes this method, so its call signature and user-facing description need to match whatever keyword change occurs upstream."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.52,
+      "confidence_reason": "This regression test calls `da.integrate` with `dim=` to assert behavior; it will have to be rewritten to use the `coord` keyword (and possibly assert the warning/deprecation)."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/dataarray.py:3515-3586 – DataArray.integrate signature/doc shows both `coord` and `dim` arguments and the FutureWarning.",
+    "xarray/core/dataset.py:5938-6005 – Dataset.integrate already consumes `coord`, confirming where DataArray delegates.",
+    "xarray/tests/test_dataset.py:6555-6610 – Integration test exercises `da.integrate(dim=\"x\")` and expects a FutureWarning.",
+    "doc/api.rst:371 – API reference entry for DataArray.integrate needs the updated parameter description.",
+    "doc/whats-new.rst:55-62 – Deprecation note describing the planned dim→coord change."
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:<module>"
+  ]
+}

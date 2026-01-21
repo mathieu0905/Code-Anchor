@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/management/templates.py\",\"confidence\":0.93,\"confidence_reason\":\"TemplateCommand.handle() validates directories via os.path.basename(target) before stripping trailing os.sep, matching the issue description (line ~77).\"},{\"path\":\"django/core/management/commands/startapp.py\",\"confidence\":0.61,\"confidence_reason\":\"startapp.Command delegates to TemplateCommand.handle with the user-supplied directory, so any normalization or validation change could also be applied here before invoking super().handle().\"},{\"path\":\"django/core/management/commands/startproject.py\",\"confidence\":0.55,\"confidence_reason\":\"startproject.Command mirrors startapp.Command and passes directory through unchanged, so project creation likely shares the same trailing slash bug.\"],\"found_modules\":[{\"path\":\"django/core/management/templates.py:TemplateCommand\",\"confidence\":0.93,\"confidence_reason\":\"Class encapsulates django-admin startapp/startproject scaffolding logic including directory validation that breaks with trailing slash inputs.\"},{\"path\":\"django/core/management/commands/startapp.py:Command\",\"confidence\":0.61,\"confidence_reason\":\"This command wraps TemplateCommand for app creation; it is the entry point invoked by django-admin startapp and might need to sanitize inputs.\"},{\"path\":\"django/core/management/commands/startproject.py:Command\",\"confidence\":0.55,\"confidence_reason\":\"Project creation command reuses TemplateCommand and forwards the directory argument that triggers the same basename('dir/') bug.\"],\"found_functions\":[{\"path\":\"django/core/management/templates.py:TemplateCommand.handle\",\"confidence\":0.93,\"confidence_reason\":\"Handles directory creation/validation and currently calls validate_name(os.path.basename(target)) without trimming trailing slashes, directly causing the empty-string validation failure.\"},{\"path\":\"django/core/management/templates.py:TemplateCommand.validate_name\",\"confidence\":0.74,\"confidence_reason\":\"Receives the basename from handle(); modifying it to gracefully handle empty strings or stripping path separators here would also resolve the error.\"},{\"path\":\"django/core/management/commands/startapp.py:Command.handle\",\"confidence\":0.61,\"confidence_reason\":\"Entry point for django-admin startapp; could normalize the user-specified directory (e.g., strip os.sep suffix) before delegating to TemplateCommand.handle, preventing the failure upstream.\"}],\"raw_output_loc\":[\"Repro: `django-admin startapp name directory/` raises CommandError because os.path.basename('directory/') == '' during TemplateCommand.handle() validation.\"]}"
+  ],
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py",
+    "django/core/management/commands/startproject.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "django/core/management/commands/startproject.py:Command"
+  ],
+  "found_entities": [
+    "django/core/management/templates.py:handle",
+    "django/core/management/templates.py:validate_name",
+    "django/core/management/commands/startapp.py:handle"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/fields/related_lookups.py",
+    "django/db/models/fields/related.py",
+    "django/db/models/sql/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/fields/related.py:ForeignKey",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/fields/related.py:ForeignKey.get_prep_value",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:Lookup.get_prep_lookup",
+      "confidence": 0.71,
+      "confidence_reason": "This method eagerly calls lhs.output_field.get_prep_value(self.rhs); without unwrapping SimpleLazyObject first, IntegerField.get_prep_value receives the lazy wrapper and raises the reported TypeError."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+      "confidence": 0.63,
+      "confidence_reason": "This function is meant to normalize related values via get_normalized_value/target_field.get_prep_value; it needs to recognize SimpleLazyObject inputs coming from subquery annotations so they become primary-key scalars."
+    },
+    {
+      "path": "django/db/models/fields/related.py:ForeignKey.get_prep_value",
+      "confidence": 0.54,
+      "confidence_reason": "Because this method just forwards to the remote target field, lazy model instances from annotations aren’t converted to their PK before IntegerField.get_prep_value runs, so adding lazy-object handling here would resolve the regression."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_lookup_value",
+      "confidence": 0.45,
+      "confidence_reason": "This helper resolves values before build_lookup is called; it currently leaves SimpleLazyObject untouched when value is used against annotation expressions, letting the bad value propagate to Lookup and Field layers."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace from the issue: django/db/models/lookups.py:20 → lookups.py:70 → django/db/models/fields/__init__.py:968 raising TypeError when filter(owner_user=SimpleLazyObject(User)) is executed."
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/fields/related.py:ForeignKey.get_prep_value",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/fields/related.py:ForeignKey",
+    "django/db/models/sql/query.py:Query"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/gridspec.py",
+    "lib/matplotlib/tests/test_figure.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/gridspec.py:SubplotSpec",
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:FigureBase.subfigures",
+    "lib/matplotlib/gridspec.py:SubplotSpec.get_position"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+      "confidence": 0.95,
+      "confidence_reason": "This method derives subfigure bounds by summing width/height ratios and never references wspace/hspace, explaining why spacing arguments have no effect; it is the prime candidate for modification."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:FigureBase.subfigures",
+      "confidence": 0.76,
+      "confidence_reason": "The user-facing API that accepts wspace/hspace currently only stores them on a GridSpec; verifying where those values should be applied (or if extra bookkeeping is needed) starts here."
+    },
+    {
+      "path": "lib/matplotlib/gridspec.py:SubplotSpec.get_position",
+      "confidence": 0.58,
+      "confidence_reason": "This helper already factors GridSpec spacing into bounding boxes for Axes; SubFigure’s layout should likely reuse it instead of reimplementing partial logic, so aligning with this function is key."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: plt.figure().subfigures(2, 2, wspace=0, hspace=0); each SubFigure ignores spacing."
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:FigureBase.subfigures",
+    "lib/matplotlib/gridspec.py:SubplotSpec.get_position",
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/gridspec.py:SubplotSpec"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement",
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:Identity._entry",
+      "confidence": 0.93,
+      "confidence_reason": "This method currently checks `if i == j` and otherwise returns zero, so for two different summation indices the off-diagonal entry is forced to 0 instead of the symbolic Kronecker delta needed for summing to n."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+      "confidence": 0.55,
+      "confidence_reason": "Element access goes through this helper; it feeds the symbolic indices into Identity._entry, so any fix must take into account how __getitem__ handles symbolic ranges and validity checks."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+      "confidence": 0.42,
+      "confidence_reason": "MatrixElement reductions (used when summations break apart matrix expressions) call parent.__getitem__; once Identity._entry yields a KroneckerDelta, doit must propagate it correctly."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement"
+  ]
+}

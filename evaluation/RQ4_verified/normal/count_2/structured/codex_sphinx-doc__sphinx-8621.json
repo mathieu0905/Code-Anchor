@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "tests/test_markup.py",
+    "tests/test_build_html.py"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "tests/test_markup.py:test_inline",
+    "tests/test_build_html.py:test_html4_output",
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+      "confidence": 0.9,
+      "confidence_reason": "`run` iterates over literal nodes, splits their text using the problematic regex, and constructs nested `<kbd>` nodes (lines 42-58); the bug stems from this method and it must be updated to distinguish separators from literal '-'/'+'/'^' keys."
+    },
+    {
+      "path": "tests/test_markup.py:test_inline",
+      "confidence": 0.64,
+      "confidence_reason": "This parametrized test feeds inline markup samples into HTML/LaTeX verifiers; adding samples for `:kbd:`-`` or `:kbd:`Shift-+`` will expose the current failure and lock in the fix."
+    },
+    {
+      "path": "tests/test_build_html.py:test_html4_output",
+      "confidence": 0.42,
+      "confidence_reason": "Although this test mostly triggers a build, its associated expectations for `markup.html` (lines 187-230) enforce the structure of `<kbd>` nodes; enhancing it with new XPath assertions is the natural place to confirm the corrected output."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/builders/html/transforms.py:40-58 shows the regex split (`(-|\\+|\\^|\\s+)`) and loop that currently insert empty `<kbd>` nodes for '-'/'+'/'^' keys."
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+    "tests/test_markup.py:test_inline",
+    "tests/test_build_html.py:test_html4_output",
+    "sphinx/builders/html/transforms.py:KeyboardTransform"
+  ]
+}

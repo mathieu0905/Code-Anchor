@@ -1,0 +1,18 @@
+diff --git a/sklearn/linear_model/logistic.py b/sklearn/linear_model/logistic.py
+index 2060322..ba6c9d4 100644
+--- a/sklearn/linear_model/logistic.py
++++ b/sklearn/linear_model/logistic.py
+@@ -2170,7 +2170,12 @@ class LogisticRegressionCV(LogisticRegression, BaseEstimator,
+                 # Take the best scores across every fold and the average of
+                 # all coefficients corresponding to the best scores.
+                 best_indices = np.argmax(scores, axis=1)
+-                if multi_class == 'ovr':
++                # For OvR, coefs_paths is 3D (n_folds, n_Cs * n_l1_ratios, n_params).
++                # For multinomial it is 4D (n_classes, n_folds, ...). However,
++                # in some binary problems configured with multi_class='auto'
++                # coefs_paths can also be 3D while multi_class is not 'ovr'.
++                # In that case we need to use the OvR-style indexing.
++                if multi_class == 'ovr' or coefs_paths.ndim == 3:
+                     w = np.mean([coefs_paths[i, best_indices[i], :]
+                                  for i in range(len(folds))], axis=0)
+                 else:

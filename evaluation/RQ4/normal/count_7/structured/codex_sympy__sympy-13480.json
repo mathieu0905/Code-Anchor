@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.79,
+      "confidence_reason": "Inside the Add-handling branch (lines ~587-593) the code computes `cothm = coth(m)` but mistakenly checks `cotm`, an undefined name, directly causing the reported NameError for values like `coth(log(tan(2))).subs(x,2)`."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/functions/elementary/hyperbolic.py:587-593"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/util/docstrings.py",
+    "sphinx/pycode/parser.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/util/docstrings.py:<module>",
+    "sphinx/pycode/parser.py:VariableCommentPicker",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/util/docstrings.py:separate_metadata",
+    "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.74,
+      "confidence_reason": "This function sets `isprivate` and `keep` based on metadata; currently private variables remain hidden despite :meta public:, so adjusting this logic is required."
+    },
+    {
+      "path": "sphinx/util/docstrings.py:separate_metadata",
+      "confidence": 0.63,
+      "confidence_reason": "Extracts :meta fields from docstrings/comments; if metadata embedded in trailing `#: :meta public:` is lost, the guard/loop here must be corrected."
+    },
+    {
+      "path": "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign",
+      "confidence": 0.54,
+      "confidence_reason": "Handles collection of inline `#: …` comments for assignments; a bug here would mean module-level `_foo` never gets its metadata recorded, leading to the observed behaviour."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/test_ext_autodoc_private_members.py illustrates the desired behaviour for `_PUBLIC_CONSTANT` and is a good regression target once the code paths above are fixed."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/util/docstrings.py:separate_metadata",
+    "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/util/docstrings.py:<module>",
+    "sphinx/pycode/parser.py:VariableCommentPicker"
+  ]
+}

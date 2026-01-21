@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "django/forms/formsets.py:BaseFormSet._construct_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.9,
+      "confidence_reason": "The property hardcodes empty_permitted=True but also unconditionally expands get_form_kwargs(None); if form_kwargs already defines empty_permitted the constructor receives duplicate keywords, raising the error when formset.empty_form renders."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.63,
+      "confidence_reason": "Currently just returns a copy of the caller-provided form_kwargs; it may need to special-case index=None (empty form) to drop empty_permitted or other per-form flags so empty_form ignores them."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet._construct_form",
+      "confidence": 0.42,
+      "confidence_reason": "Sets empty_permitted for regular forms and merges form_kwargs; any change made for empty_form must remain consistent with how actual forms consume empty_permitted, so this helper is the other place to inspect."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "django/forms/formsets.py:BaseFormSet._construct_form",
+    "django/forms/formsets.py:BaseFormSet"
+  ]
+}

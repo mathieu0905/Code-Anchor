@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.93,
+      "confidence_reason": "Inside this method, the branch for arguments shifted by multiples of I*pi introduces a local variable cothm but later refers to cotm (undefined), directly causing the reported NameError during subs."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/functions/elementary/hyperbolic.py:933-960 – the eval() branch assigning `cothm = coth(m)` but testing `cotm` leading to NameError when arguments contain m ≠ 0."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

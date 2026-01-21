@@ -1,0 +1,10 @@
+swebenchlite ghost hops=2191 eff=451 struct=120/739 lex=371/2179
+swebenchverified ghost hops=4947 eff=883 struct=253/1659 lex=718/4934
+swebenchlite base step1 target_share=0.752
+swebenchlite base step3 target_share=0.430
+swebenchlite ghost step1 target_share=0.712
+swebenchlite ghost step3 target_share=0.477
+swebenchverified base step1 target_share=0.772
+swebenchverified base step3 target_share=0.474
+swebenchverified ghost step1 target_share=0.760
+swebenchverified ghost step3 target_share=0.526

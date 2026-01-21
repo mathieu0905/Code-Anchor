@@ -1,0 +1,23 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/offsetbox.py\",\"confidence\":0.9,\"confidence_reason\":\"Stack trace ends inside DraggableBase.on_release/_check_still_parented, and the property returning ref_artist.figure.canvas raises AttributeError once mplcursor deletes the annotation figure.\"},{\"path\":\"lib/matplotlib/text.py\",\"confidence\":0.46,\"confidence_reason\":\"_AnnotationBase.draggable is responsible for creating and tearing down DraggableAnnotation helpers; if dragging helpers need to be disconnected when annotations are removed, the change must be coordinated here.\"},{\"path\":\"lib/matplotlib/legend.py\",\"confidence\":0.31,\"confidence_reason\":\"DraggableLegend subclasses DraggableOffsetBox/DraggableBase, so any fix to the dragging infrastructure must be validated here to avoid regressions for legends.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase\",\"confidence\":0.92,\"confidence_reason\":\"All dragging helpers share this base; its canvas property and cleanup logic are exactly where ref_artist.figure becomes None and triggers the AttributeError.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableAnnotation\",\"confidence\":0.73,\"confidence_reason\":\"mplcursor uses draggable annotations for its interactive labels, so ensuring this subclass keeps a usable canvas reference when annotations are removed is central to the fix.\"},{\"path\":\"lib/matplotlib/text.py:_AnnotationBase\",\"confidence\":0.45,\"confidence_reason\":\"The draggable() method on annotations wires up and tears down DraggableAnnotation objects; any adjustments to how the helper stores the canvas or disconnects must be reflected here.\"},{\"path\":\"lib/matplotlib/legend.py:DraggableLegend\",\"confidence\":0.33,\"confidence_reason\":\"This subclass is another consumer of the shared DraggableBase logic; verifying its behavior guards against regressions while modifying the base disconnect/canvas handling.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.__init__\",\"confidence\":0.86,\"confidence_reason\":\"The constructor immediately references self.canvas to determine blitting capability and register callbacks; storing a persistent canvas reference here would prevent later AttributeErrors.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.canvas\",\"confidence\":0.92,\"confidence_reason\":\"This property currently accesses self.ref_artist.figure.canvas each time; once the artist is removed it returns None and every consumer crashes, so guarding or caching belongs here.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented\",\"confidence\":0.88,\"confidence_reason\":\"When the artist loses its figure this method calls self.disconnect(), which again touches the failing canvas property; it needs to either skip disconnect or use the cached canvas.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.disconnect\",\"confidence\":0.86,\"confidence_reason\":\"Disconnect iterates cids and calls self.canvas.mpl_disconnect(cid); after the artist is removed the canvas property is None, so this routine must handle a cached/None canvas safely.\"},{\"path\":\"lib/matplotlib/text.py:_AnnotationBase.draggable\",\"confidence\":0.45,\"confidence_reason\":\"This factory toggles DraggableAnnotation helpers; if the helper must keep an explicit canvas reference or be disconnected before annotation removal, adjustments happen here.\"}],\"raw_output_loc\":[\"lib/matplotlib/offsetbox.py:1497-1568 (DraggableBase constructor, canvas property, _check_still_parented, disconnect)\",\"lib/matplotlib/text.py:1590-1624 (_AnnotationBase.draggable)\",\"lib/matplotlib/legend.py:53-95 (DraggableLegend subclass of DraggableOffsetBox)\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/legend.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:_AnnotationBase",
+    "lib/matplotlib/legend.py:DraggableLegend"
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:__init__",
+    "lib/matplotlib/offsetbox.py:canvas",
+    "lib/matplotlib/offsetbox.py:_check_still_parented",
+    "lib/matplotlib/offsetbox.py:disconnect",
+    "lib/matplotlib/text.py:draggable"
+  ]
+}

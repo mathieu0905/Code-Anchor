@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\",\"confidence\":0.9,\"confidence_reason\":\"Core method_decorator logic in _multi_decorate builds functools.partial objects without copying __name__/__module__, which directly causes the reported AttributeError when decorators inspect func metadata (see lines 35-49).\"},{\"path\":\"tests/decorators/tests.py\",\"confidence\":0.65,\"confidence_reason\":\"MethodDecoratorTests already house regression coverage for method_decorator; adding a case where a decorator relies on func.__name__ would guard the reported failure (around lines 198-360).\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.35,\"confidence_reason\":\"Reference docs for method_decorator (lines 151-165) may need to mention the preserved wrapper attributes/behavior change introduced by the fix.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:module\",\"confidence\":0.9,\"confidence_reason\":\"The module defines method_decorator and its helper _multi_decorate that wraps methods in partial objects; this is the locus of the metadata loss described in the bug.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\",\"confidence\":0.66,\"confidence_reason\":\"This test class exercises method_decorator; extending it to assert that decorator inputs expose __name__ and other wrapper assignments will prevent regressions.\"},{\"path\":\"docs/ref/utils.txt:method_decorator\",\"confidence\":0.34,\"confidence_reason\":\"The documentation section for method_decorator should reflect any guarantees about preserving __name__/__module__ so users understand the new behavior.\"],\"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.91,\"confidence_reason\":\"Inside this helper (lines 22-50) the bound method is wrapped with functools.partial before applying decorators; copying the original method’s WRAPPER_ASSIGNMENTS onto that partial is the key fix location.\"},{\"path\":\"django/utils/decorators.py:_update_method_wrapper\",\"confidence\":0.56,\"confidence_reason\":\"This helper (lines 13-20) currently copies decorator-added attributes onto the method wrapper; it may need to participate in transferring the original method metadata to the partial so decorators like logger can read func.__name__.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes\",\"confidence\":0.44,\"confidence_reason\":\"This existing test (around lines 210-273) checks attribute propagation for method_decorator and is the natural place to expand coverage to assert that decorators receive regular function metadata (e.g., func.__name__).\"}],\"raw_output_loc\":[\"method_decorator currently feeds a functools.partial lacking __name__/__module__ to user decorators inside django/utils/decorators.py._multi_decorate; ensure the partial inherits WRAPPER_ASSIGNMENTS before decorator invocation and add regression coverage in tests/decorators/tests.py.\"]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:module",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_update_method_wrapper",
+    "tests/decorators/tests.py:test_preserve_attributes"
+  ]
+}

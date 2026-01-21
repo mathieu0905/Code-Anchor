@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:_solve_reduced_system",
+      "confidence": 0.83,
+      "confidence_reason": "must enforce that a single univariate Groebner basis element only counts as finite if there is a single generator; change goes here"
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_poly_system",
+      "confidence": 0.71,
+      "confidence_reason": "makes the decision to error out when the subsystem is not zero-dimensional, so it is the entry point impacted by the fix"
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.61,
+      "confidence_reason": "needs test coverage ensuring solve_poly_system raises NotImplemented for the infinite-solution inputs in the report"
+    }
+  ],
+  "raw_output_loc": [
+    "Bug report points to univariate Groebner branch in sympy/solvers/polysys.py and missing regression cases in sympy/solvers/tests/test_polysys.py."
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ]
+}

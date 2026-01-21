@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__",
+    "sklearn/model_selection/tests/test_split.py:test_cross_validator_with_default_params"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+      "confidence": 0.8,
+      "confidence_reason": "A new or modified `__repr__` should live here so both repeated splitters get the formatted constructor string (likely by reusing `_build_repr` just like `BaseCrossValidator.__repr__`)."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+      "confidence": 0.63,
+      "confidence_reason": "Once the base class produces a repr, this constructor must still expose the parameters as attributes (`n_splits`, `n_repeats`, `random_state`) so `_build_repr` can read them; review here ensures the repr shows the expected values."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__",
+      "confidence": 0.63,
+      "confidence_reason": "Same reasoning as `RepeatedKFold.__init__`; the repr relies on these attributes being stored on `self`, so this initializer needs inspection when implementing the fix."
+    },
+    {
+      "path": "sklearn/model_selection/tests/test_split.py:test_cross_validator_with_default_params",
+      "confidence": 0.58,
+      "confidence_reason": "This test currently exercises repr strings for other CV classes but omits the repeated ones; extending it (or adding a nearby test) is necessary to verify the new repr output."
+    }
+  ],
+  "raw_output_loc": [
+    "sklearn/model_selection/_split.py:1438-1532 (definitions of RepeatedKFold/RepeatedStratifiedKFold showing missing __repr__)",
+    "sklearn/model_selection/tests/test_split.py:260-312 (repr assertions for other cross-validators; repeated splitters absent, explaining missing test coverage)"
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__",
+    "sklearn/model_selection/tests/test_split.py:test_cross_validator_with_default_params",
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ]
+}

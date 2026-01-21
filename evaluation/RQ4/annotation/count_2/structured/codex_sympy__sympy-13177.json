@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_numbers.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/mod.py:Mod._eval_is_integer"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.87,
+      "confidence_reason": "`Mod.eval` (sympy/core/mod.py:62-135) orchestrates all simplifications and is the entry point that presently collapses `x**2 % x` to zero; it must check that the base/divisor are integers before applying that rule."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval.doit",
+      "confidence": 0.79,
+      "confidence_reason": "The helper `doit` inside `Mod.eval` (sympy/core/mod.py:74-115) contains the specific condition that returns `S.Zero` for `p.is_Pow and p.base == q`; adding an integer requirement or a weaker simplification there prevents the erroneous zero remainder."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod._eval_is_integer",
+      "confidence": 0.41,
+      "confidence_reason": "Once `Mod.eval` only reduces powers for integer bases, `_eval_is_integer` (sympy/core/mod.py:137-142) must stay consistent with the strengthened assumptions so that `Mod` still reports its result as integer exactly when both arguments are proven integers."
+    }
+  ],
+  "raw_output_loc": [
+    ">>> Mod(x**2, x)\n0\n>>> x = S(1.5)\n>>> Mod(x**2, x)\n0.75"
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/mod.py:Mod._eval_is_integer",
+    "sympy/core/mod.py:Mod"
+  ]
+}

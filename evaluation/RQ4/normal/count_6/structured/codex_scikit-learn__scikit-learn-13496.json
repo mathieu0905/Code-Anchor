@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/ensemble/iforest.py",
+    "sklearn/ensemble/tests/test_iforest.py",
+    "doc/modules/outlier_detection.rst",
+    "examples/ensemble/plot_isolation_forest.py"
+  ],
+  "found_modules": [
+    "sklearn/ensemble/iforest.py:IsolationForest",
+    "sklearn/ensemble/tests/test_iforest.py:module",
+    "examples/ensemble/plot_isolation_forest.py:module",
+    "sklearn/ensemble/iforest.py:__init__",
+    "sklearn/ensemble/iforest.py:fit",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/ensemble/iforest.py:__init__",
+      "confidence": 0.78,
+      "confidence_reason": "The constructor (lines 167-190) defines the explicit parameter list passed to BaseBagging; adding warm_start here and forwarding it to super().__init__ is required."
+    },
+    {
+      "path": "sklearn/ensemble/iforest.py:fit",
+      "confidence": 0.47,
+      "confidence_reason": "Fit (lines 205-315) drives BaseBagging’s _fit call; when warm_start is True it must be compatible with incremental estimator growth, so this method’s validation logic should be checked/documented accordingly."
+    },
+    {
+      "path": "sklearn/ensemble/tests/test_iforest.py:test_iforest",
+      "confidence": 0.45,
+      "confidence_reason": "This parameter-sweep test (lines 51-65) is the central place that could be extended (or complemented by a new helper) to simulate sequential fits with warm_start and verify the estimator count increases as expected."
+    }
+  ],
+  "raw_output_loc": [
+    "sklearn/ensemble/iforest.py:53-190",
+    "sklearn/ensemble/tests/test_iforest.py:51-220",
+    "doc/modules/outlier_detection.rst:227-261",
+    "examples/ensemble/plot_isolation_forest.py:1-45"
+  ],
+  "found_entities": [
+    "sklearn/ensemble/iforest.py:__init__",
+    "sklearn/ensemble/iforest.py:fit",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest",
+    "sklearn/ensemble/iforest.py:IsolationForest",
+    "sklearn/ensemble/tests/test_iforest.py:module",
+    "examples/ensemble/plot_isolation_forest.py:module"
+  ]
+}

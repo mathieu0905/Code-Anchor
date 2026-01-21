@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_autodoc_configs.py",
+    "sphinx/ext/autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:sphinx.ext.autodoc.typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:tests.test_ext_autodoc_configs",
+    "sphinx/ext/autodoc.py:typehints",
+    "tests/test_ext_autodoc_configs.py:test_ext_autodoc_configs",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.79,
+      "confidence_reason": "Handles the 'documented' branch by scanning field names (lines 130‑173) but only recognises 'return'/'rtype', so when Napoleon produces ':returns:' entries the return type annotation is skipped."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.63,
+      "confidence_reason": "Chooses between modify_field_list and augment_descriptions_with_types based on autodoc_typehints_description_target (lines 40‑68); any change to recognise Napoleon fields must flow through this hook."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.49,
+      "confidence_reason": "Builds the ':returns:' and ':rtype:' field list for Google docstrings (lines 769‑808); understanding or adjusting its output is necessary so autodoc can detect that the return was documented."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/typehints.py lines 40-174 show how autodoc_typehints_description_target switches between modifying all fields and only documented ones, but the documented branch never keys off ':returns:'.",
+    "sphinx/ext/napoleon/docstring.py lines 114-199 and 769-808 demonstrate that GoogleDocstring parses a 'Returns' section into ':returns:' nodes, highlighting the naming mismatch.",
+    "tests/test_ext_autodoc_configs.py lines 839-909 already contain regression tests for autodoc_typehints_description_target, suggesting where a Napoleon-specific repro should live."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "sphinx/ext/autodoc.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:test_ext_autodoc_configs"
+  ]
+}

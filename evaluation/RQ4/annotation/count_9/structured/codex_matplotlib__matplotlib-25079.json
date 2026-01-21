@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colors.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:LogNorm",
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar._process_values",
+      "confidence": 0.72,
+      "confidence_reason": "This method explicitly sets self.norm.vmin=0/self.norm.vmax=1 whenever the norm is not yet scaled, which is incompatible with LogNorm and is the most direct place causing invalid limits during updates."
+    },
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+      "confidence": 0.55,
+      "confidence_reason": "update_normal reacts to every norm change and immediately calls _draw_all regardless of whether the norm is in a valid state; it likely needs to skip or defer work when the norm lacks usable vmin/vmax."
+    },
+    {
+      "path": "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+      "confidence": 0.47,
+      "confidence_reason": "autoscale resets norm.vmin/vmax to None before recomputing them, emitting callbacks mid-way; wrapping this sequence or batching notifications would prevent Colorbar from ever seeing invalid log extrema."
+    },
+    {
+      "path": "lib/matplotlib/colors.py:Normalize.autoscale",
+      "confidence": 0.4,
+      "confidence_reason": "Normalize.autoscale performs the multi-step vmin/vmax reassignment that triggers the problematic callback ordering, so ensuring it doesn’t notify listeners until the final values are valid would address the root cause."
+    }
+  ],
+  "raw_output_loc": [
+    "Key logic forcing placeholder limits: lib/matplotlib/colorbar.py:1264-1285"
+  ],
+  "found_entities": [
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale",
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:LogNorm"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/builders/html/transforms.py\",\"confidence\":0.88,\"confidence_reason\":\"Contains KeyboardTransform that currently splits :kbd: text on every '-', '+', '^', or whitespace (regex at lines ~32-55), directly causing blank nested <kbd> nodes when those characters should be literal keys.\"},{\"path\":\"tests/test_markup.py\",\"confidence\":0.63,\"confidence_reason\":\"Existing :kbd: regression tests (parametrized data near lines 230–280 and executed by test_inline) need new cases for '-', '+', and Shift-+ to prevent future regressions and to codify the corrected behavior.\"},{\"path\":\"doc/usage/restructuredtext/roles.rst\",\"confidence\":0.44,\"confidence_reason\":\"The user documentation for the :kbd: role (section around lines ~340-360) should be updated to explain how literal '-', '+', '^' keystrokes are handled after the fix, so writers know how to express these keys.\"],\"found_modules\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform\",\"confidence\":0.88,\"confidence_reason\":\"This post-transform performs the splitting of :kbd: text and is where separator detection must be redesigned to distinguish literal '-', '+', '^' keys from actual separators.\"}],\"found_functions\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform.run\",\"confidence\":0.88,\"confidence_reason\":\"run() executes the current regex split and node reconstruction loop; updating this method (and possibly its helper regex) is required to change how separator characters are interpreted.\"}],\"raw_output_loc\":[\"sphinx/builders/html/transforms.py#L32-L70 shows the regex-based splitter that generates the extra empty <kbd> elements in the reported HTML.\",\"tests/test_markup.py#L233-L270 already verifies :kbd:`Control+X` etc. and should gain assertions for literal '-'/'+' and Shift-+ to lock in the fix.\",\"doc/usage/restructuredtext/roles.rst#L340-L360 describes the :kbd: role and is the natural place to document the new separator-handling rules.\"]}"
+  ],
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "tests/test_markup.py",
+    "doc/usage/restructuredtext/roles.rst"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform"
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:run"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:module",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_napoleon_docstring.py:module",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_napoleon_docstring.py:test_napoleon_and_autodoc_typehints_description_documented"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.71,
+      "confidence_reason": "This hook wires autodoc_typehints options to the doctree. In the 'documented' branch it only calls augment_descriptions_with_types when it finds field_lists, so it likely misses Napoleon output and must be enhanced."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.68,
+      "confidence_reason": "The helper decides when a documented parameter/return gets an injected :type/:rtype. It currently only scans classic field names, so expanding it to recognize Napoleon’s structures (or falling back to new field lists) would restore the missing return type."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.51,
+      "confidence_reason": "This method emits the :returns: text (or alternative list blocks) for Google-style docstrings. If it emits bullet lists instead of docutils fields when no explicit return type is given, autodoc never sees the description as 'documented'—making this routine a likely adjustment point."
+    },
+    {
+      "path": "tests/test_ext_napoleon_docstring.py:test_napoleon_and_autodoc_typehints_description_documented",
+      "confidence": 0.41,
+      "confidence_reason": "A new test mirroring the existing 'all' and 'documented_params' cases but targeting 'documented' would reproduce the reported failure and ensure the fix persists."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:626"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_napoleon_docstring.py:test_napoleon_and_autodoc_typehints_description_documented",
+    "sphinx/ext/autodoc/typehints.py:module",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_napoleon_docstring.py:module"
+  ]
+}

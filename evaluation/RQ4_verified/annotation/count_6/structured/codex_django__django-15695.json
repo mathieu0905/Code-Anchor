@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "django/db/backends/base/schema.py",
+    "django/db/models/indexes.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/models/indexes.py:Index",
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/models/indexes.py:Index.set_name_with_model"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+      "confidence": 0.64,
+      "confidence_reason": "This method drives the reverse migration; currently it recreates the unnamed index without cleaning up the renamed one, leading to the duplicate `relation \"new_pony_test_idx\" already exists` error when re-applying. It must reset the index name (possibly via `Index.set_name_with_model()`) and/or call schema_editor to rename instead of re-creating."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+      "confidence": 0.5,
+      "confidence_reason": "Forward execution needs to avoid leaving a stray index when the same migration is re-applied, likely by renaming instead of creating/dropping when the source index lacked a custom name. Coordinated adjustments with the backward path keep the two halves symmetric."
+    },
+    {
+      "path": "django/db/models/indexes.py:Index.set_name_with_model",
+      "confidence": 0.47,
+      "confidence_reason": "This helper calculates the deterministic auto-generated name for unnamed indexes. RenameIndex’s backward logic must call it to recover the original name for `unique_together` indexes rather than guessing, so this function (or its callers) is directly involved."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction reference: tests/migrations/test_operations.py lines ~2991-2994 show the failing re-apply of RenameIndex leading to 'relation \"new_pony_test_idx\" already exists'."
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/models/indexes.py:Index.set_name_with_model",
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/models/indexes.py:Index"
+  ]
+}

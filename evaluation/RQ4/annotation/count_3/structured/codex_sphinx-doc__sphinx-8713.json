@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py",
+    "doc/usage/extensions/napoleon.rst"
+  ],
+  "found_modules": [
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._format_docutils_params"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_other_parameters_section",
+      "confidence": 0.84,
+      "confidence_reason": "Currently always emits :Other Parameters: lists; needs to branch on napoleon_use_param and likely reuse _format_docutils_params similar to Parameters."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_parameters_section",
+      "confidence": 0.68,
+      "confidence_reason": "Shows the desired behavior (switching between _format_docutils_params and _format_fields) that Other Parameters should mimic; refactoring or reusing this logic will fix the bug."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._format_docutils_params",
+      "confidence": 0.4,
+      "confidence_reason": "The formatting routine used when napoleon_use_param=True; Other Parameters section should start invoking this so its signature handling matches the Parameters section."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/napoleon.rst:447-478 documents napoleon_use_param and highlights where wording must be extended."
+  ],
+  "found_entities": [
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._format_docutils_params",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest"
+  ]
+}

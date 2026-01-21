@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py"
+  ],
+  "found_modules": [
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:test_long_interval_with_tz"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.9,
+      "confidence_reason": "Bug triggered inside timesince when more than a month elapses with USE_TZ=True; the pivot datetime must adopt d.tzinfo to avoid naive/aware mismatches."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.65,
+      "confidence_reason": "timeuntil simply calls timesince with reversed arguments, so any timezone handling fix inside timesince must also keep this wrapper working for aware datetimes."
+    },
+    {
+      "path": "tests/utils_tests/test_timesince.py:test_long_interval_with_tz",
+      "confidence": 0.71,
+      "confidence_reason": "Issue description supplies this exact test; implementing it under TimesinceTests ensures the failure reproduces and the fix is validated."
+    }
+  ],
+  "raw_output_loc": [
+    "Regression described in issue: calling timesince() with d=now-31days and USE_TZ=True raises TypeError because the pivot datetime created around django/utils/timesince.py:93-100 ignores d.tzinfo."
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:test_long_interval_with_tz",
+    "tests/utils_tests/test_timesince.py:TimesinceTests"
+  ]
+}

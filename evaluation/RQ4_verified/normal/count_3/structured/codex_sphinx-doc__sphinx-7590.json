@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/cpp.py",
+    "tests/test_domain_cpp.py",
+    "doc/changes.rst"
+  ],
+  "found_modules": [
+    "sphinx/domains/cpp.py:DefinitionParser",
+    "sphinx/domains/cpp.py:ASTStringLiteral",
+    "sphinx/domains/cpp.py:ASTCharLiteral",
+    "sphinx/domains/cpp.py:DefinitionParser._parse_literal",
+    "sphinx/domains/cpp.py:ASTStringLiteral.get_id",
+    "sphinx/domains/cpp.py:ASTCharLiteral.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/cpp.py:DefinitionParser._parse_literal",
+      "confidence": 0.93,
+      "confidence_reason": "This method currently handles numeric/char/string literals but stops after built-in suffixes; it must be updated to detect and attach an immediate identifier (ud-suffix) so expressions like 6.626e-34q_J can be parsed."
+    },
+    {
+      "path": "sphinx/domains/cpp.py:ASTStringLiteral.get_id",
+      "confidence": 0.7,
+      "confidence_reason": "The ID builder assumes the stored data is just a quoted string; once a ud-suffix is attached, this method has to derive the length from the base string while still emitting the suffix."
+    },
+    {
+      "path": "sphinx/domains/cpp.py:ASTCharLiteral.__init__",
+      "confidence": 0.62,
+      "confidence_reason": "The constructor decodes the raw text from char_literal_re immediately; with user-defined literal suffixes, it must be changed to only decode the character portion and pass the suffix onward (likely via a new AST node)."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/domains/cpp.py:4778-4818 – _parse_literal explicitly lists user-defined literals in the grammar comment but ends with a TODO and returns None instead of consuming the ud-suffix.",
+    "tests/test_domain_cpp.py:173 – test_expressions has a TODO for user-defined literals, confirming the missing feature and the place where regression tests should be added."
+  ],
+  "found_entities": [
+    "sphinx/domains/cpp.py:DefinitionParser._parse_literal",
+    "sphinx/domains/cpp.py:ASTStringLiteral.get_id",
+    "sphinx/domains/cpp.py:ASTCharLiteral.__init__",
+    "sphinx/domains/cpp.py:DefinitionParser",
+    "sphinx/domains/cpp.py:ASTStringLiteral",
+    "sphinx/domains/cpp.py:ASTCharLiteral"
+  ]
+}

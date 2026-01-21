@@ -1,0 +1,17 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.88,\"confidence_reason\":\"Axis._set_lim (≈1593-1664) controls limit updates, emits the xlim_changed callback, and explicitly suppresses emission when propagating to shared siblings, which is exactly what the bug report describes.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.77,\"confidence_reason\":\"_AxesBase.set_xlim/sharex (≈1485-1525 & 4289-4350) are the public Axes APIs that forward to Axis._set_lim and use emit=False for sibling updates, so any fix must take their semantics into account.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.46,\"confidence_reason\":\"Existing shared-axis regressions (e.g., test_shared_axes_autoscale) live here, so this is the natural place to add a test proving xlim_changed fires on all shared axes.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.88,\"confidence_reason\":\"Axis is responsible for view limits and for notifying callbacks; its shared-axis propagation logic currently prevents sibling callbacks from firing.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase\",\"confidence\":0.74,\"confidence_reason\":\"_AxesBase exposes sharex/sharey and set_xlim/ylim; these methods join axes into groups and pass the emit flag through, so their behavior determines how callbacks are dispatched for shared axes.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.88,\"confidence_reason\":\"Lines 1647-1661 iterate over shared axes and call other._axis_map[name]._set_lim(..., emit=False), which suppresses xlim_changed on those siblings and matches the reported defect.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.set_xlim\",\"confidence\":0.68,\"confidence_reason\":\"Lines 4289-4350 are the user-facing setter that forwards the emit flag to Axis._set_lim, so any change to ensure callbacks fire for shared axes has to originate here or in its callee.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.sharex\",\"confidence\":0.64,\"confidence_reason\":\"Lines 1485-1503 synchronize a new shared axis by calling self.set_xlim(..., emit=False); this setup relies on the same emit suppression that causes callbacks to be skipped, so the sharing helper must be reviewed when fixing the bug.\"}],\"raw_output_loc\":[\"axis.py#L1647-L1661: shared-axis loop calls _set_lim on siblings with emit=False so their CallbackRegistry hooks never fire.\",\"axes/_base.py#L1485-L1503 and #L4289-L4350: sharex and set_xlim both pass emit through, meaning the public API currently suppresses sibling notifications when share groups propagate limits.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim"
+  ]
+}

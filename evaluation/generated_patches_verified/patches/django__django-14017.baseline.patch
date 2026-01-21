@@ -1,0 +1,66 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index c957ffa..231d378 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -59,10 +59,28 @@ class Q(tree.Node):
+         return obj
+ 
+     def __or__(self, other):
+-        return self._combine(other, self.OR)
++        if isinstance(other, Q):
++            return self._combine(other, self.OR)
++        # Allow combining Q() objects with boolean expressions, e.g.
++        # Q(...) | Exists(...). In that case, wrap the expression in Q()
++        # so that it can participate in the Q tree.
++        if getattr(other, 'conditional', False):
++            if not self:
++                return type(self)(other)
++            return self._combine(type(self)(other), self.OR)
++        raise TypeError(other)
+ 
+     def __and__(self, other):
+-        return self._combine(other, self.AND)
++        if isinstance(other, Q):
++            return self._combine(other, self.AND)
++        # Allow combining Q() objects with boolean expressions, e.g.
++        # Q(...) & Exists(...). In that case, wrap the expression in Q()
++        # so that it can participate in the Q tree.
++        if getattr(other, 'conditional', False):
++            if not self:
++                return type(self)(other)
++            return self._combine(type(self)(other), self.AND)
++        raise TypeError(other)
+ 
+     def __invert__(self):
+         obj = type(self)()
+diff --git a/tests/expressions/tests.py b/tests/expressions/tests.py
+index 08ea0a5..e739701 100644
+--- a/tests/expressions/tests.py
++++ b/tests/expressions/tests.py
+@@ -816,6 +816,26 @@ class BasicExpressionsTests(TestCase):
+             [self.example_inc.ceo, self.max],
+         )
+ 
++    def test_boolean_expression_combined_q_left(self):
++        is_ceo = Company.objects.filter(ceo=OuterRef('pk'))
++        is_poc = Company.objects.filter(point_of_contact=OuterRef('pk'))
++        self.gmbh.point_of_contact = self.max
++        self.gmbh.save()
++        # Q(...) & Exists(...) should behave the same as Exists(...) & Q(...).
++        self.assertCountEqual(
++            Employee.objects.filter(Q(salary__gte=30) & Exists(is_ceo)),
++            [self.max],
++        )
++        self.assertCountEqual(
++            Employee.objects.filter(Q(salary__lt=15) | Exists(is_poc)),
++            [self.example_inc.ceo, self.max],
++        )
++        # Empty Q() should be a no-op when combined with a boolean expression.
++        self.assertCountEqual(
++            Employee.objects.filter(Q() & Exists(is_ceo)),
++            Employee.objects.filter(Exists(is_ceo)),
++        )
++
+ 
+ class IterableLookupInnerExpressionsTests(TestCase):
+     @classmethod

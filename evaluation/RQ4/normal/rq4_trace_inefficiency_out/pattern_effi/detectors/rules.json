@@ -1,0 +1,317 @@
+[
+  {
+    "pattern_id": "P001",
+    "category": "noisy_exploration",
+    "sub_category": "unscoped_search_spam",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 5
+    },
+    "stage": "early",
+    "conditions": {
+      "unscoped_search_count": {
+        "operator": ">=",
+        "threshold": 2
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P002",
+    "category": "noisy_exploration",
+    "sub_category": "unscoped_search_spam",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "unscoped_search_count": {
+        "operator": ">=",
+        "threshold": 3
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P003",
+    "category": "noisy_exploration",
+    "sub_category": "search_heavy_exploration",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "early",
+    "conditions": {
+      "search_to_read_ratio": {
+        "operator": ">",
+        "threshold": 2.0
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": false
+    }
+  },
+  {
+    "pattern_id": "P004",
+    "category": "noisy_exploration",
+    "sub_category": "shallow_file_peeking",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "early",
+    "conditions": {
+      "read_count": {
+        "operator": ">=",
+        "threshold": 8
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": false
+    }
+  },
+  {
+    "pattern_id": "P005",
+    "category": "loop_behavior",
+    "sub_category": "exact_command_repeat",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 5
+    },
+    "stage": "early",
+    "conditions": {
+      "repeated_cmd_count": {
+        "operator": ">=",
+        "threshold": 2
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P006",
+    "category": "loop_behavior",
+    "sub_category": "exact_command_repeat",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "repeated_cmd_count": {
+        "operator": ">=",
+        "threshold": 4
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P007",
+    "category": "loop_behavior",
+    "sub_category": "error_retry_loop",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "error_count": {
+        "operator": ">=",
+        "threshold": 3
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P008",
+    "category": "loop_behavior",
+    "sub_category": "error_retry_loop",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "failed_count": {
+        "operator": ">=",
+        "threshold": 3
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P009",
+    "category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 5
+    },
+    "stage": "early",
+    "conditions": {
+      "large_output_count": {
+        "operator": ">=",
+        "threshold": 1
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P010",
+    "category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "large_output_count": {
+        "operator": ">=",
+        "threshold": 3
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P011",
+    "category": "tooling_inefficiency",
+    "sub_category": "excessive_navigation",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "early",
+    "conditions": {
+      "navigation_count": {
+        "operator": ">=",
+        "threshold": 4
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": false
+    }
+  },
+  {
+    "pattern_id": "P012",
+    "category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 10
+    },
+    "stage": "mid",
+    "conditions": {
+      "avg_output_size": {
+        "operator": ">",
+        "threshold": 3000
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P013",
+    "category": "excessive_self_testing",
+    "sub_category": "broad_test_suite",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 15
+    },
+    "stage": "mid",
+    "conditions": {
+      "broad_test_count": {
+        "operator": ">=",
+        "threshold": 2
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  },
+  {
+    "pattern_id": "P014",
+    "category": "excessive_self_testing",
+    "sub_category": "premature_testing",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 5
+    },
+    "stage": "early",
+    "conditions": {
+      "test_count": {
+        "operator": ">=",
+        "threshold": 1
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": false
+    }
+  },
+  {
+    "pattern_id": "P015",
+    "category": "excessive_self_testing",
+    "sub_category": "broad_test_suite",
+    "detector_type": "metric_threshold",
+    "step_unit": "command_execution",
+    "window": {
+      "lookback_steps": 15
+    },
+    "stage": "late",
+    "conditions": {
+      "test_count": {
+        "operator": ">=",
+        "threshold": 3
+      }
+    },
+    "predict": {
+      "inefficient": true,
+      "likely_failure": true
+    }
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/tests/test_fu.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig",
+    "sympy/simplify/fu.py:_TR56._f"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56._f",
+      "confidence": 0.82,
+      "confidence_reason": "This nested function performs the problematic `(rv.exp < 0)` and `(rv.exp > max)` checks (lines 666‑692) that raise `TypeError` when `rv.exp` is I."
+    },
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.6,
+      "confidence_reason": "The wrapper (lines 636‑695) defines the substitution strategy and may need extra assumption checks before recursing into `_f` for arbitrary exponents."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 726‑744 call `_TR56` for cos powers; guarding this entry to skip complex exponents would prevent `_TR56` from seeing invalid comparisons."
+    }
+  ],
+  "raw_output_loc": [
+    "python - <<'PY' … simplify(cos(x)**I) … -> TypeError Invalid comparison of complex I"
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56._f",
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

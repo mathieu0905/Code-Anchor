@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "tests/ordering/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/query.py:get_order_dir"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.61,
+      "confidence_reason": "The failure happens inside this loop when field is an OrderBy instance inherited from Meta.ordering yet still flows to get_order_dir(); guarding or normalizing here prevents the crash."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+      "confidence": 0.54,
+      "confidence_reason": "When ordering by a parent relation, this function recurses into the parent’s Meta.ordering and feeds each entry to get_order_dir(); it needs to detect OrderBy/expressions and skip the string-only path."
+    },
+    {
+      "path": "django/db/models/sql/query.py:get_order_dir",
+      "confidence": 0.5,
+      "confidence_reason": "This helper assumes the order spec is a string (`field[0]`) and is where the ‘OrderBy object is not subscriptable’ error originates; it must handle expressions or enforce that only strings reach it."
+    }
+  ],
+  "raw_output_loc": [
+    "Failure surfaces when ordering a multi-table child by parent_ptr with the parent Meta.ordering set to expressions, similar to tests/ordering/tests.py::test_order_by_ptr_field_with_default_ordering_by_expression."
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/query.py:Query"
+  ]
+}

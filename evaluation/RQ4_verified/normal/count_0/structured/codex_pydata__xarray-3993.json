@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/tests/test_dataset.py",
+    "doc/whats-new.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:TestDataset",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/core/dataset.py:Dataset._integrate_one"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.83,
+      "confidence_reason": "This method currently advertises the dim keyword and warns when coord is missing; the fix requires updating its signature, validation, and warnings."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.integrate",
+      "confidence": 0.56,
+      "confidence_reason": "DataArray integrates by converting to a temporary Dataset and calling this method, so any API change must remain compatible with Dataset.integrate’s coord arguments."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset._integrate_one",
+      "confidence": 0.41,
+      "confidence_reason": "Helper that performs the actual trapezoidal integration per coordinate; if DataArray starts passing coord sequences differently, this routine must continue to receive the right identifiers."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/dataarray.py shows integrate(sig=..., dim=None) plus warning when dim is used.",
+    "xarray/tests/test_dataset.py contains tests like da.integrate(dim=\"x\") emitting FutureWarning, confirming the inconsistent API."
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/core/dataset.py:Dataset._integrate_one",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:TestDataset"
+  ]
+}

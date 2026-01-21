@@ -1,0 +1,137 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57..2d231e6 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -39,24 +39,84 @@ class KeyboardTransform(SphinxPostTransform):
+     builders = ('html',)
+     pattern = re.compile(r'(-|\+|\^|\s+)')
+ 
++    def is_multiwords_key(self, text: str) -> bool:
++        """Return True if *text* represents a compound key sequence.
++
++        A sequence is considered *compound* when it should be split into
++        multiple <kbd> elements.  Standalone separator keys like "-", "+"
++        or "^" are treated as single keys and are **not** compound.
++        """
++        parts = []
++        last = 0
++        for m in self.pattern.finditer(text):
++            if m.start() > last:
++                parts.append(('text', text[last:m.start()]))
++            parts.append(('sep', m.group(0)))
++            last = m.end()
++        if last < len(text):
++            parts.append(('text', text[last:]))
++
++        tokens = []
++        for index, (kind, value) in enumerate(parts):
++            if kind == 'text':
++                if value:
++                    tokens.append(('kbd', value))
++            else:  # kind == 'sep'
++                if value.isspace():
++                    tokens.append(('text', value))
++                else:
++                    # "-", "+", "^" – decide whether this is a separator
++                    # between keys or used as a key itself.
++                    prev_is_kbd = bool(tokens and tokens[-1][0] == 'kbd')
++                    next_part = parts[index + 1] if index + 1 < len(parts) else None
++                    if prev_is_kbd and next_part is not None:
++                        tokens.append(('text', value))
++                    else:
++                        tokens.append(('kbd', value))
++
++        kbd_count = sum(1 for kind, _ in tokens if kind == 'kbd')
++        return kbd_count > 1
++
+     def run(self, **kwargs: Any) -> None:
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])
+         for node in self.document.traverse(matcher):  # type: nodes.literal
+-            parts = self.pattern.split(node[-1].astext())
+-            if len(parts) == 1:
++            text = node[-1].astext()
++            if not self.is_multiwords_key(text):
+                 continue
+ 
++            # Split the key sequence into <kbd> elements and separators
++            parts = []
++            last = 0
++            for m in self.pattern.finditer(text):
++                if m.start() > last:
++                    parts.append(('text', text[last:m.start()]))
++                parts.append(('sep', m.group(0)))
++                last = m.end()
++            if last < len(text):
++                parts.append(('text', text[last:]))
++
+             node.pop()
+-            while parts:
+-                key = parts.pop(0)
+-                node += nodes.literal('', key, classes=["kbd"])
+-
+-                try:
+-                    # key separator (ex. -, +, ^)
+-                    sep = parts.pop(0)
+-                    node += nodes.Text(sep)
+-                except IndexError:
+-                    pass
++            tokens = []
++            for index, (kind, value) in enumerate(parts):
++                if kind == 'text':
++                    if value:
++                        tokens.append(('kbd', value))
++                else:  # kind == 'sep'
++                    if value.isspace():
++                        tokens.append(('text', value))
++                    else:
++                        prev_is_kbd = bool(tokens and tokens[-1][0] == 'kbd')
++                        next_part = parts[index + 1] if index + 1 < len(parts) else None
++                        if prev_is_kbd and next_part is not None:
++                            tokens.append(('text', value))
++                        else:
++                            tokens.append(('kbd', value))
++
++            for kind, value in tokens:
++                if kind == 'kbd':
++                    node += nodes.literal('', value, classes=["kbd"])
++                else:
++                    node += nodes.Text(value)
+ 
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:
+diff --git a/tests/test_markup.py b/tests/test_markup.py
+index a2bcb2d..5da85af 100644
+--- a/tests/test_markup.py
++++ b/tests/test_markup.py
+@@ -266,6 +266,31 @@ def get_verifier(verify, verify_re):
+          '</kbd></p>'),
+         '\\sphinxkeyboard{\\sphinxupquote{M\\sphinxhyphen{}x  M\\sphinxhyphen{}s}}',
+     ),
++    (
++        # kbd role: single "-" key
++        'verify',
++        ':kbd:`-`',
++        '<p><kbd class="kbd docutils literal notranslate">-</kbd></p>',
++        '\\sphinxkeyboard{\\sphinxupquote{-}}',
++    ),
++    (
++        # kbd role: single "+" key
++        'verify',
++        ':kbd:`+`',
++        '<p><kbd class="kbd docutils literal notranslate">+</kbd></p>',
++        '\\sphinxkeyboard{\\sphinxupquote{+}}',
++    ),
++    (
++        # kbd role: compound key with "+" as keystroke
++        'verify',
++        ':kbd:`Shift-+`',
++        ('<p><kbd class="kbd docutils literal notranslate">'
++         '<kbd class="kbd docutils literal notranslate">Shift</kbd>'
++         '-'
++         '<kbd class="kbd docutils literal notranslate">+</kbd>'
++         '</kbd></p>'),
++        '\\sphinxkeyboard{\\sphinxupquote{Shift-+}}',
++    ),
+     (
+         # non-interpolation of dashes in option role
+         'verify_re',

@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "tests/forms_tests/tests/test_formsets.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.86,
+      "confidence_reason": "The property builds the prototype form with empty_permitted=True while blindly expanding get_form_kwargs(None); filtering out empty_permitted here prevents the crash."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.58,
+      "confidence_reason": "get_form_kwargs(None) currently returns the unfiltered form_kwargs dict; special-casing index=None to drop empty_permitted would also solve the issue."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+      "confidence": 0.64,
+      "confidence_reason": "Existing regression test should be extended to assert that providing empty_permitted via form_kwargs neither raises nor affects empty_form.empty_permitted, proving the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase"
+  ]
+}

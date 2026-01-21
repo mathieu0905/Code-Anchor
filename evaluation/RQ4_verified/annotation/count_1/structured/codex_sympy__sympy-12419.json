@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/concrete/summations.py",
+    "sympy/concrete/delta.py",
+    "sympy/concrete/tests/test_sums_products.py"
+  ],
+  "found_modules": [
+    "sympy/concrete/summations.py:Sum",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:Sum.doit",
+    "sympy/concrete/summations.py:eval_sum"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/concrete/summations.py:Sum.doit",
+      "confidence": 0.85,
+      "confidence_reason": "When the inner Sum evaluates to a Piecewise indicator, `Sum.doit` currently bails out and leaves the outer sum unevaluated, which later simplifies incorrectly to 0; altering this method to keep evaluating (possibly by interpreting simple Piecewise ranges) would fix the behavior."
+    },
+    {
+      "path": "sympy/concrete/summations.py:eval_sum",
+      "confidence": 0.81,
+      "confidence_reason": "This function decides how to evaluate each summation; it only folds Piecewise branches whose conditions ignore the dummy variable, so it misses the `(j>=0)&(j<=n-1)` indicator coming from the KroneckerDelta and ultimately returns None/0—extending it to detect simple range conditions should yield the desired `n`."
+    },
+    {
+      "path": "sympy/concrete/delta.py:deltasummation",
+      "confidence": 0.66,
+      "confidence_reason": "Inner sums over Kronecker deltas are routed here, and today this routine always returns a Piecewise wrapper even when the limits exactly match; enhancing it to emit a simpler expression (or reusing information like `no_piecewise=True`) would prevent the outer sum from collapsing to zero."
+    }
+  ],
+  "raw_output_loc": [
+    "Running the user’s script in this repo shows the inner sum becomes `Piecewise((1, (j >= 0) & (j <= n - 1)), (0, True))`, so the unresolved Piecewise coming from `deltasummation` + `eval_sum` is the source of the wrong total."
+  ],
+  "found_entities": [
+    "sympy/concrete/summations.py:Sum.doit",
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:Sum"
+  ]
+}

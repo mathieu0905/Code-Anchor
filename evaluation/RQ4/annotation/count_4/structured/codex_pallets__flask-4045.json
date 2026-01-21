@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py",
+    "tests/test_basic.py",
+    "docs/blueprints.rst",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/blueprints.py:BlueprintSetupState",
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.85,
+      "confidence_reason": "Most appropriate spot to raise a ValueError if `name` contains '.', preventing ambiguous endpoint prefixes before registration occurs."
+    },
+    {
+      "path": "src/flask/blueprints.py:Blueprint.register",
+      "confidence": 0.57,
+      "confidence_reason": "Uses `self.name` as the key in `app.blueprints` and builds `name_prefix` for nested blueprints; ensuring invalid names are rejected here avoids corrupting these registries."
+    },
+    {
+      "path": "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+      "confidence": 0.52,
+      "confidence_reason": "This method materializes endpoint names via `f\"{self.blueprint.name}.{endpoint}\"`; it depends on the blueprint name not containing dots, so it is directly involved in the bug scenario."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/test_blueprints.py:521 uses Blueprint(\"myapp.frontend\", __name__), demonstrating the dotted-name behavior that must be prohibited.",
+    "tests/test_basic.py:2682 constructs Blueprint(\"foo.bar.baz\", __name__), another case that will fail once validation is added."
+  ],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/blueprints.py:BlueprintSetupState"
+  ]
+}

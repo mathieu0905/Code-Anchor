@@ -1,0 +1,61 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+      "confidence": 0.68,
+      "confidence_reason": "Async `acreate()` should wrap this method to reuse the FK integrity checks and router selection already performed here."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+      "confidence": 0.67,
+      "confidence_reason": "`aget_or_create()` must be added near this method so it binds the parent instance before delegating to the underlying manager."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+      "confidence": 0.66,
+      "confidence_reason": "`aupdate_or_create()` should mirror this logic to ensure updates run through the relation-aware path."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+      "confidence": 0.65,
+      "confidence_reason": "The async version must call this method so new related objects are added to the through table correctly."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+      "confidence": 0.64,
+      "confidence_reason": "`aget_or_create()` should hook here to ensure `add()` executes when a new relation is created."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+      "confidence": 0.63,
+      "confidence_reason": "`aupdate_or_create()` needs to wrap this method so the through-table bookkeeping happens even in async contexts."
+    }
+  ],
+  "raw_output_loc": [
+    "Add `from asgiref.sync import sync_to_async` near the top of django/db/models/fields/related_descriptors.py so the new async wrappers can call the synchronous manager methods."
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager"
+  ]
+}

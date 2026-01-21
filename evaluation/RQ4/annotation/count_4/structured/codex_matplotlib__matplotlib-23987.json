@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/layout_engine.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/figure.py:Figure.set_layout_engine",
+    "lib/matplotlib/figure.py:set_layout_engine",
+    "lib/matplotlib/figure.py:Figure.__init__",
+    "lib/matplotlib/figure.py:FigureBase.subplots_adjust"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__init__",
+      "confidence": 0.78,
+      "confidence_reason": "The constructor block treats any non-None constrained_layout argument (even False) as a request to install ConstrainedLayoutEngine, which is why constrained_layout=False still creates the incompatible engine that later triggers the warning."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:FigureBase.subplots_adjust",
+      "confidence": 0.65,
+      "confidence_reason": "This method performs the compatibility check and emits the UserWarning; understanding or updating its guard (e.g., recognizing an explicitly disabled layout engine) is necessary to stop the warning."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.set_layout_engine",
+      "confidence": 0.52,
+      "confidence_reason": "Ensuring that explicit False values disable constrained layout likely requires invoking this method with 'none' or extending it so that False skips installing an engine; otherwise the warning path remains active."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/figure.py:Figure.__init__",
+    "lib/matplotlib/figure.py:FigureBase.subplots_adjust",
+    "lib/matplotlib/figure.py:Figure.set_layout_engine",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/figure.py:set_layout_engine"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/tests/test_hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/trigonometric.py:cot",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/trigonometric.py:cot.eval",
+    "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.9,
+      "confidence_reason": "The NameError is triggered here because the code computes `cothm` but accidentally checks `cotm`; correcting this method resolves the failure."
+    },
+    {
+      "path": "sympy/functions/elementary/trigonometric.py:cot.eval",
+      "confidence": 0.42,
+      "confidence_reason": "Provides the working counterpart to the buggy coth branch, illustrating the intended use of the `cotm` variable when peeling off multiples of pi; helpful for implementing the fix consistently."
+    },
+    {
+      "path": "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth",
+      "confidence": 0.55,
+      "confidence_reason": "test_coth is where coth’s numeric evaluation is verified; extending it with the coth(log(tan(x))).subs(...) regression ensures the NameError can’t return."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproducing coth(log(tan(x))).subs(x, 2) triggers NameError: sympy/functions/elementary/hyperbolic.py line ~590 (`cotm` not defined)."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/trigonometric.py:cot.eval",
+    "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth",
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/trigonometric.py:cot"
+  ]
+}

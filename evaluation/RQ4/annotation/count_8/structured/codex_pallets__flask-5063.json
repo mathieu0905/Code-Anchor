@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "docs/cli.rst",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "tests/test_cli.py:TestRoutes",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.86,
+      "confidence_reason": "routes_command iterates over current_app.url_map.iter_rules() and formats the table; this function must compute each rule’s host/subdomain (using SERVER_NAME, rule.host, etc.) and include it in the output."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.expect_order",
+      "confidence": 0.58,
+      "confidence_reason": "expect_order compares sliced output text against expected rows; once a Domain column is added, this helper must understand the new column widths/order to keep the tests meaningful."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_simple",
+      "confidence": 0.52,
+      "confidence_reason": "test_simple currently checks the three-column ordering; it will need updated expectations (and possibly new fixtures with subdomains) to ensure the CLI prints domains correctly."
+    }
+  ],
+  "raw_output_loc": [
+    "src/flask/cli.py:1205-1235 builds the table for `flask routes`, showing only Endpoint/Methods/Rule at present.",
+    "tests/test_cli.py:655-770 exercises the `flask routes` command output and will fail once a Domain column is added."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "tests/test_cli.py:TestRoutes"
+  ]
+}

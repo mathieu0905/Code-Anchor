@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.stairs",
+    "lib/matplotlib/axes/_base.py:_AxesBase._request_autoscale_view"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.85,
+      "confidence_reason": "This method computes the histogram values, applies density normalization, and for histtype='step' constructs the polygon and sticky edges; any missing autoscale or normalization for the density axis has to be corrected here."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stairs",
+      "confidence": 0.5,
+      "confidence_reason": "Stairs already creates StepPatch objects with correct limits; refactoring the step-type branch of hist() to use this helper (or mimicking its handling of edges/baseline) is a plausible fix."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase._request_autoscale_view",
+      "confidence": 0.45,
+      "confidence_reason": "Histograms rely on this method being called when new patches are added; if the step polygon does not mark the y-axis as stale, adjusting this method (or how hist() invokes it) will resolve the missing autoscale."
+    }
+  ],
+  "raw_output_loc": [
+    "See lib/matplotlib/axes/_axes.py lines 6810-6900 for the histtype.startswith('step') polygon construction and sticky edge setup that is unique to the failing case."
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.stairs",
+    "lib/matplotlib/axes/_base.py:_AxesBase._request_autoscale_view",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch"
+  ]
+}

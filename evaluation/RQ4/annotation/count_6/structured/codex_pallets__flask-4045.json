@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py",
+    "tests/test_basic.py"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "tests/test_blueprints.py:test_dotted_names",
+    "tests/test_basic.py:test_inject_blueprint_url_defaults",
+    "src/flask/blueprints.py:Blueprint.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.86,
+      "confidence_reason": "Names are stored directly here (lines 169-212); adding a guard such as `if '.' in name: raise ValueError(...)` prevents invalid blueprints from being created anywhere else in the code."
+    },
+    {
+      "path": "tests/test_blueprints.py:test_dotted_names",
+      "confidence": 0.54,
+      "confidence_reason": "Currently constructs `flask.Blueprint(\"myapp.frontend\", __name__)`; after the change it should assert a ValueError or refactor to nested blueprints, so this function must be updated."
+    },
+    {
+      "path": "tests/test_basic.py:test_inject_blueprint_url_defaults",
+      "confidence": 0.47,
+      "confidence_reason": "Creates `flask.Blueprint(\"foo.bar.baz\", __name__)` to check defaults; with dots forbidden the test must expect the error or use actual nested registration, requiring changes here."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "tests/test_blueprints.py:test_dotted_names",
+    "tests/test_basic.py:test_inject_blueprint_url_defaults",
+    "src/flask/blueprints.py:Blueprint"
+  ]
+}

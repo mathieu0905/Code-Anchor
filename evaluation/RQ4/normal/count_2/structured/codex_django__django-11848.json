@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/http.py\",\"confidence\":0.86,\"confidence_reason\":\"Contains the flawed two-digit year handling in parse_http_date() (lines ~158-188) that must be updated to follow RFC 7231’s ±50-year rule.\"},{\"path\":\"tests/utils_tests/test_http.py\",\"confidence\":0.64,\"confidence_reason\":\"HttpDateProcessingTests currently assert the old 0037→2037 behavior (lines ~312-332); expectations need to change to cover the new rolling window.\"},{\"path\":\"django/utils/cache.py\",\"confidence\":0.47,\"confidence_reason\":\"Conditional response helpers parse If-Modified-Since/If-Unmodified-Since headers via parse_http_date_safe (lines ~142-160); once the parser logic changes, these call sites must be verified for compatibility and possibly adjusted.\"],\"found_modules\":[{\"path\":\"django/utils/http.py:module\",\"confidence\":0.86,\"confidence_reason\":\"Module defines parse_http_date()/parse_http_date_safe and embeds the incorrect static cutover that the issue describes.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests\",\"confidence\":0.64,\"confidence_reason\":\"Test class exercises parse_http_date across formats and explicitly checks the ‘year < 70’ behavior that now needs to reflect the rolling 50-year window.\"},{\"path\":\"django/utils/cache.py:module\",\"confidence\":0.45,\"confidence_reason\":\"Module-level conditional caching helpers rely on parse_http_date_safe outputs to honor HTTP preconditions; they’re the primary downstream consumers affected by the parser change.\"],\"found_functions\":[{\"path\":\"django/utils/http.py:parse_http_date\",\"confidence\":0.91,\"confidence_reason\":\"Function currently hard-codes year<70→2000+ and year>=70→1900+, directly contradicting RFC 7231’s ±50-year interpretation; logic must be rewritten here.\"},{\"path\":\"django/utils/http.py:parse_http_date_safe\",\"confidence\":0.55,\"confidence_reason\":\"Safe wrapper around parse_http_date leveraged throughout middleware/cache layers; any change to parse_http_date needs to propagate correctly through this helper.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70\",\"confidence\":0.64,\"confidence_reason\":\"Unit test hardcodes the old 0037→2037 expectation; it must be updated (and likely supplemented) to assert the dynamic 50-year future check.\"}],\"raw_output_loc\":[\"RFC 7231 §7.1.1.1 states rfc850 dates with two-digit years must be interpreted as the most recent year with matching suffix that isn’t >50 years in the future.\"]}"
+  ],
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "django/utils/cache.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:module",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/utils/cache.py:module"
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:test_parsing_year_less_than_70"
+  ]
+}

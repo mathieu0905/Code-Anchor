@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/calibration.py\",\"confidence\":0.86,\"confidence_reason\":\"The stack trace in the issue points to `sklearn/calibration.py:764`, where `_CalibratedClassifier.predict_proba` writes calibrator outputs into `proba`; when the calibrator now returns a pandas column, this assignment fails, so the fix must start here.\"},{\"path\":\"sklearn/isotonic.py\",\"confidence\":0.69,\"confidence_reason\":\"`IsotonicRegression` (lines ~176-485) is the calibrator used for `method=\\\"isotonic\\\"`. Because it inherits `TransformerMixin` and its `predict` simply returns `transform`, it honors the global `transform_output` config and begins emitting DataFrames, which triggers the downstream broadcast error.\"},{\"path\":\"sklearn/utils/_set_output.py\",\"confidence\":0.47,\"confidence_reason\":\"The global `set_config(transform_output=...)` plumbing lives here (`_SetOutputMixin` wraps `transform`/`fit_transform`). Its behavior causes `IsotonicRegression.transform` to switch containers, so adjustments here (or hooks for regressors that route predict→transform) may also be required.\"],\"found_modules\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier\",\"confidence\":0.86,\"confidence_reason\":\"`_CalibratedClassifier` aggregates the base estimator and calibrators; its `predict_proba` implementation is exactly where the broadcasting error occurs when calibrator predictions are DataFrames.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression\",\"confidence\":0.69,\"confidence_reason\":\"This class supplies the isotonic calibrator; its dual transformer/regressor nature combined with the global output config is the root of the unexpected DataFrame outputs fed into the calibrator pipeline.\"},{\"path\":\"sklearn/utils/_set_output.py:_SetOutputMixin\",\"confidence\":0.47,\"confidence_reason\":\"The mixin automatically wraps `transform` outputs (lines ~217-275). Because `IsotonicRegression` subclasses `TransformerMixin`, this mixin now forces pandas outputs that leak into `predict`, so its policy may need refinement for regressors used inside classifiers.\"}],\"found_functions\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier.predict_proba\",\"confidence\":0.86,\"confidence_reason\":\"At line 764 the method assigns `calibrator.predict(this_pred)` into a NumPy slice; if the calibrator returns a `(n,1)` DataFrame because of the new config, broadcasting fails, so this method should coerce outputs back to flat arrays.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression.predict\",\"confidence\":0.7,\"confidence_reason\":\"Lines 469-485 simply `return self.transform(T)`; with `transform_output=\\\"pandas\\\"` the method now emits a DataFrame even though callers (like the calibrator) expect a 1-D `ndarray`, so wrapping/flattening here would prevent the error.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression.transform\",\"confidence\":0.63,\"confidence_reason\":\"The `transform` implementation (lines ~433-462) is what `_SetOutputMixin` decorates to honor the pandas config. If it always returned an `ndarray` (or opted out of wrapping when used as a regressor), `predict` would remain compatible with `_CalibratedClassifier`.\"}],\"raw_output_loc\":[\"Stack trace provided in the issue description shows the failure at sklearn/calibration.py:764 inside `_CalibratedClassifier.predict_proba`.\"]}"
+  ],
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/utils/_set_output.py:_SetOutputMixin"
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:predict_proba",
+    "sklearn/isotonic.py:predict",
+    "sklearn/isotonic.py:transform"
+  ]
+}

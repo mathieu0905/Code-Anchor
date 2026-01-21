@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\", \"confidence\":0.77, \"confidence_reason\":\"Defines `method_decorator()` and the `_multi_decorate()` helper that currently wrap bound methods with `functools.partial`, which lacks `__name__`/`__module__`, triggering the AttributeError described in the issue.\"},{\"path\":\"tests/decorators/tests.py\", \"confidence\":0.54, \"confidence_reason\":\"Existing regression tests for `method_decorator()` live here; adding coverage that ensures decorator-wrapped partials expose `__name__` would belong in the `MethodDecoratorTests` class.\"},{\"path\":\"docs/ref/utils.txt\", \"confidence\":0.32, \"confidence_reason\":\"Documentation for `django.utils.decorators` should mention any behavioral guarantees added to `method_decorator()`, so the reference guide may need an update if attributes are now preserved.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\", \"confidence\":0.78, \"confidence_reason\":\"Creates the `functools.partial` object returned to user decorators; this helper must change so the object pretends to be a real function (or gets `wraps()` assignments) before user decorators call `functools.wraps`.\"},{\"path\":\"django/utils/decorators.py:method_decorator\", \"confidence\":0.63, \"confidence_reason\":\"Public API that funnels through `_multi_decorate`; updating it or its wrapper logic ensures attributes propagate when the decorator argument is a partial.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\", \"confidence\":0.52, \"confidence_reason\":\"Contains existing tests for `method_decorator`; new tests verifying wrapper assignments (e.g., using a decorator that calls `@wraps`) should be added here.\"}], \"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\", \"confidence\":0.78, \"confidence_reason\":\"Sets up the partial-bound method object that lacks `__name__`, so fixing attribute preservation requires modifying this function.\"},{\"path\":\"django/utils/decorators.py:method_decorator\", \"confidence\":0.63, \"confidence_reason\":\"Public wrapper whose behavior must ensure decorated methods expose function attributes; may need to adjust how it uses `_multi_decorate` or updates wrappers.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_signature (and related new test)\", \"confidence\":0.5, \"confidence_reason\":\"Existing tests already verify signature/attributes; adding a case that decorates a method with a decorator using `functools.wraps` will capture the reported regression.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:andrelatednewtest"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/query.py",
+    "tests/queries/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests",
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/expressions.py:Subquery.__init__",
+      "confidence": 0.77,
+      "confidence_reason": "Setting self.query.subquery = True (or otherwise ensuring the wrapped Query knows it is a subquery) fits naturally in the constructor."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery.as_sql",
+      "confidence": 0.94,
+      "confidence_reason": "Method directly produces malformed SQL by slicing the compiler output and must be updated to handle missing parentheses or rely on Query.subquery correctly."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.as_sql",
+      "confidence": 0.63,
+      "confidence_reason": "This method wraps SQL in parentheses based on the subquery flag; understanding or adjusting this logic is key for Subquery.as_sql() to receive well-formed SQL."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction described in problem statement confirmed that manually setting Subquery().query.subquery = True makes Query.as_sql() emit parentheses, showing where the contract breaks."
+  ],
+  "found_entities": [
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests"
+  ]
+}

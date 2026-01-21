@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/linear_model/ridge.py\",\"confidence\":0.9,\"confidence_reason\":\"Contains RidgeClassifierCV definition around lines 1247-1365; this is where __init__ currently lacks store_cv_values and where the estimator documentation lives.\"},{\"path\":\"sklearn/linear_model/tests/test_ridge.py\",\"confidence\":0.68,\"confidence_reason\":\"Houses the RidgeCV/RidgeClassifierCV regression tests; needs new coverage ensuring RidgeClassifierCV accepts store_cv_values and exposes cv_values_.\"},{\"path\":\"doc/modules/classes.rst\",\"confidence\":0.34,\"confidence_reason\":\"Autosummary entry for linear_model.RidgeClassifierCV pulls from this page; documentation needs to reflect the new store_cv_values parameter once the class docstring is updated.\"],\"found_modules\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV\",\"confidence\":0.93,\"confidence_reason\":\"Primary estimator missing the store_cv_values argument; both docstring and __init__ must be updated so users can enable cv value storage.\"},{\"path\":\"sklearn/linear_model/ridge.py:_BaseRidgeCV\",\"confidence\":0.64,\"confidence_reason\":\"Base class already handles store_cv_values forwarding to _RidgeGCV; ensuring RidgeClassifierCV passes the new flag relies on this module remaining compatible.\"},{\"path\":\"sklearn/linear_model/ridge.py:_RidgeGCV\",\"confidence\":0.51,\"confidence_reason\":\"Implements the actual cv-value computation and storage; verifies that enabling store_cv_values for RidgeClassifierCV still flows through this helper.\"],\"found_functions\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__\",\"confidence\":0.94,\"confidence_reason\":\"Needs a new store_cv_values parameter (and possibly docstring update) to match API expectations and forward the flag to _BaseRidgeCV.\"},{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV.fit\",\"confidence\":0.56,\"confidence_reason\":\"Wraps _BaseRidgeCV.fit; must ensure cv_values_ is exposed correctly when the classifier is fit with store_cv_values=True.\"},{\"path\":\"sklearn/linear_model/tests/test_ridge.py:test_ridgeclassifiercv_store_cv_values\",\"confidence\":0.47,\"confidence_reason\":\"A new test mirroring test_ridgecv_store_cv_values should be added here to confirm RidgeClassifierCV now accepts store_cv_values and exposes cv_values_.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py",
+    "doc/modules/classes.rst"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:_RidgeGCV"
+  ],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:__init__",
+    "sklearn/linear_model/ridge.py:fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgeclassifiercv_store_cv_values"
+  ]
+}

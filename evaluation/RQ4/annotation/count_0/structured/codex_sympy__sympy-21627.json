@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py\",\"confidence\":0.79,\"confidence_reason\":\"Stack trace shows expr.is_zero triggers cosh._eval_is_positive (line ~757) where y % (2*pi) is evaluated regardless of y being real, leading directly to the recursive Mod/Abs expansion.\"},{\"path\":\"sympy/core/mod.py\",\"confidence\":0.63,\"confidence_reason\":\"ymod computation in cosh ultimately calls Mod.eval (sympy/core/mod.py:~120) whose heuristics blindly take abs(p) and abs(q) for symbolic arguments and start the infinite loop seen in the trace.\"},{\"path\":\"sympy/functions/elementary/complexes.py\",\"confidence\":0.55,\"confidence_reason\":\"The recursion continues because Abs.eval (line ~860) rewrites Abs(expr) as sqrt(expr*conjugate(expr)), which in turn creates new Pow objects that immediately call abs() again, so guarding this logic is likely part of the fix.\"],\"found_modules\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh\",\"confidence\":0.79,\"confidence_reason\":\"cosh’s assumption handlers (_eval_is_positive/_nonnegative) initiate the problematic Mod(...) when is_zero is asked, so tightening this class’ logic is central to avoiding the RecursionError.\"},{\"path\":\"sympy/core/mod.py:Mod\",\"confidence\":0.63,\"confidence_reason\":\"Mod’s evaluation routine is the one computing abs(p) inside the y % (2*pi) call; improving Mod’s handling of symbolic inputs would prevent the runaway Abs recursion regardless of caller.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs\",\"confidence\":0.55,\"confidence_reason\":\"Abs is the function that rewrites to sqrt(expr*conj(expr)), and the repeated Abs→sqrt→Pow→abs cycle seen in the trace indicates this module needs safeguards for complicated symbolic arguments.\"],\"found_functions\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive\",\"confidence\":0.79,\"confidence_reason\":\"Trace shows is_zero delegates to this method, which unconditionally forms y % (2*pi); adding guards (e.g., ensure y is real before using Mod) would stop the recursive assumptions cascade.\"},{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative\",\"confidence\":0.7,\"confidence_reason\":\"This method contains the same y % (2*pi) pattern as the positive variant and can be triggered by the assumptions system while deducing zero, so it likely needs the same protective changes.\"},{\"path\":\"sympy/core/mod.py:Mod.eval\",\"confidence\":0.63,\"confidence_reason\":\"Inside doit(...) it calls abs(p) and abs(q) for symbolic inputs, which invokes Abs.eval and sparks the recursion; adding checks before these heuristics would make Mod safe for complex arguments.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs.eval\",\"confidence\":0.55,\"confidence_reason\":\"This evaluator rewrites Abs(arg) to sqrt(arg*conjugate(arg)), and when arg is already a complicated expression it immediately leads back to Pow→abs→Abs, so altering this function to leave such cases unevaluated can break the loop.\"],\"raw_output_loc\":[\"python - <<'PY' reproduces the issue when using lowercase 'i': expr = sympify(\\\"cosh(acos(-i + acosh(-g + i)))\\\"); expr.is_zero -> RecursionError with stack passing through hyperbolic.py:757, core/mod.py:141, complexes.py:864.\"]}"
+  ],
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/core/mod.py",
+    "sympy/functions/elementary/complexes.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_positive",
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_nonnegative",
+    "sympy/core/mod.py:eval",
+    "sympy/functions/elementary/complexes.py:eval"
+  ]
+}

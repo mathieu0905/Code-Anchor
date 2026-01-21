@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/plot.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "seaborn/_core/plot.py:Plotter._compute_stats"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit._fit_predict",
+      "confidence": 0.9,
+      "confidence_reason": "This method performs the np.polyfit call without filtering NaNs, directly causing the SVD convergence error; trimming NaNs or masking inside here is the most direct fix."
+    },
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "__call__ feeds the raw dataframe to GroupBy.apply; filtering dropna before grouping is another logical intervention point to keep NaNs away from _fit_predict."
+    },
+    {
+      "path": "seaborn/_core/plot.py:Plotter._compute_stats",
+      "confidence": 0.41,
+      "confidence_reason": "Because this function prepares the dataframe that PolyFit operates on, it’s a candidate for global NaN filtering before any stat runs, preventing PolyFit from seeing missing values at all."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: so.Plot([1,2,3,None,4],[1,2,3,4,5]).add(so.Line(), so.PolyFit()) triggers np.polyfit inside PolyFit._fit_predict with NaN inputs, producing LinAlgError."
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "seaborn/_core/plot.py:Plotter._compute_stats",
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter"
+  ]
+}

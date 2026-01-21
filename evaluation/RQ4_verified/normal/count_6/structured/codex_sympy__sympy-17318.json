@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/radsimp.py",
+    "sympy/simplify/sqrtdenest.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/radsimp.py:split_surds",
+    "sympy/simplify/radsimp.py:_split_gcd",
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/radsimp.py:split_surds",
+      "confidence": 0.78,
+      "confidence_reason": "Directly in the failing stack; needs to handle the case where no individual sqrt factors are found before calling _split_gcd to avoid IndexError and let sqrtdenest bail out cleanly."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:_split_gcd",
+      "confidence": 0.68,
+      "confidence_reason": "Implements g=a[0]; when invoked with an empty tuple (as happens through split_surds in this bug) it raises IndexError, so guarding or early-return logic must be added here or at its caller."
+    },
+    {
+      "path": "sympy/simplify/sqrtdenest.py:_sqrt_match",
+      "confidence": 0.67,
+      "confidence_reason": "Feeds split_surds and currently misidentifies expressions with nested products as suitable for splitting, leading to the crash; it should detect the failure and return [] so denesting code can stop."
+    },
+    {
+      "path": "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+      "confidence": 0.61,
+      "confidence_reason": "Calls _sqrt_match without protection; to satisfy the requirement that non-denestable expressions be returned unchanged, this function should handle a failed match (e.g., None/exception) and just return expr."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue stack trace: sympy/simplify/radsimp.py:1032→1068 (_split_gcd), triggered via sympy/simplify/sqrtdenest.py lines 132/242/235/319/159."
+  ],
+  "found_entities": [
+    "sympy/simplify/radsimp.py:split_surds",
+    "sympy/simplify/radsimp.py:_split_gcd",
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/sympy_parser.py\",\"confidence\":0.76,\"confidence_reason\":\"`parse_expr` compiles to `evaluateFalse` when `evaluate=False`, but the generated AST never rewrites comparison (`<`, `>`, etc.) nodes, so Python evaluates them to booleans before SymPy sees them. The converter and its transformer live in this file.\"},{\"path\":\"sympy/parsing/tests/test_sympy_parser.py\",\"confidence\":0.56,\"confidence_reason\":\"Regression coverage for `parse_expr('1 < 2', evaluate=False)` should be added alongside existing evaluate=False tests to prevent future regressions.\"},{\"path\":\"sympy/core/relational.py\",\"confidence\":0.32,\"confidence_reason\":\"Relational constructors (`Lt`, `Gt`, etc.) live here and control how the `evaluate` keyword is honored; any parser fix should be validated against these definitions to ensure they accept `evaluate=False` without simplifying.\"],\"found_modules\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer\",\"confidence\":0.78,\"confidence_reason\":\"This transformer converts arithmetic AST nodes into SymPy calls when `evaluate=False`. It currently only handles `BinOp` nodes, so comparison nodes (`ast.Compare`) representing `<`, `<=`, `>` etc. bypass SymPy entirely and produce Python booleans.\"},{\"path\":\"sympy/parsing/sympy_parser.py:parse_expr\",\"confidence\":0.64,\"confidence_reason\":\"`parse_expr` toggles the `evaluateFalse` pipeline and ensures the transformed code is evaluated; any change to respect relational operators must integrate here so `evaluate=False` compiles through the updated transformer.\"},{\"path\":\"sympy/parsing/sympy_parser.py:evaluateFalse\",\"confidence\":0.57,\"confidence_reason\":\"This helper builds the AST that `EvaluateFalseTransformer` mutates; adding comparison handling or ensuring the returned AST remains expression-based likely requires tweaks here as well.\"],\"found_functions\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp\",\"confidence\":0.71,\"confidence_reason\":\"Shows the current pattern for rewriting operators like `+` or `*` into `Add/Mul(..., evaluate=False)`; analogous logic is missing for comparisons, so understanding/extending this method informs how to implement `visit_Compare`.\"},{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_Call\",\"confidence\":0.52,\"confidence_reason\":\"Demonstrates how the transformer appends `evaluate=False` to supported functions; relational constructors may need similar handling if invoked during comparison rewrites.\"},{\"path\":\"sympy/parsing/sympy_parser.py:evaluateFalse\",\"confidence\":0.46,\"confidence_reason\":\"Produces the AST expression that `parse_expr` later evaluates; ensuring it yields an `ast.Expression` with SymPy relational calls (instead of Python booleans) is essential once comparison nodes are transformed.\"],\"raw_output_loc\":[\"Issue repro: `python - <<'PY'\\nfrom sympy.parsing.sympy_parser import parse_expr\\nprint(parse_expr('1 < 2', evaluate=False))\\nPY` now prints `True` instead of `Lt(1, 2, evaluate=False)`.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py",
+    "sympy/core/relational.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:visit_BinOp",
+    "sympy/parsing/sympy_parser.py:visit_Call",
+    "sympy/parsing/sympy_parser.py:evaluateFalse"
+  ]
+}

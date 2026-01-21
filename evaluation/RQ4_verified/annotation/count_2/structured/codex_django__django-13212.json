@@ -1,0 +1,67 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/auth/password_validation.py",
+    "django/contrib/postgres/validators.py",
+    "django/utils/ipv6.py"
+  ],
+  "found_modules": [
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator",
+    "django/contrib/postgres/validators.py:KeysValidator",
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__",
+    "django/utils/ipv6.py:clean_ipv6_address"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+      "confidence": 0.71,
+      "confidence_reason": "Raises ValidationError with ngettext but only passes {'min_length': ...}; adding 'value': password is required for %(value)s placeholders."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+      "confidence": 0.69,
+      "confidence_reason": "ValidationError is raised with params limited to verbose_name, so the offending password cannot be interpolated into custom messages."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+      "confidence": 0.66,
+      "confidence_reason": "ValidationError lacks params entirely even though callers may configure this validator and supply messages needing %(value)s."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+      "confidence": 0.64,
+      "confidence_reason": "Like other validators, it raises ValidationError without params, so %(value)s placeholders in custom messages can’t be resolved."
+    },
+    {
+      "path": "django/contrib/postgres/validators.py:KeysValidator.__call__",
+      "confidence": 0.63,
+      "confidence_reason": "Both ValidationError branches only pass %(keys)s values; extending params with 'value': value lets custom messages include the original dict."
+    },
+    {
+      "path": "django/utils/ipv6.py:clean_ipv6_address",
+      "confidence": 0.46,
+      "confidence_reason": "Function raises ValidationError(error_message, code='invalid') when parsing fails; since GenericIPAddressField forwards customizable error strings here, it should also supply params={'value': ip_str}."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__",
+    "django/utils/ipv6.py:clean_ipv6_address",
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator",
+    "django/contrib/postgres/validators.py:KeysValidator"
+  ]
+}

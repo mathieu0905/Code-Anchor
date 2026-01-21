@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/model_selection/_split.py\",\"confidence\":0.93,\"confidence_reason\":\"Defines _RepeatedSplits plus RepeatedKFold/RepeatedStratifiedKFold; these classes currently inherit from a plain ABC, so __repr__ falls back to object.__repr__ causing the bug.\"},{\"path\":\"sklearn/model_selection/tests/test_split.py\",\"confidence\":0.74,\"confidence_reason\":\"Holds existing repr/get_n_splits smoke tests for cross validators; needs additional assertions covering RepeatedKFold and RepeatedStratifiedKFold once the repr is fixed.\"},{\"path\":\"doc/whats_new/v0.22.rst\",\"confidence\":0.41,\"confidence_reason\":\"Bug fixes in model_selection generally get a release-note entry; documenting that RepeatedKFold/RepeatedStratifiedKFold now print meaningful reprs would go here.\"],\"found_modules\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits\",\"confidence\":0.92,\"confidence_reason\":\"Base class for both repeated CV splitters; lacks BaseCrossValidator’s __repr__ and must either inherit it or implement one via _build_repr.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedKFold\",\"confidence\":0.87,\"confidence_reason\":\"User-facing estimator whose repr is broken because it only inherits _RepeatedSplits; verify behavior once base class is updated.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedStratifiedKFold\",\"confidence\":0.86,\"confidence_reason\":\"Shares the same base and public API as RepeatedKFold, so it will need the same __repr__ fix and validation.\"}],\"found_functions\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits.__repr__\",\"confidence\":0.90,\"confidence_reason\":\"A __repr__ (likely calling _build_repr) must be added here or the class must inherit BaseCrossValidator to pick up the existing implementation.\"},{\"path\":\"sklearn/model_selection/_split.py:_build_repr\",\"confidence\":0.55,\"confidence_reason\":\"Helper already used by other CV splitters; ensure any new __repr__ for _RepeatedSplits uses this utility for consistent formatting.\"},{\"path\":\"sklearn/model_selection/tests/test_split.py:test_cross_validator_with_default_params\",\"confidence\":0.63,\"confidence_reason\":\"This test already checks repr strings for other splitters; extend it (or a similar test) to assert the new reprs for RepeatedKFold and RepeatedStratifiedKFold.\"}],\"raw_output_loc\":[\"See sklearn/model_selection/_split.py around class _RepeatedSplits and the RepeatedKFold/RepeatedStratifiedKFold definitions; tests for reprs live in sklearn/model_selection/tests/test_split.py (e.g. test_cross_validator_with_default_params).\"]}"
+  ],
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py",
+    "doc/whats_new/v0.22.rst"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:__repr__",
+    "sklearn/model_selection/_split.py:_build_repr",
+    "sklearn/model_selection/tests/test_split.py:test_cross_validator_with_default_params"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py",
+    "tests/test_ext_autodoc/mock.py",
+    "tests/roots/test-ext-autodoc/target/generic_class.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:module",
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule",
+    "tests/roots/test-ext-autodoc/target/generic_class.py:A",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__new__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.88,
+      "confidence_reason": "This helper constructs the `__display_name__` and returns `type(name, ...)`; it currently assumes `name` is a string and concatenates it with `module`, which is exactly where the stack trace shows the `TypeError` for `TypeVar` inputs."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.58,
+      "confidence_reason": "Subscripted generics use this method to create new mock classes before invoking `_make_subclass`; ensuring keys such as imported TypeVars are coerced or normalized here is critical to prevent the crash."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__new__",
+      "confidence": 0.43,
+      "confidence_reason": "Subclassing mocked bases funnels through this `__new__`, which also forwards the user-provided name to `_make_subclass`; it may need the same guard logic so that TypeVar-like names never reach the helper unmodified."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/mock.py:152-161 – `_make_subclass` sets `\"__display_name__\": module + '.' + name` before calling `type`, so a `TypeVar` name reproduces the reported concatenation failure.",
+    "tests/test_ext_autodoc_mock.py:30-90 – `test_MockObject` already checks generic mocking; extending it (or a nearby test) with an imported TypeVar would cover the scenario that currently crashes."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__new__",
+    "sphinx/ext/autodoc/mock.py:module",
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule",
+    "tests/roots/test-ext-autodoc/target/generic_class.py:A"
+  ]
+}

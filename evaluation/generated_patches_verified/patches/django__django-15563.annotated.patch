@@ -1,0 +1,154 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 59a5d6a..0b96c6d 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -1835,8 +1835,35 @@ class SQLUpdateCompiler(SQLCompiler):
+         query.select_related = False
+         query.clear_ordering(force=True)
+         query.extra = {}
+-        query.select = []
+-        query.add_fields([query.get_meta().pk.name])
++        query.select = ()
++        opts = query.get_meta()
++        base_alias = query.get_initial_alias()
++        # Always select the primary key of the main model as the first column.
++        select_cols = [opts.pk.get_col(base_alias)]
++        # When updating ancestor models (multi-table inheritance), also
++        # select the parent link field for each related model so that
++        # their primary keys can be correctly targeted in separate UPDATEs.
++        related_models = []
++        related_col_map = {}
++        if self.query.related_updates:
++            for rel_model in self.query.related_updates:
++                related_models.append(rel_model)
++                rel_opts = rel_model._meta
++                # If the parent shares the same primary key column as the
++                # main model, reuse the first column.
++                if rel_opts.pk is opts.pk:
++                    related_col_map[rel_model] = 0
++                    continue
++                link_field = opts.get_ancestor_link(rel_opts.concrete_model)
++                if link_field is None or not link_field.concrete:
++                    # Fallback to using the main model's primary key. This
++                    # preserves the previous behavior for any unsupported
++                    # configurations.
++                    related_col_map[rel_model] = 0
++                    continue
++                select_cols.append(link_field.get_col(base_alias))
++                related_col_map[rel_model] = len(select_cols) - 1
++        query.set_select(select_cols)
+         super().pre_sql_setup()
+ 
+         must_pre_select = (
+@@ -1851,10 +1878,21 @@ class SQLUpdateCompiler(SQLCompiler):
+             # don't want them to change), or the db backend doesn't support
+             # selecting from the updating table (e.g. MySQL).
+             idents = []
++            # Map each related model to the list of primary key values that
++            # should be updated on its table.
++            related_ids = {model: [] for model in getattr(self.query, "related_updates", {})}
+             for rows in query.get_compiler(self.using).execute_sql(MULTI):
+-                idents.extend(r[0] for r in rows)
++                for r in rows:
++                    idents.append(r[0])
++                    for rel_model, col_idx in related_col_map.items():
++                        # Skip NULLs which can occur with outer joins.
++                        value = r[col_idx]
++                        if value is not None:
++                            related_ids[rel_model].append(value)
+             self.query.add_filter("pk__in", idents)
+-            self.query.related_ids = idents
++            # Only store related IDs when ancestor updates are involved. For
++            # the primary table, idents are applied directly via pk__in.
++            self.query.related_ids = related_ids if self.query.related_updates else None
+         else:
+             # The fast path. Filters and updates in one query.
+             self.query.add_filter("pk__in", query)
+diff --git a/django/db/models/sql/subqueries.py b/django/db/models/sql/subqueries.py
+index 04063f7..5e314a0 100644
+--- a/django/db/models/sql/subqueries.py
++++ b/django/db/models/sql/subqueries.py
+@@ -130,11 +130,18 @@ class UpdateQuery(Query):
+         if not self.related_updates:
+             return []
+         result = []
++        related_ids = getattr(self, "related_ids", None)
++        ids_is_dict = isinstance(related_ids, dict)
+         for model, values in self.related_updates.items():
+             query = UpdateQuery(model)
+             query.values = values
+-            if self.related_ids is not None:
+-                query.add_filter("pk__in", self.related_ids)
++            if related_ids is not None:
++                if ids_is_dict:
++                    model_ids = related_ids.get(model)
++                else:
++                    model_ids = related_ids
++                if model_ids:
++                    query.add_filter("pk__in", model_ids)
+             result.append(query)
+         return result
+ 
+diff --git a/tests/model_inheritance/tests.py b/tests/model_inheritance/tests.py
+index 882f299..3165a05 100644
+--- a/tests/model_inheritance/tests.py
++++ b/tests/model_inheritance/tests.py
+@@ -169,6 +169,58 @@ class ModelInheritanceTests(TestCase):
+             if "UPDATE" in sql:
+                 self.assertEqual(expected_sql, sql)
+ 
++    @isolate_apps("model_inheritance")
++    def test_update_multiple_inheritance_parent_filtering(self):
++        """
++        Updating fields on a queryset for a model with multiple non-abstract
++        parents must only affect the parent rows linked to the filtered
++        children, not all rows of that parent type (#15563).
++        """
++
++        class Base(models.Model):
++            base_id = models.AutoField(primary_key=True)
++            field_base = models.IntegerField()
++
++            class Meta:
++                app_label = "model_inheritance"
++
++        class OtherBase(models.Model):
++            otherbase_id = models.AutoField(primary_key=True)
++            field_otherbase = models.IntegerField()
++
++            class Meta:
++                app_label = "model_inheritance"
++
++        class Child(Base, OtherBase):
++            class Meta:
++                app_label = "model_inheritance"
++
++        ob1 = OtherBase.objects.create(field_otherbase=100)
++        ob2 = OtherBase.objects.create(field_otherbase=101)
++        Child.objects.create(field_base=0, field_otherbase=0)
++        Child.objects.create(field_base=1, field_otherbase=1)
++
++        updated = Child.objects.update(field_otherbase=55)
++        self.assertEqual(updated, 2)
++        # Child instances' values are updated.
++        self.assertEqual(
++            list(
++                Child.objects.order_by("pk").values_list(
++                    "field_otherbase", flat=True
++                )
++            ),
++            [55, 55],
++        )
++        # Unrelated parent instances remain unchanged.
++        self.assertEqual(
++            list(
++                OtherBase.objects.filter(pk__in=[ob1.pk, ob2.pk])
++                .order_by("pk")
++                .values_list("field_otherbase", flat=True)
++            ),
++            [100, 101],
++        )
++
+     def test_create_child_no_update(self):
+         """Creating a child with non-abstract parents only issues INSERTs."""
+ 

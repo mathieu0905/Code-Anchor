@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/gridspec.py",
+    "lib/matplotlib/tests/test_figure.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/gridspec.py:SubplotSpec",
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:Figure.subfigures",
+    "lib/matplotlib/gridspec.py:SubplotSpec.get_position"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+      "confidence": 0.86,
+      "confidence_reason": "Lines 2261-2287 compute the child bbox solely from width/height ratios (`wr`, `hr`) and never consult GridSpec spacing, which directly causes wspace/hspace from Figure.subfigures to be ignored."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.subfigures",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 1545-1593 are where wspace/hspace are accepted and stored on a GridSpec; verifying that these parameters reach SubFigure or adjusting how they are passed is part of the fix."
+    },
+    {
+      "path": "lib/matplotlib/gridspec.py:SubplotSpec.get_position",
+      "confidence": 0.48,
+      "confidence_reason": "Around line 575, this method uses GridSpec.get_grid_positions (which respects wspace/hspace) to compute bounding boxes; SubFigure should likely delegate to this method instead of recomputing positions manually."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:Figure.subfigures",
+    "lib/matplotlib/gridspec.py:SubplotSpec.get_position",
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/gridspec.py:SubplotSpec"
+  ]
+}

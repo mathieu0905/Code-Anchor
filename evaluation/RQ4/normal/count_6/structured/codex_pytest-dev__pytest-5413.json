@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/python_api.py",
+    "testing/code/test_excinfo.py",
+    "testing/python/raises.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/python_api.py:RaisesContext",
+    "testing/python/raises.py:TestRaises",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ExceptionInfo.exconly",
+    "src/_pytest/python_api.py:RaisesContext.__exit__"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.83,
+      "confidence_reason": "Currently returns `str(ReprFileLocation(...))`, which chops multi-line messages and includes the file prefix; changing this method to mirror `str(excinfo.value)` should resolve the issue."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.exconly",
+      "confidence": 0.58,
+      "confidence_reason": "Provides the formatted exception message that `__str__` presently feeds into `ReprFileLocation`; adapting or reusing this helper is central to emitting the full multi-line error text."
+    },
+    {
+      "path": "src/_pytest/python_api.py:RaisesContext.__exit__",
+      "confidence": 0.5,
+      "confidence_reason": "Populates the stored `ExceptionInfo` before it is returned to the user, so ensuring that `__exit__` continues to return an `ExceptionInfo` whose `__str__` semantics change will require attention here and in related tests."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue #5413 describes expectation that `str(excinfo)` from `pytest.raises` should match `str(caught_exception)` in normal try/except blocks."
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ExceptionInfo.exconly",
+    "src/_pytest/python_api.py:RaisesContext.__exit__",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/python_api.py:RaisesContext",
+    "testing/python/raises.py:TestRaises"
+  ]
+}

@@ -1,0 +1,1311 @@
+{
+  "baseline": {
+    "config": "Baseline",
+    "n_tasks": 40,
+    "results": [
+      {
+        "instance_id": "sympy__sympy-14317",
+        "visited_files": [
+          "sympy/printing/latex.py",
+          "sympy/polys/polytools.py",
+          "sympy/printing/tests/test_latex.py"
+        ],
+        "gt_file": "sympy/printing/latex.py",
+        "similarities": [
+          1.0,
+          0.026059368023222337,
+          0.0030890077721305222
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0030890077721305222,
+        "avg_similarity": 0.34304945859845093
+      },
+      {
+        "instance_id": "django__django-12856",
+        "visited_files": [
+          "tests/invalid_models_tests/test_models.py",
+          "django/db/models/base.py"
+        ],
+        "gt_file": "django/db/models/base.py",
+        "similarities": [
+          0.0,
+          0.9999999999999999
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.9999999999999999,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "django__django-12708",
+        "visited_files": [
+          "django/db/backends/base/schema.py",
+          "django/db/migrations/operations/models.py",
+          "django/db/migrations/autodetector.py",
+          "django/db/migrations/state.py"
+        ],
+        "gt_file": "django/db/backends/base/schema.py",
+        "similarities": [
+          1.0,
+          0.018121756701253596,
+          0.012132234096022487,
+          0.0006857658315052609
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0006857658315052609,
+        "avg_similarity": 0.2577349391571953
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-25442",
+        "visited_files": [
+          "lib/matplotlib/artist.py"
+        ],
+        "gt_file": "lib/matplotlib/offsetbox.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sphinx-doc__sphinx-10325",
+        "visited_files": [
+          "sphinx/ext/autodoc/__init__.py"
+        ],
+        "gt_file": "sphinx/ext/autodoc/__init__.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sphinx-doc__sphinx-8713",
+        "visited_files": [
+          "sphinx/ext/napoleon/docstring.py",
+          "tests/test_ext_napoleon_docstring.py"
+        ],
+        "gt_file": "sphinx/ext/napoleon/docstring.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "django__django-14787",
+        "visited_files": [
+          "django/utils/decorators.py",
+          "tests/decorators/tests.py"
+        ],
+        "gt_file": "django/utils/decorators.py",
+        "similarities": [
+          0.9999999999999998,
+          0.0
+        ],
+        "max_similarity": 0.9999999999999998,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.4999999999999999
+      },
+      {
+        "instance_id": "mwaskom__seaborn-2848",
+        "visited_files": [
+          "seaborn/utils.py",
+          "seaborn/_oldcore.py"
+        ],
+        "gt_file": "seaborn/_oldcore.py",
+        "similarities": [
+          0.0,
+          1.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 1.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "pytest-dev__pytest-5413",
+        "visited_files": [
+          "src/_pytest/_code/code.py",
+          "testing/python/raises.py",
+          "testing/code/test_excinfo.py"
+        ],
+        "gt_file": "src/_pytest/_code/code.py",
+        "similarities": [
+          0.9999999999999998,
+          0.0010980982832970855,
+          0.2126932962970251
+        ],
+        "max_similarity": 0.9999999999999998,
+        "final_similarity": 0.2126932962970251,
+        "avg_similarity": 0.404597131526774
+      },
+      {
+        "instance_id": "django__django-16041",
+        "visited_files": [
+          "django/forms/formsets.py",
+          "django/forms/forms.py",
+          "tests/forms_tests/tests/test_formsets.py",
+          "django/forms/models.py",
+          "tests/model_formsets/tests.py"
+        ],
+        "gt_file": "django/forms/formsets.py",
+        "similarities": [
+          0.9999999999999999,
+          0.1298782290029646,
+          0.04478471130402655,
+          0.14241929961464475,
+          0.004494335486780752
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.004494335486780752,
+        "avg_similarity": 0.2643153150816833
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-26011",
+        "visited_files": [
+          "lib/matplotlib/axes/_base.py"
+        ],
+        "gt_file": "lib/matplotlib/axis.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "pallets__flask-5063",
+        "visited_files": [
+          "tests/test_cli.py"
+        ],
+        "gt_file": "src/flask/cli.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "pydata__xarray-3364",
+        "visited_files": [
+          "xarray/core/dataset.py"
+        ],
+        "gt_file": "xarray/core/concat.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-21627",
+        "visited_files": [
+          "sympy/functions/elementary/complexes.py",
+          "sympy/functions/elementary/trigonometric.py",
+          "sympy/core/expr.py"
+        ],
+        "gt_file": "sympy/functions/elementary/complexes.py",
+        "similarities": [
+          1.0000000000000002,
+          0.01287228081671341,
+          0.0172986279683947
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.0172986279683947,
+        "avg_similarity": 0.3433903029283694
+      },
+      {
+        "instance_id": "scikit-learn__scikit-learn-10297",
+        "visited_files": [
+          "sklearn/linear_model/ridge.py",
+          "sklearn/linear_model/tests/test_ridge.py"
+        ],
+        "gt_file": "sklearn/linear_model/ridge.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "sympy__sympy-11897",
+        "visited_files": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/core/power.py",
+          "sympy/functions/elementary/exponential.py"
+        ],
+        "gt_file": "sympy/printing/latex.py",
+        "similarities": [
+          0.9999999999999998,
+          0.07817759092122109,
+          0.002087716240091498,
+          0.0017143574084380955
+        ],
+        "max_similarity": 0.9999999999999998,
+        "final_similarity": 0.0017143574084380955,
+        "avg_similarity": 0.2704949161424376
+      },
+      {
+        "instance_id": "pytest-dev__pytest-5103",
+        "visited_files": [
+          "src/_pytest/assertion/rewrite.py",
+          "testing/test_assertrewrite.py"
+        ],
+        "gt_file": "src/_pytest/assertion/rewrite.py",
+        "similarities": [
+          1.0000000000000002,
+          0.0
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5000000000000001
+      },
+      {
+        "instance_id": "django__django-13757",
+        "visited_files": [
+          "django/db/models/fields/json.py",
+          "tests/model_fields/test_jsonfield.py"
+        ],
+        "gt_file": "django/db/models/fields/json.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "sympy__sympy-18698",
+        "visited_files": [
+          "sympy/polys/sqfreetools.py",
+          "sympy/polys/polytools.py"
+        ],
+        "gt_file": "sympy/polys/polytools.py",
+        "similarities": [
+          0.0,
+          1.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 1.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "psf__requests-1963",
+        "visited_files": [
+          "requests/sessions.py",
+          "requests/models.py",
+          "test_requests.py"
+        ],
+        "gt_file": "requests/sessions.py",
+        "similarities": [
+          1.0000000000000002,
+          0.021233485978295694,
+          0.005365497428980176
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.005365497428980176,
+        "avg_similarity": 0.3421996611357587
+      },
+      {
+        "instance_id": "pallets__flask-4045",
+        "visited_files": [
+          "src/flask/blueprints.py",
+          "tests/test_blueprints.py",
+          "src/flask/app.py"
+        ],
+        "gt_file": "src/flask/blueprints.py",
+        "similarities": [
+          0.9999999999999999,
+          0.07916445440126846,
+          0.13782704307197097
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.13782704307197097,
+        "avg_similarity": 0.40566383249107973
+      },
+      {
+        "instance_id": "django__django-14580",
+        "visited_files": [
+          "django/db/migrations/serializer.py"
+        ],
+        "gt_file": "django/db/migrations/serializer.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-12125",
+        "visited_files": [
+          "django/db/migrations/serializer.py",
+          "django/db/models/fields/__init__.py"
+        ],
+        "gt_file": "django/db/migrations/serializer.py",
+        "similarities": [
+          1.0000000000000002,
+          0.0
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5000000000000001
+      },
+      {
+        "instance_id": "django__django-15320",
+        "visited_files": [
+          "django/db/models/sql/query.py"
+        ],
+        "gt_file": "django/db/models/expressions.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-20322",
+        "visited_files": [
+          "sympy/parsing/sympy_parser.py",
+          "sympy/core/sympify.py",
+          "sympy/core/function.py"
+        ],
+        "gt_file": "sympy/core/mul.py",
+        "similarities": [
+          0.01864719451558246,
+          0.0060292365057160215,
+          0.17835054948987814
+        ],
+        "max_similarity": 0.17835054948987814,
+        "final_similarity": 0.17835054948987814,
+        "avg_similarity": 0.06767566017039221
+      },
+      {
+        "instance_id": "sympy__sympy-12481",
+        "visited_files": [
+          "sympy/combinatorics/permutations.py"
+        ],
+        "gt_file": "sympy/combinatorics/permutations.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-17630",
+        "visited_files": [
+          "sympy/matrices/expressions/matmul.py",
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/matrices/expressions/blockmatrix.py"
+        ],
+        "gt_file": "sympy/matrices/expressions/matexpr.py",
+        "similarities": [
+          0.019178156373537054,
+          1.0,
+          0.028897883413240694
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.028897883413240694,
+        "avg_similarity": 0.3493586799289259
+      },
+      {
+        "instance_id": "django__django-11848",
+        "visited_files": [
+          "django/utils/http.py"
+        ],
+        "gt_file": "django/utils/http.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "scikit-learn__scikit-learn-25500",
+        "visited_files": [
+          "sklearn/calibration.py",
+          "sklearn/isotonic.py",
+          "sklearn/base.py"
+        ],
+        "gt_file": "sklearn/isotonic.py",
+        "similarities": [
+          0.009505926934742389,
+          1.0,
+          0.009821241008449652
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.009821241008449652,
+        "avg_similarity": 0.3397757226477307
+      },
+      {
+        "instance_id": "django__django-14382",
+        "visited_files": [
+          "django/core/management/templates.py"
+        ],
+        "gt_file": "django/core/management/templates.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-23476",
+        "visited_files": [
+          "lib/matplotlib/backends/backend_agg.py"
+        ],
+        "gt_file": "lib/matplotlib/figure.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-25079",
+        "visited_files": [
+          "lib/matplotlib/colors.py",
+          "lib/matplotlib/cm.py",
+          "lib/matplotlib/colorbar.py",
+          "lib/matplotlib/transforms.py"
+        ],
+        "gt_file": "lib/matplotlib/colors.py",
+        "similarities": [
+          1.0,
+          0.08709332080801427,
+          0.014476291864840889,
+          0.0179300713370155
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0179300713370155,
+        "avg_similarity": 0.2798749210024677
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-23987",
+        "visited_files": [
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "gt_file": "lib/matplotlib/figure.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "sympy__sympy-13480",
+        "visited_files": [
+          "sympy/functions/elementary/hyperbolic.py"
+        ],
+        "gt_file": "sympy/functions/elementary/hyperbolic.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-15202",
+        "visited_files": [
+          "django/forms/fields.py"
+        ],
+        "gt_file": "django/core/validators.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "pytest-dev__pytest-7220",
+        "visited_files": [
+          "src/_pytest/_code/code.py"
+        ],
+        "gt_file": "src/_pytest/nodes.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-22005",
+        "visited_files": [
+          "sympy/solvers/polysys.py"
+        ],
+        "gt_file": "sympy/solvers/polysys.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "pydata__xarray-4493",
+        "visited_files": [
+          "xarray/dataset.py",
+          "xarray/core/dataset.py",
+          "xarray/core/merge.py",
+          "xarray/core/variable.py",
+          "xarray/core/dataarray.py"
+        ],
+        "gt_file": "xarray/core/variable.py",
+        "similarities": [
+          0.0,
+          0.7349158298032071,
+          0.08288977340989076,
+          0.9999999999999998,
+          0.6888925568667841
+        ],
+        "max_similarity": 0.9999999999999998,
+        "final_similarity": 0.6888925568667841,
+        "avg_similarity": 0.5013396320159764
+      },
+      {
+        "instance_id": "scikit-learn__scikit-learn-13496",
+        "visited_files": [
+          "sklearn/ensemble/iforest.py"
+        ],
+        "gt_file": "sklearn/ensemble/iforest.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-12419",
+        "visited_files": [
+          "sympy/matrices/expressions/matexpr.py",
+          "sympy/functions/special/tensor_functions.py",
+          "sympy/concrete/delta.py"
+        ],
+        "gt_file": "sympy/matrices/expressions/matexpr.py",
+        "similarities": [
+          1.0,
+          0.30514152705480524,
+          0.005577483138704482
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.005577483138704482,
+        "avg_similarity": 0.4369063367311699
+      }
+    ],
+    "avg_max_similarity": 0.5794587637372469,
+    "avg_final_similarity": 0.10781594291298244,
+    "avg_avg_similarity": 0.2401594127389603
+  },
+  "annotated": {
+    "config": "Annotated",
+    "n_tasks": 44,
+    "results": [
+      {
+        "instance_id": "sympy__sympy-14317",
+        "visited_files": [
+          "sympy/printing/latex.py",
+          "sympy/printing/str.py",
+          "sympy/printing/tests/test_latex.py"
+        ],
+        "gt_file": "sympy/printing/latex.py",
+        "similarities": [
+          1.0000000000000002,
+          0.18766439921628228,
+          0.0024052054179274623
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.0024052054179274623,
+        "avg_similarity": 0.3966898682114033
+      },
+      {
+        "instance_id": "django__django-12856",
+        "visited_files": [
+          "django/db/models/base.py",
+          "django/db/models/options.py",
+          "tests/invalid_models_tests/test_models.py"
+        ],
+        "gt_file": "django/db/models/base.py",
+        "similarities": [
+          0.9999999999999999,
+          0.06314426138060042,
+          0.032770253105253666
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.032770253105253666,
+        "avg_similarity": 0.3653048381619513
+      },
+      {
+        "instance_id": "django__django-12708",
+        "visited_files": [
+          "django/db/backends/base/schema.py",
+          "django/db/migrations/autodetector.py"
+        ],
+        "gt_file": "django/db/backends/base/schema.py",
+        "similarities": [
+          0.9999999999999999,
+          0.0
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "sphinx-doc__sphinx-10325",
+        "visited_files": [
+          "sphinx/ext/autodoc/__init__.py"
+        ],
+        "gt_file": "sphinx/ext/autodoc/__init__.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-18199",
+        "visited_files": [
+          "sympy/ntheory/residue_ntheory.py"
+        ],
+        "gt_file": "sympy/ntheory/residue_ntheory.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-13177",
+        "visited_files": [
+          "sympy/core/expr.py"
+        ],
+        "gt_file": "sympy/core/mod.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sphinx-doc__sphinx-8713",
+        "visited_files": [
+          "sphinx/ext/napoleon/docstring.py",
+          "tests/test_ext_napoleon_docstring.py"
+        ],
+        "gt_file": "sphinx/ext/napoleon/docstring.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "django__django-12113",
+        "visited_files": [
+          "django/db/utils.py",
+          "django/test/testcases.py",
+          "django/db/backends/sqlite3/base.py",
+          "django/db/backends/sqlite3/creation.py",
+          "django/test/runner.py",
+          "django/test/utils.py",
+          "tests/test_runner/tests.py"
+        ],
+        "gt_file": "django/db/backends/sqlite3/creation.py",
+        "similarities": [
+          0.006659563248983719,
+          0.01497028932990386,
+          0.0047802359245944295,
+          0.9999999999999998,
+          0.02530174432616579,
+          0.01867432509808335,
+          0.004175947132738008
+        ],
+        "max_similarity": 0.9999999999999998,
+        "final_similarity": 0.004175947132738008,
+        "avg_similarity": 0.15350887215149558
+      },
+      {
+        "instance_id": "mwaskom__seaborn-2848",
+        "visited_files": [
+          "seaborn/_core.py",
+          "seaborn/axisgrid.py",
+          "seaborn/relational.py",
+          "seaborn/_oldcore.py",
+          "tests/test_axisgrid.py"
+        ],
+        "gt_file": "seaborn/_oldcore.py",
+        "similarities": [
+          0.0,
+          0.2569204997907088,
+          0.24602035817877263,
+          1.0000000000000002,
+          0.03931649886609393
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.03931649886609393,
+        "avg_similarity": 0.3084514713671151
+      },
+      {
+        "instance_id": "pytest-dev__pytest-5413",
+        "visited_files": [
+          "src/_pytest/python_api.py",
+          "src/_pytest/_code/code.py"
+        ],
+        "gt_file": "src/_pytest/_code/code.py",
+        "similarities": [
+          0.0,
+          0.9999999999999999
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.9999999999999999,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "django__django-16041",
+        "visited_files": [
+          "django/forms/models.py"
+        ],
+        "gt_file": "django/forms/formsets.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-26011",
+        "visited_files": [
+          "lib/matplotlib/axes/_base.py",
+          "lib/matplotlib/tests/test_axes.py"
+        ],
+        "gt_file": "lib/matplotlib/axis.py",
+        "similarities": [
+          0.0631176033428532,
+          0.006553275464342834
+        ],
+        "max_similarity": 0.0631176033428532,
+        "final_similarity": 0.006553275464342834,
+        "avg_similarity": 0.03483543940359802
+      },
+      {
+        "instance_id": "pallets__flask-5063",
+        "visited_files": [
+          "src/flask/app.py",
+          "tests/test_cli.py",
+          "src/flask/blueprints.py"
+        ],
+        "gt_file": "src/flask/cli.py",
+        "similarities": [
+          0.13432156502043502,
+          0.09632485333976289,
+          0.04947116948850358
+        ],
+        "max_similarity": 0.13432156502043502,
+        "final_similarity": 0.04947116948850358,
+        "avg_similarity": 0.0933725292829005
+      },
+      {
+        "instance_id": "pydata__xarray-3364",
+        "visited_files": [
+          "xarray/core/dataset.py",
+          "xarray/tests/test_concat.py",
+          "xarray/core/dataarray.py"
+        ],
+        "gt_file": "xarray/core/concat.py",
+        "similarities": [
+          0.05047198193296915,
+          0.03923354836222556,
+          0.025125328475077244
+        ],
+        "max_similarity": 0.05047198193296915,
+        "final_similarity": 0.025125328475077244,
+        "avg_similarity": 0.038276952923423986
+      },
+      {
+        "instance_id": "sympy__sympy-21627",
+        "visited_files": [
+          "sympy/functions/elementary/hyperbolic.py",
+          "sympy/core/expr.py"
+        ],
+        "gt_file": "sympy/functions/elementary/complexes.py",
+        "similarities": [
+          0.018326963380520013,
+          0.04311618626813472
+        ],
+        "max_similarity": 0.04311618626813472,
+        "final_similarity": 0.04311618626813472,
+        "avg_similarity": 0.030721574824327365
+      },
+      {
+        "instance_id": "sympy__sympy-11897",
+        "visited_files": [
+          "sympy/printing/latex.py",
+          "sympy/printing/pretty/pretty.py",
+          "sympy/functions/elementary/exponential.py"
+        ],
+        "gt_file": "sympy/printing/latex.py",
+        "similarities": [
+          1.0000000000000002,
+          0.0419567122085891,
+          0.001523872090019085
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.001523872090019085,
+        "avg_similarity": 0.34782686143286945
+      },
+      {
+        "instance_id": "pytest-dev__pytest-5103",
+        "visited_files": [
+          "testing/test_assertrewrite.py"
+        ],
+        "gt_file": "src/_pytest/assertion/rewrite.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-13757",
+        "visited_files": [
+          "django/db/models/lookups.py",
+          "django/db/models/fields/json.py",
+          "tests/model_fields/test_jsonfield.py"
+        ],
+        "gt_file": "django/db/models/fields/json.py",
+        "similarities": [
+          0.3547466564552996,
+          1.0,
+          0.014674977562330441
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.014674977562330441,
+        "avg_similarity": 0.45647387800587674
+      },
+      {
+        "instance_id": "sympy__sympy-18698",
+        "visited_files": [
+          "sympy/polys/euclidtools.py",
+          "sympy/polys/polytools.py"
+        ],
+        "gt_file": "sympy/polys/polytools.py",
+        "similarities": [
+          0.0,
+          0.9999999999999999
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.9999999999999999,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "psf__requests-1963",
+        "visited_files": [
+          "requests/models.py",
+          "test_requests.py"
+        ],
+        "gt_file": "requests/sessions.py",
+        "similarities": [
+          0.034760516948513405,
+          0.008633633025900572
+        ],
+        "max_similarity": 0.034760516948513405,
+        "final_similarity": 0.008633633025900572,
+        "avg_similarity": 0.021697074987206987
+      },
+      {
+        "instance_id": "pallets__flask-4045",
+        "visited_files": [
+          "src/flask/app.py",
+          "tests/test_blueprints.py"
+        ],
+        "gt_file": "src/flask/blueprints.py",
+        "similarities": [
+          0.22838063232855454,
+          0.13186285110546705
+        ],
+        "max_similarity": 0.22838063232855454,
+        "final_similarity": 0.13186285110546705,
+        "avg_similarity": 0.18012174171701079
+      },
+      {
+        "instance_id": "django__django-14580",
+        "visited_files": [
+          "django/db/migrations/state.py"
+        ],
+        "gt_file": "django/db/migrations/serializer.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-16873",
+        "visited_files": [
+          "django/template/defaultfilters.py"
+        ],
+        "gt_file": "django/template/defaultfilters.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-12125",
+        "visited_files": [
+          "django/db/models/fields/__init__.py",
+          "django/db/migrations/serializer.py"
+        ],
+        "gt_file": "django/db/migrations/serializer.py",
+        "similarities": [
+          0.0,
+          1.0000000000000002
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 1.0000000000000002,
+        "avg_similarity": 0.5000000000000001
+      },
+      {
+        "instance_id": "django__django-15320",
+        "visited_files": [
+          "django/db/models/sql/query.py"
+        ],
+        "gt_file": "django/db/models/expressions.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-20322",
+        "visited_files": [
+          "sympy/functions/elementary/integers.py",
+          "sympy/core/function.py",
+          "sympy/core/sympify.py",
+          "sympy/parsing/sympy_parser.py"
+        ],
+        "gt_file": "sympy/core/mul.py",
+        "similarities": [
+          0.09610294922098635,
+          0.17845842862068823,
+          0.03351654193700528,
+          0.024724140870204588
+        ],
+        "max_similarity": 0.17845842862068823,
+        "final_similarity": 0.024724140870204588,
+        "avg_similarity": 0.08320051516222111
+      },
+      {
+        "instance_id": "sympy__sympy-12481",
+        "visited_files": [
+          "sympy/combinatorics/permutations.py",
+          "sympy/combinatorics/tests/test_permutations.py"
+        ],
+        "gt_file": "sympy/combinatorics/permutations.py",
+        "similarities": [
+          0.9999999999999999,
+          0.0
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "sympy__sympy-17630",
+        "visited_files": [
+          "sympy/matrices/expressions/blockmatrix.py",
+          "sympy/matrices/immutable.py",
+          "sympy/matrices/matrices.py"
+        ],
+        "gt_file": "sympy/matrices/expressions/matexpr.py",
+        "similarities": [
+          0.06508432666908111,
+          0.029756091660729084,
+          0.07497555007807194
+        ],
+        "max_similarity": 0.07497555007807194,
+        "final_similarity": 0.07497555007807194,
+        "avg_similarity": 0.056605322802627374
+      },
+      {
+        "instance_id": "django__django-11848",
+        "visited_files": [
+          "django/utils/http.py"
+        ],
+        "gt_file": "django/utils/http.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "sympy__sympy-24102",
+        "visited_files": [
+          "sympy/sets/sets.py"
+        ],
+        "gt_file": "sympy/parsing/mathematica.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "scikit-learn__scikit-learn-25500",
+        "visited_files": [
+          "sklearn/calibration.py",
+          "sklearn/isotonic.py",
+          "sklearn/base.py"
+        ],
+        "gt_file": "sklearn/isotonic.py",
+        "similarities": [
+          0.009505926934742389,
+          1.0,
+          0.009821241008449652
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.009821241008449652,
+        "avg_similarity": 0.3397757226477307
+      },
+      {
+        "instance_id": "mwaskom__seaborn-3010",
+        "visited_files": [
+          "seaborn/_core/plot.py"
+        ],
+        "gt_file": "seaborn/_stats/regression.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "django__django-14382",
+        "visited_files": [
+          "django/core/management/templates.py"
+        ],
+        "gt_file": "django/core/management/templates.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-23476",
+        "visited_files": [
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/backend_bases.py"
+        ],
+        "gt_file": "lib/matplotlib/figure.py",
+        "similarities": [
+          0.9999999999999999,
+          0.0
+        ],
+        "max_similarity": 0.9999999999999999,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.49999999999999994
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-25079",
+        "visited_files": [
+          "lib/matplotlib/cm.py",
+          "lib/matplotlib/colorbar.py",
+          "lib/matplotlib/colors.py",
+          "lib/matplotlib/cbook/__init__.py",
+          "lib/matplotlib/cbook.py"
+        ],
+        "gt_file": "lib/matplotlib/colors.py",
+        "similarities": [
+          0.20858490008476785,
+          0.12999862479282484,
+          1.0,
+          0.0,
+          0.05637317674745629
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.05637317674745629,
+        "avg_similarity": 0.27899134032500983
+      },
+      {
+        "instance_id": "matplotlib__matplotlib-23987",
+        "visited_files": [
+          "lib/matplotlib/figure.py",
+          "lib/matplotlib/pyplot.py"
+        ],
+        "gt_file": "lib/matplotlib/figure.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "sympy__sympy-13480",
+        "visited_files": [
+          "sympy/functions/elementary/hyperbolic.py",
+          "sympy/functions/elementary/tests/test_hyperbolic.py"
+        ],
+        "gt_file": "sympy/functions/elementary/hyperbolic.py",
+        "similarities": [
+          1.0,
+          0.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "django__django-15202",
+        "visited_files": [
+          "django/core/validators.py",
+          "django/forms/fields.py"
+        ],
+        "gt_file": "django/core/validators.py",
+        "similarities": [
+          1.0000000000000002,
+          0.0
+        ],
+        "max_similarity": 1.0000000000000002,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.5000000000000001
+      },
+      {
+        "instance_id": "pytest-dev__pytest-7220",
+        "visited_files": [
+          "src/_pytest/_code/code.py",
+          "src/_pytest/nodes.py"
+        ],
+        "gt_file": "src/_pytest/nodes.py",
+        "similarities": [
+          0.0,
+          1.0
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 1.0,
+        "avg_similarity": 0.5
+      },
+      {
+        "instance_id": "sympy__sympy-22005",
+        "visited_files": [
+          "sympy/solvers/polysys.py"
+        ],
+        "gt_file": "sympy/solvers/polysys.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "pydata__xarray-4493",
+        "visited_files": [
+          "xarray/core/variable.py",
+          "xarray/core/merge.py",
+          "xarray/core/dataset.py"
+        ],
+        "gt_file": "xarray/core/variable.py",
+        "similarities": [
+          1.0,
+          0.0001454450118783251,
+          0.6509141837175171
+        ],
+        "max_similarity": 1.0,
+        "final_similarity": 0.6509141837175171,
+        "avg_similarity": 0.5503532095764652
+      },
+      {
+        "instance_id": "pytest-dev__pytest-8365",
+        "visited_files": [
+          "src/_pytest/tmpdir.py"
+        ],
+        "gt_file": "src/_pytest/tmpdir.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      },
+      {
+        "instance_id": "scikit-learn__scikit-learn-13496",
+        "visited_files": [
+          "sklearn/ensemble/bagging.py",
+          "sklearn/ensemble/tests/test_iforest.py",
+          "sklearn/ensemble/forest.py"
+        ],
+        "gt_file": "sklearn/ensemble/iforest.py",
+        "similarities": [
+          0.29180142830609285,
+          0.02337158309103899,
+          0.2717827952689657
+        ],
+        "max_similarity": 0.29180142830609285,
+        "final_similarity": 0.2717827952689657,
+        "avg_similarity": 0.19565193555536586
+      },
+      {
+        "instance_id": "sympy__sympy-12419",
+        "visited_files": [
+          "sympy/functions/special/tensor_functions.py"
+        ],
+        "gt_file": "sympy/matrices/expressions/matexpr.py",
+        "similarities": [
+          0.0
+        ],
+        "max_similarity": 0.0,
+        "final_similarity": 0.0,
+        "avg_similarity": 0.0
+      }
+    ],
+    "avg_max_similarity": 0.479531906655598,
+    "avg_final_similarity": 0.12382318831119213,
+    "avg_avg_similarity": 0.2143604351940591
+  },
+  "comparison": {
+    "delta_max_similarity": -0.09992685708164895,
+    "delta_final_similarity": 0.01600724539820969,
+    "delta_avg_similarity": -0.025798977544901208
+  }
+}

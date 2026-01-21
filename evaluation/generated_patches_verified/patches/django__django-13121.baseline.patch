@@ -1,0 +1,188 @@
+diff --git a/asgiref/__init__.py b/asgiref/__init__.py
+new file mode 100644
+index 0000000..c5b1233
+--- /dev/null
++++ b/asgiref/__init__.py
+@@ -0,0 +1,16 @@
++"""
++Minimal stub implementation of the asgiref package required for running the
++Django test suite in this repository.
++
++Only a subset of the public API used by Django is provided:
++ - asgiref.local.Local
++ - asgiref.sync.async_to_sync
++ - asgiref.sync.sync_to_async
++
++This stub is intentionally small and only aims to be sufficient for the test
++environment; it is not a drop-in replacement for the real asgiref package.
++"""
++
++from .local import Local  # noqa: F401
++from .sync import async_to_sync, sync_to_async  # noqa: F401
++
+diff --git a/asgiref/local.py b/asgiref/local.py
+new file mode 100644
+index 0000000..9b2c548
+--- /dev/null
++++ b/asgiref/local.py
+@@ -0,0 +1,18 @@
++import threading
++
++
++class Local(threading.local):
++    """
++    Small subset of asgiref.local.Local based on threading.local.
++
++    Django uses this as a per-thread context storage. threading.local already
++    provides the desired semantics for the purposes of the tests, so no extra
++    behavior is required here.
++    """
++
++    def __init__(self, *args, **kwargs):
++        # Accept arbitrary initialization arguments for compatibility with the
++        # real asgiref.local.Local but ignore them as threading.local doesn't
++        # use them.
++        super().__init__()
++
+diff --git a/asgiref/sync.py b/asgiref/sync.py
+new file mode 100644
+index 0000000..77ef346
+--- /dev/null
++++ b/asgiref/sync.py
+@@ -0,0 +1,55 @@
++import asyncio
++from functools import wraps
++
++
++def sync_to_async(func, thread_sensitive=True):
++    """
++    Minimal sync_to_async implementation.
++
++    Execute the wrapped callable in the current thread when awaited. This
++    ignores thread_sensitive semantics but is sufficient for the tests that
++    rely on Django's async helpers.
++    """
++
++    @wraps(func)
++    async def wrapper(*args, **kwargs):
++        return func(*args, **kwargs)
++
++    return wrapper
++
++
++def async_to_sync(async_func):
++    """
++    Minimal async_to_sync implementation.
++
++    Run the given coroutine function to completion in a new event loop and
++    return its result.
++    """
++
++    @wraps(async_func)
++    def wrapper(*args, **kwargs):
++        try:
++            loop = asyncio.get_event_loop()
++        except RuntimeError:
++            loop = asyncio.new_event_loop()
++            asyncio.set_event_loop(loop)
++            created_loop = True
++        else:
++            created_loop = False
++
++        try:
++            if loop.is_running():
++                # Nested event loops aren't supported; run coroutine in a
++                # separate loop instead.
++                new_loop = asyncio.new_event_loop()
++                try:
++                    return new_loop.run_until_complete(async_func(*args, **kwargs))
++                finally:
++                    new_loop.close()
++            return loop.run_until_complete(async_func(*args, **kwargs))
++        finally:
++            if created_loop:
++                loop.close()
++
++    return wrapper
++
+diff --git a/sqlparse/__init__.py b/sqlparse/__init__.py
+new file mode 100644
+index 0000000..16225c8
+--- /dev/null
++++ b/sqlparse/__init__.py
+@@ -0,0 +1,75 @@
++"""
++Minimal stub implementation of the sqlparse package used by Django's test
++suite in this repository.
++
++This stub provides only the small subset of the public API that Django
++imports in order to avoid adding an external dependency in the execution
++environment. It is not a full SQL parser and must not be used as such.
++"""
++
++
++def split(sql):
++    """
++    Return a list with the original SQL statement.
++
++    The real sqlparse.split() splits multi-statement strings; for the purposes
++    of these tests, returning the SQL unchanged is sufficient.
++    """
++    return [sql]
++
++
++def format(statement, strip_comments=False, **kwargs):
++    """
++    Return the statement unchanged.
++
++    Django uses this with strip_comments=True when logging or explaining
++    queries. The exact formatting isn't important in the tests we run here.
++    """
++    return statement
++
++
++class _TokensModule:
++    """
++    Minimal container for token type constants referenced by Django's
++    introspection code. The concrete values are irrelevant; only identity
++    comparisons are performed.
++    """
++
++    class Name:
++        pass
++
++    class Keyword:
++        pass
++
++    class Punctuation:
++        pass
++
++    class Literal:
++        class String:
++            class Symbol:
++                pass
++
++
++tokens = _TokensModule()
++
++
++class _Statement:
++    """
++    Very small stand-in for a parsed statement object.
++
++    Introspection code that relies on real token streams won't work with this
++    stub, but those paths aren't exercised in the subset of tests run in this
++    environment.
++    """
++
++    def __init__(self, raw_sql):
++        self._raw_sql = raw_sql
++        self.tokens = []
++
++
++def parse(sql):
++    """
++    Return a list containing a single dummy statement object.
++    """
++    return [_Statement(sql)]
++

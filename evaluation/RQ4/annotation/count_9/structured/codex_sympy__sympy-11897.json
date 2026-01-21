@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_needs_mul_brackets",
+    "sympy/printing/pretty/pretty.py:_print_Mul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_Mul",
+      "confidence": 0.9,
+      "confidence_reason": "This method decomposes mul expressions using `fraction` and decides when to form `\\frac` constructions; its current logic moves exponentials to the denominator and distributes sums, causing the mismatched outputs in both reported cases."
+    },
+    {
+      "path": "sympy/printing/latex.py:_needs_mul_brackets",
+      "confidence": 0.55,
+      "confidence_reason": "`_needs_mul_brackets` determines when factors (like `x + y`) are wrapped in parentheses within products; ensuring it is invoked correctly from `_print_Mul` is necessary to keep denominators like `2⋅(x+y)` grouped instead of expanding to `2x+2y`."
+    },
+    {
+      "path": "sympy/printing/pretty/pretty.py:_print_Mul",
+      "confidence": 0.5,
+      "confidence_reason": "The pretty printer’s version of `_print_Mul` already yields `e^{-x}\\,\\log(x)` and `1/(2⋅(x+y))`; reviewing its factor-ordering and denominator handling will guide what adjustments the LaTeX counterpart needs."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: `latex(exp(-x)*log(x)) -> 1/e^{x} * log(x)` vs `pprint -> e^{-x}⋅log(x)`; `latex(1/(x+y)/2) -> 1/(2x+2y)` vs `pprint -> 1/(2⋅(x+y))`."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_needs_mul_brackets",
+    "sympy/printing/pretty/pretty.py:_print_Mul",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter"
+  ]
+}

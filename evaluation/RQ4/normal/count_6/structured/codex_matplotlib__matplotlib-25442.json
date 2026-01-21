@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/offsetbox.py\",\"confidence\":0.92,\"confidence_reason\":\"Stack trace in the report points directly to this file (lines 1517–1568) and the drag helper here dereferences `ref_artist.figure.canvas` even when the artist has already been removed, causing the AttributeError.\"},{\"path\":\"lib/matplotlib/text.py\",\"confidence\":0.59,\"confidence_reason\":\"`Annotation.set_draggable()` wires annotations to `DraggableAnnotation`, so any fix must consider how annotations are registered/deregistered for dragging to avoid accessing a missing figure when mplcursor disposes previous annotations.\"},{\"path\":\"lib/matplotlib/legend.py\",\"confidence\":0.38,\"confidence_reason\":\"`DraggableLegend` also subclasses `DraggableBase`; ensuring this module continues to work after adjusting the drag/disconnect logic makes it another spot to inspect.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase\",\"confidence\":0.91,\"confidence_reason\":\"This is the mixin providing drag behavior; its `canvas` property and lifecycle hooks get triggered by mplcursor and are the source of the failing attribute access.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableAnnotation\",\"confidence\":0.63,\"confidence_reason\":\"Annotations created by mplcursor instantiate this class, so its interaction with the base class (especially storing offsets and reacting to removals) is central to the bug.\"},{\"path\":\"lib/matplotlib/text.py:Annotation\",\"confidence\":0.55,\"confidence_reason\":\"`Annotation.set_draggable()`/`draggable()` create and destroy `DraggableAnnotation` instances; ensuring they cleanly disconnect before the annotation figure becomes `None` is likely part of the fix.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented\",\"confidence\":0.9,\"confidence_reason\":\"When the annotation is removed, this method calls `disconnect()`, which in turn tries to access `self.canvas`; guarding or reworking this flow is required to avoid the AttributeError.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.disconnect\",\"confidence\":0.88,\"confidence_reason\":\"Iterates over stored callback ids and calls `self.canvas.mpl_disconnect`, but `self.canvas` resolves through `ref_artist.figure.canvas` and explodes if `figure` is `None`; the disconnect routine must tolerate orphaned artists.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.on_release\",\"confidence\":0.74,\"confidence_reason\":\"The release handler triggers `_check_still_parented()` and cleanup after every selection; adjusting it to keep a safe canvas reference (or skip disconnecting when canvas is gone) will prevent the crash during mplcursor selections.\"}],\"raw_output_loc\":[\"Stack trace in issue description: matplotlib/offsetbox.py lines 1517–1568 (DraggableBase).\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/legend.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:Annotation"
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:_check_still_parented",
+    "lib/matplotlib/offsetbox.py:disconnect",
+    "lib/matplotlib/offsetbox.py:on_release"
+  ]
+}

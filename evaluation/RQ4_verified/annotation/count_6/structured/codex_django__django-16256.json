@@ -1,0 +1,59 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+      "confidence": 0.78,
+      "confidence_reason": "Needs a matching async acreate method that delegates to this manager-level create instead of the QuerySet version."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+      "confidence": 0.78,
+      "confidence_reason": "Add a corresponding aget_or_create (wrapping this method) so related managers don’t call the QuerySet async implementation."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+      "confidence": 0.78,
+      "confidence_reason": "Needs an aupdate_or_create wrapper that keeps the manager-specific behavior and FK injection logic."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+      "confidence": 0.77,
+      "confidence_reason": "Forward/reverse M2M managers require their own acreate that calls through this method to ensure through table handling occurs."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+      "confidence": 0.77,
+      "confidence_reason": "An async counterpart should wrap this method so it still performs through-table additions after creation."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+      "confidence": 0.77,
+      "confidence_reason": "Needs an aupdate_or_create wrapper to preserve add() behavior and database routing when awaited."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager"
+  ]
+}

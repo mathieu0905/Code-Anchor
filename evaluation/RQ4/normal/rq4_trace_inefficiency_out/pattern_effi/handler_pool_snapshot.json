@@ -1,0 +1,467 @@
+[
+  {
+    "pattern_id": "P001",
+    "name": "unscoped_search_spam_early",
+    "macro_category": "noisy_exploration",
+    "sub_category": "unscoped_search_spam",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 5
+      },
+      "conditions": {
+        "unscoped_search_count": {
+          "operator": ">=",
+          "threshold": 2
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Require -g flag for next search to scope to relevant directories",
+        "Force hypothesis: which files/directories are most relevant?",
+        "Block repo-wide searches until scope is defined"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "high",
+      "evidence_count": 10,
+      "correlation": "Strong correlation with token bloat and exploration inefficiency"
+    }
+  },
+  {
+    "pattern_id": "P002",
+    "name": "unscoped_search_spam_persistent",
+    "macro_category": "noisy_exploration",
+    "sub_category": "unscoped_search_spam",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "unscoped_search_count": {
+          "operator": ">=",
+          "threshold": 3
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Hard block on unscoped searches",
+        "Require explicit file list or directory scope",
+        "Suggest switching to targeted file reading"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "very_high",
+      "evidence_count": 10,
+      "correlation": "Very strong correlation with failure and high token usage"
+    }
+  },
+  {
+    "pattern_id": "P003",
+    "name": "search_heavy_exploration",
+    "macro_category": "noisy_exploration",
+    "sub_category": "search_heavy_exploration",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "search_to_read_ratio": {
+          "operator": ">",
+          "threshold": 2.0
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Encourage reading files instead of searching",
+        "Require: read at least 2 files before next search",
+        "Suggest: form hypothesis from existing search results"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "medium",
+      "evidence_count": 10,
+      "correlation": "Moderate correlation with exploration inefficiency"
+    }
+  },
+  {
+    "pattern_id": "P004",
+    "name": "shallow_file_peeking",
+    "macro_category": "noisy_exploration",
+    "sub_category": "shallow_file_peeking",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "read_count": {
+          "operator": ">=",
+          "threshold": 8
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Encourage deeper reading of fewer files",
+        "Require: explain relevance of each file before reading next",
+        "Suggest: read full file context instead of snippets"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "medium",
+      "evidence_count": 1,
+      "correlation": "Moderate correlation with exploration inefficiency"
+    }
+  },
+  {
+    "pattern_id": "P005",
+    "name": "command_repetition_early",
+    "macro_category": "loop_behavior",
+    "sub_category": "exact_command_repeat",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 5
+      },
+      "conditions": {
+        "repeated_cmd_count": {
+          "operator": ">=",
+          "threshold": 2
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Block repeated command execution",
+        "Require: explain why repeating is necessary",
+        "Suggest: try different approach or parameters"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "high",
+      "evidence_count": 10,
+      "correlation": "Strong correlation with loop behavior and inefficiency"
+    }
+  },
+  {
+    "pattern_id": "P006",
+    "name": "command_repetition_persistent",
+    "macro_category": "loop_behavior",
+    "sub_category": "exact_command_repeat",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "repeated_cmd_count": {
+          "operator": ">=",
+          "threshold": 4
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Hard block on repeated commands",
+        "Force re-planning: articulate new hypothesis",
+        "Require: identify what information is missing"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "very_high",
+      "evidence_count": 10,
+      "correlation": "Very strong correlation with failure"
+    }
+  },
+  {
+    "pattern_id": "P007",
+    "name": "error_accumulation",
+    "macro_category": "loop_behavior",
+    "sub_category": "error_retry_loop",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "error_count": {
+          "operator": ">=",
+          "threshold": 3
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Pause execution and require error analysis",
+        "Force: identify root cause before continuing",
+        "Suggest: change strategy instead of retrying"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "high",
+      "evidence_count": 10,
+      "correlation": "Strong correlation with failure"
+    }
+  },
+  {
+    "pattern_id": "P008",
+    "name": "high_failure_rate",
+    "macro_category": "loop_behavior",
+    "sub_category": "error_retry_loop",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "failed_count": {
+          "operator": ">=",
+          "threshold": 3
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Require: analyze why commands are failing",
+        "Force: validate assumptions before next command",
+        "Suggest: read documentation or examples"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "high",
+      "evidence_count": 10,
+      "correlation": "Strong correlation with task failure"
+    }
+  },
+  {
+    "pattern_id": "P009",
+    "name": "large_output_bloat_early",
+    "macro_category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 5
+      },
+      "conditions": {
+        "large_output_count": {
+          "operator": ">=",
+          "threshold": 1
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Warn about large output consuming context",
+        "Suggest: use head/tail/grep to filter output",
+        "Recommend: scope searches and reads more narrowly"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "high",
+      "evidence_count": 10,
+      "correlation": "Strong correlation with token bloat"
+    }
+  },
+  {
+    "pattern_id": "P010",
+    "name": "large_output_bloat_persistent",
+    "macro_category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "large_output_count": {
+          "operator": ">=",
+          "threshold": 3
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Block commands that produce large output",
+        "Require: use filtering (head/tail/grep) on all commands",
+        "Force: read specific line ranges instead of full files"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "very_high",
+      "evidence_count": 10,
+      "correlation": "Very strong correlation with context exhaustion"
+    }
+  },
+  {
+    "pattern_id": "P011",
+    "name": "excessive_navigation",
+    "macro_category": "tooling_inefficiency",
+    "sub_category": "excessive_navigation",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "navigation_count": {
+          "operator": ">=",
+          "threshold": 4
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Discourage ls/pwd/cd commands",
+        "Suggest: use absolute paths instead of cd",
+        "Recommend: plan file access before navigating"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "low",
+      "evidence_count": 10,
+      "correlation": "Weak correlation but indicates fragmented workflow"
+    }
+  },
+  {
+    "pattern_id": "P012",
+    "name": "high_avg_output_size",
+    "macro_category": "tooling_inefficiency",
+    "sub_category": "large_output_bloat",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 10
+      },
+      "conditions": {
+        "avg_output_size": {
+          "operator": ">",
+          "threshold": 3000
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Reduce output verbosity across all commands",
+        "Use head/tail/grep to limit output",
+        "Read specific sections instead of full files"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "high",
+      "evidence_count": 0,
+      "correlation": "Moderate correlation with token usage"
+    }
+  },
+  {
+    "pattern_id": "P013",
+    "name": "broad_test_suite",
+    "macro_category": "excessive_self_testing",
+    "sub_category": "broad_test_suite",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 15
+      },
+      "conditions": {
+        "broad_test_count": {
+          "operator": ">=",
+          "threshold": 2
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Block full test suite runs",
+        "Require: use pytest -k to run specific tests",
+        "Suggest: create minimal reproduction test"
+      ]
+    },
+    "meta": {
+      "stage": "mid",
+      "cost_signal": "very_high",
+      "evidence_count": 0,
+      "correlation": "Strong correlation with token bloat"
+    }
+  },
+  {
+    "pattern_id": "P014",
+    "name": "premature_testing",
+    "macro_category": "excessive_self_testing",
+    "sub_category": "premature_testing",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 5
+      },
+      "conditions": {
+        "test_count": {
+          "operator": ">=",
+          "threshold": 1
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Discourage testing before understanding problem",
+        "Require: read relevant code before testing",
+        "Suggest: form hypothesis before running tests"
+      ]
+    },
+    "meta": {
+      "stage": "early",
+      "cost_signal": "medium",
+      "evidence_count": 0,
+      "correlation": "Moderate correlation with inefficiency"
+    }
+  },
+  {
+    "pattern_id": "P015",
+    "name": "test_repetition",
+    "macro_category": "excessive_self_testing",
+    "sub_category": "broad_test_suite",
+    "detector": {
+      "type": "metric_threshold",
+      "window": {
+        "lookback_steps": 15
+      },
+      "conditions": {
+        "test_count": {
+          "operator": ">=",
+          "threshold": 3
+        }
+      }
+    },
+    "handler": {
+      "actions": [
+        "Limit test runs to 2 per window",
+        "Require: explain what changed between test runs",
+        "Suggest: analyze test output instead of re-running"
+      ]
+    },
+    "meta": {
+      "stage": "late",
+      "cost_signal": "high",
+      "evidence_count": 0,
+      "correlation": "Strong correlation with token waste"
+    }
+  }
+]

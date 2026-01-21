@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/model_selection/_split.py"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:BaseCrossValidator",
+    "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__",
+    "sklearn/model_selection/_split.py:BaseShuffleSplit.__repr__",
+    "sklearn/model_selection/_split.py:_build_repr"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__",
+      "confidence": 0.56,
+      "confidence_reason": "Shows how other cross validators get the pretty string; repeated splitters should route through this implementation once they inherit BaseCrossValidator."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:BaseShuffleSplit.__repr__",
+      "confidence": 0.33,
+      "confidence_reason": "Another example of a splitter base calling _build_repr; useful reference when adding similar behavior to _RepeatedSplits."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:_build_repr",
+      "confidence": 0.29,
+      "confidence_reason": "Helper that formats parameters for __repr__; once _RepeatedSplits inherits a base with this or defines its own __repr__ it should call this function to display parameters correctly."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue arises because _RepeatedSplits (sklearn/model_selection/_split.py:1435+) lacks BaseCrossValidator/__repr__."
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__",
+    "sklearn/model_selection/_split.py:BaseShuffleSplit.__repr__",
+    "sklearn/model_selection/_split.py:_build_repr",
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:BaseCrossValidator"
+  ]
+}

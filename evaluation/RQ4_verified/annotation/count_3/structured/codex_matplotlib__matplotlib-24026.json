@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/stackplot.py\",\"confidence\":0.91,\"confidence_reason\":\"The bug comes directly from this module: lines 80‑130 call `axes.set_prop_cycle(color=colors)` before drawing, so supplying `'C2'` makes `validate_color_for_prop_cycle` raise and it also overwrites the axes’ cycler for subsequent plots.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.6,\"confidence_reason\":\"Existing stackplot regression tests at lines 3656‑3706 never exercise custom `colors` lists or check that the axes color cycle is preserved, so new tests here are needed to lock in the intended behavior.\"},{\"path\":\"lib/matplotlib/tests/test_pyplot.py\",\"confidence\":0.41,\"confidence_reason\":\"`test_stackplot_smoke` (around lines 118‑123) only calls `plt.stackplot` without colors; extending the pyplot-level test to cover `'C#'` color aliases would guard the user-facing API that reproduced the failure.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.52,\"confidence_reason\":\"`Axes.stackplot` (lines 8575‑8577) is the method users call; even though it delegates to `matplotlib.stackplot.stackplot`, any change in color handling should be reflected in this class’ method/docstring so the public API matches the new behavior.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.92,\"confidence_reason\":\"This function currently resets the axes prop cycle and fetches colors via `_get_lines.get_next_color()`, which is exactly why `'C2'` fails and later plots pick up the modified cycle.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.stackplot\",\"confidence\":0.57,\"confidence_reason\":\"The `Axes` method (a `_preprocess_data` wrapper around `stackplot`) is the entry point used in the failing snippet, so its docstring/parameter handling must stay in sync with the corrected color logic.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_stackplot\",\"confidence\":0.45,\"confidence_reason\":\"The current test only checks geometric output; augmenting or extending it to assert that manually passed colors—including `'C2'`—render without errors and do not disturb the axes color cycle will prevent regressions.\"}],\"raw_output_loc\":[\"stackplot currently calls `axes.set_prop_cycle(color=colors)` at lib/matplotlib/stackplot.py:81, which both raises for 'C2' and permanently changes the axes color cycle.\",\"Stackplot image tests in lib/matplotlib/tests/test_axes.py:3656‑3706 never cover custom color sequences, leaving this regression undetected.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/tests/test_axes.py",
+    "lib/matplotlib/tests/test_pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes"
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ]
+}

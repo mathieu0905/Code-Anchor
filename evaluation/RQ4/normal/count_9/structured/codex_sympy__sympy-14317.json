@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/str.py",
+    "sympy/polys/polytools.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/str.py:StrPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.terms"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Poly",
+      "confidence": 0.91,
+      "confidence_reason": "This method constructs the LaTeX string from poly.as_expr(), directly causing the misordered terms; it needs to iterate over poly.terms() like the other printers."
+    },
+    {
+      "path": "sympy/printing/str.py:StrPrinter._print_Poly",
+      "confidence": 0.72,
+      "confidence_reason": "Shows the working approach: loops over expr.terms() and builds modifiers so highest-degree monomials appear first; LatexPrinter should echo this logic."
+    },
+    {
+      "path": "sympy/polys/polytools.py:Poly.terms",
+      "confidence": 0.55,
+      "confidence_reason": "Provides the ordered monomial/coeff pairs that printers must use to maintain the polynomial’s internal ordering; LatexPrinter should rely on this instead of poly.as_expr()."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproducer shows latex(Poly([...])) prints terms out of order: \\operatorname{Poly}{\\left( a x^{5} + b x^{3} + c x + x^{4} + 2 x^{2} + 3, ... \\right)}"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/str.py:StrPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.terms",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly"
+  ]
+}

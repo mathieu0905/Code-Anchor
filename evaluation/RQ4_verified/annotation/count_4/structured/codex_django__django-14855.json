@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/helpers.py",
+    "tests/admin_views/tests.py",
+    "tests/admin_views/admin.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/helpers.py:AdminReadonlyField",
+    "tests/admin_views/tests.py:ReadonlyTest",
+    "tests/admin_views/admin.py:LinkInline",
+    "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+    "django/contrib/admin/helpers.py:AdminReadonlyField.__init__",
+    "tests/admin_views/tests.py:ReadonlyTest.test_readonly_text_field"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+      "confidence": 0.87,
+      "confidence_reason": "contents() produces the HTML for readonly fields and is where the related-object URL is generated. It must call reverse() with current_app=self.model_admin.admin_site.name."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:AdminReadonlyField.__init__",
+      "confidence": 0.6,
+      "confidence_reason": "The constructor wires in model_admin; ensuring this stores AdminSite data (and possibly exposes a helper like get_admin_url) is required so contents() can include the correct namespace."
+    },
+    {
+      "path": "tests/admin_views/tests.py:ReadonlyTest.test_readonly_text_field",
+      "confidence": 0.44,
+      "confidence_reason": "This existing test checks readonly rendering; extending it (or adding a sibling test) to assert that the FK link uses the custom admin URL exercises the failing behavior and the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+    "django/contrib/admin/helpers.py:AdminReadonlyField.__init__",
+    "tests/admin_views/tests.py:ReadonlyTest.test_readonly_text_field",
+    "django/contrib/admin/helpers.py:AdminReadonlyField",
+    "tests/admin_views/tests.py:ReadonlyTest",
+    "tests/admin_views/admin.py:LinkInline"
+  ]
+}

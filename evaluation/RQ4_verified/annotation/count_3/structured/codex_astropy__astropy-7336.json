@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:<module>",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.92,
+      "confidence_reason": "The nested wrapper (lines 300-395) inspects return annotations and unconditionally validates/converts the returned object; it currently attempts to treat None as a Quantity, which triggers the reported AttributeError."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.63,
+      "confidence_reason": "This method constructs the wrapper and decides how return annotations are interpreted; adjusting its handling of Signature.return_annotation is key to skipping checks when -> None is declared."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+      "confidence": 0.52,
+      "confidence_reason": "This regression test (lines 569-579) already asserts that quantity_input tolerates -> None; it likely needs to be extended to cover constructor usage or class methods to expose the bug before fixing the decorator."
+    }
+  ],
+  "raw_output_loc": [
+    "Decorator return-handling logic: astropy/units/decorators.py lines 300-395",
+    "Existing return-annotation tests: astropy/units/tests/test_quantity_annotations.py lines 552-579",
+    "Argument None-behavior tests: astropy/units/tests/test_quantity_decorator.py lines 629-680"
+  ],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:<module>",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations"
+  ]
+}

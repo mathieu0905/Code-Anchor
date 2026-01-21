@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.84,\"confidence_reason\":\"Latex printing logic for products and fractions lives here (see _print_Mul at sympy/printing/latex.py:477). Both reported inconsistencies originate from how this file decomposes Mul expressions and inserts parentheses.\"},{\"path\":\"sympy/simplify/radsimp.py\",\"confidence\":0.6,\"confidence_reason\":\"LatexPrinter._print_Mul calls fraction(expr, exact=True) from this module to split numerator/denominator; that helper currently uses assumptions to decide when to move factors downstairs, which explains exp(-x) → 1/e^x when x is positive.\"},{\"path\":\"sympy/printing/pretty/pretty.py\",\"confidence\":0.45,\"confidence_reason\":\"PrettyPrinter already produces the expected layout (PrettyPrinter._print_Mul at sympy/printing/pretty/pretty.py:1857), so this file is the reference whose behavior the LaTeX printer should mimic; aligning the two likely requires consulting or sharing logic from here.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.83,\"confidence_reason\":\"LatexPrinter encapsulates LaTeX output routines; its Mul-handling methods directly generate the problematic \\\\frac{1}{e^{x}} and \\\\frac{1}{2 x + 2 y} shapes.\"},{\"path\":\"sympy/printing/pretty/pretty.py:PrettyPrinter\",\"confidence\":0.44,\"confidence_reason\":\"PrettyPrinter is the authoritative implementation of the desired formatting, so comparing its Mul handling is essential when fixing the LaTeX counterpart.\"},{\"path\":\"sympy/simplify/radsimp.py:<module>\",\"confidence\":0.39,\"confidence_reason\":\"The module-level fraction() helper used by LatexPrinter is what introduces assumption-aware numerator/denominator splitting, so changes here (or special handling when called from LatexPrinter) may be necessary.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:_print_Mul\",\"confidence\":0.86,\"confidence_reason\":\"This method (sympy/printing/latex.py:477-646) splits a product via fraction(), then builds the numerator/denominator text; it is exactly where exp(-x) is being turned into 1/e^{x} under assumptions and where additive denominators lose parentheses.\"},{\"path\":\"sympy/printing/latex.py:_needs_mul_brackets\",\"confidence\":0.65,\"confidence_reason\":\"Mul factors only get wrapped in parentheses if this helper (sympy/printing/latex.py:301-327) requests it; shortcomings here explain why 1/(x+y)/2 was rendered as 1/(2 x + 2 y) instead of 1/(2\\\\left(x+y\\\\right)).\"},{\"path\":\"sympy/simplify/radsimp.py:fraction\",\"confidence\":0.58,\"confidence_reason\":\"Lines 1020-1133 split Muls into numerators and denominators using sign information; because LatexPrinter relies on this, tweaking fraction() (or how it is invoked) is key to making printing assumptions-neutral.\"},{\"path\":\"sympy/printing/pretty/pretty.py:_print_Mul\",\"confidence\":0.43,\"confidence_reason\":\"This routine (sympy/printing/pretty/pretty.py:1857-1899) shows the expected behavior—only rational negative powers are moved downstairs and additive factors are parenthesized—so aligning LatexPrinter to this logic likely resolves the discrepancy.\"],\"raw_output_loc\":[\"sympy/printing/latex.py:301-327 explains when parentheses are added around Mul factors; missing grouping of (x+y) stems from these rules.\",\"sympy/printing/latex.py:477-646 shows LatexPrinter._print_Mul calling fraction(expr, exact=True) and assembling numerator/denominator strings, the direct source of both reported outputs.\",\"sympy/simplify/radsimp.py:1020-1133 documents fraction(), which currently moves exp(-x) to the denominator whenever assumptions mark -x as negative, leading to assumption-dependent LaTeX rendering.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/printing/pretty/pretty.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/simplify/radsimp.py:<module>"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_needs_mul_brackets",
+    "sympy/simplify/radsimp.py:fraction",
+    "sympy/printing/pretty/pretty.py:_print_Mul"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/blockmatrix.py",
+    "sympy/matrices/common.py",
+    "sympy/matrices/expressions/matexpr.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/common.py:MatrixArithmetic",
+    "sympy/matrices/expressions/matexpr.py:ZeroMatrix",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.colblocksizes",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.rowblocksizes",
+    "sympy/matrices/common.py:MatrixArithmetic._eval_matrix_mul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+      "confidence": 0.9,
+      "confidence_reason": "Directly reproduces the failure by returning BlockMatrix(self.blocks*other.blocks); the resulting BlockMatrix carries scalar zeros that make further block multiplications blow up."
+    },
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.colblocksizes",
+      "confidence": 0.78,
+      "confidence_reason": "The exception arises here because it assumes each block has a .cols attribute; once zero blocks became scalars this property raises AttributeError."
+    },
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.rowblocksizes",
+      "confidence": 0.7,
+      "confidence_reason": "This accessor mirrors colblocksizes and will likewise fail on scalar zero blocks, so any structural fix must ensure it only encounters matrix-shaped blocks."
+    },
+    {
+      "path": "sympy/matrices/common.py:MatrixArithmetic._eval_matrix_mul",
+      "confidence": 0.6,
+      "confidence_reason": "This function performs the block-level matrix product and currently reduces ZeroMatrix terms to the scalar 0, which is the source of the malformed blocks feeding into _blockmul."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproduction: multiplying BlockMatrix([[a, ZeroMatrix],[ZeroMatrix, ZeroMatrix]]) by itself produces an intermediate BlockMatrix whose off-diagonal entries are sympy.core.numbers.Zero, and a second multiplication hits AttributeError in BlockMatrix.colblocksizes because those zeros lack .cols."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.colblocksizes",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix.rowblocksizes",
+    "sympy/matrices/common.py:MatrixArithmetic._eval_matrix_mul",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/common.py:MatrixArithmetic",
+    "sympy/matrices/expressions/matexpr.py:ZeroMatrix"
+  ]
+}

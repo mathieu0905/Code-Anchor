@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\",\"confidence\":0.86,\"confidence_reason\":\"Contains _multi_decorate() (lines 81‑113) which wraps bound methods in functools.partial before passing them to decorators. That partial currently lacks __name__/__module__, directly triggering the reported AttributeError.\"},{\"path\":\"tests/decorators/tests.py\",\"confidence\":0.64,\"confidence_reason\":\"Holds MethodDecoratorTests (around lines 331‑520) covering method_decorator behavior. Needs new regression coverage proving decorators can introspect func.__name__ when applied via method_decorator.\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.32,\"confidence_reason\":\"The reference documentation for django.utils.decorators.method_decorator (lines 169‑180) should be updated once behavior changes, so readers know that decorators receive proper function metadata.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.86,\"confidence_reason\":\"This helper constructs the partial passed to each decorator via method_decorator; copying function metadata or replacing the partial happens here.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.70,\"confidence_reason\":\"method_decorator() is the public API raising the reported regression, so its wrapping logic (especially how it delegates to _multi_decorate) must be reviewed/adjusted.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\",\"confidence\":0.55,\"confidence_reason\":\"This test class already verifies attribute preservation and is the right place to add assertions that decorators can read func.__name__ when invoked through method_decorator.\"],\"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.86,\"confidence_reason\":\"Primary hotspot: it wraps bound methods in functools.partial without cloning __name__/__module__, which is exactly why decorators accessing func.__name__ break.\"},{\"path\":\"django/utils/decorators.py:_multi_decorate._wrapper\",\"confidence\":0.74,\"confidence_reason\":\"Nested closure defines the call path that instantiates the partial and applies each decorator; this is where metadata must be copied onto the temporary function-like object.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes\",\"confidence\":0.48,\"confidence_reason\":\"Existing regression test ensuring decorator-added attributes survive; expanding or adding a similar test here to assert func.__name__ remains available will guard the fix.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_wrapper",
+    "tests/decorators/tests.py:test_preserve_attributes"
+  ]
+}

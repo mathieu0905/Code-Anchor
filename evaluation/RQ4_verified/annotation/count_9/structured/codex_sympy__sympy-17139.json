@@ -1,0 +1,56 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/tests/test_fu.py",
+    "sympy/simplify/tests/test_trigsimp.py",
+    "sympy/simplify.py",
+    "sympy/simplify/tests.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:sympy.simplify.fu",
+    "sympy/simplify/tests/test_fu.py:sympy.simplify.tests.test_fu",
+    "sympy/simplify/tests/test_trigsimp.py:sympy.simplify.tests.test_trigsimp",
+    "sympy/simplify.py:fu",
+    "sympy/simplify/tests.py:test_fu",
+    "sympy/simplify/tests.py:test_trigsimp",
+    "sympy/simplify/fu.py:_TR56._f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/tests/test_fu.py:test_TR6",
+    "sympy/simplify/tests/test_trigsimp.py:test_trigsimp1"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56._f",
+      "confidence": 0.94,
+      "confidence_reason": "The nested `_f` function compares `rv.exp` to integers (lines 674‑686); with `rv.exp = I` this raises the reported `TypeError`, so the guard logic must be tightened here."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.86,
+      "confidence_reason": "TR6 (lines 701‑719) invokes `_TR56` for cosine powers; ensuring it only targets appropriate exponents (or delegates safely) is part of the fix."
+    },
+    {
+      "path": "sympy/simplify/tests/test_fu.py:test_TR6",
+      "confidence": 0.68,
+      "confidence_reason": "Expanding this test (lines 180‑183) to assert that `TR6(cos(x)**I)` remains unchanged without exceptions will lock in the corrected behaviour."
+    },
+    {
+      "path": "sympy/simplify/tests/test_trigsimp.py:test_trigsimp1",
+      "confidence": 0.57,
+      "confidence_reason": "Adding a regression assertion such as `simplify(cos(x)**I) == cos(x)**I` within this foundational trigsimp test ensures the top-level simplification pipeline no longer crashes."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace from the issue ends at sympy/simplify/fu.py line 504/674 within `_TR56` while TR6 rewrites cosine powers, confirming the failing code path."
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56._f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/tests/test_fu.py:test_TR6",
+    "sympy/simplify/tests/test_trigsimp.py:test_trigsimp1",
+    "sympy/simplify.py:fu",
+    "sympy/simplify/tests.py:test_fu",
+    "sympy/simplify/tests.py:test_trigsimp"
+  ]
+}

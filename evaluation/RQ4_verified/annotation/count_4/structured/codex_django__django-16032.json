@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py",
+    "django/db/models/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/lookups.py:In.process_rhs"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.has_select_fields",
+      "confidence": 0.78,
+      "confidence_reason": "Currently returns True solely because alias() sets annotation_select_mask, even though the query is still using default columns; __in relies on this flag and therefore never clears the RHS select list."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.7,
+      "confidence_reason": "When select=False (alias) it calls set_annotation_mask(set(self.annotation_select).difference({alias})), which flips has_select_fields for previously annotated querysets; fixing how this mask is built or flagged will keep RHS subqueries single-column."
+    },
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.63,
+      "confidence_reason": "This method is responsible for trimming RHS querysets to pk columns with clear_select_clause+add_fields; it refuses to do so once has_select_fields turns True due to alias(), so the guard must be relaxed or augmented to handle alias-created masks."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/annotations/tests.py – add the provided regression test (test_annotation_and_alias_filter_in_subquery) to lock the expected behavior."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

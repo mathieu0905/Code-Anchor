@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.86,
+      "confidence_reason": "Inside _multi_decorate(), bound_method is created via functools.partial without propagating the wrapped function’s __name__/__module__; decorating this partial triggers the AttributeError described in the issue."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.8,
+      "confidence_reason": "method_decorator() orchestrates the decoration workflow and may need adjustments (e.g., how decorators are normalized) once _multi_decorate() copies metadata so the public API behaves correctly."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.55,
+      "confidence_reason": "This test already asserts that method_decorator preserves decorator-added attributes; extending or complementing it with a case where the decorator uses functools.wraps will catch the regression described."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

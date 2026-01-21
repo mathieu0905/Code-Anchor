@@ -1,0 +1,56 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py",
+    "lib/matplotlib/tests/test_pyplot.py",
+    "matplotlib/tests.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:matplotlib.stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:matplotlib.tests.test_axes",
+    "lib/matplotlib/tests/test_pyplot.py:matplotlib.tests.test_pyplot",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "matplotlib/tests.py:test_axes",
+    "matplotlib/tests.py:test_pyplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.86,
+      "confidence_reason": "Function contains the offending axes.set_prop_cycle call; it needs to stop mutating the Axes cycler and instead consume the colors list directly."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.63,
+      "confidence_reason": "Method delegates to matplotlib.stackplot.stackplot and manages the Axes’ line cycler via _get_lines; any change must keep its contract intact."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.58,
+      "confidence_reason": "This test exercises Axes.stackplot; adding asserts that CN colors work and the cycler remains unchanged will prevent regressions."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke",
+      "confidence": 0.47,
+      "confidence_reason": "This smoke test is where the pyplot-level reproduction belongs; extending it to use colors=['C2', ...] will verify the user-facing API."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/stackplot.py lines 52-60 show axes.set_prop_cycle(color=colors) which fails for 'C#' aliases and alters the Axes cycler."
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/tests/test_pyplot.py:test_stackplot_smoke",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "matplotlib/tests.py:test_axes",
+    "matplotlib/tests.py:test_pyplot"
+  ]
+}

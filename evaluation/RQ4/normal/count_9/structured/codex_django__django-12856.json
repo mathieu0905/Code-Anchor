@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "tests/invalid_models_tests/test_models.py",
+    "docs/ref/checks.txt",
+    "django/db/models/constraints.py"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "django/db/models/constraints.py:UniqueConstraint",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model._check_constraints",
+      "confidence": 0.89,
+      "confidence_reason": "At django/db/models/base.py:1867 this method currently checks backend features only; it needs to iterate through UniqueConstraint.fields and call _check_local_fields so models.E012/E013/E016 fire for constraints."
+    },
+    {
+      "path": "django/db/models/base.py:Model._check_local_fields",
+      "confidence": 0.58,
+      "confidence_reason": "This helper (django/db/models/base.py:1744) already raises models.E012/E013/E016 for unique_together/indexes; the fix will likely route UniqueConstraint validations through here."
+    },
+    {
+      "path": "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+      "confidence": 0.37,
+      "confidence_reason": "New failing test for missing UniqueConstraint fields should sit next to this existing constraint test (tests/invalid_models_tests/test_models.py:1386) to exercise the behavior change."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+    "django/db/models/base.py:Model",
+    "django/db/models/constraints.py:UniqueConstraint",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests"
+  ]
+}

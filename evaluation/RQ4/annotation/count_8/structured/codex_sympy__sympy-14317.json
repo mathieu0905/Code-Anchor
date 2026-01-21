@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/str.py",
+    "sympy/polys/polytools.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/printing/str.py:StrPrinter._print_Poly"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Poly",
+      "confidence": 0.85,
+      "confidence_reason": "This method (lines 2806‑2821) converts `Poly` into `poly.as_expr()` and joins args without sorting, exactly causing the Latex monomial order regression."
+    },
+    {
+      "path": "sympy/polys/polytools.py:Poly.as_expr",
+      "confidence": 0.51,
+      "confidence_reason": "Because `_print_Poly` delegates to `Poly.as_expr`, adding a canonical term ordering either here or via an option would ensure consistent printing across formats."
+    },
+    {
+      "path": "sympy/printing/str.py:StrPrinter._print_Poly",
+      "confidence": 0.49,
+      "confidence_reason": "This function (around lines 798‑837) explicitly iterates over `expr.terms()` to assemble terms from highest to lowest degree; latex likely needs to adopt a similar approach."
+    }
+  ],
+  "raw_output_loc": [
+    "Observed bad output: \\operatorname{Poly}{\\left( a x^{5} + b x^{3} + c x + x^{4} + 2 x^{2} + 3, x, domain=\\mathbb{Z}\\left[a, b, c\\right] \\right)}"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/printing/str.py:StrPrinter._print_Poly",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly"
+  ]
+}

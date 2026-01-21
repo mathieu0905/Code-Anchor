@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.84,\"confidence_reason\":\"Subfigure creation and positioning lives here; inspecting FigureBase.subfigures and SubFigure._redo_transform_rel_fig shows the wspace/hspace parameters are defined but ignored when computing each subfigure’s bbox.\"},{\"path\":\"lib/matplotlib/gridspec.py\",\"confidence\":0.55,\"confidence_reason\":\"GridSpec/GridSpecBase already implement the spacing math via get_grid_positions; subfigure layout likely needs to reuse or adapt this logic so the requested wspace/hspace is reflected.\"},{\"path\":\"lib/matplotlib/tests/test_figure.py\",\"confidence\":0.32,\"confidence_reason\":\"Holds the existing subfigure regression tests (test_subfigure*, etc.); adding a test that asserts wspace/hspace change spacing would guard the fix.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/figure.py:SubFigure\",\"confidence\":0.88,\"confidence_reason\":\"SubFigure controls how each subfigure maps into its parent; _redo_transform_rel_fig currently derives positions only from width/height ratios, so this module must change for spacing to work.\"},{\"path\":\"lib/matplotlib/figure.py:FigureBase\",\"confidence\":0.66,\"confidence_reason\":\"FigureBase.subfigures exposes wspace/hspace arguments; ensuring these values affect layout requires adjustments at this level or how it wires the GridSpec/SubplotSpecs.\"},{\"path\":\"lib/matplotlib/gridspec.py:SubplotSpec\",\"confidence\":0.47,\"confidence_reason\":\"SubplotSpec.get_position already computes bbox coordinates honoring GridSpec wspace/hspace; invoking it (instead of manual ratio math) is the natural way to make subfigure gaps respond to the parameters.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig\",\"confidence\":0.9,\"confidence_reason\":\"This method computes each subfigure’s normalized bbox but ignores GridSpec.wspace/hspace (it only sums width/height ratios), directly causing the reported no-op behavior.\"},{\"path\":\"lib/matplotlib/figure.py:FigureBase.subfigures\",\"confidence\":0.7,\"confidence_reason\":\"The public API that accepts wspace/hspace simply forwards them to GridSpec; debugging shows nothing else consumes them, so the fix must ensure this entry point propagates the spacing to layout.\"},{\"path\":\"lib/matplotlib/gridspec.py:SubplotSpec.get_position\",\"confidence\":0.45,\"confidence_reason\":\"Provides the canonical bbox calculation that respects subplot spacing; SubFigure should likely call this instead of duplicating a partial version, making this function central to the fix.\"}],\"raw_output_loc\":[\"lib/matplotlib/figure.py:1650-1690 — FigureBase.subfigures defines wspace/hspace but only passes them into GridSpec.\",\"lib/matplotlib/figure.py:2270-2300 — SubFigure._redo_transform_rel_fig derives bbox from width/height ratios and never consults GridSpec spacing.\",\"lib/matplotlib/gridspec.py:520-630 — GridSpec.get_subplot_params/get_grid_positions show how wspace/hspace should influence layout.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/gridspec.py",
+    "lib/matplotlib/tests/test_figure.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/gridspec.py:SubplotSpec"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:_redo_transform_rel_fig",
+    "lib/matplotlib/figure.py:subfigures",
+    "lib/matplotlib/gridspec.py:get_position"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/computation.py",
+    "xarray/core/merge.py",
+    "xarray/core/ops.py"
+  ],
+  "found_modules": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/computation.py:apply_dataarray_vfunc",
+    "xarray/core/merge.py:merge_collected",
+    "xarray/core/merge.py:merge_attrs",
+    "xarray/core/ops.py:where_method"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/computation.py:where",
+      "confidence": 0.85,
+      "confidence_reason": "The xr.where wrapper converts keep_attrs=True into `lambda attrs, context: x.attrs` (1858-1864), so fixing it here is necessary to stop the callable from leaking into coordinate merges."
+    },
+    {
+      "path": "xarray/core/computation.py:build_output_coords_and_indexes",
+      "confidence": 0.74,
+      "confidence_reason": "At 214-263 it calls merge_coordinates_without_align with combine_attrs=keep_attrs, so coordinate attrs get whatever callable was passed for data attr handling; this needs to change."
+    },
+    {
+      "path": "xarray/core/computation.py:apply_dataarray_vfunc",
+      "confidence": 0.7,
+      "confidence_reason": "This function (285-336) both builds coordinates and assigns final attrs using the same keep_attrs parameter, so it’s central to separating coordinate attr handling from result attr handling."
+    },
+    {
+      "path": "xarray/core/merge.py:merge_collected",
+      "confidence": 0.66,
+      "confidence_reason": "Coordinate variables merged here (260-315) call merge_attrs with the user-supplied combine_attrs, making it the location where the xr.where lambda actually overwrites coord attrs."
+    },
+    {
+      "path": "xarray/core/merge.py:merge_attrs",
+      "confidence": 0.6,
+      "confidence_reason": "Because it executes callables with no context (634-685), a fix could teach it when a callable should not run for coordinates, preventing the attr leak from keep_attrs."
+    },
+    {
+      "path": "xarray/core/ops.py:where_method",
+      "confidence": 0.48,
+      "confidence_reason": "The method implementation (158-186) forces keep_attrs=True; after altering xr.where we should ensure this function still matches the intended attribute semantics for DataArray/Dataset.where."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro example (from GH description): `xr.where(True, ds.air, ds.air, keep_attrs=True).time.attrs` currently returns the air variable metadata instead of the coordinate attrs `{'standard_name': 'time', 'long_name': 'Time'}`."
+  ],
+  "found_entities": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/computation.py:apply_dataarray_vfunc",
+    "xarray/core/merge.py:merge_collected",
+    "xarray/core/merge.py:merge_attrs",
+    "xarray/core/ops.py:where_method"
+  ]
+}

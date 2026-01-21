@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py",
+    "sympy/functions/special/tensor_functions.py",
+    "sympy/concrete/delta.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/functions/special/tensor_functions.py:KroneckerDelta",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/functions/special/tensor_functions.py:KroneckerDelta.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:Identity._entry",
+      "confidence": 0.92,
+      "confidence_reason": "Currently returns `S.One` when `i == j` and `S.Zero` otherwise, so for symbolic indices `i` and `j` that differ the method always gives 0; it should emit `KroneckerDelta(i, j)` (or similar) so sums see the diagonal contribution."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+      "confidence": 0.6,
+      "confidence_reason": "This method dispatches to `_entry` for every pair of indices; if `_entry` cannot produce the needed symbolic expression, __getitem__ might need to fall back to MatrixElement or avoid collapsing symbolic indices prematurely."
+    },
+    {
+      "path": "sympy/functions/special/tensor_functions.py:KroneckerDelta.eval",
+      "confidence": 0.45,
+      "confidence_reason": "Ensures deltas simplify correctly (e.g., `KroneckerDelta(i, i)` -> 1, others stay symbolic), which is essential once Identity entries are represented with this function."
+    },
+    {
+      "path": "sympy/concrete/delta.py:deltasummation",
+      "confidence": 0.37,
+      "confidence_reason": "Responsible for evaluating sums involving KroneckerDelta; if Identity entries become deltas, this routine must correctly handle finite symbolic bounds so that the overall sum returns `n`."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: Sum(Sum(e[i, j], (i, 0, n-1)), (j, 0, n-1)).doit() currently yields 0 even though `e = Identity(n)` under orthogonality assumptions."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/functions/special/tensor_functions.py:KroneckerDelta.eval",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/functions/special/tensor_functions.py:KroneckerDelta"
+  ]
+}

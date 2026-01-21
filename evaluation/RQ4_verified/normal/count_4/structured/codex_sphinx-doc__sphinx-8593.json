@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "tests/test_ext_autodoc_private_members.py",
+    "tests/roots/test-ext-autodoc/target/private.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.78,
+      "confidence_reason": "The method computes `isprivate` solely from names or runtime docstrings. It must be updated to incorporate metadata parsed from analyzer attr docs so `:meta public:` on `_foo` flips the flag."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members",
+      "confidence": 0.53,
+      "confidence_reason": "When `:members:` is used it returns simple `(name, value)` entries, so attr-doc strings never reach filter_members. Wrapping them in ObjectMember instances (with docstrings pulled from `self.analyzer.attr_docs`) would expose the metadata."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.46,
+      "confidence_reason": "This method injects analyzer-derived attribute comments into the doctree. To keep metadata handling consistent, it may need to normalize attr-doc strings (e.g., feeding them through extract_metadata) before emitting, matching the behavior for standard docstrings."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter"
+  ]
+}

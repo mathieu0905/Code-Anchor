@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/apps/registry.py",
+    "django/db/models/fields/related.py",
+    "tests/migrations/test_state.py"
+  ],
+  "found_modules": [
+    "django/apps/registry.py:Apps",
+    "django/db/models/fields/related.py:lazy_related_operation",
+    "tests/migrations/test_state.py:StateTests",
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "tests/migrations/test_state.py:StateTests.test_reference_mixed_case_app_label"
+  ],
+  "found_functions": [
+    {
+      "path": "django/apps/registry.py:Apps.lazy_model_operation",
+      "confidence": 0.63,
+      "confidence_reason": "This method queues callbacks into _pending_operations using the provided (app_label, model) tuple; adjusting it to canonicalize app labels (e.g., by matching case-insensitively against existing AppConfig labels) would keep pending keys aligned with registered models."
+    },
+    {
+      "path": "django/apps/registry.py:Apps.do_pending_operations",
+      "confidence": 0.37,
+      "confidence_reason": "When models finish registering, this method looks up pending callbacks using model._meta.app_label; adding the same normalization here (or ensuring the key was normalized earlier) is necessary so that queued operations resolve and checks stop reporting missing apps."
+    },
+    {
+      "path": "django/db/models/fields/related.py:lazy_related_operation",
+      "confidence": 0.42,
+      "confidence_reason": "ForeignKey('app.Model') definitions flow through this helper before hitting the Apps registry; it's another natural injection point to normalize the app_label casing before scheduling pending operations."
+    },
+    {
+      "path": "tests/migrations/test_state.py:StateTests.test_reference_mixed_case_app_label",
+      "confidence": 0.32,
+      "confidence_reason": "Expanding this test (or adding a sibling) to declare relations via string references that differ in case will reproduce the ValueError seen in the issue, ensuring the fix keeps such references working."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue: makemigrations/migrate fails with ValueError when a ForeignKey uses a string reference whose app label casing differs from the installed AppConfig label (mixed-case app names)."
+  ],
+  "found_entities": [
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "django/db/models/fields/related.py:lazy_related_operation",
+    "tests/migrations/test_state.py:StateTests.test_reference_mixed_case_app_label",
+    "django/apps/registry.py:Apps",
+    "tests/migrations/test_state.py:StateTests"
+  ]
+}

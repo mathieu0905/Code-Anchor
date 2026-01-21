@@ -1,0 +1,52 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.stairs",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/patches.py:StepPatch._update_path"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.86,
+      "confidence_reason": "The regression appears only for `ax.hist(..., histtype='step', density=True)`—this method’s `histtype.startswith('step')` branch (≈lines 7010‑7150) builds the polygons and sets sticky edges, so it directly governs the faulty autoscaling."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stairs",
+      "confidence": 0.44,
+      "confidence_reason": "Right below `hist`, `Axes.stairs` already emits `StepPatch` objects with proper baselines; fixing the bug may involve refactoring the step histogram branch to call `stairs`, or ensuring `stairs` exposes the hooks `hist` needs."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+      "confidence": 0.48,
+      "confidence_reason": "When `histtype='step'` uses `Axes.fill`, the resulting `Polygon`s rely on `_update_patch_limits` (≈lines 2864‑2920) to expand the axis limits; if densities are clipped, this function likely needs to treat open/step polygons differently."
+    },
+    {
+      "path": "lib/matplotlib/patches.py:StepPatch._update_path",
+      "confidence": 0.33,
+      "confidence_reason": "If the fix is to switch the histogram to use `StepPatch`, its `_update_path` method (≈lines 1495‑1545) must generate vertices that preserve the density peaks and baselines used for autoscaling."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro snippet from issue: `ax.hist(test_random, bins=100, density=True, histtype=\"step\")` shows the y-axis not expanding to cover the tallest bin when compared to `histtype=\"bar\"`."
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.stairs",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/patches.py:StepPatch._update_path",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch"
+  ]
+}

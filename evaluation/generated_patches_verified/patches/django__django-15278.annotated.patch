@@ -1,0 +1,62 @@
+diff --git a/django/db/backends/sqlite3/schema.py b/django/db/backends/sqlite3/schema.py
+index 6752a8e..373954e 100644
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -326,8 +326,14 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
+         """Create a field on a model."""
+         # Fields with default values cannot by handled by ALTER TABLE ADD
+         # COLUMN statement because DROP DEFAULT is not supported in
+-        # ALTER TABLE.
+-        if not field.null or self.effective_default(field) is not None:
++        # ALTER TABLE. And SQLite doesn't support adding UNIQUE columns
++        # (including implicit uniques such as OneToOneField) with ALTER
++        # TABLE either.
++        if (
++            not field.null or
++            field.unique or
++            self.effective_default(field) is not None
++        ):
+             self._remake_table(model, create_field=field)
+         else:
+             super().add_field(model, field)
+diff --git a/tests/migrations/test_operations.py b/tests/migrations/test_operations.py
+index ae6d0f1..58d4d4d 100644
+--- a/tests/migrations/test_operations.py
++++ b/tests/migrations/test_operations.py
+@@ -944,6 +944,36 @@ class OperationTests(OperationTestBase):
+         self.assertEqual(definition[1], [])
+         self.assertEqual(sorted(definition[2]), ["field", "model_name", "name"])
+ 
++    def test_add_nullable_one_to_one_field(self):
++        """
++        Adding a nullable OneToOneField should work on SQLite (and other
++        backends) when applied to an existing table.
++        """
++        project_state = self.set_up_test_model("test_adno2o", second_model=True)
++        new_state = self.apply_operations("test_adno2o", project_state, [
++            migrations.AddField(
++                "Stable",
++                "pony",
++                models.OneToOneField(
++                    "Pony",
++                    models.SET_NULL,
++                    null=True,
++                    blank=True,
++                ),
++            ),
++        ])
++        self.assertColumnExists("test_adno2o_stable", "pony_id")
++        Pony = new_state.apps.get_model("test_adno2o", "Pony")
++        Stable = new_state.apps.get_model("test_adno2o", "Stable")
++        # Ensure the one-to-one relation works and enforces uniqueness.
++        pony1 = Pony.objects.create(pink=1, weight=1.0)
++        pony2 = Pony.objects.create(pink=2, weight=2.0)
++        Stable.objects.create(pony=pony1)
++        Stable.objects.create()  # nullable relation allows missing pony.
++        with self.assertRaises(IntegrityError):
++            Stable.objects.create(pony=pony1)
++        Stable.objects.create(pony=pony2)
++
+     def test_add_charfield(self):
+         """
+         Tests the AddField operation on TextField.

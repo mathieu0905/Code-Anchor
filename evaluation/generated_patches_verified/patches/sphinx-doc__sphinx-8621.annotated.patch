@@ -1,0 +1,153 @@
+diff --git a/sphinx/builders/html/transforms.py b/sphinx/builders/html/transforms.py
+index c91da57..cc580b1 100644
+--- a/sphinx/builders/html/transforms.py
++++ b/sphinx/builders/html/transforms.py
+@@ -42,21 +42,98 @@ class KeyboardTransform(SphinxPostTransform):
+     def run(self, **kwargs: Any) -> None:
+         matcher = NodeMatcher(nodes.literal, classes=["kbd"])
+         for node in self.document.traverse(matcher):  # type: nodes.literal
+-            parts = self.pattern.split(node[-1].astext())
+-            if len(parts) == 1:
++            text = node[-1].astext()
++
++            # a single separator key like '-', '+', '^' should be treated as a
++            # single keystroke and not be split further
++            if len(text) == 1 and text in ('-', '+', '^'):
++                continue
++
++            # if there is no separator character at all, keep the node as-is
++            if not self.pattern.search(text):
++                continue
++
++            # Parse *text* into a list of ("key" | "sep", value) tokens.
++            tokens = []  # type: Any
++            key_buf = []  # type: Any
++
++            def flush_key() -> None:
++                if key_buf:
++                    tokens.append(('key', ''.join(key_buf)))
++                    key_buf[:] = []
++
++            i = 0
++            length = len(text)
++            while i < length:
++                ch = text[i]
++                if ch.isspace():
++                    # whitespace always works as a separator between keystrokes
++                    flush_key()
++                    j = i + 1
++                    while j < length and text[j].isspace():
++                        j += 1
++                    tokens.append(('sep', text[i:j]))
++                    i = j
++                elif ch in '-+^':
++                    # run of separator characters ('-', '+', '^')
++                    flush_key()
++                    j = i + 1
++                    while j < length and text[j] in '-+^':
++                        j += 1
++                    run = text[i:j]
++
++                    # Is there any non-whitespace character after this run?
++                    k = j
++                    after_non_ws = False
++                    while k < length:
++                        if not text[k].isspace():
++                            after_non_ws = True
++                            break
++                        k += 1
++
++                    has_prev_key = any(kind == 'key' for kind, _ in tokens)
++
++                    if after_non_ws:
++                        # delimiters between two tokens (e.g. "Control+X",
++                        # "C-x C-f") – treat the whole run as separator text
++                        tokens.append(('sep', run))
++                    else:
++                        # delimiters at the end of the sequence; they may
++                        # represent a keystroke themselves (e.g. "+", "^",
++                        # "Shift-+").
++                        if not has_prev_key:
++                            # whole sequence is a single key, e.g. "+", "-+".
++                            tokens.append(('key', run))
++                        elif len(run) > 1:
++                            # all but the last character are separators, the
++                            # last one is the actual key (e.g. "Shift-+").
++                            tokens.append(('sep', run[:-1]))
++                            tokens.append(('key', run[-1]))
++                        else:
++                            # single trailing delimiter after a key; treat it
++                            # as a key (e.g. "Ctrl-^").
++                            tokens.append(('key', run))
++
++                    i = j
++                else:
++                    # part of a key name
++                    key_buf.append(ch)
++                    i += 1
++
++            flush_key()
++
++            # If we ended up with only one key, there's nothing to split.
++            if sum(1 for kind, _ in tokens if kind == 'key') <= 1:
+                 continue
+ 
++            # Replace the original text node with nested <literal> nodes for
++            # each key and Text nodes for separators.
+             node.pop()
+-            while parts:
+-                key = parts.pop(0)
+-                node += nodes.literal('', key, classes=["kbd"])
+-
+-                try:
+-                    # key separator (ex. -, +, ^)
+-                    sep = parts.pop(0)
+-                    node += nodes.Text(sep)
+-                except IndexError:
+-                    pass
++            for kind, value in tokens:
++                if kind == 'key':
++                    node += nodes.literal('', value, classes=["kbd"])
++                else:  # 'sep'
++                    node += nodes.Text(value)
+ 
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:
+diff --git a/tests/test_markup.py b/tests/test_markup.py
+index a2bcb2d..3e0d3f1 100644
+--- a/tests/test_markup.py
++++ b/tests/test_markup.py
+@@ -151,6 +151,33 @@ def get_verifier(verify, verify_re):
+     return get
+ 
+ 
++def test_kbd_role_with_separator_keys(verify_re_html):
++    # single separator keys should not be split
++    verify_re_html(
++        ':kbd:`-`',
++        re.escape('<p><kbd class="kbd docutils literal notranslate">-</kbd></p>') + '$',
++    )
++    verify_re_html(
++        ':kbd:`+`',
++        re.escape('<p><kbd class="kbd docutils literal notranslate">+</kbd></p>') + '$',
++    )
++    verify_re_html(
++        ':kbd:`^`',
++        re.escape('<p><kbd class="kbd docutils literal notranslate">^</kbd></p>') + '$',
++    )
++
++    # compound keystrokes where one of the keys is a separator
++    verify_re_html(
++        ':kbd:`Shift-+`',
++        re.escape(
++            '<p><kbd class="kbd docutils literal notranslate">'
++            '<kbd class="kbd docutils literal notranslate">Shift</kbd>-'
++            '<kbd class="kbd docutils literal notranslate">+</kbd>'
++            '</kbd></p>'
++        ) + '$',
++    )
++
++
+ @pytest.mark.parametrize('type,rst,html_expected,latex_expected', [
+     (
+         # pep role

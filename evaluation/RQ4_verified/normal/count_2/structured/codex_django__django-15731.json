@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/manager.py",
+    "django/db/models/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "django/db/models/query.py:QuerySet.bulk_create"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods",
+      "confidence": 0.84,
+      "confidence_reason": "Generates the manager-side wrappers and currently sets __name__/__doc__ manually instead of using functools.wraps, leading to the incorrect signature."
+    },
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods.<locals>.create_method",
+      "confidence": 0.78,
+      "confidence_reason": "Inner factory creating each proxied method; changing it to use functools.wraps ensures inspect.signature sees the real signature."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.bulk_create",
+      "confidence": 0.46,
+      "confidence_reason": "Representative QuerySet method showing the expected signature (objs, batch_size=None, ignore_conflicts=False) that should be preserved on the Manager proxy."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "django/db/models/query.py:QuerySet.bulk_create",
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

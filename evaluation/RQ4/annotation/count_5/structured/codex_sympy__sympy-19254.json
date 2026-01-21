@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "doc/src/modules/polys/internals.rst",
+    "sympy/polys/compatibility.py",
+    "sympy/polys/rings.py"
+  ],
+  "found_modules": [
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/rings.py:PolynomialRing",
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.94,
+      "confidence_reason": "Current univariate bound logic `K.sqrt(K(n + 1))*2**n*a*b` is exactly what the issue wants replaced with the Knuth–Cohen bound, so this function is the primary target."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Multivariate analogue (lines 285-293) must also switch from Mignotte to Knuth–Cohen since `dmp_zz_wang` relies on the bound returned here to pick primes."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.67,
+      "confidence_reason": "This test currently asserts the Mignotte-derived value `32`; it needs to be updated to whatever Knuth–Cohen gives, otherwise the suite will break."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.63,
+      "confidence_reason": "The multivariate test mirrors the univariate bound and must be aligned with the new Knuth–Cohen computation to keep coverage consistent."
+    }
+  ],
+  "raw_output_loc": [
+    "Documentation listing for `dmp_zz_mignotte_bound`: doc/src/modules/polys/internals.rst lines 640-665."
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/rings.py:PolynomialRing"
+  ]
+}

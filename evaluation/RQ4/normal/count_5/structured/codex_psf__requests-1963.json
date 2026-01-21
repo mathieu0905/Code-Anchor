@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"requests/sessions.py\",\"confidence\":0.88,\"confidence_reason\":\"Contains SessionRedirectMixin.resolve_redirects, which restarts each redirect iteration from the original PreparedRequest (line ~90) causing the POST→GET downgrade to be undone on later hops.\"},{\"path\":\"test_requests.py\",\"confidence\":0.64,\"confidence_reason\":\"Holds end-to-end redirect tests; needs a regression test covering a 303 followed by 307 to prove the request method stays GET after the first downgrade.\"},{\"path\":\"requests/models.py\",\"confidence\":0.5,\"confidence_reason\":\"PreparedRequest.copy() is the helper used by resolve_redirects; any change to copy the latest request (e.g., from resp.request) relies on this routine preserving method/body headers, so it is part of the affected surface.\"],\"found_modules\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin\",\"confidence\":0.88,\"confidence_reason\":\"Defines resolve_redirects and the redirect handling logic that presently clones the initial request each time, directly causing the bug.\"},{\"path\":\"requests/sessions.py:Session\",\"confidence\":0.63,\"confidence_reason\":\"Session.send orchestrates redirect handling by passing the original PreparedRequest into resolve_redirects, so any change to how follow-ups are seeded must be coordinated here.\"},{\"path\":\"requests/models.py:PreparedRequest\",\"confidence\":0.5,\"confidence_reason\":\"Resolve_redirects manipulates PreparedRequest instances via copy(); ensuring those copies reflect the most recent request parameters happens inside this class.\"],\"found_functions\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin.resolve_redirects\",\"confidence\":0.93,\"confidence_reason\":\"While-loop currently begins with `prepared_request = req.copy()` where `req` never updates, so every redirect reuses the original POST request and ignores intervening method changes; logic resides here.\"},{\"path\":\"requests/sessions.py:Session.send\",\"confidence\":0.55,\"confidence_reason\":\"Constructs the generator from resolve_redirects and provides the PreparedRequest that is being repeatedly copied; may need adjustment (e.g., updating req reference) when fixing redirect behavior.\"},{\"path\":\"requests/models.py:PreparedRequest.copy\",\"confidence\":0.5,\"confidence_reason\":\"Resolve_redirects depends on copy() to build each follow-up request; any fix involving copying the previous response’s request or preserving method/body changes must ensure this helper behaves correctly.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "requests/sessions.py",
+    "test_requests/py.py",
+    "requests/models.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ],
+  "found_entities": [
+    "requests/sessions.py:resolve_redirects",
+    "requests/sessions.py:send",
+    "requests/models.py:copy"
+  ]
+}

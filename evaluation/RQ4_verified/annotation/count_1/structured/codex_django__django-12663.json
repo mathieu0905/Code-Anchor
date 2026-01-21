@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/fields/related_lookups.py\",\"confidence\":0.86,\"confidence_reason\":\"Stack trace hits lookup preprocessing and this module’s get_normalized_value leaves SimpleLazyObject instances untouched, so relational lookups never unwrap to the underlying model/pk before IntegerField.get_prep_value runs.\"},{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.55,\"confidence_reason\":\"Query.resolve_lookup_value is where raw filter values are first normalized; unwrapping SimpleLazyObject objects here would prevent them from reaching lookup code in an unsupported state.\"},{\"path\":\"django/db/models/lookups.py\",\"confidence\":0.48,\"confidence_reason\":\"Lookup.get_prep_lookup is the call site that ultimately invokes field.get_prep_value; adding lazy-object handling here would be another way to avoid the failing int() conversion.\"],\"found_modules\":[{\"path\":\"django/db/models/fields/related_lookups.py:RelatedLookupMixin\",\"confidence\":0.84,\"confidence_reason\":\"Its get_prep_lookup method uses get_normalized_value to turn model instances into pk tuples, but SimpleLazyObject wrappers bypass this logic, triggering the regression described.\"},{\"path\":\"django/db/models/fields/related_lookups.py:RelatedIn\",\"confidence\":0.7,\"confidence_reason\":\"IN lookups run their own normalization loop and share the same assumption about receiving real model instances; SimpleLazyObject values coming from annotations will fail similarly.\"},{\"path\":\"django/db/models/sql/query.py:Query\",\"confidence\":0.55,\"confidence_reason\":\"resolve_lookup_value feeds raw filter RHS values to lookup classes; forcing evaluation of SimpleLazyObject instances here would fix the regression regardless of lookup type.\"},{\"path\":\"django/db/models/lookups.py:Lookup\",\"confidence\":0.48,\"confidence_reason\":\"Lookup.get_prep_lookup prepares the RHS before field conversions; guarding against SimpleLazyObject wrappers at this level would also prevent the crash observed in the traceback.\"],\"found_functions\":[{\"path\":\"django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup\",\"confidence\":0.83,\"confidence_reason\":\"This method normalizes single-column relational RHS values and calls the target field’s get_prep_value; extending it (or the helper it uses) to unwrap SimpleLazyObject models would restore pre-regression behaviour.\"},{\"path\":\"django/db/models/fields/related_lookups.py:RelatedIn.get_prep_lookup\",\"confidence\":0.7,\"confidence_reason\":\"Handles iterable relational inputs; without unwrapping SimpleLazyObject entries the target field receives lazy wrappers instead of concrete primary keys, reproducing the TypeError.\"},{\"path\":\"django/db/models/sql/query.py:Query.resolve_lookup_value\",\"confidence\":0.55,\"confidence_reason\":\"All filter values (including annotations) pass through here; adding SimpleLazyObject handling upstream would ensure downstream lookups work without modification.\"},{\"path\":\"django/db/models/lookups.py:Lookup.get_prep_lookup\",\"confidence\":0.48,\"confidence_reason\":\"This is the method directly referenced in the stack trace before Field.get_prep_value fails, so it’s a logical alternative place to coerce or unwrap lazy RHS values.\"],\"raw_output_loc\":[\"Stack trace from issue: Field.get_prep_value → Lookup.get_prep_lookup → Related lookup normalization left SimpleLazyObject unhandled, so int(value) raised TypeError.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/fields/related_lookups.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:Lookup"
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_lookups.py:get_prep_lookup",
+    "django/db/models/sql/query.py:resolve_lookup_value",
+    "django/db/models/lookups.py:get_prep_lookup"
+  ]
+}

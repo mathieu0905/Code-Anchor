@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/artist.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/artist.py:Artist",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:Axes.autoscale_view"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.79,
+      "confidence_reason": "Handles density normalization via numpy.histogram and creates the step polygons (lines 6453-6895); any fix for step/density autoscaling has to adjust this logic."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.fill",
+      "confidence": 0.58,
+      "confidence_reason": "Step histograms are rendered through Axes.fill (lines 5134-5167), which adds the Polygon artists and requests autoscale—misconfigured kwargs or fill settings can suppress the needed y-limits."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:Axes.autoscale_view",
+      "confidence": 0.63,
+      "confidence_reason": "This method (lines 2860-3000) applies sticky edge constraints and margins; if the step histogram’s baseline sticks the axis inappropriately, adjustments here are required."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/axes/_axes.py:6453-6895",
+    "lib/matplotlib/axes/_axes.py:5134-5167",
+    "lib/matplotlib/axes/_base.py:2860-3000",
+    "lib/matplotlib/artist.py:1096-1135"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:Axes.autoscale_view",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/artist.py:Artist"
+  ]
+}

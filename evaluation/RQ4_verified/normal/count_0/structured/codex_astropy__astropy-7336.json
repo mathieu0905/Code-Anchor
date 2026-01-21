@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/py3_test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+    "astropy/units/tests/test_quantity_decorator.py:quantity_inputtests",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.73,
+      "confidence_reason": "At lines ~175‑230 this method creates the wrapper and enforces annotations; it unconditionally performs return_.to(...) when any annotation exists, so it needs a guard for None returns."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.67,
+      "confidence_reason": "The inner wrapper function actually calls the wrapped function and applies unit conversions; the return type conversion branch at its end must skip calling .to() if return_ is None or the annotation is None."
+    },
+    {
+      "path": "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+      "confidence": 0.41,
+      "confidence_reason": "Adding a variant asserting that functions annotated with -> None do not attempt unit conversion will fail under current behavior and pass once the decorator is fixed."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_decorator.py:quantity_inputtests"
+  ]
+}

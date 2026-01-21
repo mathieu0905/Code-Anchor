@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.86,
+      "confidence_reason": "The reported AttributeError arises because the partial created in this function lacks __name__; copying the metadata from the underlying method here prevents the failure."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.72,
+      "confidence_reason": "If additional bookkeeping (e.g., ensuring __wrapped__) is needed after updating _multi_decorate, it must happen in this public helper."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.5,
+      "confidence_reason": "This test already checks attribute copying; augmenting it (or adding a sibling test) to assert that decorators can read func.__name__/__module__ ensures the fix is verified."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/series/sequences.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/series/sequences.py:SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/series/sequences.py:SeqFormula.coeff"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+      "confidence": 0.88,
+      "confidence_reason": "It explicitly returns `\\left\\[`/`\\right\\]`, matching the erroneous escape sequence reproduced in Jupyter."
+    },
+    {
+      "path": "sympy/printing/tests/test_latex.py:test_latex_sequences",
+      "confidence": 0.55,
+      "confidence_reason": "Will fail once `_print_SeqFormula` output changes; update to assert the unescaped bracket form."
+    },
+    {
+      "path": "sympy/series/sequences.py:SeqFormula.coeff",
+      "confidence": 0.3,
+      "confidence_reason": "Used within `_print_SeqFormula` to build the preview list; if behavior changes, ensuring no extra escaping occurs elsewhere depends on how coefficients populate the printable sequence."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/series/sequences.py:SeqFormula.coeff",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/series/sequences.py:SeqFormula"
+  ]
+}

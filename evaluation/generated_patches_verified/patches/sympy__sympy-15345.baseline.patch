@@ -1,0 +1,46 @@
+diff --git a/sympy/printing/mathematica.py b/sympy/printing/mathematica.py
+index ea7e3a2..298c23c 100644
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -93,6 +93,16 @@ def _print_list(self, expr):
+     _print_tuple = _print_list
+     _print_Tuple = _print_list
+ 
++    def _print_MinMaxBase(self, expr):
++        """Print Min/Max in Mathematica form.
++
++        Min and Max inherit from MinMaxBase and are LatticeOps, which the base
++        StrPrinter prints using ``func(arg1, arg2, ...)``.  Mathematica,
++        however, uses ``func[arg1, arg2, ...]`` for function application, so we
++        handle Min/Max separately via the generic function printer.
++        """
++        return self._print_Function(expr)
++
+     def _print_Function(self, expr):
+         if expr.func.__name__ in self.known_functions:
+             cond_mfunc = self.known_functions[expr.func.__name__]
+diff --git a/sympy/printing/tests/test_mathematica.py b/sympy/printing/tests/test_mathematica.py
+index dd636d0..eec4c84 100644
+--- a/sympy/printing/tests/test_mathematica.py
++++ b/sympy/printing/tests/test_mathematica.py
+@@ -2,7 +2,7 @@
+                         Rational, Integer, Tuple, Derivative)
+ from sympy.integrals import Integral
+ from sympy.concrete import Sum
+-from sympy.functions import exp, sin, cos, conjugate
++from sympy.functions import exp, sin, cos, conjugate, Max, Min
+ 
+ from sympy import mathematica_code as mcode
+ 
+@@ -30,6 +30,11 @@ def test_Function():
+     assert mcode(conjugate(x)) == "Conjugate[x]"
+ 
+ 
++def test_MinMax():
++    assert mcode(Max(x, 2)) == "Max[2, x]"
++    assert mcode(Min(x, 2)) == "Min[2, x]"
++
++
+ def test_Pow():
+     assert mcode(x**3) == "x^3"
+     assert mcode(x**(y**3)) == "x^(y^3)"

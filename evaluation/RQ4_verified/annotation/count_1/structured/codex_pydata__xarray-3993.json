@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_units.py",
+    "xarray/tests/test_dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/tests/test_units.py:TestDataArray",
+    "xarray/tests/test_dataset.py:<module>",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/tests/test_dataset.py:test_integrate"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.9,
+      "confidence_reason": "This method signature and docstring use dim as the keyword while calling Dataset.integrate, so it’s the direct source of the inconsistent API described in the issue."
+    },
+    {
+      "path": "xarray/tests/test_units.py:TestDataArray.test_computation",
+      "confidence": 0.63,
+      "confidence_reason": "Parametrization includes method(\"integrate\", dim=\"x\"), so renaming the public keyword to coord will require changing this test (and potentially adding a regression check for the old alias)."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.48,
+      "confidence_reason": "Ensures the numerical behavior of DataArray.integrate; it should be updated to call integrate(coord=\"...\") and/or validate deprecation behavior to keep coverage aligned with the new API."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/tests/test_units.py:TestDataArray",
+    "xarray/tests/test_dataset.py:<module>"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/json.py",
+    "tests/model_fields/test_jsonfield.py",
+    "tests/model_fields/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "django/db/models/fields/json.py:HasKey",
+    "tests/model_fields/test_jsonfield.py:TestQuerying",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+      "confidence": 0.91,
+      "confidence_reason": "On SQLite this method defaults to IsNull.as_sql, so JSON nulls currently produce SQL NULL and satisfy isnull=True. It must instead emit the inverse of HasKey (e.g., JSON_TYPE(... ) IS NULL) to only match missing keys."
+    },
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+      "confidence": 0.88,
+      "confidence_reason": "Uses JSON_EXISTS via HasKey for isnull=False but falls back to IsNull for True. Needs to return the negation of JSON_EXISTS (or similar) so Oracle distinguishes absent keys from JSON null values."
+    },
+    {
+      "path": "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+      "confidence": 0.76,
+      "confidence_reason": "Must be adjusted to filter on value__j__isnull=True and assert that JSON null values aren’t matched, so the SQLite/Oracle bug is reproducible."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/models/fields/json.py:630-650",
+    "tests/model_fields/test_jsonfield.py:912-925"
+  ],
+  "found_entities": [
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "django/db/models/fields/json.py:HasKey",
+    "tests/model_fields/test_jsonfield.py:TestQuerying"
+  ]
+}

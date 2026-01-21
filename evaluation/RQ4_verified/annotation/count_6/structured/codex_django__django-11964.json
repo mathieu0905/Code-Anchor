@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/enums.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/base.py"
+  ],
+  "found_modules": [
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.76,
+      "confidence_reason": "Overriding __str__ on the Choices base ensures that casting enum-backed field values to str yields the underlying value ('first') instead of the enum repr, which is exactly what the issue report highlights."
+    },
+    {
+      "path": "django/db/models/query_utils.py:DeferredAttribute.__get__",
+      "confidence": 0.62,
+      "confidence_reason": "Field reads funnel through this method; adding coercion before returning the cached value (or introducing a complementary __set__) is required to stop returning Enum members when unsaved instances are accessed."
+    },
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.51,
+      "confidence_reason": "This constructor loops over fields and calls setattr(self, field.attname, value); inserting an enum-to-value conversion step here would keep my_str_value consistent regardless of whether the object has been saved/back from DB."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model"
+  ]
+}

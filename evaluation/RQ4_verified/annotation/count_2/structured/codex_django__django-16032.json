@@ -1,0 +1,68 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/query.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py",
+    "django/db/models/fields/related_lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/query.py:QuerySet._annotate",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/fields/related_lookups.py:RelatedIn.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query.py:QuerySet.alias",
+      "confidence": 0.78,
+      "confidence_reason": "alias() routes through _annotate(..., select=False) and is the direct call that leaves the RHS QuerySet with an annotation mask even though no explicit projection was requested."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet._annotate",
+      "confidence": 0.62,
+      "confidence_reason": "This helper wires alias()/annotate() into Query.add_annotation(); how it populates annotations when select=False determines whether masks are created unnecessarily."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.84,
+      "confidence_reason": "add_annotation() currently calls set_annotation_mask() whenever select=False, which is what causes annotation_select_mask to become non-None and flips has_select_fields."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.has_select_fields",
+      "confidence": 0.83,
+      "confidence_reason": "has_select_fields() is the flag the In lookup consults before clearing the SELECT clause, so its definition (only looking at select/masks) drives the failure to clear in this scenario."
+    },
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.71,
+      "confidence_reason": "process_rhs() is where __in resolves RHS QuerySets; it checks has_select_fields before clearing projections, so any change must ensure this method sees False when only alias() introduced the mask."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedIn.as_sql",
+      "confidence": 0.58,
+      "confidence_reason": "RelatedIn has an analogous guard that clears projections for relational IN lookups, so it will also need to honor whatever new signal distinguishes alias-only masks from explicit values()."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/annotations/tests.py::test_annotation_and_alias_filter_in_subquery (new regression test described in issue)"
+  ],
+  "found_entities": [
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/query.py:QuerySet._annotate",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/fields/related_lookups.py:RelatedIn.as_sql",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn"
+  ]
+}

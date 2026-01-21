@@ -1,0 +1,59 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_autodoc_configs.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:module",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:module",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:modify_field_list",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.88,
+      "confidence_reason": "In documented-target mode (lines 130-172) it only flags 'return' fields, so when Napoleon emits ':returns:' the return is treated as undocumented and no ':rtype:' is inserted."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.63,
+      "confidence_reason": "Defines the `autodoc_typehints_description_target` switch (lines 56-68) that funnels field lists to the augment helper; needs review to ensure Napoleon-produced lists are processed correctly."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:modify_field_list",
+      "confidence": 0.52,
+      "confidence_reason": "The 'all' target path (lines 83-127) only tracks rtype fields via the literal name 'rtype'; verifying it cooperates with Napoleon’s fields helps avoid duplicate or missing rtypes when users switch modes."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.57,
+      "confidence_reason": "Produces ':returns:' and optional ':rtype:' fields (lines 770-792), so understanding its output is necessary for aligning autodoc.typehints detection logic."
+    },
+    {
+      "path": "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc",
+      "confidence": 0.41,
+      "confidence_reason": "Existing test for the documented-target scenario (around line 835) only uses ':return:'; extending it with a Napoleon-style docstring reproduces the missing return type."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/typehints.py:130-172 shows only 'return'/'rtype' being tracked when augmenting documented fields.",
+    "sphinx/ext/napoleon/docstring.py:770-792 emits ':returns:' artifacts from Google-style docstrings, which autodoc currently overlooks."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:modify_field_list",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc",
+    "sphinx/ext/autodoc/typehints.py:module",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:module"
+  ]
+}

@@ -1,0 +1,51 @@
+diff --git a/pylint/checkers/variables.py b/pylint/checkers/variables.py
+index 3ddafd5..60ad443 100644
+--- a/pylint/checkers/variables.py
++++ b/pylint/checkers/variables.py
+@@ -1822,10 +1822,24 @@ class VariablesChecker(BaseChecker):
+ 
+     def _store_type_annotation_node(self, type_annotation):
+         """Given a type annotation, store all the name nodes it refers to"""
++
++        # Collect simple names, e.g. ``X = ...  # type: Foo``.
+         if isinstance(type_annotation, astroid.Name):
+             self._type_annotation_names.append(type_annotation.name)
+             return
+ 
++        # Collect root name for attribute annotations, e.g. ``abc.ABC`` in
++        # ``X = ...  # type: abc.ABC``. This handles modules that are only used
++        # via attribute access in type comments.
++        if isinstance(type_annotation, astroid.Attribute):
++            expr = type_annotation.expr
++            # Walk down to the left-most name in a chain like pkg.mod.Type.
++            while isinstance(expr, astroid.Attribute):
++                expr = expr.expr
++            if isinstance(expr, astroid.Name):
++                self._type_annotation_names.append(expr.name)
++            return
++
+         if not isinstance(type_annotation, astroid.Subscript):
+             return
+ 
+diff --git a/tests/functional/u/unused/unused_typing_imports.py b/tests/functional/u/unused/unused_typing_imports.py
+index 7de4e41..f9b53a1 100644
+--- a/tests/functional/u/unused/unused_typing_imports.py
++++ b/tests/functional/u/unused/unused_typing_imports.py
+@@ -5,8 +5,10 @@ The problem was that we weren't handling keyword-only arguments annotations,
+ which means we were never processing them.
+ """
+ 
++import abc
+ import re
+ import typing
++from abc import ABC
+ from collections import Counter as CollectionCounter
+ from collections import defaultdict
+ from datetime import datetime
+@@ -83,3 +85,6 @@ def unused_reassigned_import(counter):
+     # type: (CollectionCounter) -> int
+     print(counter)
+     return 42
++
++X = ...  # type: abc.ABC
++Y = ...  # type: ABC

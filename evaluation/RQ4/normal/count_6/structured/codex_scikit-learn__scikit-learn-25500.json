@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:_fit_calibrator",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+      "confidence": 0.9,
+      "confidence_reason": "Around line 756 the code runs `proba[:, class_idx] = calibrator.predict(this_pred)` and crashes when the calibrator returns a pandas DataFrame; squeezing or converting the result to 1-D here would directly fix the reported ValueError."
+    },
+    {
+      "path": "sklearn/calibration.py:_fit_calibrator",
+      "confidence": 0.78,
+      "confidence_reason": "Lines 655-699 build and fit each calibrator; this is the earliest point to call `_safe_set_output(calibrator, transform=\"default\")` or otherwise ensure isotonic calibrators never produce pandas outputs that later break broadcasting."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.predict",
+      "confidence": 0.71,
+      "confidence_reason": "Lines 402-418 simply call `transform`, which in turn is wrapped by the global `transform_output` machinery and ends up returning a `(n,1)` DataFrame; modifying `predict/transform` to always return flat numpy arrays would prevent the downstream issue."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace from the issue hits sklearn/calibration.py:764 in _CalibratedClassifier.predict_proba where `proba[:, class_idx] = calibrator.predict(...)` raises `ValueError: could not broadcast input array from shape (20,1) into shape (20,)` when isotonic regression obeys `set_config(transform_output=\"pandas\")`."
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:_fit_calibrator",
+    "sklearn/isotonic.py:IsotonicRegression.predict",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/contrib/admin/options.py:2090\",\"confidence\":0.85,\"confidence_reason\":\"InlineModelAdmin’s permission overrides (lines 2090‑2140) replace add/change/delete checks with has_view_permission when the inline is backed by an auto-created M2M through model, which matches the regression where view-only users can edit TabularInline rows.\"},{\"path\":\"tests/admin_inlines/tests.py:567\",\"confidence\":0.66,\"confidence_reason\":\"TestInlinePermissions already exercises the permission matrix for inline edits; expanding it to cover users with only the new view permission will reproduce and guard the reported regression.\"},{\"path\":\"tests/admin_inlines/admin.py:18\",\"confidence\":0.42,\"confidence_reason\":\"Defines the Inline admin classes (Inner2, Holder2, etc.) used by the permission tests; additional inline definitions mirroring the auto-created through model scenario may be needed for the new regression test.\"],\"found_modules\":[{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin\",\"confidence\":0.88,\"confidence_reason\":\"This class houses the permission hooks for inlines; its auto-created through-model special cases currently map add/change/delete to view permission, directly causing the reported editable inline behavior.\"},{\"path\":\"django/contrib/admin/options.py:ModelAdmin\",\"confidence\":0.55,\"confidence_reason\":\"ModelAdmin.get_inline_instances (line 583) decides whether to include an inline and whether new forms are allowed based on the inline’s permission methods; any change in inline permission semantics must remain consistent with this logic.\"},{\"path\":\"tests/admin_inlines/tests.py:TestInlinePermissions\",\"confidence\":0.64,\"confidence_reason\":\"This test class already verifies inline behavior under various permission combinations; extending it with a view-only scenario will ensure the bug is reproduced and prevented going forward.\"],\"found_functions\":[{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_add_permission\",\"confidence\":0.9,\"confidence_reason\":\"Lines 2114‑2121 return has_view_permission for auto-created through models, so view-only users get blank extra forms and can submit additions; logic here must require true modification rights.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_change_permission\",\"confidence\":0.92,\"confidence_reason\":\"Lines 2123‑2130 mirror the add logic, so view permission alone marks existing inline rows as editable; this should instead require the relevant change permission on the related/parent model.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission\",\"confidence\":0.82,\"confidence_reason\":\"Lines 2132‑2139 also fall back to view permission, allowing view-only users to delete through-table rows; needs to be aligned with correct delete/change permission requirements.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.get_formset\",\"confidence\":0.6,\"confidence_reason\":\"Lines 2055‑2103 compute can_add/can_delete flags from the permission methods above and determine whether inline forms are editable; once permission checks are tightened this method must continue to propagate the right read-only behavior for view-only users.\"}],\"raw_output_loc\":[\"django/contrib/admin/options.py:2090\",\"tests/admin_inlines/tests.py:567\"]}"
+  ],
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "tests/admin_inlines/tests.py",
+    "tests/admin_inlines/admin.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "tests/admin_inlines/tests.py:TestInlinePermissions"
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:has_add_permission",
+    "django/contrib/admin/options.py:has_change_permission",
+    "django/contrib/admin/options.py:has_delete_permission",
+    "django/contrib/admin/options.py:get_formset"
+  ]
+}

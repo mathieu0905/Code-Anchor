@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/core/sympify.py",
+    "sympy/functions/elementary/integers.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify",
+    "sympy/functions/elementary/integers.py:ceiling",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.72,
+      "confidence_reason": "This method performs the Add/Mul rewrites responsible for the malformed AST; altering how subtraction within function arguments is handled (or preventing flattening there) will directly address the reported inconsistency."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.58,
+      "confidence_reason": "It orchestrates the AST walk and compilation whenever `sympify(..., evaluate=False)` is used; ensuring the generated code still calls `ceiling` with the full argument must happen in this helper."
+    },
+    {
+      "path": "sympy/core/sympify.py:sympify",
+      "confidence": 0.32,
+      "confidence_reason": "Because this is the entry point used in the reproducer, any change to when the evaluate=False transformer runs (or to how locals/globals supply functions like `ceiling`) needs to be made here for the fix to take effect."
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.31,
+      "confidence_reason": "If, after parser fixes, `ceiling` still strips off constant offsets, the logic in this evaluator is what performs that separation, so it is the function to inspect."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: `sympy.sympify('ceiling(x/4 - 3/4)', evaluate=False)` currently returns `ceiling(x/4) + (-1)*3*1/4`, showing the parser/transformer already altered the expression before `simplify` runs."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:ceiling"
+  ]
+}

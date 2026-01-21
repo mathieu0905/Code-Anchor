@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.94,
+      "confidence_reason": "Needs to update the partial bound_method (e.g., via update_wrapper) before passing it to decorators so functools.wraps sees __name__ and related attributes."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.66,
+      "confidence_reason": "Ensures the modified _multi_decorate is invoked in all code paths; may need adjustments if wrapper metadata is set here instead for higher-level decorator objects."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.58,
+      "confidence_reason": "Closest existing regression ensuring metadata survives decoration; extend or add nearby test to cover wraps() on method_decorator targets to detect future regressions."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

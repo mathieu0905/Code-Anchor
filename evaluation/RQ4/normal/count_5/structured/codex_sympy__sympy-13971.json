@@ -1,0 +1,15 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.86,\"confidence_reason\":\"LatexPrinter builds the string for SeqFormula and currently emits `\\\\left\\\\[`/`\\\\right\\\\]`, exactly matching the misrendered output.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.64,\"confidence_reason\":\"Contains `test_latex_sequences`, which asserts the escaped-bracket form, so tests must be updated alongside the printer change.\"},{\"path\":\"sympy/series/sequences.py\",\"confidence\":0.33,\"confidence_reason\":\"Defines the SeqFormula class; if an override like `_latex` were preferred, or other sequence-specific formatting hooks are needed, this is the class to adjust.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.86,\"confidence_reason\":\"The LatexPrinter class owns `_print_SeqFormula` and the related aliases for SeqPer/Add/Mul, so adjusting its bracket strings resolves the escaping bug.\"},{\"path\":\"sympy/series/sequences.py:SeqFormula\",\"confidence\":0.33,\"confidence_reason\":\"SeqFormula is the sequence type whose printing is wrong; if formatting is moved closer to the object (e.g., via `_latex`), this class would be modified.\"}],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_SeqFormula\",\"confidence\":0.9,\"confidence_reason\":\"Directly returns `\\\\left\\\\[` and `\\\\right\\\\]` wrapped sequences, which are the unwanted escaped brackets seen in Jupyter.\"},{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_SeqPer\",\"confidence\":0.5,\"confidence_reason\":\"Alias to `_print_SeqFormula`; once `_print_SeqFormula` is fixed this alias ensures periodic sequences share the corrected delimiters.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_sequences\",\"confidence\":0.64,\"confidence_reason\":\"Test fixtures explicitly expect `\\\\left\\\\[` output, so they must be updated to the unescaped bracket strings to reflect the new behavior.\"}],\"raw_output_loc\":[\"sympy/printing/latex.py:1647-1664 shows the current `\\\\left\\\\[`/`\\\\right\\\\]` strings for sequences.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/series/sequences.py:SeqFormula"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_SeqFormula"
+  ]
+}

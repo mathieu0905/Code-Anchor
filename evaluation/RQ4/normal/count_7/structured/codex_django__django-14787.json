@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains method_decorator() and helper _multi_decorate() where functools.partial is injected and causes __name__/__module__ to be missing.\"},{\"path\":\"tests/decorators/tests.py\",\"confidence\":0.78,\"confidence_reason\":\"Existing regression tests for method_decorator live here; needs new coverage for decorators relying on functools.wraps.\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.46,\"confidence_reason\":\"Reference docs describe method_decorator; may need to mention new behavior once wrappers are preserved.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.92,\"confidence_reason\":\"This helper constructs the partial object passed to decorators; it must change to provide real function metadata so wraps() works.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.8,\"confidence_reason\":\"Entry point that applies _multi_decorate(); may need tweaks to how decorators are stored or metadata propagated.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\",\"confidence\":0.7,\"confidence_reason\":\"Class already verifies attribute preservation and is the natural spot to add a regression for wraps()+method_decorator interactions.\"],\"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.92,\"confidence_reason\":\"Creates functools.partial bound_method objects with no __name__; replacing this with a real wrapper/function should resolve the AttributeError.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.8,\"confidence_reason\":\"Coordinates how decorators are applied and how wrapper metadata is copied; needs review to ensure attributes from decorators are preserved.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes\",\"confidence\":0.69,\"confidence_reason\":\"Existing test verifying attribute preservation can be extended (or a similar method added) to cover decorators using functools.wraps to catch the regression.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:test_preserve_attributes"
+  ]
+}

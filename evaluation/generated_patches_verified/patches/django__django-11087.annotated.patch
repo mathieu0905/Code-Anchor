@@ -1,0 +1,61 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index 3a462f1..de24b8b 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -232,9 +232,15 @@ class Collector:
+         """
+         Get a QuerySet of objects related to `objs` via the relation `related`.
+         """
+-        return related.related_model._base_manager.using(self.using).filter(
++        qs = related.related_model._base_manager.using(self.using).filter(
+             **{"%s__in" % related.field.name: objs}
+         )
++        # Only select the primary key for related objects. The delete
++        # collector only needs model instances with a valid primary key for
++        # cascading deletes and field updates, so loading other (potentially
++        # large) fields is unnecessary and may even fail on backends that
++        # perform strict decoding of invalid data.
++        return qs.only('pk')
+ 
+     def instances_with_model(self):
+         for model, instances in self.data.items():
+diff --git a/tests/delete/tests.py b/tests/delete/tests.py
+index ed47d06..bdbc259 100644
+--- a/tests/delete/tests.py
++++ b/tests/delete/tests.py
+@@ -1,7 +1,7 @@
+ from math import ceil
+ 
+ from django.db import IntegrityError, connection, models
+-from django.db.models.deletion import Collector
++from django.db.models.deletion import Collector, get_candidate_relations_to_delete
+ from django.db.models.sql.constants import GET_ITERATOR_CHUNK_SIZE
+ from django.test import TestCase, skipIfDBFeature, skipUnlessDBFeature
+ 
+@@ -141,6 +141,26 @@ class OnDeleteTests(TestCase):
+ 
+ class DeletionTests(TestCase):
+ 
++    def test_only_referenced_fields_selected(self):
++        """
++        Collector.related_objects() should only load the fields that are
++        required for cascaded deletion, i.e. the primary key.
++        """
++        avatar = Avatar.objects.create(desc='a')
++        User.objects.create(avatar=avatar)
++
++        # Find the reverse relation from Avatar to User.
++        relations = list(get_candidate_relations_to_delete(Avatar._meta))
++        related = [
++            rel for rel in relations
++            if rel.related_model is User and rel.field.name == 'avatar'
++        ][0]
++
++        collector = Collector(using='default')
++        qs = collector.related_objects(related, [avatar])
++        loaded = qs.query.get_loaded_field_names().get(User, set())
++        self.assertEqual(loaded, {User._meta.pk.attname})
++
+     def test_m2m(self):
+         m = M.objects.create()
+         r = R.objects.create()

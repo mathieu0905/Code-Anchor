@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.8,
+      "confidence_reason": "Contains the offending `axes.set_prop_cycle(color=colors)` call; fix likely entails removing/replacing this manipulation and iterating colors locally."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.54,
+      "confidence_reason": "Thin wrapper over mstack.stackplot; may need to coordinate how `colors` is forwarded or how the Axes color cycler state is preserved/restored across the call."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.45,
+      "confidence_reason": "Closest existing test to extend so it checks that user-provided 'C#' colors work and that calling stackplot does not alter subsequent Axes color choices."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module"
+  ]
+}

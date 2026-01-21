@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+      "confidence": 0.93,
+      "confidence_reason": "Directly constructs the `\\left\\[` ... `\\right\\]` string; removing the extra escaping here will fix the Jupyter rendering issue."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+      "confidence": 0.74,
+      "confidence_reason": "Alias of `_print_SeqFormula`, so SeqPer output shares the same bracket logic; verify it follows the corrected implementation after `_print_SeqFormula` changes."
+    },
+    {
+      "path": "sympy/printing/tests/test_latex.py:test_latex_sequences",
+      "confidence": 0.81,
+      "confidence_reason": "Asserts specific LaTeX strings for SeqFormula/SeqPer/SeqAdd/SeqMul; updating these expectations ensures the printer fix is covered by tests."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/printing/tests/test_latex.py:test_latex_sequences",
+    "sympy/printing/latex.py:LatexPrinter"
+  ]
+}

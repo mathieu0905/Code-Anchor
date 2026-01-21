@@ -1,0 +1,82 @@
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index fdca700..f9e9137 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -126,16 +126,29 @@ class JSONField(CheckFieldDefaultMixin, Field):
+         )
+ 
+ 
+-def compile_json_path(key_transforms, include_root=True):
++def compile_json_path(key_transforms, include_root=True, is_key=False):
++    """
++    Compile a list of JSON path components to a JSONPath expression.
++
++    When is_key is True, path components are treated as object keys even if
++    they look like integers. This is required for has_key/has_keys/
++    has_any_keys lookups where numeric-looking keys should not be treated as
++    array indices (e.g. {"1111": "value"}).
++    """
+     path = ["$"] if include_root else []
+     for key_transform in key_transforms:
+-        try:
+-            num = int(key_transform)
+-        except ValueError:  # non-integer
+-            path.append(".")
+-            path.append(json.dumps(key_transform))
+-        else:
+-            path.append("[%s]" % num)
++        if not is_key:
++            try:
++                num = int(key_transform)
++            except (TypeError, ValueError):  # non-integer
++                pass
++            else:
++                path.append("[%s]" % num)
++                continue
++        path.append(".")
++        # Use str() to avoid json.dumps() failing on non-JSON-serializable
++        # objects (shouldn't normally happen but keeps this helper robust).
++        path.append(json.dumps(str(key_transform)))
+     return "".join(path)
+ 
+ 
+@@ -191,13 +204,21 @@ class HasKeyLookup(PostgresOperatorLookup):
+         for key in rhs:
+             if isinstance(key, KeyTransform):
+                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
++                is_key = False
+             else:
+                 rhs_key_transforms = [key]
++                # Treat RHS values to has_key/has_keys/has_any_keys as JSON
++                # object keys, even if they are numeric strings.
++                is_key = True
+             rhs_params.append(
+                 "%s%s"
+                 % (
+                     lhs_json_path,
+-                    compile_json_path(rhs_key_transforms, include_root=False),
++                    compile_json_path(
++                        rhs_key_transforms,
++                        include_root=False,
++                        is_key=is_key,
++                    ),
+                 )
+             )
+         # Add condition for each key.
+diff --git a/tests/model_fields/test_jsonfield.py b/tests/model_fields/test_jsonfield.py
+index dfd00f4..10b6327 100644
+--- a/tests/model_fields/test_jsonfield.py
++++ b/tests/model_fields/test_jsonfield.py
+@@ -511,6 +511,12 @@ class TestQuerying(TestCase):
+             NullableJSONModel.objects.filter(value__has_key="a"),
+             [self.objs[3], self.objs[4]],
+         )
++        # Numeric keys should be treated as object keys, not array indices.
++        obj = NullableJSONModel.objects.create(value={"1111": "bar"})
++        self.assertSequenceEqual(
++            NullableJSONModel.objects.filter(value__has_key="1111"),
++            [obj],
++        )
+ 
+     def test_has_key_null_value(self):
+         self.assertSequenceEqual(

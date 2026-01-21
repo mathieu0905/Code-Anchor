@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+      "confidence": 0.9,
+      "confidence_reason": "This function contains the faulty logic: it only proceeds through algorithms that assume invertible bases, so when `a % p == 0` it never emits the root `x ≡ 0 (mod p)`."
+    },
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+      "confidence": 0.6,
+      "confidence_reason": "Called from `nthroot_mod` when `(p‑1) % n == 0`; without special-case handling, passing `s ≡ 0` leads to discrete-log computations on zero, so this helper either needs an early return or must rely on `nthroot_mod` to pre-filter such inputs."
+    },
+    {
+      "path": "sympy/ntheory/tests/test_residue.py:test_residue",
+      "confidence": 0.56,
+      "confidence_reason": "Adding an assertion like `assert nthroot_mod(17*17, 5, 17) == 0` (and the `all_roots` variant) here verifies that the corrected solver reports the zero solution."
+    }
+  ],
+  "raw_output_loc": [
+    "nthroot_mod definition: sympy/ntheory/residue_ntheory.py:903-949",
+    "Current nthroot_mod tests: sympy/ntheory/tests/test_residue.py:185-205"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.79,\"confidence_reason\":\"Axis._set_lim (around line 1593) drives all view-limit changes and shared-axis propagation, and it currently skips `xlim_changed` callbacks for siblings because they are updated with `emit=False`.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.68,\"confidence_reason\":\"_AxesBase.set_xlim (lines ~4289) is the API users call; it forwards the `emit` flag down to Axis._set_lim and sets up the callback registry, so any change to when callbacks fire must be coordinated here. sharex/sharey (lines ~1485) also synchronize limits using `emit=False`.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.53,\"confidence_reason\":\"Contains the existing regression tests for shared axes (e.g., `test_shared_axes_retick`); a new test ensuring callbacks fire when limits change via a sibling would belong here.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.82,\"confidence_reason\":\"Axis manages the per-axis callback dispatching and shared-axis coordination inside `_set_lim`, which is where the missing notifications originate.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase\",\"confidence\":0.7,\"confidence_reason\":\"_AxesBase defines `set_xlim`, `sharex`, and the callback registry for each Axes; understanding or altering how `emit` propagates requires working in this class.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.55,\"confidence_reason\":\"Axes is the public subclass exposing the `callbacks` attribute documented for users, so ensuring the user-facing object emits `xlim_changed` when axes are shared is critical.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.85,\"confidence_reason\":\"The method processes `self.axes.callbacks.process(\\\"xlim_changed\\\", ...)` only when `emit` is True and updates shared siblings with `emit=False`, directly explaining why callbacks never fire on the follower axes.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.set_xlim\",\"confidence\":0.72,\"confidence_reason\":\"This setter decides whether to pass `emit=True/False` into Axis._set_lim and is the hook where the behavior for user code (and their callbacks) is defined.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.sharex\",\"confidence\":0.61,\"confidence_reason\":\"sharex joins axes into the shared group and immediately calls `set_xlim(..., emit=False, ...)`; if callbacks need to be triggered when a shared partner drives the change, this routine’s use of `emit=False` must be reevaluated or compensated.\"],\"raw_output_loc\":[\"lib/matplotlib/axis.py:1593-1641 – Axis._set_lim only processes `<axis>lim_changed` inside `if emit`, while shared siblings are updated via `_set_lim(..., emit=False, ...)`.\",\"lib/matplotlib/axes/_base.py:1485-1505 – _AxesBase.sharex synchronizes new siblings by calling `self.set_xlim(..., emit=False, ...)`, so no callback fires on the follower axes.\",\"lib/matplotlib/tests/test_axes.py:10869-10884 – Existing shared-axis regression tests, such as `test_shared_axes_retick`, are the natural place to add a test that asserts callbacks fire when limits change through sharing.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_axes.py:Axes"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex"
+  ]
+}

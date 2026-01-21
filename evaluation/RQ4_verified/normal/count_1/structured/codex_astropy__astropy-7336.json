@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/py3_test_quantity_annotations.py",
+    "docs/units/quantity.rst"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/py3_test_quantity_annotations.py:<module>",
+    "docs/units/quantity.rst:quantity_input",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.86,
+      "confidence_reason": "Method builds the wrapper and currently assumes any annotated return value has a .to(); add a None guard or similar behavior here."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.<locals>.wrapper",
+      "confidence": 0.78,
+      "confidence_reason": "Inner function executes the wrapped call and performs the problematic return_.to(...) conversion; this is the precise line raising AttributeError for None results."
+    },
+    {
+      "path": "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+      "confidence": 0.52,
+      "confidence_reason": "Test already covers annotated returns; extend it (or add a sibling test) to assert that functions annotated with -> None behave without raising when decorated."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/py3_test_quantity_annotations.py:<module>",
+    "docs/units/quantity.rst:quantity_input"
+  ]
+}

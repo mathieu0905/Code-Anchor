@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "tests/ordering/tests.py",
+    "django/db/models/sql.compiler.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/ordering/tests.py:OrderingTests",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql.compiler.py:SQLCompiler.find_ordering_name",
+    "tests/ordering/tests.py:OrderingTests.test_order_by_ptr_field_with_default_ordering_by_expression"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.82,
+      "confidence_reason": "In get_order_by() (lines 357-430) each ordering token hits get_order_dir(); when Meta.ordering injects OrderBy objects for a parent relation, this method must detect and short-circuit before slicing them as strings."
+    },
+    {
+      "path": "django/db/models/sql.compiler.py:SQLCompiler.find_ordering_name",
+      "confidence": 0.77,
+      "confidence_reason": "find_ordering_name() (lines 841-880) is responsible for pulling a related model’s default ordering; when opts.ordering contains expressions, it currently recurses far enough that an OrderBy spills into get_order_dir(), so logic here must normalize expressions."
+    },
+    {
+      "path": "tests/ordering/tests.py:OrderingTests.test_order_by_ptr_field_with_default_ordering_by_expression",
+      "confidence": 0.56,
+      "confidence_reason": "This test (lines 627-645) sets up the exact multi-table ordering scenario cited in the issue; it likely needs to fail before the fix and then pass afterward to lock in the behaviour."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/models/sql/compiler.py:357-430 and 841-880 show how ordering tokens flow through SQLCompiler and into get_order_dir().",
+    "django/db/models/sql/query.py:2929-2940 defines get_order_dir(), which currently assumes sliceable string inputs.",
+    "tests/ordering/tests.py:627-645 demonstrates the multi-table order_by('article_ptr') scenario with expression Meta.ordering that should capture the regression."
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql.compiler.py:SQLCompiler.find_ordering_name",
+    "tests/ordering/tests.py:OrderingTests.test_order_by_ptr_field_with_default_ordering_by_expression",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/ordering/tests.py:OrderingTests"
+  ]
+}

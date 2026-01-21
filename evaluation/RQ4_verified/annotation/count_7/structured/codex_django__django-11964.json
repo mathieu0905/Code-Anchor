@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/query_utils.py",
+    "django/db/models/base.py",
+    "django/db/models/enums.py"
+  ],
+  "found_modules": [
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/enums.py:Choices.__str__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query_utils.py:DeferredAttribute.__get__",
+      "confidence": 0.69,
+      "confidence_reason": "The getter returns the raw value stored on the instance, so adding logic here to detect enum.Enum and replace it with member.value would make fresh objects behave like ones loaded from the database."
+    },
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.52,
+      "confidence_reason": "This initializer currently sets attributes to TextChoices members directly; wrapping those assignments with field.to_python() or extracting member.value would prevent enums from leaking into instance state."
+    },
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.41,
+      "confidence_reason": "The bug report specifically mentions __str__ showing 'MyChoice.FIRST_CHOICE'; ensuring this method returns str(self.value) is part of delivering the expected string value consistently."
+    }
+  ],
+  "raw_output_loc": [
+    "DeferredAttribute implementation inspected in django/db/models/query_utils.py:248-295",
+    "Model.__init__ assignment flow reviewed in django/db/models/base.py:535-620",
+    "Choices/TextChoices definitions reviewed in django/db/models/enums.py:29-160"
+  ],
+  "found_entities": [
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "django/db/models/enums.py:Choices"
+  ]
+}

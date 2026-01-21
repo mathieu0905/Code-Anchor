@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py",
+    "CHANGES.rst",
+    "src/flask/app.py"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/blueprints.py:BlueprintSetupState",
+    "src/flask/app.py:Flask",
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.85,
+      "confidence_reason": "This initializer accepts the blueprint name, assigns it to self.name without validation, and is the earliest point to raise an error when a dot is detected."
+    },
+    {
+      "path": "src/flask/blueprints.py:Blueprint.register",
+      "confidence": 0.5,
+      "confidence_reason": "register uses self.name to namespace error handlers, view functions, and nested blueprints by concatenating strings like f\"{self.name}.{key}\", so it relies on the name lacking extra dots and may need to enforce or handle the error when registering."
+    },
+    {
+      "path": "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+      "confidence": 0.42,
+      "confidence_reason": "add_url_rule builds endpoint ids using f\"{self.name_prefix}{self.blueprint.name}.{endpoint}\"; if a blueprint name contains a dot it breaks this format, so this helper is directly impacted by the new restriction."
+    }
+  ],
+  "raw_output_loc": [
+    "src/flask/blueprints.py:200-380 shows Blueprint.__init__, register, and the f\"{self.name}.{key}\" logic.",
+    "tests/test_blueprints.py:320-390 contains the existing assertions for endpoint names containing dots."
+  ],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/blueprints.py:BlueprintSetupState.add_url_rule",
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/blueprints.py:BlueprintSetupState",
+    "src/flask/app.py:Flask"
+  ]
+}

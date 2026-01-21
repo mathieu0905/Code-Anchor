@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/contrib/admin/options.py\",\"confidence\":0.88,\"confidence_reason\":\"InlineModelAdmin (lines 2000-2153) centralizes inline permission logic; for auto-created many-to-many through models it currently maps add/change/delete permissions to has_view_permission, which explains why view-only users can edit and therefore is the primary place to fix the regression.\"},{\"path\":\"tests/admin_inlines/tests.py\",\"confidence\":0.63,\"confidence_reason\":\"TestInlinePermissions (around line 640+) already checks inline permission combinations (Refs #8060); extending it to cover the view-only case for auto-created M2M inlines will regress-proof the change.\"},{\"path\":\"tests/admin_views/tests.py\",\"confidence\":0.53,\"confidence_reason\":\"AdminViewPermissionsTest (around lines 1400-2100) exercises how the admin change view behaves for view-only users and inline formsets; adding assertions for auto-created M2M inlines there ensures end-to-end coverage of the reported issue.\"],\"found_modules\":[{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin\",\"confidence\":0.90,\"confidence_reason\":\"This class provides has_add/has_change/has_delete/has_view behaviors for inlines; its auto-created M2M branch currently grants edit capabilities to anyone with only view permission, so modifications here will address the bug.\"},{\"path\":\"tests/admin_inlines/tests.py:TestInlinePermissions\",\"confidence\":0.62,\"confidence_reason\":\"The module already sets up auto-created through inlines (Author.books.through) and inspects inline rendering under different permission sets, making it ideal for adding regression tests for view-only permissions.\"},{\"path\":\"tests/admin_views/tests.py:AdminViewPermissionsTest\",\"confidence\":0.50,\"confidence_reason\":\"This suite validates overall admin responses for users with only view privileges, so it should be updated to ensure the change view keeps auto-created M2M inlines read-only.\"],\"found_functions\":[{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_add_permission\",\"confidence\":0.92,\"confidence_reason\":\"Lines 2114-2121 return has_view_permission whenever the inline model is auto-created, directly causing view-only users to see add controls; this logic needs to require change/add rights instead.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_change_permission\",\"confidence\":0.89,\"confidence_reason\":\"Lines 2123-2130 likewise equate change permission with view permission for auto-created through models, letting view-only users edit existing relations; updating it is critical to fix the bug.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission\",\"confidence\":0.86,\"confidence_reason\":\"Lines 2132-2139 make delete rights depend on has_view_permission for auto-created inlines, so view-only users can remove relations; it must be tightened to require actual delete/change rights.\"},{\"path\":\"django/contrib/admin/options.py:InlineModelAdmin.has_view_permission\",\"confidence\":0.64,\"confidence_reason\":\"Lines 2141-2154 determine when auto-created inlines are visible based on view/change perms of the related model; after adjusting add/change/delete logic, this method still governs visibility and may need tweaks to keep view-only forms read-only.\"}],\"raw_output_loc\":[\"Ticket #8060 comment 34 describes the regression scenario (auto-created M2M inline editable by view-only users).\"]}"
+  ],
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "tests/admin_inlines/tests.py",
+    "tests/admin_views/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "tests/admin_views/tests.py:AdminViewPermissionsTest"
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:has_add_permission",
+    "django/contrib/admin/options.py:has_change_permission",
+    "django/contrib/admin/options.py:has_delete_permission",
+    "django/contrib/admin/options.py:has_view_permission"
+  ]
+}

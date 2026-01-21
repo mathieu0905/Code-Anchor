@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter#L289",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter#L1386",
+    "sphinx/ext/autodoc/importer.py:get_class_members#L254",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content#L587",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members#L654",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members#L1586"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content#L587",
+      "confidence": 0.82,
+      "confidence_reason": "Adds attribute comments by checking attr_docs[(namespace, attr)] in self.analyzer; it ignores base-class namespaces so inherited data members miss their cached docstrings."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members#L654",
+      "confidence": 0.8,
+      "confidence_reason": "Filters members and marks them as documented attributes when attr_docs contains (namespace, member); since it never inspects parent namespaces, inherited attributes fail the keeper test unless :undoc-members: is set."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members#L1586",
+      "confidence": 0.66,
+      "confidence_reason": "Builds ObjectMember wrappers from get_class_members(); because it relies on the subclass analyzer, inherited members arrive without docstrings and can’t be emitted unless this method pulls in base analyzers."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members#L254",
+      "confidence": 0.58,
+      "confidence_reason": "Populates ClassAttribute entries from analyzer.attr_docs keyed by the current class; to expose inherited data members’ cached docstrings it needs to consult parent class namespaces or additional analyzers."
+    }
+  ],
+  "raw_output_loc": [
+    "Bitbucket issue 741 describes autodoc inherited-members skipping base-class data attributes because attr_docs lookup uses only (namespace, attrname)."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content#L587",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members#L654",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members#L1586",
+    "sphinx/ext/autodoc/importer.py:get_class_members#L254",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ]
+}

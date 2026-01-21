@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/changelog.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture",
+    "testing/test_capture.py:test_stdfd_functional",
+    "src/_pytest/capture.py:FDCaptureBinary.__init__",
+    "src/_pytest/capture.py:FDCapture.snap"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/capture.py:FDCaptureBinary.__init__",
+      "confidence": 0.77,
+      "confidence_reason": "Here the TemporaryFile is wrapped by EncodedFile without specifying newline handling (lines 382-397), so the buffer later normalizes carriage returns; initialization should set newline=\"\" or similar."
+    },
+    {
+      "path": "src/_pytest/capture.py:FDCapture.snap",
+      "confidence": 0.74,
+      "confidence_reason": "This method (lines 478-484) calls self.tmpfile.read(), triggering TextIOWrapper's universal newline translation; reading from self.tmpfile.buffer or decoding manually is needed to preserve '\\r'."
+    },
+    {
+      "path": "testing/test_capture.py:test_stdfd_functional",
+      "confidence": 0.45,
+      "confidence_reason": "Augmenting this test to print with '\\r' and assert the captured output still ends with '\\r' will prevent regressions and demonstrates the expected behavior after code changes."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/capture.py:FDCaptureBinary.__init__",
+    "src/_pytest/capture.py:FDCapture.snap",
+    "testing/test_capture.py:test_stdfd_functional",
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py",
+    "doc/src/modules/parsing.rst"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+      "confidence": 0.84,
+      "confidence_reason": "Lines 715-729 build the regex used to split input; because it starts with `_literal = r\"[A-Za-z][A-Za-z0-9]*\"`, any fix for Unicode identifiers must adjust this method/regex."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+      "confidence": 0.81,
+      "confidence_reason": "Lines 737-770 rely on the tokenizer output; when `_get_tokenizer` fails to match `λ` this method returns an empty token list and later raises the reported SyntaxError, so it’s the observable failure point."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+      "confidence": 0.73,
+      "confidence_reason": "Lines 789-796 use `_literal` to distinguish identifiers from operators; once `_literal` is broadened this helper must also treat Greek characters as non-operators to keep implicit multiplication logic correct."
+    },
+    {
+      "path": "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 26-101 check many `parse_mathematica` behaviors; adding an assertion for `parse_mathematica('λ')` here will prevent regressions."
+    },
+    {
+      "path": "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer",
+      "confidence": 0.52,
+      "confidence_reason": "Lines 107-274 validate the tokenizer on many samples; adding a case that ensures `chain('λ') == 'λ'` will exercise the low-level fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: calling parse_mathematica('λ') currently returns no tokens in _from_mathematica_to_tokens and _parse_after_braces raises SyntaxError because _literal only matches ASCII letters."
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ]
+}

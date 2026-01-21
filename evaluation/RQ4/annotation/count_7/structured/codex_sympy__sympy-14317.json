@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.9,\"confidence_reason\":\"The buggy latex output comes from LatexPrinter._print_Poly building the string from poly.as_expr(), which reorders monomials; this file houses the logic that must be changed to respect polynomial term order.\"},{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.55,\"confidence_reason\":\"Poly.as_expr() (defined here) converts the polynomial to an Add by pulling data from the internal dict and therefore loses the Poly ordering before LatexPrinter ever sees it; adjusting this helper or adding an ordering-aware option would solve the root cause for other printers as well.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.78,\"confidence_reason\":\"Existing latex tests for Poly only check basic formatting and never assert monomial ordering, so reproducing and guarding this regression requires adding a regression test in this file.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.9,\"confidence_reason\":\"This printer class is responsible for translating Poly objects to LaTeX strings; its _print_Poly method currently delegates to Poly.as_expr() and causes the ordering bug.\"},{\"path\":\"sympy/polys/polytools.py:Poly\",\"confidence\":0.55,\"confidence_reason\":\"The Poly class provides as_expr() used by LatexPrinter; it currently discards the monomial order, so modifying this class (or providing an ordered variant) is another way to ensure consistent ordering in printers.\"}],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_Poly\",\"confidence\":0.9,\"confidence_reason\":\"This method explicitly builds the LaTeX representation via self._print(poly.as_expr()); replacing that with logic that iterates over poly.terms() (similar to StrPrinter) would keep monomials sorted as expected.\"},{\"path\":\"sympy/polys/polytools.py:Poly.as_expr\",\"confidence\":0.52,\"confidence_reason\":\"Because LatexPrinter relies on this helper, any fix that adds an option or variant preserving the original term order must be implemented here to prevent reordering before printing.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_Poly\",\"confidence\":0.76,\"confidence_reason\":\"Adding a regression assertion for a Poly with interleaved coefficients (e.g., a*x**5 + x**4 + …) in this test will reproduce the reported wrong ordering and verify the fix.\"}],\"raw_output_loc\":[\"Example case: latex(Poly([a,1,b,2,c,3], x)) currently outputs a x^{5} + b x^{3} + c x + x^{4} + 2 x^{2} + 3, showing the monomials reordered compared to str/pretty.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/polys/polytools.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/polys/polytools.py:as_expr",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly"
+  ]
+}

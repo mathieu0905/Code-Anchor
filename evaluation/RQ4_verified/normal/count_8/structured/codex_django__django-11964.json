@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/enums.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/fields/__init__.py:CharField",
+    "django/db/models/fields/__init__.py:IntegerField",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute.__set__",
+    "django/db/models/fields/__init__.py:CharField.to_python",
+    "django/db/models/fields/__init__.py:IntegerField.to_python"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.78,
+      "confidence_reason": "Implementing __str__ to return str(self.value) (or similar) is the simplest way to make TextChoices/IntegerChoices stringify to their stored value as described in the bug report."
+    },
+    {
+      "path": "django/db/models/query_utils.py:DeferredAttribute.__set__",
+      "confidence": 0.63,
+      "confidence_reason": "Adding/altering this method to coerce Enum assignments (likely via self.field.to_python()) prevents freshly-created model instances from exposing Enum members before a reload."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:CharField.to_python",
+      "confidence": 0.55,
+      "confidence_reason": "Needs to detect enum.Enum inputs and replace them with their .value so that descriptor normalization produces plain strings rather than Enum instances."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:IntegerField.to_python",
+      "confidence": 0.46,
+      "confidence_reason": "Similarly should unwrap enum.Enum subclasses to bare ints to avoid MyChoice.FIRST_CHOICE objects living on IntegerField attributes right after assignment."
+    }
+  ],
+  "raw_output_loc": [
+    "docs/ref/models/fields.txt#L193-L270 documents TextChoices expectations that values behave like plain field data, highlighting why the enum/string mismatch is user-visible."
+  ],
+  "found_entities": [
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute.__set__",
+    "django/db/models/fields/__init__.py:CharField.to_python",
+    "django/db/models/fields/__init__.py:IntegerField.to_python",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/fields/__init__.py:CharField",
+    "django/db/models/fields/__init__.py:IntegerField"
+  ]
+}

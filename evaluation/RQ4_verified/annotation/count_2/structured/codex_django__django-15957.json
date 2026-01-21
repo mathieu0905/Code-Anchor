@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "django/contrib/contenttypes/fields.py",
+    "django/db/models/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager",
+    "django/db/models/query.py:prefetch_one_level",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager._apply_rel_filters",
+      "confidence": 0.8,
+      "confidence_reason": "Direct cause of the AssertionError: calling queryset.filter(**core_filters) after a slice triggers the guard in QuerySet._filter_or_exclude()."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager._apply_rel_filters",
+      "confidence": 0.77,
+      "confidence_reason": "See above; this method is used when Prefetch targets an m2m relation and needs the same change to handle sliced custom querysets."
+    },
+    {
+      "path": "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager._apply_rel_filters",
+      "confidence": 0.64,
+      "confidence_reason": "Generic relations use this method to constrain Prefetch querysets; without adjustments, sliced querysets will also throw the same assertion here."
+    },
+    {
+      "path": "django/db/models/query.py:prefetch_one_level",
+      "confidence": 0.5,
+      "confidence_reason": "Where Prefetch.lookup.queryset is fed into manager._apply_rel_filters(); may need to capture slice limits and apply filters safely before/after so that Prefetch(queryset=qs[:n]) is supported."
+    }
+  ],
+  "raw_output_loc": [
+    "Extra verification/coverage likely belongs in tests/prefetch_related/tests.py to assert that Prefetch(queryset=qs[:n]) works for FK, m2m, and GenericRelation paths."
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager",
+    "django/db/models/query.py:prefetch_one_level",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager"
+  ]
+}

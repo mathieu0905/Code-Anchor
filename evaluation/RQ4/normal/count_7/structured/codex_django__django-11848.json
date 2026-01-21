@@ -1,0 +1,61 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "django/views/static.py",
+    "django/utils/cache.py",
+    "django/utils.py",
+    "django/views.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:django.utils.http",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/views/static.py:django.views.static",
+    "django/utils/cache.py:django.utils.cache",
+    "django/utils.py:http",
+    "django/views.py:static",
+    "django/utils.py:cache",
+    "django/utils/http.py:parse_http_date",
+    "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+    "django/views/static.py:was_modified_since",
+    "django/utils/cache.py:get_conditional_response"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/http.py:parse_http_date",
+      "confidence": 0.9,
+      "confidence_reason": "Function currently maps years 0–69 to 2000–2069 and 70–99 to 1970–1999, ignoring the current year comparison mandated by RFC 7231; core fix must happen here."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+      "confidence": 0.67,
+      "confidence_reason": "Test asserts year 0037 maps to 2037; after implementing a dynamic 50-year window the expectation will change, so the test (and likely additional cases) need updates."
+    },
+    {
+      "path": "django/views/static.py:was_modified_since",
+      "confidence": 0.44,
+      "confidence_reason": "Parses If-Modified-Since header via parse_http_date before comparing to filesystem mtime; must be checked/possibly adjusted to align with the new 50-year lookback behavior."
+    },
+    {
+      "path": "django/utils/cache.py:get_conditional_response",
+      "confidence": 0.38,
+      "confidence_reason": "Uses parse_http_date_safe on If-(Un)Modified-Since headers to drive conditional responses; ensuring comparisons behave correctly with two-digit years may require updates or new coverage."
+    }
+  ],
+  "raw_output_loc": [
+    "django/utils/http.py lines 158-188 show the current two-digit year fallback (0–69 → 2000+, 70–99 → 1900s) that violates RFC 7231.",
+    "tests/utils_tests/test_http.py lines 316-331 contain HttpDateProcessingTests, including test_parsing_year_less_than_70 that encodes the outdated expectation for 0037.",
+    "django/views/static.py lines 82-120 demonstrate was_modified_since() parsing If-Modified-Since headers with parse_http_date for static file responses."
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+    "django/views/static.py:was_modified_since",
+    "django/utils/cache.py:get_conditional_response",
+    "django/utils.py:http",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/views.py:static",
+    "django/utils.py:cache"
+  ]
+}

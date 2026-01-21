@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/_code/code.py\",\"confidence\":0.78,\"confidence_reason\":\"Failure locations are formatted here; `_makepath` uses `py.path.local().bestrelpath` with the current working directory, which explains why changing directories inside fixtures produces `../test_path_error.py` paths.\"},{\"path\":\"src/_pytest/nodes.py\",\"confidence\":0.55,\"confidence_reason\":\"Nodes drive how exception info is rendered; `_repr_failure_py` decides whether pytest requests absolute or relative paths when calling `excinfo.getrepr`, so any change to keep paths anchored to the original cwd likely touches this file.\"},{\"path\":\"src/_pytest/config/__init__.py\",\"confidence\":0.38,\"confidence_reason\":\"This module tracks `Config.invocation_dir`/original cwd; the fix probably needs to reference this stored path when computing relative file locations, so the config layer must expose or pass it to the traceback formatter.\"],\"found_modules\":[{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo\",\"confidence\":0.78,\"confidence_reason\":\"This class builds the traceback representation and currently calls `py.path.local().bestrelpath(path)` without a fixed base, directly leading to failure paths being shown relative to whatever cwd a fixture leaves behind.\"},{\"path\":\"src/_pytest/nodes.py:Node\",\"confidence\":0.55,\"confidence_reason\":\"`Node._repr_failure_py` controls the parameters passed into `ExceptionInfo.getrepr`; adjusting whether pytest asks for absolute paths or injects a stable base path must happen through this class.\"},{\"path\":\"src/_pytest/config/__init__.py:Config\",\"confidence\":0.38,\"confidence_reason\":\"`Config` owns the `invocation_dir` information (original working directory) that the traceback formatter needs to reference to keep file paths stable, so its API likely has to be consulted or extended.\"],\"found_functions\":[{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo._makepath\",\"confidence\":0.8,\"confidence_reason\":\"This helper converts traceback filenames to relative form via `py.path.local().bestrelpath`; because it uses the process cwd each time, changing directories in a fixture results in paths like `../test_path_error.py`, so anchoring it to the invocation dir should fix the bug.\"},{\"path\":\"src/_pytest/nodes.py:Node._repr_failure_py\",\"confidence\":0.56,\"confidence_reason\":\"When building reports, this method decides whether to request absolute paths (`abspath=True`) or not; updating it to pass a stable base or toggle the flag is necessary to keep file paths independent of runtime `chdir` calls.\"},{\"path\":\"src/_pytest/config/__init__.py:Config.invocation_dir\",\"confidence\":0.36,\"confidence_reason\":\"This property retains the original working directory path; the fix likely needs to make `_makepath` or related code use `invocation_dir` instead of the mutable cwd, so confirming how this accessor is consumed is critical.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/config/__init__.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/config/__init__.py:Config"
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:_makepath",
+    "src/_pytest/nodes.py:_repr_failure_py",
+    "src/_pytest/config/__init__.py:invocation_dir"
+  ]
+}

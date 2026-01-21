@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.79,\"confidence_reason\":\"`Axes.hist` (lines 6453‑6900) computes densities, handles `histtype='step'`, and manually builds the polygon used for the step plot; any fix for incorrect autoscaling or normalization must adjust this logic.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.44,\"confidence_reason\":\"Autoscaling of axes (`autoscale_view` around line 2845) is responsible for updating the density axis limits after artists are added; if step histograms fail to expand the y‑limits, this routine may need to consider the polygon artists differently.\"},{\"path\":\"lib/matplotlib/patches.py\",\"confidence\":0.41,\"confidence_reason\":\"`StepPatch` (lines 960‑1110) and related polygon code are what ultimately represent step histograms; ensuring the path vertices include the normalized heights or switching histograms to use `StepPatch` instead of raw polygons would require changes here.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.79,\"confidence_reason\":\"The `Axes` class holds both `hist` and `fill`; these are the routines constructing bar and step histograms, so the bug involving density scaling is rooted in this module.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes\",\"confidence\":0.44,\"confidence_reason\":\"The general `Axes` machinery in `_base` performs autoscaling and sticky edge handling; ensuring step histograms update the vertical limits correctly depends on this class.\"},{\"path\":\"lib/matplotlib/patches.py:StepPatch\",\"confidence\":0.41,\"confidence_reason\":\"`StepPatch` encapsulates the vertices of step plots; verifying that histograms built from polygon patches are equivalent to `StepPatch` behavior (or switching to it) would address density vs. autoscale inconsistencies.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.hist\",\"confidence\":0.82,\"confidence_reason\":\"This function branches on `histtype`; the step branch constructs `x`/`y` arrays, applies `bottom`, and passes them to `fill`, so any mis‑normalization or missing autoscale for density plots must be corrected here.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.fill\",\"confidence\":0.51,\"confidence_reason\":\"Step histograms call `Axes.fill` with the constructed vertices; if the filled polygon fails to update limits or represent the density heights, the fix would involve how `fill` adds patches and requests autoscaling.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes.autoscale_view\",\"confidence\":0.44,\"confidence_reason\":\"Provides the autoscaling pass after new artists are added; ensuring step histogram polygons influence the y‑axis when `density=True` may require tweaks in this method or its `_request_autoscale_view` hook.\"}],\"raw_output_loc\":[\"lib/matplotlib/axes/_axes.py:6453-6900\",\"lib/matplotlib/axes/_axes.py:5134-5180\",\"lib/matplotlib/axes/_base.py:2845-2885\",\"lib/matplotlib/patches.py:960-1110\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/patches.py:StepPatch"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:hist",
+    "lib/matplotlib/axes/_axes.py:fill",
+    "lib/matplotlib/axes/_base.py:autoscale_view"
+  ]
+}

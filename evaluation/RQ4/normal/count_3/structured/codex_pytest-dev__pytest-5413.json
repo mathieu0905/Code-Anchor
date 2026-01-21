@@ -1,0 +1,50 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/python_api.py",
+    "testing/code/test_excinfo.py",
+    "testing/python/raises.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/python_api.py:RaisesContext",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/python_api.py:RaisesContext.__enter__",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.9,
+      "confidence_reason": "Returns `str(ReprFileLocation(..., self.exconly()))`, which truncates multi-line exception messages; adjusting this function to mirror `str(self.value)` would directly fix the issue."
+    },
+    {
+      "path": "src/_pytest/python_api.py:RaisesContext.__enter__",
+      "confidence": 0.69,
+      "confidence_reason": "This method currently returns an ExceptionInfo placeholder created via ExceptionInfo.for_later(); if str semantics change or ExceptionInfo is replaced, this entry point must be reviewed to ensure the context variable exposes the desired behavior."
+    },
+    {
+      "path": "testing/code/test_excinfo.py:test_excinfo_str",
+      "confidence": 0.62,
+      "confidence_reason": "Asserts the old formatting of str(excinfo); updating this function to expect the new message-centric output will validate the fix and prevent regressions."
+    },
+    {
+      "path": "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+      "confidence": 0.54,
+      "confidence_reason": "Already exercises printing str(excinfo) while inside the context manager; it should be extended to assert that str(excinfo) yields the full exception message to cover the reported scenario."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/python_api.py:RaisesContext.__enter__",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/python_api.py:RaisesContext",
+    "testing/python/raises.py:TestRaises"
+  ]
+}

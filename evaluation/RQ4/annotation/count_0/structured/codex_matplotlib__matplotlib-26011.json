@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/tests/test_axes.py:TestSharedAxesCallbacks",
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axis.py:_set_lim",
+      "confidence": 0.78,
+      "confidence_reason": "At lines 1647-1662 this method iterates over shared axes but deliberately suppresses emit on siblings, which prevents their callbacks from running; reworking this loop is essential to fix the bug without triggering recursion."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:set_xlim",
+      "confidence": 0.55,
+      "confidence_reason": "This Axes method (lines 4289-4365) is the public entry point that passes the emit flag down to Axis._set_lim; ensuring it still respects user-specified emit semantics after the fix requires inspecting this function."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:sharex",
+      "confidence": 0.43,
+      "confidence_reason": "sharex (lines 1485-1502) registers axes into the shared Grouper and initially synchronizes limits with emit=False; any change to how sibling callbacks should behave must keep this setup step consistent."
+    }
+  ],
+  "raw_output_loc": [
+    "Key snippet: lib/matplotlib/axis.py:1647-1662 currently calls other._axis_map[name]._set_lim(v0, v1, emit=False, auto=auto), which suppresses each sibling’s xlim_changed event."
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex",
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/tests/test_axes.py:TestSharedAxesCallbacks"
+  ]
+}

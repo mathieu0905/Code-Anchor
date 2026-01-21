@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/stackplot.py\",\"confidence\":0.94,\"confidence_reason\":\"Traceback shows failure inside stackplot; this file contains the helper that calls axes.set_prop_cycle(color=colors) at lib/matplotlib/stackplot.py:78-132, so changes here will stop stackplot from mutating the Axes cycle and allow 'C#' colors.\"},{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.58,\"confidence_reason\":\"Axes.stackplot is defined here (lib/matplotlib/axes/_axes.py:8571-8578) and is the public entry point; any change to how colors are forwarded or how the property cycle is consumed must propagate through this class.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.45,\"confidence_reason\":\"Existing image tests for stackplot live here (lib/matplotlib/tests/test_axes.py:3656-3706); verifying that user-provided 'C#' colors work and that the cycler is untouched will require updates or new tests in this file.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/stackplot.py:<module>\",\"confidence\":0.9,\"confidence_reason\":\"The module-level helper controls stacking logic and currently resets the Axes prop cycle; module needs adjustment so stackplot manages colors locally.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.6,\"confidence_reason\":\"Axes.stackplot delegates to the stackplot module and determines how kwargs like colors reach the helper, so reviewing this class ensures no hidden side effects or cycle management remain.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:<module>\",\"confidence\":0.42,\"confidence_reason\":\"This test module already exercises stackplot; adding regression coverage for CN color inputs and cycler preservation fits naturally here.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.93,\"confidence_reason\":\"Function directly invokes axes.set_prop_cycle(color=colors) and iterates colors via axes._get_lines; adjusting this function is essential to avoid mutating the Axes cycler while still respecting supplied colors.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.stackplot\",\"confidence\":0.55,\"confidence_reason\":\"Method is defined via stackplot = _preprocess_data()(mstack.stackplot) (lib/matplotlib/axes/_axes.py:8576); ensuring preprocess/data handling still works after color-cycle changes requires touching this binding.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_stackplot\",\"confidence\":0.41,\"confidence_reason\":\"Existing regression test (lib/matplotlib/tests/test_axes.py:3656-3673) is the logical place to verify stackplot accepts CN colors without raising and leaves the Axes color cycler unchanged.\"}],\"raw_output_loc\":[\"User repro demonstrates ValueError when stackplot receives colors=['C2',...]; see lib/matplotlib/stackplot.py:80-132 where axes.set_prop_cycle triggers this.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:<module>",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:<module>"
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ]
+}

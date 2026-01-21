@@ -1,0 +1,22 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/builders/html/transforms.py\",\"confidence\":0.92,\"confidence_reason\":\"KeyboardTransform (lines 37-105) splits :kbd: text with `pattern = re.compile(r'(?<=.)(-|\\+|\\^|\\s+)(?=.)')`, causing `-`, `+`, `^` to be treated as separators even when they are actual keys.\"},{\"path\":\"sphinx/writers/html5.py\",\"confidence\":0.65,\"confidence_reason\":\"HTML5Translator.visit_literal/depart_literal (lines 906-938) render `<kbd>` elements from the transformed nodes; any change to the transform logic must still produce valid HTML here.\"},{\"path\":\"tests/test_markup.py\",\"confidence\":0.61,\"confidence_reason\":\"Existing :kbd: regression cases live around lines 381-446; new tests for `-`, `+`, `Shift-+` etc. should be added here to lock in the corrected behavior.\"}],\"found_modules\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform\",\"confidence\":0.92,\"confidence_reason\":\"This post-transform controls how :kbd: literals are decomposed; updates to its regex/tokenization logic are required to differentiate separator characters used as keys.\"},{\"path\":\"sphinx/writers/html5.py:HTML5Translator\",\"confidence\":0.64,\"confidence_reason\":\"The translator’s literal visitor wraps nodes with the `kbd` class; it must accommodate whatever structure KeyboardTransform now produces to avoid empty `<kbd>` elements.\"},{\"path\":\"tests/test_markup.py:verify\",\"confidence\":0.58,\"confidence_reason\":\"The verify helper drives the HTML/LaTeX assertions for :kbd: samples; new cases for separator keys will go through this function when augmenting the test table.\"}],\"found_functions\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform.run\",\"confidence\":0.92,\"confidence_reason\":\"Implements the splitting loop (lines 70-95) that currently inserts extra literal/Text nodes and needs smarter handling when `-`, `+`, or `^` are actual keys.\"},{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform.is_multiwords_key\",\"confidence\":0.73,\"confidence_reason\":\"Used inside run() (lines 81-87, 101-106) to special-case multiword keys; logic may need adjustments once separator handling changes so compound sequences like `Shift-+` parse correctly.\"},{\"path\":\"sphinx/writers/html5.py:HTML5Translator.visit_literal\",\"confidence\":0.64,\"confidence_reason\":\"Determines how literal nodes with the `kbd` class render (lines 906-928); must align with any new structure emitted by the KeyboardTransform so single-key separators no longer generate blank <kbd> tags.\"}],\"raw_output_loc\":[\"sphinx/builders/html/transforms.py:37-107 – shows the regex-based KeyboardTransform responsible for the incorrect splitting.\",\"tests/test_markup.py:381-446 – existing :kbd: regression cases demonstrating where new tests for '-', '+', 'Shift-+' belong.\"]}",
+    "sphinx/builders/html/transforms.py:37-107 – shows the regex-based KeyboardTransform responsible for the incorrect splitting.",
+    "tests/test_markup.py:381-446 – existing :kbd: regression cases demonstrating where new tests for '-', '+', 'Shift-+' belong."
+  ],
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "sphinx/writers/html5.py",
+    "tests/test_markup.py"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html5.py:HTML5Translator",
+    "tests/test_markup.py:verify"
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html5.py:HTML5Translator",
+    "tests/test_markup.py:verify"
+  ]
+}

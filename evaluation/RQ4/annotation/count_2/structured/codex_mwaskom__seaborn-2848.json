@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/axisgrid.py",
+    "seaborn/_core/rules.py"
+  ],
+  "found_modules": [
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_core/rules.py:categorical_order",
+    "seaborn/axisgrid.py:pairplot",
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/axisgrid.py:PairGrid.map_diag",
+    "seaborn/axisgrid.py:PairGrid.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+      "confidence": 0.84,
+      "confidence_reason": "Off-diagonal pairplot panels with seaborn functions run through this method; filtering the DataFrame to hue values contained in self._hue_order before calling scatterplot/regplot would drop the unwanted category like pre-0.11 behavior and prevent the TypeError downstream."
+    },
+    {
+      "path": "seaborn/axisgrid.py:PairGrid.map_diag",
+      "confidence": 0.78,
+      "confidence_reason": "The diagonal hist/kde plots invoke axes-level functions here with the full hue series; they also need to mask out hue values not present in hue_order so histplot/kdeplot do not receive unsupported categories."
+    },
+    {
+      "path": "seaborn/axisgrid.py:PairGrid.__init__",
+      "confidence": 0.54,
+      "confidence_reason": "Initialization currently sets self._hue_order from categorical_order but leaves self.hue_vals untouched, so rows using hue levels outside hue_order remain in self.data; adding logic here (or storing a filtered hue series) would propagate correctly to later plotting steps."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/test_axisgrid.py:1484"
+  ],
+  "found_entities": [
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/axisgrid.py:PairGrid.map_diag",
+    "seaborn/axisgrid.py:PairGrid.__init__",
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_core/rules.py:categorical_order",
+    "seaborn/axisgrid.py:pairplot"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "sympy/printing/codeprinter.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:_print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Max"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.69,
+      "confidence_reason": "Handles all SymPy Function instances in the Mathematica printer; failing to special-case Max leads to the erroneous Max(2, x) output."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Max",
+      "confidence": 0.55,
+      "confidence_reason": "A dedicated printer for Max does not exist but would cleanly enforce Mathematica’s bracket syntax, making it a likely addition point for the fix."
+    },
+    {
+      "path": "sympy/printing/tests/test_mathematica.py:test_Function",
+      "confidence": 0.55,
+      "confidence_reason": "Needs an assertion for mathematica_code(Max(x,2)) to prevent regressions and confirm the new Max handling works."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Max",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/mathematica.py:_print_Function"
+  ]
+}

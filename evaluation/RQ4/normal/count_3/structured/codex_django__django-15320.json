@@ -1,0 +1,16 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/expressions.py\",\"confidence\":0.87,\"confidence_reason\":\"Contains the Subquery expression implementation; its as_sql() currently strips the first/last character with [1:-1], directly causing the invalid SQL reported.\"},{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.78,\"confidence_reason\":\"Defines Query.subquery and Query.as_sql(); lack of subquery=True on Subquery.query means parentheses are never added before Subquery.as_sql trims them.\"},{\"path\":\"tests/queries/tests.py\",\"confidence\":0.46,\"confidence_reason\":\"Holds SubqueryTests and other queryset regression tests; a new test reproducing the missing parentheses/characters should go here to prevent regressions.\"],\"found_modules\":[{\"path\":\"django/db/models/expressions.py:Subquery\",\"confidence\":0.88,\"confidence_reason\":\"Subquery objects created in user code hit this class; constructor currently leaves query.subquery False and as_sql removes characters, aligning with the bug.\"},{\"path\":\"django/db/models/sql/query.py:Query\",\"confidence\":0.77,\"confidence_reason\":\"Query instances control whether parentheses wrap emitted SQL; Subquery must either flag .query as subquery or change how Subquery reuses Query.as_sql output.\"},{\"path\":\"tests/queries/tests.py:SubqueryTests\",\"confidence\":0.44,\"confidence_reason\":\"Existing test class for subquery behavior; ideal place to encode the failing scenario described in the issue.\"],\"found_functions\":[{\"path\":\"django/db/models/expressions.py:Subquery.as_sql\",\"confidence\":0.9,\"confidence_reason\":\"Current implementation slices subquery_sql[1:-1], which truncates output when query.subquery is False; needs adjustment once parentheses issue resolved.\"},{\"path\":\"django/db/models/expressions.py:Subquery.__init__\",\"confidence\":0.72,\"confidence_reason\":\"Constructor is where query objects are attached; setting self.query.subquery=True here would ensure Query.as_sql emits parenthesized SQL.\"},{\"path\":\"django/db/models/sql/query.py:Query.as_sql\",\"confidence\":0.69,\"confidence_reason\":\"Wraps SQL in parentheses only when self.subquery is True; understanding this behavior is key to deciding whether Subquery should flag its query or stop slicing.\"}],\"raw_output_loc\":[\"django/db/models/expressions.py:1141-1188 shows Subquery.as_sql() slicing off the first and last characters of the subquery SQL.\",\"django/db/models/sql/query.py:172-199 documents the subquery flag and how Query.as_sql() wraps parentheses only when subquery=True.\",\"tests/queries/tests.py:2004-2070 hosts SubqueryTests where a regression test for the malformed SQL can be added.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/expressions.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests"
+  ],
+  "found_entities": [
+    "django/db/models/expressions.py:as_sql"
+  ]
+}

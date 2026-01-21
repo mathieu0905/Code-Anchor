@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.78,\"confidence_reason\":\"`Axes.hist` (lines ~6453-6915) contains the complete histogram implementation; the `histtype=='step'` branch around line 6823 is the only code path that draws the problematic step outlines, so any fix for density/autoscaling must live in this file.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.54,\"confidence_reason\":\"Autoscaling of artists created via `Axes.fill` goes through `_update_patch_limits` (lines ~2407-2460). If the density axis is not expanding when step polygons are added, the datalim update logic here is the next place to inspect.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.46,\"confidence_reason\":\"Existing histogram tests (`test_hist_density` around line 2075) never exercise `histtype='step'` with `density=True`, so this is the natural spot to add a regression test that reproduces the reported failure.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.78,\"confidence_reason\":\"`Axes` owns both `hist` and the helper logic that fabricates step polygons, so the class definition is the focal point for fixing how density scaling interacts with `histtype='step'`.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes\",\"confidence\":0.54,\"confidence_reason\":\"`Axes._update_patch_limits` (a method on the base Axes class) is responsible for updating y-limits after patches are added; if the density axis is not auto-scaled for step histograms, this class-level behavior likely needs scrutiny.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:<module>\",\"confidence\":0.46,\"confidence_reason\":\"The histogram regression tests live in this module; extending it with a case that hits `histtype='step'`+`density=True` is needed to lock in the fix.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.hist\",\"confidence\":0.82,\"confidence_reason\":\"Bug reproduces only when `histtype='step'`; the method’s step-specific branch (lines ~6823-6908) manually constructs the polygons and never adjusts the axis limits after computing densities, so this function is the prime suspect.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes._update_patch_limits\",\"confidence\":0.53,\"confidence_reason\":\"Step histograms are rendered via `Axes.fill`, which relies on `_update_patch_limits` to expand the y data limits; if the density axis stays too small, this method likely ignores the polygon’s peak values and must be adjusted.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_hist_density\",\"confidence\":0.46,\"confidence_reason\":\"This is the closest existing test that checks `density=True` histograms; augmenting or duplicating it for `histtype='step'` will reproduce the failure and guard the fix.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:<module>"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:hist",
+    "lib/matplotlib/axes/_base.py:_update_patch_limits",
+    "lib/matplotlib/tests/test_axes.py:test_hist_density"
+  ]
+}

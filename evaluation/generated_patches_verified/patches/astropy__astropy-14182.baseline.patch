@@ -1,0 +1,72 @@
+diff --git a/astropy/io/ascii/rst.py b/astropy/io/ascii/rst.py
+index abdeba8..e455fca 100644
+--- a/astropy/io/ascii/rst.py
++++ b/astropy/io/ascii/rst.py
+@@ -57,10 +57,60 @@ class RST(FixedWidth):
+     data_class = SimpleRSTData
+     header_class = SimpleRSTHeader
+ 
+-    def __init__(self):
+-        super().__init__(delimiter_pad=None, bookend=False)
+-
+-    def write(self, lines):
+-        lines = super().write(lines)
+-        lines = [lines[1]] + lines + [lines[1]]
+-        return lines
++    def __init__(self, header_rows=None):
++        # Use the FixedWidth machinery but with no padding between delimiters
++        # and no bookend characters, which matches the simple RST table format.
++        super().__init__(delimiter_pad=None, bookend=False, header_rows=header_rows)
++
++    def write(self, table):
++        """
++        Write ``table`` as a reStructuredText simple table.
++
++        This extends the :class:`~astropy.io.ascii.fixedwidth.FixedWidth` writer
++        by adding the top and bottom border lines required by the RST simple
++        table format.  It also respects the ``header_rows`` configuration in
++        order to support multi-line headers (e.g. ``['name', 'unit']``).
++        """
++        # First let FixedWidth do the heavy lifting: comments, header rows,
++        # the separator line under the header, and the data rows.
++        lines = super().write(table)
++
++        # Determine how many header rows were written.  For fixed-width writers
++        # this is controlled via the ``header_rows`` attribute on the data
++        # object, defaulting to ``['name']`` when there is a header.
++        header_rows = getattr(self.data, "header_rows", ["name"])
++        n_header_rows = len(header_rows)
++
++        # Count how many comment lines were actually written.  These come
++        # from ``table.meta['comments']`` when ``write_comment`` is enabled.
++        if hasattr(table, "meta") and self.header.write_comment not in (False, None):
++            n_comment_lines = len(table.meta.get("comments", []))
++        else:
++            n_comment_lines = 0
++
++        # The separator line made of ``position_char`` characters is written
++        # by FixedWidthData immediately after the header rows.  Its index in
++        # the full output (including any comments) is therefore:
++        sep_index = n_comment_lines + n_header_rows
++        if sep_index >= len(lines):
++            # Unexpected, but avoid IndexError and fall back to the unmodified
++            # output in this case.
++            return lines
++
++        separator_line = lines[sep_index]
++
++        # Construct the final RST table:
++        #   [comments...]
++        #   separator
++        #   [header rows...]
++        #   separator  (original one from FixedWidth)
++        #   [data rows...]
++        #   separator
++        new_lines = []
++        new_lines.extend(lines[:n_comment_lines])  # comments, unchanged
++        new_lines.append(separator_line)  # top border
++        new_lines.extend(lines[n_comment_lines : sep_index + 1])  # header + sep
++        new_lines.extend(lines[sep_index + 1 :])  # data rows
++        new_lines.append(separator_line)  # bottom border
++
++        return new_lines

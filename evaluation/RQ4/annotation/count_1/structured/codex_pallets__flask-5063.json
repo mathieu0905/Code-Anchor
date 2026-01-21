@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "tests/test_cli.py:TestRoutes",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "tests/test_cli.py:TestRoutes.test_sort"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.94,
+      "confidence_reason": "The function builds the `flask routes` table; it currently only formats Endpoint/Methods/Rule, so it needs logic to derive each rule’s domain (`rule.host` vs `rule.subdomain` + `SERVER_NAME`) and print it."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.expect_order",
+      "confidence": 0.74,
+      "confidence_reason": "Helper slices the beginning of each output row to compare endpoints; with the new leading domain column it must be updated to skip or parse the domain before asserting endpoint order."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_simple",
+      "confidence": 0.71,
+      "confidence_reason": "This test (≈693ff) checks rows returned by `flask routes` and will fail until it is adjusted to expect the `Domain` header and the additional column values."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_sort",
+      "confidence": 0.69,
+      "confidence_reason": "Sorting tests compare textual output for different `--sort` modes; once the domain column precedes endpoints the expected ordering logic must consider the new format to avoid false failures."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue example shows `flask routes` omitting domain info for blueprints registered with `subdomain`, motivating the CLI changes above."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "tests/test_cli.py:TestRoutes.test_sort",
+    "tests/test_cli.py:TestRoutes"
+  ]
+}

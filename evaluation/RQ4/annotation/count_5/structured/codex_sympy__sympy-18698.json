@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/polytools.py",
+    "sympy/polys/polyclasses.py",
+    "sympy/polys/tests/test_polytools.py"
+  ],
+  "found_modules": [
+    "sympy/polys/polytools.py:Poly",
+    "sympy/polys/polyclasses.py:DMP",
+    "sympy/polys/tests/test_polytools.py:TestSqfList",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:sqf_list"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/polytools.py:_generic_factor_list",
+      "confidence": 0.9,
+      "confidence_reason": "Around lines 7297–7365 the helper gathers factors from _symbolic_factor_list and sorts them, but never merges factors that share the same exponent, so it directly produces the duplicated (x-2,3) and (x-3,3) entries seen in the bug report."
+    },
+    {
+      "path": "sympy/polys/polytools.py:_symbolic_factor_list",
+      "confidence": 0.78,
+      "confidence_reason": "This parser (≈ lines 6880–7070) walks the Mul args, converts each factor to a Poly, and immediately calls Poly.sqf_list; because it treats each Mul argument independently, the grouping-by-multiplicity information is lost before _generic_factor_list sees the entire polynomial."
+    },
+    {
+      "path": "sympy/polys/polytools.py:sqf_list",
+      "confidence": 0.7,
+      "confidence_reason": "The public API at lines 7558–7570 simply forwards to _generic_factor_list, so any change to recombine equal-multiplicity components or to force processing of the whole polynomial needs to be reflected (and possibly guarded) here."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: sqf_list((x**2 + 1)*(x - 1)**2*(x - 2)**3*(x - 3)**3) currently yields (1, [(x**2 + 1, 1), (x - 1, 2), (x - 3, 3), (x - 2, 3)]) instead of combining the multiplicity-3 factors into (x**2 - 5*x + 6, 3)."
+  ],
+  "found_entities": [
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:sqf_list",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/polys/polyclasses.py:DMP",
+    "sympy/polys/tests/test_polytools.py:TestSqfList"
+  ]
+}

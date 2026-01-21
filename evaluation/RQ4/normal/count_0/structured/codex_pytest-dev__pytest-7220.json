@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/_code/code.py\",\"confidence\":0.78,\"confidence_reason\":\"Failure locations are formatted here; FormattedExcinfo._makepath currently calls py.path.local().bestrelpath() with the process cwd, so when fixtures change cwd the displayed path becomes ../test_file. This file must be touched to base the path calculation on the original invocation dir instead.\"},{\"path\":\"src/_pytest/nodes.py\",\"confidence\":0.56,\"confidence_reason\":\"Node._repr_failure_py orchestrates how ExceptionInfo.getrepr() is called for failing items and currently decides only between abspath/relative based on os.getcwd(); the fix likely needs to pass pytest’s invocation_dir (or similar) into the formatter so relative paths stay rooted at the start directory.\"},{\"path\":\"testing/code/test_excinfo.py\",\"confidence\":0.34,\"confidence_reason\":\"Unit tests for FormattedExcinfo live here (e.g. test_repr_traceback_with_invalid_cwd). To prevent regressions and reproduce this bug, a new test should assert that changing cwd inside a fixture does not affect the reported file path, so this file will need updates.\"],\"found_modules\":[{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo\",\"confidence\":0.79,\"confidence_reason\":\"This class formats tracebacks and owns _makepath(); altering it to compute relative paths against config.invocation_dir will directly solve the issue.\"},{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo\",\"confidence\":0.64,\"confidence_reason\":\"ExceptionInfo.getrepr() instantiates FormattedExcinfo; it likely needs a new parameter or logic to deliver pytest’s original working directory into the formatter.\"},{\"path\":\"src/_pytest/nodes.py:Node\",\"confidence\":0.52,\"confidence_reason\":\"Nodes call excinfo.getrepr() in _repr_failure_py and can access self.config.invocation_dir, so this class is where the invocation directory must be threaded into the formatting flow.\"}],\"found_functions\":[{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo._makepath\",\"confidence\":0.83,\"confidence_reason\":\"This helper shortens file paths using py.path.local().bestrelpath() relative to the current cwd, which is exactly why the path becomes '../test_path_error.py'. Updating it to use the stored invocation dir fixes the bug.\"},{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo.getrepr\",\"confidence\":0.62,\"confidence_reason\":\"Creates FormattedExcinfo with abspath/relative options; needs to accept and forward a base directory so _makepath can stay tied to pytest’s starting directory regardless of runtime chdir().\"},{\"path\":\"src/_pytest/nodes.py:Node._repr_failure_py\",\"confidence\":0.55,\"confidence_reason\":\"Determines the parameters for excinfo.getrepr() when reporting failures. This is where self.config.invocation_dir can be obtained and passed to ExceptionInfo/FormattedExcinfo so that failure paths remain rooted at the original directory even if fixtures change cwd.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "testing/code/test_excinfo.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node"
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:_makepath",
+    "src/_pytest/_code/code.py:getrepr",
+    "src/_pytest/nodes.py:_repr_failure_py"
+  ]
+}

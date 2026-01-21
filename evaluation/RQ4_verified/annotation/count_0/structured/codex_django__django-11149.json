@@ -1,0 +1,60 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_inlines/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "tests/admin_inlines/tests.py:TestReadOnlyChangeViewInlinePermissions",
+    "django/contrib/admin/options.py:InlineModelAdmin.get_formset",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_view_permission"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.get_formset",
+      "confidence": 0.64,
+      "confidence_reason": "Computes can_add/can_change/can_delete for inline formsets and wraps the DeleteProtectedModelForm to block unauthorized edits; needs to ensure auto-created ManyToMany inlines respect view-only permissions."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.57,
+      "confidence_reason": "Determines whether inline formsets are editable based on parent and inline permissions; if it fails to zero out extra forms or disable editing for view-only auto-created M2M inlines, users can add/remove relations."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+      "confidence": 0.45,
+      "confidence_reason": "Still yields editable extra forms even when has_add_permission is False; tightening this iterator to respect read-only inlines prevents view-only users from seeing interactive M2M rows."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+      "confidence": 0.38,
+      "confidence_reason": "Resolves permissions for auto-created through models by looking at the related target model; verifying this logic for the new view permission is critical to ensuring view-only users cannot edit inline relations."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_view_permission",
+      "confidence": 0.32,
+      "confidence_reason": "Controls when auto-created ManyToMany inlines are displayed; pairing its behavior with has_add/has_change permissions likely needs adjustment so that showing the inline for view-only users doesn’t accidentally imply editability."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin.get_formset",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_view_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "tests/admin_inlines/tests.py:TestReadOnlyChangeViewInlinePermissions"
+  ]
+}

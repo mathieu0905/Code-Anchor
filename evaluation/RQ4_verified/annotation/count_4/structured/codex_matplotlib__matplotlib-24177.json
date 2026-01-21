@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/artist.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/artist.py:Artist",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/artist.py:Artist.sticky_edges"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.86,
+      "confidence_reason": "The hist() implementation (esp. the histtype.startswith('step') block around line 7090) constructs the polygons from the density array and sets sticky edges; any mistake here would directly cause the reported step-density autoscale bug."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.fill",
+      "confidence": 0.47,
+      "confidence_reason": "Step histograms are rendered through Axes.fill(), which adds the Polygon artists and triggers autoscaling; ensuring fill() forwards the correct coordinates or autoscale requests is key to fixing y-limit issues."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+      "confidence": 0.44,
+      "confidence_reason": "This helper is called from add_patch() to fold patch vertices into the axes data limits; if it mishandles the Polygon created for histtype='step' (e.g., due to sticky edges or baseline handling), the density axis won't expand."
+    },
+    {
+      "path": "lib/matplotlib/artist.py:Artist.sticky_edges",
+      "confidence": 0.39,
+      "confidence_reason": "Sticky edge lists determine which coordinates the autoscaler may ignore; step histograms append only the baseline to sticky_edges, so adjustments here could ensure the density peaks aren't accidentally suppressed."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/artist.py:Artist.sticky_edges",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/artist.py:Artist"
+  ]
+}

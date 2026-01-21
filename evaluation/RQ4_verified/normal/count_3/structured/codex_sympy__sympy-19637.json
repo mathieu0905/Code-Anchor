@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.95,
+      "confidence_reason": "`kernS` unconditionally evaluates `kern in s` even when no space was found, leaving `kern` undefined and producing the exact UnboundLocalError described."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.6,
+      "confidence_reason": "Current unit test exercises kernS only with spaced strings; adding a case such as '(2*x)/(x-1)' will reproduce the bug and guard the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:442-520 – the string-transform block sets `kern` only inside `if ' ' in s` but uses `kern` immediately afterwards (`hit = kern in s`), causing the UnboundLocalError when the input has parentheses but no spaces.",
+    "sympy/core/tests/test_sympify.py:486-514 – kernS tests cover only spaced expressions; adding the reported '(2*x)/(x-1)' input here will assert the regression once the parser returns the expected SymPy expression."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

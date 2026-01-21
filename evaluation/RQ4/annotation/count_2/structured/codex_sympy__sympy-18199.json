@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+      "confidence": 0.92,
+      "confidence_reason": "Entry point for computing nth roots modulo primes; it currently never checks a % p == 0 before dispatching, so it fails to return the trivial root or crashes when (p−1) | n."
+    },
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+      "confidence": 0.68,
+      "confidence_reason": "Helper used when n divides p−1 (sympy/ntheory/residue_ntheory.py:853-903); it calls discrete_log(p, s1, h) on s1 derived from ‘a’, so when a≡0 it receives zero and raises ValueError, showing this routine needs guarding or should never be reached for that case."
+    },
+    {
+      "path": "sympy/ntheory/tests/test_residue.py:test_residue",
+      "confidence": 0.55,
+      "confidence_reason": "Single test function verifying nthroot_mod; extending it with an a≡0 example (e.g., nthroot_mod(p*p, n, p)) will assert that x≡0 is returned and prevent regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: running python - <<'PY' ... nthroot_mod(11*11, 5, 11) ... PY inside the repo raises ValueError from discrete_log via sympy/ntheory/residue_ntheory.py:881, showing the missing a≡0 handling.",
+    "API reference: doc/src/modules/ntheory.rst:165 documents nthroot_mod and would reflect the corrected behaviour."
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ]
+}

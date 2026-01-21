@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/printing/str.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly",
+    "sympy/printing/str.py:StrPrinter._print_Poly"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Poly",
+      "confidence": 0.84,
+      "confidence_reason": "This method constructs the LaTeX string for `Poly` using `poly.as_expr()`, which leads to the shuffled terms seen in the issue; it must instead iterate ordered terms like the other printers."
+    },
+    {
+      "path": "sympy/printing/tests/test_latex.py:test_latex_Poly",
+      "confidence": 0.6,
+      "confidence_reason": "Adding the reporter’s example (e.g., coefficients `[a,1,b,...]`) here will guard against regressions after `_print_Poly` is fixed."
+    },
+    {
+      "path": "sympy/printing/str.py:StrPrinter._print_Poly",
+      "confidence": 0.35,
+      "confidence_reason": "Provides the working term-ordering logic (`expr.terms()` and sign handling) that the LaTeX version should emulate, so reviewing or reusing this function is part of addressing the bug."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue example: `Poly([a,1,b,2,c,3], x)` -> latex output reorders middle terms while `str`/`pretty` stay sorted; highlights `_print_Poly` relying on `as_expr()` ordering."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly",
+    "sympy/printing/str.py:StrPrinter._print_Poly",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter"
+  ]
+}

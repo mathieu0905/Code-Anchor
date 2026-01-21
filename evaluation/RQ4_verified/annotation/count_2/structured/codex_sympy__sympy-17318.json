@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/sqrtdenest.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/simplify/tests/test_sqrtdenest.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+    "sympy/simplify/radsimp.py:split_surds",
+    "sympy/simplify/radsimp.py:_split_gcd"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/sqrtdenest.py:_sqrt_match",
+      "confidence": 0.86,
+      "confidence_reason": "Stack trace shows _sqrt_match (sympy/simplify/sqrtdenest.py:218) blindly calling split_surds when every term squares to a Rational; it needs to handle the \"no surd\" case and simply return []."
+    },
+    {
+      "path": "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+      "confidence": 0.7,
+      "confidence_reason": "_sqrtdenest1 (sympy/simplify/sqrtdenest.py:400) consumes _sqrt_match’s result; it must detect when denesting is impossible and fall back to returning the original sqrt instead of proceeding."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:split_surds",
+      "confidence": 0.88,
+      "confidence_reason": "split_surds (sympy/simplify/radsimp.py:1206) creates the surd list and immediately calls _split_gcd; when no surds exist it passes an empty tuple, so adding a guard here prevents the crash."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:_split_gcd",
+      "confidence": 0.76,
+      "confidence_reason": "_split_gcd (sympy/simplify/radsimp.py:1238) starts with g=a[0], which raises the IndexError seen in the report; it should safely handle zero arguments to support callers like split_surds."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: sqrtdenest((3 - sqrt(2)*sqrt(4 + 3*I) + 3*I)/2) currently raises IndexError through _sqrt_match → split_surds → _split_gcd."
+  ],
+  "found_entities": [
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+    "sympy/simplify/radsimp.py:split_surds",
+    "sympy/simplify/radsimp.py:_split_gcd"
+  ]
+}

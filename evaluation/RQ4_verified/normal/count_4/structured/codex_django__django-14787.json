@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.85,
+      "confidence_reason": "The reported failure happens before the decorator returns, when _multi_decorate() supplies a functools.partial lacking __name__; modifying this function to call update_wrapper() (or to avoid partial entirely) directly addresses the bug."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.77,
+      "confidence_reason": "method_decorator() controls how _multi_decorate() is invoked for functions vs. classes; ensuring wrapper assignments propagate in both pathways may require tweaks in this entry point in addition to _multi_decorate()."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.58,
+      "confidence_reason": "This test already checks attribute preservation after decoration; extending or complementing it with a decorator that inspects func.__name__ will reproduce the AttributeError and validate that the fix keeps wrapper metadata accessible."
+    }
+  ],
+  "raw_output_loc": [
+    "Bug stems from partial returned in django/utils/decorators.py:_multi_decorate lacking __name__ before user decorators run; applying functools.update_wrapper() there (and covering via MethodDecoratorTests) should resolve it."
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

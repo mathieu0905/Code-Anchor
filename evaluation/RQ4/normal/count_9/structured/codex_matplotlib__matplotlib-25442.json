@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/artist.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:Annotation",
+    "lib/matplotlib/artist.py:Artist",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/text.py:Annotation.draggable",
+    "lib/matplotlib/artist.py:Artist.remove"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.82,
+      "confidence_reason": "Called from _check_still_parented when the annotation is removed, but it immediately accesses self.canvas even though ref_artist.figure is None, triggering the AttributeError."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+      "confidence": 0.71,
+      "confidence_reason": "This property blindly returns ref_artist.figure.canvas; caching or guarding this accessor is key to surviving when the artist has been detached."
+    },
+    {
+      "path": "lib/matplotlib/text.py:Annotation.draggable",
+      "confidence": 0.47,
+      "confidence_reason": "Controls creation/destruction of DraggableAnnotation helpers; ensuring it cleans up helpers when annotations are removed would prevent dangling callbacks that reach disconnect()."
+    },
+    {
+      "path": "lib/matplotlib/artist.py:Artist.remove",
+      "confidence": 0.34,
+      "confidence_reason": "This method nulls out figure/canvas references, which is exactly when DraggableBase loses access to canvas; adding notification or ordering fixes here could avert the crash."
+    }
+  ],
+  "raw_output_loc": [
+    "Traceback from issue hits lib/matplotlib/offsetbox.py lines 1511-1568 (DraggableBase.canvas and disconnect)."
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/text.py:Annotation.draggable",
+    "lib/matplotlib/artist.py:Artist.remove",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:Annotation",
+    "lib/matplotlib/artist.py:Artist"
+  ]
+}

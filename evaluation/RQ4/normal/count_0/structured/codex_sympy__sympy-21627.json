@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py\",\"confidence\":0.78,\"confidence_reason\":\"The stack trace for `expr.is_zero` bottoms out inside `cosh._eval_is_nonnegative` (around line 440) where the expression does `y % (2*pi)`; this file contains the `cosh` assumption helpers that directly trigger the recursion.\"},{\"path\":\"sympy/core/mod.py\",\"confidence\":0.53,\"confidence_reason\":\"`y % (2*pi)` instantiates `Mod(y, 2*pi)` whose evaluator in this file immediately tries to reduce complicated non-numeric arguments and repeatedly calls `abs(p)`/`Abs`, leading to the recursion.\"},{\"path\":\"sympy/functions/elementary/complexes.py\",\"confidence\":0.41,\"confidence_reason\":\"`Mod.eval` calls `abs(p)` and the `Abs` implementation in this file expands `im(acos(...))` into nested `sqrt(expand_mul(arg*conj))`, which keeps re-entering the same routines. Adjustments here can prevent the runaway recursion for real but unknown expressions.\"],\"found_modules\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh\",\"confidence\":0.78,\"confidence_reason\":\"`cosh`’s `_eval_is_positive/_eval_is_nonnegative` logic assumes it can take `Im(z) % (2*pi)` for any argument. When the outer expression is `cosh(acos(...))` this module is exactly where the faulty reasoning happens and needs to be guarded.\"},{\"path\":\"sympy/core/mod.py:Mod\",\"confidence\":0.53,\"confidence_reason\":\"The `%` used by `cosh` goes through this `Mod` class, and its evaluation heuristics (`doit`) eagerly attempt to simplify arbitrary arguments using `abs`. Relaxing that behaviour or adding guards would stop the recursion.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs\",\"confidence\":0.41,\"confidence_reason\":\"`Mod`’s heuristics immediately call `Abs` on `im(acos(...))`; the `Abs` class expands such inputs aggressively, re-triggering `signsimp`/`sqrt` and causing the stack overflow. It is another leverage point for the fix.\"}],\"found_functions\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative\",\"confidence\":0.82,\"confidence_reason\":\"This function always computes `ymod = y % (2*pi)` using full symbolic modulus; the reproduction shows the recursion originates precisely from this call, so the fix likely involves guarding or short-circuiting here when `y` is complicated.\"},{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive\",\"confidence\":0.63,\"confidence_reason\":\"The positive check mirrors `_eval_is_nonnegative` with the same `%` logic; even if the crash was caught in the nonnegative path, both methods need consistent protection to avoid the same recursion when other assumptions query positivity.\"},{\"path\":\"sympy/core/mod.py:Mod.eval\",\"confidence\":0.55,\"confidence_reason\":\"`cosh._eval_is_nonnegative` invokes `%` which executes `Mod.eval->doit`; this routine’s use of `abs(p)`/`abs(q)` on non-simplified symbolic arguments directly causes the runaway `Abs` creations, so refining its heuristics is a plausible fix.\"},{\"path\":\"sympy/functions/elementary/complexes.py:Abs.eval\",\"confidence\":0.4,\"confidence_reason\":\"Because `abs(p)` was called on `im(acos(...))`, this method expands to `sqrt(expand_mul(arg*conj))` and re-enters `signsimp` endlessly. Teaching `Abs` to treat `Im(...)` expressions as real without expansion would break the recursion.\"}],\"raw_output_loc\":[\"Reproduced failure via `sympify('cosh(acos(-i + acosh(-g + i)))').is_zero` which recurses through `cosh._eval_is_nonnegative` -> `%` -> `Mod.eval` -> `Abs.eval`, ending in a `RecursionError`.\"]}"
+  ],
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/core/mod.py",
+    "sympy/functions/elementary/complexes.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_nonnegative",
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_positive",
+    "sympy/core/mod.py:eval",
+    "sympy/functions/elementary/complexes.py:eval"
+  ]
+}

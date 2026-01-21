@@ -1,0 +1,104 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index b48d0df..dd05da9 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -211,6 +211,17 @@ class QuerySet:
+     @query.setter
+     def query(self, value):
+         self._query = value
++        # When the underlying Query instance has been pickled and later
++        # restored, it may carry information about how results should be
++        # materialized (e.g. values()/values_list()). Restore that state on
++        # the QuerySet so that assigning a pickled Query back to a fresh
++        # QuerySet reproduces the original behavior.
++        iterable_class = getattr(value, '_iterable_class', None)
++        if iterable_class is not None:
++            self._iterable_class = iterable_class
++        fields = getattr(value, '_fields', None)
++        if fields is not None:
++            self._fields = fields
+ 
+     def as_manager(cls):
+         # Address the circular dependency between `Queryset` and `Manager`.
+@@ -823,12 +834,18 @@ class QuerySet:
+             clone = clone.annotate(**expressions)
+         clone._fields = fields
+         clone.query.set_values(fields)
++        # Store the selected fields on the underlying Query so that this
++        # information survives pickling of QuerySet.query.
++        clone.query._fields = clone._fields
+         return clone
+ 
+     def values(self, *fields, **expressions):
+         fields += tuple(expressions)
+         clone = self._values(*fields, **expressions)
+         clone._iterable_class = ValuesIterable
++        # Remember the iterable class on the Query instance so that assigning
++        # a pickled Query back to a new QuerySet can restore values() behavior.
++        clone.query._iterable_class = clone._iterable_class
+         return clone
+ 
+     def values_list(self, *fields, flat=False, named=False):
+@@ -855,11 +872,15 @@ class QuerySet:
+                 _fields.append(field)
+ 
+         clone = self._values(*_fields, **expressions)
+-        clone._iterable_class = (
++        iterable_class = (
+             NamedValuesListIterable if named
+             else FlatValuesListIterable if flat
+             else ValuesListIterable
+         )
++        clone._iterable_class = iterable_class
++        # As with values(), persist the iterable behavior on the Query so it
++        # can be reconstructed from a pickled Query instance alone.
++        clone.query._iterable_class = iterable_class
+         return clone
+ 
+     def dates(self, field_name, kind, order='ASC'):
+diff --git a/tests/queryset_pickle/tests.py b/tests/queryset_pickle/tests.py
+index a58e45c..97cc0a6 100644
+--- a/tests/queryset_pickle/tests.py
++++ b/tests/queryset_pickle/tests.py
+@@ -285,6 +285,41 @@ class InLookupTests(TestCase):
+ 
+         self.assertSequenceEqual(reloaded_events, [self.e1])
+ 
++
++class QueryAttributePickleTests(TestCase):
++
++    @classmethod
++    def setUpTestData(cls):
++        cls.g1 = Group.objects.create(name='Group 1')
++        cls.g2 = Group.objects.create(name='Group 2')
++
++    def clone_via_pickled_query(self, qs, model):
++        dumped = pickle.dumps(qs.query)
++        reloaded = pickle.loads(dumped)
++        clone = model.objects.all()
++        clone.query = reloaded
++        return clone
++
++    def test_values_queryset_from_pickled_query(self):
++        qs = Group.objects.values('name').annotate(event_count=models.Count('event'))
++        cloned = self.clone_via_pickled_query(qs, Group)
++        self.assertEqual(list(cloned), list(qs))
++
++    def test_values_list_queryset_from_pickled_query(self):
++        qs = Group.objects.values_list('name')
++        cloned = self.clone_via_pickled_query(qs, Group)
++        self.assertEqual(list(cloned), list(qs))
++
++    def test_values_list_flat_queryset_from_pickled_query(self):
++        qs = Group.objects.values_list('name', flat=True)
++        cloned = self.clone_via_pickled_query(qs, Group)
++        self.assertEqual(list(cloned), list(qs))
++
++    def test_values_list_named_queryset_from_pickled_query(self):
++        qs = Group.objects.values_list('id', 'name', named=True)
++        cloned = self.clone_via_pickled_query(qs, Group)
++        self.assertEqual(list(cloned), list(qs))
++
+     def test_in_lookup_query_evaluation(self):
+         events = Event.objects.filter(group__in=Group.objects.values('id').query)
+ 

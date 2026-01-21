@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/enums.py",
+    "tests/model_enums/tests.py",
+    "tests/model_fields/test_charfield.py"
+  ],
+  "found_modules": [
+    "django/db/models/enums.py:Choices",
+    "django/db/models/enums.py:TextChoices",
+    "tests/model_enums/tests.py:ChoicesTests",
+    "tests/model_fields/test_charfield.py:TestCharField",
+    "django/db/models/enums.py:Choices.__str__",
+    "tests/model_enums/tests.py:ChoicesTests.test_textchoices",
+    "tests/model_fields/test_charfield.py:TestCharField.test_assignment_from_choice_enum"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.74,
+      "confidence_reason": "Currently inherited from Enum, causing str(member) to return 'MyChoice.FIRST'; overriding this method to return self.value is the most direct code change to satisfy the issue."
+    },
+    {
+      "path": "tests/model_enums/tests.py:ChoicesTests.test_textchoices",
+      "confidence": 0.55,
+      "confidence_reason": "This method already validates properties of TextChoices members; adding an assertion about str(YearInSchool.FRESHMAN) matching 'FR' (and similar for other enums) would ensure the behavior stays fixed."
+    },
+    {
+      "path": "tests/model_fields/test_charfield.py:TestCharField.test_assignment_from_choice_enum",
+      "confidence": 0.42,
+      "confidence_reason": "This test constructs a model with TextChoices but doesn’t currently check the string form of freshly assigned fields; adding such assertions here would fail before the fix and pass afterward, tying the change back to ORM field access."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/enums.py:Choices.__str__",
+    "tests/model_enums/tests.py:ChoicesTests.test_textchoices",
+    "tests/model_fields/test_charfield.py:TestCharField.test_assignment_from_choice_enum",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/enums.py:TextChoices",
+    "tests/model_enums/tests.py:ChoicesTests",
+    "tests/model_fields/test_charfield.py:TestCharField"
+  ]
+}

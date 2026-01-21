@@ -1,0 +1,16 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.78,\"confidence_reason\":\"LatexPrinter handles SeqFormula/SeqPer/SeqAdd/SeqMul in lines ~2436-2453 and explicitly emits `\\\\left\\\\[`/`\\\\right\\\\]`, which produces the escaped brackets seen in Jupyter; changing this file fixes the rendering.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.55,\"confidence_reason\":\"`test_latex_sequences` (around line 885) hardcodes the current `\\\\left\\\\[` expectation, so updating the printer will require adjusting this regression test.\"},{\"path\":\"sympy/series/sequences.py\",\"confidence\":0.36,\"confidence_reason\":\"Defines the SeqFormula/SeqPer data structures (e.g., class `SeqFormula` at 895) that feed the printers; understanding their iteration/output length is useful to ensure no other escaping logic lives here.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.78,\"confidence_reason\":\"This printer class controls all LaTeX rendering; its `_print_SeqFormula` method directly formats the brackets and therefore causes the regression.\"},{\"path\":\"sympy/series/sequences.py:SeqFormula\",\"confidence\":0.38,\"confidence_reason\":\"SeqFormula objects rely on default printer dispatch, so confirming they do not override `_latex_` prevents missing other bracket escapes and may require doc updates.\"},{\"path\":\"sympy/series/sequences.py:SeqPer\",\"confidence\":0.32,\"confidence_reason\":\"SeqPer shares the same printer hook via `_print_SeqPer = _print_SeqFormula`; verifying its role ensures periodic sequences also benefit from any fix.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:_print_SeqFormula\",\"confidence\":0.78,\"confidence_reason\":\"Implements the bracketed output using `\\\\left\\\\[` and `\\\\right\\\\]`, which is exactly the escaping behavior that needs to be corrected.\"},{\"path\":\"sympy/printing/latex.py:_print_SeqPer\",\"confidence\":0.60,\"confidence_reason\":\"Alias of `_print_SeqFormula` used for periodic sequences; once `_print_SeqFormula` changes, this ensures SeqPer objects also emit bare `[` `]`.\"},{\"path\":\"sympy/printing/latex.py:_print_SeqAdd\",\"confidence\":0.55,\"confidence_reason\":\"Another alias that formats sums of sequences with the same bracket code, so the fix must cover this to avoid inconsistent LaTeX output for SeqAdd results.\"}],\"raw_output_loc\":[\"sympy/printing/latex.py:2436-2453 shows the current LaTeX formatting with `\\\\left\\\\[`/`\\\\right\\\\]`.\",\"sympy/printing/tests/test_latex.py:885-906 contains `test_latex_sequences` asserting the escaped bracket strings.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/series/sequences.py:SeqFormula",
+    "sympy/series/sequences.py:SeqPer"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_SeqFormula"
+  ]
+}

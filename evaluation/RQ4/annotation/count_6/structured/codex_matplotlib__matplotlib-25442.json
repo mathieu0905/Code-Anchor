@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+      "confidence": 0.79,
+      "confidence_reason": "The property currently returns `self.ref_artist.figure.canvas`; when mplcursors deletes an annotation the figure becomes `None`, so any later access (e.g., inside `disconnect`) raises the reported AttributeError. The property or storage strategy likely needs to change to cache the original canvas."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.74,
+      "confidence_reason": "This method decides to call `disconnect()` when the reference artist loses its figure; it currently performs the check after the figure is already `None`, triggering the faulty `canvas` lookup. Guarding the disconnect with a cached canvas or trying to skip it when the figure is gone must be implemented here."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.72,
+      "confidence_reason": "The crash occurs while this method attempts to call `self.canvas.mpl_disconnect(...)` even though `self.canvas` now fails; the fix will likely ensure it uses a stored canvas or handles the `None` case gracefully."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace from issue hits lib/matplotlib/offsetbox.py: on_release -> _check_still_parented -> disconnect -> canvas property."
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation"
+  ]
+}

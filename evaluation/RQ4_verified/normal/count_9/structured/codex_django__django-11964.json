@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/query_utils.py\",\"confidence\":0.86,\"confidence_reason\":\"`DeferredAttribute` is the descriptor all standard model fields use; because it currently only implements `__get__`, assignments of `TextChoices`/`IntegerChoices` members go straight into `instance.__dict__` without coercion, leaving enum objects attached to freshly created models. Adding coercion logic here is the natural way to normalize to the underlying str/int value.\"},{\"path\":\"tests/model_fields/test_charfield.py\",\"confidence\":0.63,\"confidence_reason\":\"This test module already contains `TestCharField.test_assignment_from_choice_enum`, the scenario described in the issue. Extending it with assertions before refreshing from the database (or adding a dedicated regression test here) is the most direct way to reproduce and guard against the bug.\"},{\"path\":\"tests/model_fields/test_integerfield.py\",\"confidence\":0.58,\"confidence_reason\":\"The integer-field test suite is where `IntegerChoices` behaviors are verified (`IntegerFieldTests`, `ValidationTests`). Adding coverage to ensure assignments via `IntegerChoices` immediately yield plain ints will catch the integer side of the regression.\"],\"found_modules\":[{\"path\":\"django/db/models/query_utils.py:DeferredAttribute\",\"confidence\":0.85,\"confidence_reason\":\"This descriptor mediates model field access. It must gain a `__set__` (or equivalent hook) that strips `enum.Enum` wrappers so stored values are the primitive str/int expected by fields.\"},{\"path\":\"tests/model_fields/test_charfield.py:TestCharField\",\"confidence\":0.62,\"confidence_reason\":\"Houses the existing enum-choice assignment test; augmenting this class with pre-refresh assertions will verify that char fields normalize `TextChoices` immediately.\"},{\"path\":\"tests/model_fields/test_integerfield.py:IntegerFieldTests\",\"confidence\":0.56,\"confidence_reason\":\"This class checks integer-field typing; incorporating an `IntegerChoices`-centric assertion here will ensure int fields mirror the char-field fix.\"}],\"found_functions\":[{\"path\":\"django/db/models/query_utils.py:DeferredAttribute.__set__\",\"confidence\":0.85,\"confidence_reason\":\"Implementing/adjusting this setter to detect `enum.Enum` instances and replace them with `.value` is the key change that will keep model attributes as primitive types right after assignment.\"},{\"path\":\"tests/model_fields/test_charfield.py:TestCharField.test_assignment_from_choice_enum\",\"confidence\":0.61,\"confidence_reason\":\"Updating this test (or a sibling in the same class) to assert the type/`str()` of `TextChoices` values before a database round-trip will reproduce the reported failure and verify the fix.\"},{\"path\":\"tests/model_fields/test_integerfield.py:IntegerFieldTests.test_types\",\"confidence\":0.55,\"confidence_reason\":\"This method already checks that integer-field assignments preserve `int` types; extending it (or adding a nearby test) to cover `IntegerChoices` members will ensure integer choices get normalized immediately.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/models/query_utils.py",
+    "tests/model_fields/test_charfield.py",
+    "tests/model_fields/test_integerfield.py"
+  ],
+  "found_modules": [
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "tests/model_fields/test_charfield.py:TestCharField",
+    "tests/model_fields/test_integerfield.py:IntegerFieldTests"
+  ],
+  "found_entities": [
+    "django/db/models/query_utils.py:__set__",
+    "tests/model_fields/test_charfield.py:test_assignment_from_choice_enum",
+    "tests/model_fields/test_integerfield.py:test_types"
+  ]
+}

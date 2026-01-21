@@ -1,0 +1,55 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/simplify.py",
+    "sympy/simplify.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:sympy.simplify.fu",
+    "sympy/simplify/trigsimp.py:sympy.simplify.trigsimp",
+    "sympy/simplify/simplify.py:sympy.simplify.simplify",
+    "sympy/simplify.py:fu",
+    "sympy/simplify.py:trigsimp",
+    "sympy/simplify.py:simplify",
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.95,
+      "confidence_reason": "The offending `if (rv.exp < 0) == True` and similar checks live here and attempt to order complex exponents, causing the TypeError."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR5",
+      "confidence": 0.7,
+      "confidence_reason": "TR5 is just a wrapper around _TR56 for sin-powers, so it needs matching guards (or updated invocation) to avoid passing complex exponents."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.7,
+      "confidence_reason": "TR6 wraps _TR56 for cos-powers, and the reported failure arises while simplifying cos(x)**I, so this entry point must be hardened."
+    },
+    {
+      "path": "sympy/simplify/trigsimp.py:_futrig",
+      "confidence": 0.5,
+      "confidence_reason": "This function applies TR5/TR6 within the greedy rule tree; it may need to skip those rewrites when exponents are non-integer or non-real to prevent the crash."
+    }
+  ],
+  "raw_output_loc": [
+    "TypeError stack trace shows failing comparison inside sympy/simplify/fu.py line ~504 when simplifying cos(x)**I."
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig",
+    "sympy/simplify.py:fu",
+    "sympy/simplify.py:trigsimp",
+    "sympy/simplify.py:simplify"
+  ]
+}

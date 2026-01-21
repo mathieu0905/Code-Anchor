@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:<module>",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session.isinitpath"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.9,
+      "confidence_reason": "Lines 168‑188 explicitly append \"__init__.py\" to python_files for every non-initial path, which directly explains why random package __init__.py files are imported."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.64,
+      "confidence_reason": "This method (lines 667‑709) imports the package’s __init__.py and walks subdirectories; constraining when it yields Module objects would prevent unwanted __init__.py collection."
+    },
+    {
+      "path": "src/_pytest/main.py:Session.isinitpath",
+      "confidence": 0.46,
+      "confidence_reason": "Used in pytest_collect_file to decide whether to enforce python_files; its definition (line 419) needs to be consistent with the intended behavior for explicitly requested paths."
+    }
+  ],
+  "raw_output_loc": [
+    "Investigated src/_pytest/python.py lines 168‑709 and testing/test_collection.py lines 947‑1094 to trace __init__.py handling."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session.isinitpath",
+    "src/_pytest/python.py:<module>",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ]
+}

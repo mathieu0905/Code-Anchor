@@ -1,0 +1,26 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/physics/units/tests/test_dimensions.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+      "confidence": 0.9,
+      "confidence_reason": "The Function clause of _collect_factor_and_dimension currently returns (expr.func(factors), *dims) without checking DimensionSystem.is_dimensionless; adjusting this logic to collapse dimensionless arguments (and possibly error on dimensionful ones) will prevent ValueError when adding exp(second/(ohm*farad)) to scalars."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: SI._collect_factor_and_dimension(exp(second/(ohm*farad))) -> (E, Dimension(time/(capacitance*impedance))) even though SI.get_dimension_system().is_dimensionless(Dimension(time/(capacitance*impedance))) is True."
+  ],
+  "found_entities": [
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+    "sympy/physics/units/unitsystem.py:UnitSystem"
+  ]
+}

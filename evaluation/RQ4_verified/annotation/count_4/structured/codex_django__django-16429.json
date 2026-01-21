@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "tests/template_tests/filter_tests/test_timesince.py"
+  ],
+  "found_modules": [
+    "django/utils/timesince.py:module",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests",
+    "django/utils/timesince.py:timesince",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests.test_timesince06"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.9,
+      "confidence_reason": "Responsible for converting dates to datetimes and choosing the reference pivot; currently drops `tzinfo` when building comparison datetimes, leading directly to the reported naive/aware subtraction error."
+    },
+    {
+      "path": "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones",
+      "confidence": 0.58,
+      "confidence_reason": "Existing test already checks timezone handling; extending or mirroring it with a >1 month interval reproduces the crash and validates the fix."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests.test_timesince06",
+      "confidence": 0.37,
+      "confidence_reason": "This filter test verifies timezone-aware comparisons; adjusting it (or adding a sibling) to cover longer intervals ensures the template layer benefits from the same fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: `now = timezone.now(); d = now - datetime.timedelta(days=31); timesince(d)` under `USE_TZ=True` raises `TypeError: can't subtract offset-naive and offset-aware datetimes`."
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_different_timezones",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests.test_timesince06",
+    "django/utils/timesince.py:module",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests"
+  ]
+}

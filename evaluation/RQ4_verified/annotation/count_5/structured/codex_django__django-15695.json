@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/operations/models.py\",\"confidence\":0.72,\"confidence_reason\":\"All migration operations dealing with indexes live here (see the existing AddIndex/RemoveIndex implementations). The reported failure is in the RenameIndex operation, so this file must be adjusted to compute and restore the old auto-generated index name when rolling back.\"},{\"path\":\"django/db/backends/base/schema.py\",\"confidence\":0.56,\"confidence_reason\":\"SchemaEditor helpers such as _constraint_names() and _delete_composed_index() are the only places that know how to resolve database-level names for implicit unique_together indexes. RenameIndex needs to reuse that logic to derive the original name on rollback.\"},{\"path\":\"tests/migrations/test_operations.py\",\"confidence\":0.41,\"confidence_reason\":\"OperationTests already cover migrations like RenameModel and the diff in the issue description extends this test file. A regression test ensuring RenameIndex can be replayed after reversing fits here.\"],\"found_modules\":[{\"path\":\"django/db/migrations/operations/models.py:RenameIndex\",\"confidence\":0.72,\"confidence_reason\":\"This operation (defined alongside AddIndex/RemoveIndex) encapsulates the forwards/backwards rename behavior. It currently assumes both names exist explicitly; it must be taught to reconstruct implicit unique_together names before calling the schema editor.\"},{\"path\":\"django/db/backends/base/schema.py:BaseDatabaseSchemaEditor\",\"confidence\":0.56,\"confidence_reason\":\"RenameIndex will need BaseDatabaseSchemaEditor utilities (_constraint_names, _delete_composed_index, _create_index_name) to look up auto-generated constraint/index names. The editor may also need a small helper for renaming composed indexes safely.\"},{\"path\":\"tests/migrations/test_operations.py:OperationTests\",\"confidence\":0.41,\"confidence_reason\":\"The regression described in the issue belongs in OperationTests where other migration operations are exercised; adding a dedicated test method for RenameIndex ensures the forward pass can run after a rollback.\"],\"found_functions\":[{\"path\":\"django/db/migrations/operations/models.py:RenameIndex.database_forwards\",\"confidence\":0.68,\"confidence_reason\":\"Needs to be tolerant when the target name already exists (e.g., after a failed rollback) and should likely no-op if the index is already renamed.\"},{\"path\":\"django/db/migrations/operations/models.py:RenameIndex.database_backwards\",\"confidence\":0.72,\"confidence_reason\":\"This is where the old auto-generated name must be restored. It should call into the schema editor to resolve the implicit unique_together index name rather than assuming a stored name.\"},{\"path\":\"django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._constraint_names\",\"confidence\":0.56,\"confidence_reason\":\"RenameIndex has to introspect constraint/index names for unique_together fields that never had explicit names. Reusing or extending this helper is required to compute the name to rename back to.\"}],\"raw_output_loc\":[\"See issue snippet referencing tests/migrations/test_operations.py around the OperationTests class where the new regression should live.\"]}"
+  ],
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "django/db/backends/base/schema.py",
+    "tests/migrations/test_operations.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "tests/migrations/test_operations.py:OperationTests"
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:database_forwards",
+    "django/db/migrations/operations/models.py:database_backwards",
+    "django/db/backends/base/schema.py:_constraint_names"
+  ]
+}

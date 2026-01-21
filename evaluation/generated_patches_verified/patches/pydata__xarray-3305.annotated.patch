@@ -1,0 +1,37 @@
+diff --git a/xarray/core/dataarray.py b/xarray/core/dataarray.py
+index 807badd..e04d175 100644
+--- a/xarray/core/dataarray.py
++++ b/xarray/core/dataarray.py
+@@ -53,7 +53,7 @@ from .coordinates import (
+ from .dataset import Dataset, merge_indexes, split_indexes
+ from .formatting import format_item
+ from .indexes import Indexes, default_indexes
+-from .options import OPTIONS
++from .options import OPTIONS, _get_keep_attrs
+ from .utils import ReprObject, _check_inplace, either_dict_or_kwargs
+ from .variable import (
+     IndexVariable,
+@@ -2872,10 +2872,21 @@ class DataArray(AbstractArray, DataWithCoords):
+         numpy.nanpercentile, pandas.Series.quantile, Dataset.quantile
+         """
+ 
++        if keep_attrs is None:
++            keep_attrs = _get_keep_attrs(default=False)
++
++        # use Dataset.quantile for shared implementation (including the
++        # creation of the ``quantile`` coordinate), but handle attribute
++        # retention on the DataArray level.
+         ds = self._to_temp_dataset().quantile(
+-            q, dim=dim, keep_attrs=keep_attrs, interpolation=interpolation
++            q, dim=dim, keep_attrs=False, interpolation=interpolation
+         )
+-        return self._from_temp_dataset(ds)
++        out = self._from_temp_dataset(ds)
++
++        if keep_attrs:
++            out.attrs = self.attrs
++
++        return out
+ 
+     def rank(
+         self, dim: Hashable, pct: bool = False, keep_attrs: bool = None

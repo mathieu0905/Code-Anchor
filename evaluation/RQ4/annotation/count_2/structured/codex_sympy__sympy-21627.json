@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/core/mod.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/core/power.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/core/power.py:Pow",
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/functions/elementary/complexes.py:Abs.eval",
+    "sympy/core/power.py:Pow._eval_power"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+      "confidence": 0.63,
+      "confidence_reason": "This routine computes y % (2*pi) for the imaginary part of the argument during assumption queries; with symbolic y it provokes Mod.eval and ultimately the recursion, so guarding or avoiding evaluation here is the most direct fix."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.47,
+      "confidence_reason": "Mod.eval tries to evaluate any Mod(p,q) by calling abs(p) and abs(q); for complicated p the resulting Abs→sqrt→Pow chain never terminates, so this method likely needs to skip those heuristics when p is symbolic."
+    },
+    {
+      "path": "sympy/functions/elementary/complexes.py:Abs.eval",
+      "confidence": 0.41,
+      "confidence_reason": "Abs.eval rewrites abs(expr) to sqrt(expr*conjugate(expr)) whenever it cannot prove expr is real; that rewrite is what produces the inner Pow(abs(...)) recursion in the failing trace."
+    },
+    {
+      "path": "sympy/core/power.py:Pow._eval_power",
+      "confidence": 0.35,
+      "confidence_reason": "The half-power simplification inside Pow repeatedly invokes abs(b), which immediately re-enters Abs.eval on the same complicated argument, so refining this function’s handling of symbolic bases would prevent hitting the recursion limit."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace from running PYTHONPATH=. python ... shows failure chain: cosh._eval_is_positive → Mod.eval → Abs.eval (line 943) → sqrt → Pow._eval_power (line 590) looping via abs(b)."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/functions/elementary/complexes.py:Abs.eval",
+    "sympy/core/power.py:Pow._eval_power",
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/core/power.py:Pow"
+  ]
+}

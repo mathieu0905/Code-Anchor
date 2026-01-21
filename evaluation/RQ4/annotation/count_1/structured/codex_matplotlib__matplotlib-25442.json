@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.77,
+      "confidence_reason": "This method calls disconnect when ref_artist.figure is None; it triggers the failing code path and likely needs to guard/slightly change the cleanup sequence."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.74,
+      "confidence_reason": "disconnect() uses the canvas property to remove callbacks even when ref_artist.figure is already None, which raises the AttributeError; it needs to cache the canvas or skip when unavailable."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+      "confidence": 0.7,
+      "confidence_reason": "canvas is implemented as a property accessing ref_artist.figure.canvas; when figure becomes None this property fails, so the fix probably involves caching or guarding this accessor."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/offsetbox.py:DraggableBase"
+  ]
+}

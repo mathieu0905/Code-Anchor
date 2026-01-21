@@ -1,0 +1,63 @@
+diff --git a/sphinx/ext/viewcode.py b/sphinx/ext/viewcode.py
+index a7d52a9..225afbf 100644
+--- a/sphinx/ext/viewcode.py
++++ b/sphinx/ext/viewcode.py
+@@ -32,6 +32,31 @@ logger = logging.getLogger(__name__)
+ OUTPUT_DIRNAME = '_modules'
+ 
+ 
++def is_supported_builder(app: Sphinx) -> bool:
++    """Check if *app.builder* supports viewcode extension.
++
++    This extension works only for HTML related builders derived from
++    ``StandaloneHTMLBuilder`` except ``singlehtml``.  In addition, epub
++    builders are disabled by default unless ``viewcode_enable_epub`` is
++    enabled.
++    """
++    builder = app.builder
++
++    # only HTML related builders
++    if not isinstance(builder, StandaloneHTMLBuilder):
++        return False
++
++    # disable on singlehtml builder
++    if builder.name == "singlehtml":
++        return False
++
++    # disable on epub builders by default
++    if builder.name.startswith("epub") and not app.config.viewcode_enable_epub:
++        return False
++
++    return True
++
++
+ def _get_full_modname(app: Sphinx, modname: str, attribute: str) -> Optional[str]:
+     try:
+         return get_full_modname(modname, attribute)
+@@ -51,13 +76,12 @@ def _get_full_modname(app: Sphinx, modname: str, attribute: str) -> Optional[str
+ 
+ 
+ def doctree_read(app: Sphinx, doctree: Node) -> None:
++    if not is_supported_builder(app):
++        return
++
+     env = app.builder.env
+     if not hasattr(env, '_viewcode_modules'):
+         env._viewcode_modules = {}  # type: ignore
+-    if app.builder.name == "singlehtml":
+-        return
+-    if app.builder.name.startswith("epub") and not env.config.viewcode_enable_epub:
+-        return
+ 
+     def has_tag(modname: str, fullname: str, docname: str, refname: str) -> bool:
+         entry = env._viewcode_modules.get(modname, None)  # type: ignore
+@@ -179,6 +203,9 @@ def should_generate_module_page(app: Sphinx, modname: str) -> bool:
+ 
+ 
+ def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], None, None]:
++    if not is_supported_builder(app):
++        return
++
+     env = app.builder.env
+     if not hasattr(env, '_viewcode_modules'):
+         return

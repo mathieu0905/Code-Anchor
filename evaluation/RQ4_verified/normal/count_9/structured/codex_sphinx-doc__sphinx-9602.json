@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/typing.py",
+    "sphinx/ext/autodoc/typehints.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/ext/autodoc/typehints.py:record_typehints",
+    "sphinx/util/typing.py:stringify"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.9,
+      "confidence_reason": "Directly responsible for transforming annotation strings into nodes and currently converts every literal token into py:class references, which is exactly what nitpick is warning about."
+    },
+    {
+      "path": "sphinx/domains/python.py:type_to_xref",
+      "confidence": 0.58,
+      "confidence_reason": "Creates the pending_xref nodes that nitpick inspects; adjusting it to treat literal constants differently would stop them from being flagged as missing classes."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:record_typehints",
+      "confidence": 0.36,
+      "confidence_reason": "This hook captures callable annotations and serializes them before display; adding logic to annotate Literal tokens so downstream parsers know they’re values (not classes) likely requires touching this function."
+    },
+    {
+      "path": "sphinx/util/typing.py:stringify",
+      "confidence": 0.34,
+      "confidence_reason": "Responsible for formatting typing.Literal objects into strings (e.g., it emits 'Literal[True]'); if literals need tagging or escaping so python.py doesn’t cross-reference them, the change must start here."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/domains/python.py:100-190 shows the AST-based annotation parser converting every nodes.Text token (even ast.Constant values) into type_to_xref, explaining why Literal[True] triggers nitpick warnings."
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/ext/autodoc/typehints.py:record_typehints",
+    "sphinx/util/typing.py:stringify"
+  ]
+}

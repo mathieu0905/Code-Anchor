@@ -1,0 +1,69 @@
+diff --git a/sympy/physics/quantum/dagger.py b/sympy/physics/quantum/dagger.py
+index 17da3cf..a21293e 100644
+--- a/sympy/physics/quantum/dagger.py
++++ b/sympy/physics/quantum/dagger.py
+@@ -81,9 +81,26 @@ def __new__(cls, arg):
+             obj = arg.adjoint()
+         elif hasattr(arg, 'conjugate') and hasattr(arg, 'transpose'):
+             obj = arg.conjugate().transpose()
++        else:
++            obj = None
+         if obj is not None:
+             return obj
+         return Expr.__new__(cls, arg)
+ 
++    def __mul__(self, other):
++        """Simplify products with IdentityOperator on the right.
++
++        For daggered operators the identity operator should act as a
++        multiplicative identity: Dagger(A)*I -> Dagger(A).
++        """
++        from sympy.physics.quantum.operator import IdentityOperator, Operator
++
++        if isinstance(other, IdentityOperator) and self.args:
++            base = self.args[0]
++            if isinstance(base, Operator):
++                return self
++
++        return Expr.__mul__(self, other)
++
+ adjoint.__name__ = "Dagger"
+ adjoint._sympyrepr = lambda a, b: "Dagger(%s)" % b._print(a.args[0])
+diff --git a/sympy/physics/quantum/operator.py b/sympy/physics/quantum/operator.py
+index 306bfee..6b3bb32 100644
+--- a/sympy/physics/quantum/operator.py
++++ b/sympy/physics/quantum/operator.py
+@@ -310,6 +310,14 @@ def __mul__(self, other):
+         if isinstance(other, Operator):
+             return other
+ 
++        # Treat daggered operators like generic operators so that the
++        # identity acts as a true multiplicative identity:
++        # I*Dagger(A) -> Dagger(A).
++        if isinstance(other, Dagger) and other.args:
++            base = other.args[0]
++            if isinstance(base, Operator):
++                return other
++
+         return Mul(self, other)
+ 
+     def _represent_default_basis(self, **options):
+diff --git a/sympy/physics/quantum/tests/test_dagger.py b/sympy/physics/quantum/tests/test_dagger.py
+index bcc8a28..6c1a5de 100644
+--- a/sympy/physics/quantum/tests/test_dagger.py
++++ b/sympy/physics/quantum/tests/test_dagger.py
+@@ -66,3 +66,14 @@ def test_scipy_sparse_dagger():
+     a = sparse.csr_matrix([[1.0 + 0.0j, 2.0j], [-1.0j, 2.0 + 0.0j]])
+     adag = a.copy().transpose().conjugate()
+     assert np.linalg.norm((Dagger(a) - adag).todense()) == 0.0
++
++
++def test_dagger_identity_operator_simplification():
++    from sympy.physics.quantum import Operator, IdentityOperator
++
++    A = Operator('A')
++    I = IdentityOperator()
++    B = Dagger(A)
++
++    assert B*I == B
++    assert I*B == B

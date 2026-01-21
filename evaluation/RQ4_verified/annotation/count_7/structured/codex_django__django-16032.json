@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "tests/annotations/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:In",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/query.py:QuerySet.alias"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.78,
+      "confidence_reason": "This method explicitly decides whether to call clear_select_clause/add_fields(['pk']); the check currently misses alias()-altered querysets, leading to the multi-column subquery error."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.has_select_fields",
+      "confidence": 0.64,
+      "confidence_reason": "The boolean this property returns is what In.process_rhs inspects; alias() changes annotation_select_mask so this function likely needs adjustment to keep returning False for default selects."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.alias",
+      "confidence": 0.51,
+      "confidence_reason": "alias() calls _annotate(..., select=False) and manipulates annotation_select_mask, which now inadvertently signals that the subquery has a fixed select list; revisiting this method (or the associated mask handling) is necessary to resolve the bug."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/annotations/tests.py (new test test_annotation_and_alias_filter_in_subquery as described in issue)"
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/lookups.py:In",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

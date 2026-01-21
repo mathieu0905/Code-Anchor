@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_numbers.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.94,
+      "confidence_reason": "The early return checking p.is_Pow and p.base == q ignores the integrality of q; modifying this branch fixes the bug."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval.doit",
+      "confidence": 0.83,
+      "confidence_reason": "The helper containing the problematic simplification needs to verify q.is_integer (or similar) before returning zero for powers."
+    },
+    {
+      "path": "sympy/core/tests/test_arit.py:test_Mod",
+      "confidence": 0.6,
+      "confidence_reason": "Adding a regression asserting Mod(x**2, x) remains unevaluated unless x is integer will go in this test function."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/mod.py:Mod"
+  ]
+}

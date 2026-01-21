@@ -1,0 +1,63 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "sympy/polys/compatibility.py"
+  ],
+  "found_modules": [
+    "sympy/polys/factortools.py:factortools",
+    "sympy/polys/tests/test_factortools.py:test_factortools",
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.95,
+      "confidence_reason": "The issue explicitly requests replacing this function’s Mignotte bound with the Knuth–Cohen bound for univariate polynomials."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Multivariate version must be updated in tandem so dmp-factorization routines use the new Knuth–Cohen limit."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.86,
+      "confidence_reason": "Unit test currently expects 32 (Mignotte) for 2*x**2+3*x+4; will fail unless adjusted to the new bound value."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.84,
+      "confidence_reason": "Multivariate test mirrors the univariate expectation and likewise needs the updated Knuth–Cohen result."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+      "confidence": 0.77,
+      "confidence_reason": "Test derives a prime p = nextprime(R.dmp_zz_mignotte_bound(w_1)); changing the bound alters p and subsequent assertions."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail",
+      "confidence": 0.71,
+      "confidence_reason": "This XFAIL test also computes p via dmp_zz_mignotte_bound, so its setup constants depend on the new bound."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail",
+    "sympy/polys/factortools.py:factortools",
+    "sympy/polys/tests/test_factortools.py:test_factortools",
+    "sympy/polys/compatibility.py:IPolys"
+  ]
+}

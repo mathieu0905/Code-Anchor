@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/text.py:_AnnotationBase",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/text.py:_AnnotationBase.draggable"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.84,
+      "confidence_reason": "This method (lines 2083-2088) detects when the reference artist lost its figure and immediately calls self.disconnect(), which currently leads to the AttributeError because disconnect still accesses self.canvas even though figure is None."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.84,
+      "confidence_reason": "Disconnect (lines 2095-2104) calls self.canvas.mpl_disconnect for every callback; when figure is gone, the canvas property dereferences None. It likely needs to cache the canvas or guard against a missing figure."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+      "confidence": 0.76,
+      "confidence_reason": "The property (line 2021) always returns self.ref_artist.figure.canvas; once ref_artist.figure is cleared (as happens when mplcursors removes the annotation) this accessor raises AttributeError, so it probably needs a fallback/weakref."
+    },
+    {
+      "path": "lib/matplotlib/text.py:_AnnotationBase.draggable",
+      "confidence": 0.42,
+      "confidence_reason": "This method (lines 2063-2099) toggles DraggableAnnotation helpers; ensuring it cleans up or disables the helper when annotations are removed would prevent DraggableBase from trying to disconnect after the figure reference is gone."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/offsetbox.py:1975-2104 (DraggableBase definitions, captured via nl -ba)",
+    "lib/matplotlib/text.py:2063-2099 (_AnnotationBase.draggable implementation)"
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/text.py:_AnnotationBase.draggable",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/text.py:_AnnotationBase"
+  ]
+}

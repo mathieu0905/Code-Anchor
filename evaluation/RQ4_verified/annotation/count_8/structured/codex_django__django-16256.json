@@ -1,0 +1,68 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "tests/async/tests.py",
+    "tests/get_or_create/tests.py",
+    "django/db/models/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.update_or_create"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.create",
+      "confidence": 0.83,
+      "confidence_reason": "Method at ~886 injects the parent instance before saving; async `acreate()` must wrap this function rather than the plain QuerySet version."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_or_create",
+      "confidence": 0.81,
+      "confidence_reason": "Located around 897, it performs FK checks and assigns the relation; `aget_or_create()` should await this path to keep behavior identical."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.update_or_create",
+      "confidence": 0.8,
+      "confidence_reason": "Around line 908 it ensures the relation is added when a new object is created; async wrapper must delegate here so the relation isn’t dropped."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.create",
+      "confidence": 0.79,
+      "confidence_reason": "Method near 1348 creates the object and immediately adds it to the through table; `acreate()` needs to await this logic to keep the relation consistent."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_or_create",
+      "confidence": 0.78,
+      "confidence_reason": "Around 1358, this method adds the relation only when `created` is True; async `aget_or_create()` must wrap it so through rows aren’t skipped."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.update_or_create",
+      "confidence": 0.77,
+      "confidence_reason": "At roughly 1370 it invokes `add()` when a new object is returned; `aupdate_or_create()` needs to mirror this to avoid missing links."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue notes already point to django/db/models/fields/related_descriptors.py as the spot to add async wrappers for reverse FK and M2M related managers."
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

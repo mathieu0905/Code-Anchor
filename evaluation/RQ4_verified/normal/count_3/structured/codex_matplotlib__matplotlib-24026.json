@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/rcsetup.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:<module>",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/rcsetup.py:<module>",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.78,
+      "confidence_reason": "This function handles stackplot drawing and currently calls axes.set_prop_cycle(color=colors) before obtaining colors via axes._get_lines.get_next_color(); revising this routine to iterate colors locally would both prevent the ValueError and stop altering the Axes cycler."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:set_prop_cycle",
+      "confidence": 0.47,
+      "confidence_reason": "Method invoked by stackplot when colors=... is provided; it resets the Axes cycler and performs validation that disallows 'C#', so stackplot either needs to stop calling it or Axes.set_prop_cycle must gain a safe way to apply temporary color lists."
+    },
+    {
+      "path": "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle",
+      "confidence": 0.35,
+      "confidence_reason": "Validator called during set_prop_cycle rejects any 'C#' string and raises the ValueError seen in the report; if stackplot must continue to use set_prop_cycle, this function would need to be relaxed or bypassed."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/stackplot.py:Lines 44-80 show stackplot() stacking data, calling axes.set_prop_cycle(color=colors), then consuming axes._get_lines.get_next_color().",
+    "lib/matplotlib/axes/_base.py:Lines 1550+ document Axes.set_prop_cycle(), the routine that rewrites the Axes color cycler using validators from rcsetup.",
+    "lib/matplotlib/rcsetup.py:Lines 282-290 define validate_color_for_prop_cycle(), which raises the ValueError for 'C#' tokens inserted into a property cycle."
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle",
+    "lib/matplotlib/stackplot.py:<module>",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/rcsetup.py:<module>"
+  ]
+}

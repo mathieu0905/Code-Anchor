@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/expressions.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/expressions.py:Subquery._resolve_output_field"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:Lookup.get_prep_lookup",
+      "confidence": 0.69,
+      "confidence_reason": "Lines 70-75 are where the failing call originates; enhancing this method to detect SimpleLazyObject-wrapped models (and use their pk) would directly resolve the TypeError."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_lookup_value",
+      "confidence": 0.56,
+      "confidence_reason": "Lines 1062-1074 resolve expressions for filter RHS values. This is the earliest common point to unwrap SimpleLazyObject instances or replace model objects with their primary keys before lookup dispatch."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery._resolve_output_field",
+      "confidence": 0.44,
+      "confidence_reason": "Lines 1037-1039 pick the output_field propagated to the outer annotation. Ensuring nested subqueries that ultimately represent a ForeignKey keep a ForeignKey output_field would keep RelatedLookupMixin in play and avoid ever calling IntegerField.get_prep_value(SimpleLazyObject)."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue stack trace: django/db/models/lookups.py:70 → django/db/models/fields/__init__.py:968."
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/expressions.py:Subquery._resolve_output_field",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/expressions.py:Subquery"
+  ]
+}

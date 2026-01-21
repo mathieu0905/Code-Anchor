@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/variable.py\",\"confidence\":0.83,\"confidence_reason\":\"Both reported repros boil down to tuple-style inputs eventually calling `as_variable`/`as_compatible_data`, and that code path currently does `getattr(data, \\\"values\\\", data)` which pulls `.values` from DataArray objects and forces dask arrays to compute.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.72,\"confidence_reason\":\"`Dataset.update` delegates to `dataset_update_method` → `merge_core`, whose gathering logic (`collect_variables_and_indexes`) converts mapping values into Variables via `as_variable`; tuple entries in update dicts hit this code path and therefore trigger the eager evaluation.\"},{\"path\":\"xarray/core/dataset.py\",\"confidence\":0.55,\"confidence_reason\":\"The public `Dataset.update` API described in the issue is defined here and simply wraps `dataset_update_method`, so any change to preserve dask chunks must ensure this method keeps channeling lazy data through to the resulting Dataset.\"],\"found_modules\":[{\"path\":\"xarray/core/dataset.py:Dataset\",\"confidence\":0.55,\"confidence_reason\":\"`Dataset.update` is the user-facing method that now strips chunking, so verifying how the `Dataset` class wires into merge/update behavior is necessary before adjusting internals.\"},{\"path\":\"xarray/core/merge.py:collect_variables_and_indexes\",\"confidence\":0.72,\"confidence_reason\":\"This module-level helper (invoked by `dataset_update_method`) unpacks mapping entries—when the value is a tuple containing a DataArray it feeds straight into `as_variable`, so this portion of the merge module likely needs to be aware of DataArray inputs to avoid eager computation.\"},{\"path\":\"xarray/core/variable.py:Variable\",\"confidence\":0.83,\"confidence_reason\":\"Creating Variables from user-provided tuple inputs goes through the `Variable` constructor plus `as_variable`/`as_compatible_data`, and currently that process dereferences `.values` on DataArray inputs, which is exactly what materializes the dask chunks.\"],\"found_functions\":[{\"path\":\"xarray/core/dataset.py:Dataset.update\",\"confidence\":0.55,\"confidence_reason\":\"Demonstrated call site in the issue; it immediately calls `dataset_update_method`, so any guardrails or post-processing to keep arrays chunked would go through this method.\"},{\"path\":\"xarray/core/merge.py:dataset_update_method\",\"confidence\":0.69,\"confidence_reason\":\"This function prepares the objects that `merge_core` will combine; it could drop conflicting coords or coerce values before they enter `as_variable`, so teaching it to unwrap DataArrays inside tuple specs would stop the eager compute observed in the repro.\"},{\"path\":\"xarray/core/variable.py:as_variable\",\"confidence\":0.83,\"confidence_reason\":\"When the update dict contains entries like `(dims, data_array)` this function hits the tuple branch, builds a `Variable(*obj)`, and ultimately invokes `as_compatible_data`, so augmenting it to detect DataArray payloads (and reuse their `.variable`/`.data`) would retain chunking.\"},{\"path\":\"xarray/core/variable.py:as_compatible_data\",\"confidence\":0.8,\"confidence_reason\":\"Inside the tuple → Variable path this helper currently does `data = getattr(data, \\\"values\\\", data)` which pulls NumPy-backed `.values` from DataArray inputs (triggering computation); special-casing DataArray objects so that we return their `.data` (which can be a dask array) would directly resolve the regression.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/dataset.py:Dataset",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/variable.py:Variable"
+  ],
+  "found_entities": [
+    "xarray/core/dataset.py:update",
+    "xarray/core/merge.py:dataset_update_method",
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/variable.py:as_compatible_data"
+  ]
+}

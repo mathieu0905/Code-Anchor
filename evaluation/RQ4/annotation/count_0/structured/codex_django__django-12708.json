@@ -1,0 +1,62 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/base/schema.py",
+    "django/db/migrations/autodetector.py",
+    "tests/migrations/test_operations.py",
+    "tests/migrations/test_autodetector.py"
+  ],
+  "found_modules": [
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "tests/migrations/test_operations.py:OperationTests",
+    "tests/migrations/test_autodetector.py:AutodetectorTests",
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/backends/base/schema.py:_constraint_names",
+    "django/db/migrations/autodetector.py:generate_altered_index_together",
+    "django/db/migrations/autodetector.py:create_altered_indexes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/base/schema.py:_delete_composed_index",
+      "confidence": 0.84,
+      "confidence_reason": "Currently calls _constraint_names with only index=True so both the unique_together constraint and the non-unique index are matched, triggering the ValueError described in the issue; it needs to filter out unique constraints when removing index_together entries."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:alter_index_together",
+      "confidence": 0.74,
+      "confidence_reason": "This method is the caller that passes {'index': True} into _delete_composed_index; it likely needs to pass unique=False (or otherwise distinguish constraint types) so that only the meta index is dropped."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:_constraint_names",
+      "confidence": 0.6,
+      "confidence_reason": "The helper marks unique constraints as indexes, which is why deleting an index_together currently locates two constraints; ensuring it can differentiate unique vs non-unique targets (or adjusting its callers) is central to the fix."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:generate_altered_index_together",
+      "confidence": 0.64,
+      "confidence_reason": "Always emits AlterIndexTogether when the option changes, even if the same columns are covered by a new Index object; it needs to check whether the removal is purely a declaration move before scheduling schema work."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:create_altered_indexes",
+      "confidence": 0.58,
+      "confidence_reason": "Computes the added/removed Meta.indexes without accounting for index_together combos, so moving an index between declarations currently yields redundant AddIndex/RemoveIndex operations; refining this function would prevent the re-creation described in point 2."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/backends/base/schema.py:553-567 – _delete_composed_index raises when multiple constraints (unique + non-unique) match the same columns.",
+    "django/db/migrations/autodetector.py:1140-1175 & 1270-1335 – Autodetector schedules AddIndex and AlterIndexTogether independently, so moving an index definition between options produces redundant drop/create operations."
+  ],
+  "found_entities": [
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/backends/base/schema.py:_constraint_names",
+    "django/db/migrations/autodetector.py:generate_altered_index_together",
+    "django/db/migrations/autodetector.py:create_altered_indexes",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "tests/migrations/test_operations.py:OperationTests",
+    "tests/migrations/test_autodetector.py:AutodetectorTests"
+  ]
+}

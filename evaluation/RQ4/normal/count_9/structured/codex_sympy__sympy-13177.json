@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_assumptions.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/tests/test_assumptions.py:test_issue_10024",
+    "sympy/core/mod.py:Mod.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.96,
+      "confidence_reason": "The erroneous simplification stems from the condition in `Mod.eval` that treats `p.is_Pow and p.base == q` as zero regardless of q’s integrality, so the fix belongs here."
+    },
+    {
+      "path": "sympy/core/tests/test_arit.py:test_Mod",
+      "confidence": 0.75,
+      "confidence_reason": "Needs a regression asserting that substituting a non-integer numeric into `Mod(x**2, x)` produces the same numeric remainder as Python rather than simplifying to zero."
+    },
+    {
+      "path": "sympy/core/tests/test_assumptions.py:test_issue_10024",
+      "confidence": 0.55,
+      "confidence_reason": "Assumption regression tests should cover the scenario where `Mod(x**2, x)` remains unknown instead of zero when `x` lacks an integer assumption."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/tests/test_assumptions.py:test_issue_10024",
+    "sympy/core/mod.py:Mod"
+  ]
+}

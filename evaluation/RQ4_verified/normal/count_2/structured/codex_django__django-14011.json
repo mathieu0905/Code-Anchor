@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+    "django/test/testcases.py:LiveServerThread._create_server",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+      "confidence": 0.68,
+      "confidence_reason": "Overriding this hook (or equivalent) is the natural place to wrap request handling and call connections.close_all(), ensuring each worker thread releases its DB connections."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerThread._create_server",
+      "confidence": 0.46,
+      "confidence_reason": "Determines which server class is instantiated; adjustments here (or adding mixins) might be necessary to use a connection-closing ThreadedWSGIServer variant."
+    },
+    {
+      "path": "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+      "confidence": 0.33,
+      "confidence_reason": "Existing test ensures overrides are closed; it should be expanded or accompanied by a new test covering threaded request workers, driving the reported failure."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+    "django/test/testcases.py:LiveServerThread._create_server",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ]
+}

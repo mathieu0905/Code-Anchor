@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/core/sympify.py",
+    "sympy/parsing/tests/test_sympy_parser.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/core/sympify.py:sympify",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.77,
+      "confidence_reason": "Directly responsible for converting `x/4 - 3/4` into an `Add` node with evaluate=False; currently it lets the constant escape outside the surrounding `ceiling`, leading to the observed `ceiling(x/4) - 3/4` result."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.6,
+      "confidence_reason": "Constructs the modified AST fed into `compile` when `evaluate=False`; any correction to the transformer must also ensure this helper still fixes locations and keeps the call within the function argument."
+    },
+    {
+      "path": "sympy/core/sympify.py:sympify",
+      "confidence": 0.5,
+      "confidence_reason": "User reproduces the bug via `sympy.sympify('4*ceiling(x/4 - 3/4)', evaluate=False)`; after parser corrections, this function should be validated to ensure it now returns `4*ceiling(x/4 - 3/4)` instead of `4*ceiling(x/4) - 3`."
+    }
+  ],
+  "raw_output_loc": [
+    "Running `python - <<'PY' ... parse_expr(\"ceiling(x/4 - 3/4)\", evaluate=False)` currently prints `ceiling(x/4) + (-1)*3*1/4`, confirming the parser drops the subtraction from the ceiling argument."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/physics/units/quantities.py",
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/physics/units/dimensions.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/quantities.py:Quantity",
+    "sympy/physics/units/dimensions.py:Dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+    "sympy/physics/units/quantities.py:get_dimensional_expr",
+    "sympy/physics/units/tests/test_quantities.py:test_factor_and_dimension"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+      "confidence": 0.93,
+      "confidence_reason": "The Function-handling block (lines ~302-310) never reduces exp(Dimension(1)) to Dimension(1), so exp(second/(ohm*farad)) is treated as dimensionful; this is the exact location where the bug manifests."
+    },
+    {
+      "path": "sympy/physics/units/quantities.py:get_dimensional_expr",
+      "confidence": 0.58,
+      "confidence_reason": "Its Function clause already collapses dimensionless arguments to 1, so _collect_factor_and_dimension should mirror that behavior; reviewing both functions keeps unit propagation consistent."
+    },
+    {
+      "path": "sympy/physics/units/tests/test_quantities.py:test_factor_and_dimension",
+      "confidence": 0.55,
+      "confidence_reason": "This test suite exercises Quantity._collect_factor_and_dimension; adding the exp(second/(ohm*farad)) + 100 regression test here will protect the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/physics/units/quantities.py:271-311, 302-310 show the current Function handling that returns expr.func(*(d[1] ...))",
+    "sympy/physics/units/tests/test_quantities.py:450-488 already test exp/log combinations and is the natural place for the new regression test",
+    "sympy/physics/units/dimensions.py:385-404 and 763-789 define Dimension.is_dimensionless and DimensionSystem.is_dimensionless used to detect dimensionless expressions"
+  ],
+  "found_entities": [
+    "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+    "sympy/physics/units/quantities.py:get_dimensional_expr",
+    "sympy/physics/units/tests/test_quantities.py:test_factor_and_dimension",
+    "sympy/physics/units/quantities.py:Quantity",
+    "sympy/physics/units/dimensions.py:Dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "django/db/models/sql/compiler.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/sql/query.py:Query.set_annotation_mask",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.get_count",
+      "confidence": 0.9,
+      "confidence_reason": "This method currently clones the query and adds Count('*') but leaves self.annotation_select untouched, so all existing annotations remain in the generated COUNT SQL. The fix needs to prune or mask them here."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.get_aggregation",
+      "confidence": 0.64,
+      "confidence_reason": "get_count() delegates to get_aggregation(), which copies annotation_select into an inner query. To strip unused annotations we likely need to adjust how this helper builds annotation masks before compiling the COUNT."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.set_annotation_mask",
+      "confidence": 0.59,
+      "confidence_reason": "Masking is the existing mechanism to hide annotations from SELECT. A solution would use or extend this helper to keep only annotations referenced by filters/orderings when producing a COUNT."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.count",
+      "confidence": 0.55,
+      "confidence_reason": "If masking should only affect the COUNT evaluation and not the queryset reused later, QuerySet.count() may need to clone and adjust the annotation mask before calling Query.get_count()."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.48,
+      "confidence_reason": "Removing annotations from annotation_select changes how ORDER BY references are resolved; this method already falls back to query.annotations but should be reviewed to ensure count() masking doesn’t break annotated ordering."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: Book.objects.annotate(Count('chapters')).count() still injects the Count('chapters') annotation into the COUNT query."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/sql/query.py:Query.set_annotation_mask",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler"
+  ]
+}

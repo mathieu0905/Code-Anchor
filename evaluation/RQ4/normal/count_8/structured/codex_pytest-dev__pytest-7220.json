@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/nodes.py\",\"confidence\":0.78,\"confidence_reason\":\"Node._repr_failure_py decides how pytest formats file paths for failures; it currently bases the abspath flag on the live cwd so changing directories in fixtures affects displayed paths. Fix likely involves using the original invocation directory here.\"},{\"path\":\"src/_pytest/_code/code.py\",\"confidence\":0.74,\"confidence_reason\":\"FormattedExcinfo and ExceptionInfo in this file build ReprFileLocation entries by calling py.path.local().bestrelpath(), which implicitly uses the current cwd, producing ../ prefixes after chdir; needs adjustment to respect pytest’s initial start dir.\"},{\"path\":\"src/_pytest/config/__init__.py\",\"confidence\":0.42,\"confidence_reason\":\"Config exposes invocation_dir/invocation_params.dir, the path pytest was started from. Any fix should leverage this value, so this module is relevant when threading that context into the traceback formatting code.\"],\"found_modules\":[{\"path\":\"src/_pytest/nodes.py:Node\",\"confidence\":0.78,\"confidence_reason\":\"Node._repr_failure_py constructs the ReprExceptionInfo for item failures, choosing whether to make paths relative. It is the integration point between config and FormattedExcinfo so changes here would control path behavior.\"},{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo\",\"confidence\":0.74,\"confidence_reason\":\"FormattedExcinfo is responsible for building traceback entries and applies _makepath when generating ReprFileLocation paths. Adjusting it to use the invocation directory would fix the displayed location.\"},{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo\",\"confidence\":0.6,\"confidence_reason\":\"ExceptionInfo.getrepr orchestrates the FormattedExcinfo configuration; it may need a new parameter (e.g. base path) forwarded from Node._repr_failure_py to FormattedExcinfo so paths stay tied to the original directory.\"}],\"found_functions\":[{\"path\":\"src/_pytest/nodes.py:_repr_failure_py\",\"confidence\":0.78,\"confidence_reason\":\"Currently sets abspath False purely by checking os.getcwd(); when fixtures chdir this causes FormattedExcinfo to compute paths relative to the wrong directory, so this function must be updated to use config.invocation_dir or pass a custom base path.\"},{\"path\":\"src/_pytest/_code/code.py:FormattedExcinfo._makepath\",\"confidence\":0.74,\"confidence_reason\":\"Uses py.path.local().bestrelpath(path) which references the live cwd, producing ../ prefixes once tests chdir. Needs to anchor relative paths to the invocation directory.\"},{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo.getrepr\",\"confidence\":0.6,\"confidence_reason\":\"Creates FormattedExcinfo with current parameters; to keep file paths stable it probably requires accepting the invocation directory/base path from Node._repr_failure_py and propagating it to FormattedExcinfo for use by _makepath.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "src/_pytest/nodes.py",
+    "src/_pytest/_code/code.py",
+    "src/_pytest/config/__init__.py"
+  ],
+  "found_modules": [
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo"
+  ],
+  "found_entities": [
+    "src/_pytest/nodes.py:_repr_failure_py",
+    "src/_pytest/_code/code.py:_makepath",
+    "src/_pytest/_code/code.py:getrepr"
+  ]
+}

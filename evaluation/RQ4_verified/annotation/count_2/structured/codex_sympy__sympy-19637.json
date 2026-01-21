@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.9,
+      "confidence_reason": "Responsible for the faulty `hit = kern in s` check without guaranteeing `kern` exists; direct location of the UnboundLocalError."
+    },
+    {
+      "path": "sympy/core/sympify.py:kernS._clear",
+      "confidence": 0.41,
+      "confidence_reason": "Nested helper that removes the temporary `kern` placeholder; any change to the placeholder logic likely requires coordinating with `_clear` to avoid KeyErrors or stale substitutions."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.58,
+      "confidence_reason": "Unit test covering the API; adding the reported input ensures the fixed behavior is locked in and prevents regression."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:603",
+    "sympy/core/tests/test_sympify.py:816"
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ]
+}

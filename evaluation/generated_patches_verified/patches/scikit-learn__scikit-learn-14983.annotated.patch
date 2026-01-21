@@ -1,0 +1,28 @@
+diff --git a/sklearn/model_selection/_split.py b/sklearn/model_selection/_split.py
+index 8f7489d..aa89e9d 100644
+--- a/sklearn/model_selection/_split.py
++++ b/sklearn/model_selection/_split.py
+@@ -1220,6 +1220,11 @@ class RepeatedKFold(_RepeatedSplits):
+         super().__init__(
+             KFold, n_repeats, random_state, n_splits=n_splits)
+ 
++    def __repr__(self):
++        # Delegate to the shared pretty-print helper for consistency
++        # with other CV splitters.
++        return _build_repr(self)
++
+ 
+ class RepeatedStratifiedKFold(_RepeatedSplits):
+     """Repeated Stratified K-Fold cross validator.
+@@ -1274,6 +1279,11 @@ class RepeatedStratifiedKFold(_RepeatedSplits):
+         super().__init__(
+             StratifiedKFold, n_repeats, random_state, n_splits=n_splits)
+ 
++    def __repr__(self):
++        # Delegate to the shared pretty-print helper for consistency
++        # with other CV splitters.
++        return _build_repr(self)
++
+ 
+ class BaseShuffleSplit(metaclass=ABCMeta):
+     """Base class for ShuffleSplit and StratifiedShuffleSplit"""

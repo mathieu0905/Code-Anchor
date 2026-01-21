@@ -1,0 +1,52 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "src/_macosx.m",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:updateDevicePixelRatio"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.66,
+      "confidence_reason": "Line ~2228 sets figure._original_dpi = figure.dpi unconditionally; when unpickling, figure.dpi already includes the high-DPI scaling so this assignment causes the next _set_device_pixel_ratio call to multiply again."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.55,
+      "confidence_reason": "Lines ~2777–2815 compute dpi = ratio * self.figure._original_dpi; combined with the overwritten _original_dpi this method is what actually doubles the dpi each time, so it needs to respect persisted _original_dpi or avoid reapplying the ratio when nothing changed."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.5,
+      "confidence_reason": "Lines ~3581–3605 call FigureCanvasBase(self) when a figure is unpickled; guarding _original_dpi across this call (or resetting it afterwards) is required so the recreated canvas doesn’t treat the already-scaled dpi as the baseline."
+    },
+    {
+      "path": "src/_macosx.m:updateDevicePixelRatio",
+      "confidence": 0.33,
+      "confidence_reason": "Around lines 1280–1315 the Objective-C backend obtains the retina scale and invokes canvas._set_device_pixel_ratio; understanding its call timing is key to ensuring dpi scaling is only applied once per figure attachment."
+    }
+  ],
+  "raw_output_loc": [
+    "Key references: lib/matplotlib/backend_bases.py lines 2225-2240 and 2775-2815; lib/matplotlib/figure.py lines 3577-3605; src/_macosx.m lines 1275-1320."
+  ],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:updateDevicePixelRatio",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ]
+}

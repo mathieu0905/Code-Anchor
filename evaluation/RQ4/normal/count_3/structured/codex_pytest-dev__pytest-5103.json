@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "testing/test_assertion.py"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestImportHookInstallation",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.run",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.run",
+      "confidence": 0.81,
+      "confidence_reason": "`run()` (lines 665-716) traverses the AST before rewriting each assert; it is where we can pre-process or replace `assert all/any(...)` nodes with the expanded form prior to standard rewriting."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+      "confidence": 0.78,
+      "confidence_reason": "`visit_Assert()` (lines 823-879) builds the replacement statements and failure message; it must cooperate with the new unrolled structure so failures point at the specific element instead of the `all/any` call."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call",
+      "confidence": 0.75,
+      "confidence_reason": "`visit_Call()` (lines 967-992) formats every function call inside an assert; detecting builtin `all/any` here allows us to inject looping state and explanations for the first failing element."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: `assert all(is_even(number) for number in even_stevens)` currently only reports `assert False` instead of the failing `is_even(number)` call."
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.run",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestImportHookInstallation"
+  ]
+}

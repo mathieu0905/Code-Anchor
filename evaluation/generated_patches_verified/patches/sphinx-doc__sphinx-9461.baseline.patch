@@ -1,0 +1,239 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 1cecb1f..137ac2d 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -2661,7 +2661,33 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+     @classmethod
+     def can_document_member(cls, member: Any, membername: str, isattr: bool, parent: Any
+                             ) -> bool:
+-        return inspect.isproperty(member) and isinstance(parent, ClassDocumenter)
++        if inspect.isproperty(member):
++            return isinstance(parent, ClassDocumenter)
++
++        # Support ``@classmethod`` wrapped properties (Python 3.9+).
++        # In this case *member* is a classmethod whose ``__func__`` is
++        # a property object.
++        if inspect.isclassmethod(member):
++            func = safe_getattr(member, '__func__', None)
++            if func is not None and inspect.isproperty(func):
++                return isinstance(parent, ClassDocumenter)
++
++        return False
++
++    def import_object(self, raiseerror: bool = False) -> bool:
++        ret = super().import_object(raiseerror)
++        if not ret:
++            return ret
++
++        # Unwrap ``@classmethod`` wrapped properties so that the
++        # underlying property object is documented.  This allows us to
++        # access the correct docstring and type information.
++        if inspect.isclassmethod(self.object):
++            func = safe_getattr(self.object, '__func__', None)
++            if func is not None and inspect.isproperty(func):
++                self.object = func
++
++        return ret
+ 
+     def document_members(self, all_members: bool = False) -> None:
+         pass
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index 1a8ea09..37e1d95 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -107,7 +107,35 @@ def import_object(modname: str, objpath: List[str], objtype: str = '',
+             parent = obj
+             logger.debug('[autodoc] getattr(_, %r)', attrname)
+             mangled_name = mangle(obj, attrname)
+-            obj = attrgetter(obj, mangled_name)
++            if isclass(obj):
++                # Obtain both the normal attribute value (which may be
++                # the result of calling a descriptor) and, if
++                # available, the raw descriptor object from the class
++                # hierarchy.
++                value = attrgetter(obj, mangled_name)
++                raw_value = None
++                for cls in getmro(obj):
++                    try:
++                        cls_dict = safe_getattr(cls, '__dict__', {})
++                    except AttributeError:
++                        continue
++
++                    if mangled_name in cls_dict:
++                        raw_value = cls_dict[mangled_name]
++                        break
++
++                # For classmethods wrapping properties, prefer the
++                # descriptor itself so that autodoc can see the correct
++                # docstring and type information.  For all other
++                # attributes, keep the original behaviour and use the
++                # resolved value.
++                if (isinstance(raw_value, classmethod) and
++                        isinstance(getattr(raw_value, '__func__', None), property)):
++                    obj = raw_value
++                else:
++                    obj = value
++            else:
++                obj = attrgetter(obj, mangled_name)
+ 
+             try:
+                 logger.debug('[autodoc] => %r', obj)
+@@ -242,11 +270,11 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable
+     """Get members and attributes of target class."""
+     from sphinx.ext.autodoc import INSTANCEATTR, ObjectMember
+ 
++    members: Dict[str, ObjectMember] = {}
++
+     # the members directly defined in the class
+     obj_dict = attrgetter(subject, '__dict__', {})
+ 
+-    members: Dict[str, ObjectMember] = {}
+-
+     # enum members
+     if isenumclass(subject):
+         for name, value in subject.__members__.items():
+@@ -273,17 +301,43 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable
+ 
+     # other members
+     for name in dir(subject):
++        owner = None
+         try:
++            # First get the "normal" attribute value, which may be the
++            # result of calling a descriptor.
+             value = attrgetter(subject, name)
+-            if ismock(value):
+-                value = undecorate(value)
++
++            # Also try to find the defining class and the raw
++            # descriptor object from the MRO.
++            raw_value = None
++            for cls in getmro(subject):
++                try:
++                    cls_dict = safe_getattr(cls, '__dict__', {})
++                except AttributeError:
++                    continue
++
++                if name in cls_dict:
++                    owner = cls
++                    raw_value = cls_dict[name]
++                    break
++
++            # For classmethods wrapping properties, use the descriptor
++            # itself so that autodoc can access the correct docstring.
++            if (isinstance(raw_value, classmethod) and
++                    isinstance(getattr(raw_value, '__func__', None), property)):
++                obj = raw_value
++            else:
++                obj = value
++
++            if ismock(obj):
++                obj = undecorate(obj)
+ 
+             unmangled = unmangle(subject, name)
+             if unmangled and unmangled not in members:
+-                if name in obj_dict:
+-                    members[unmangled] = ObjectMember(unmangled, value, class_=subject)
++                if owner is not None:
++                    members[unmangled] = ObjectMember(unmangled, obj, class_=owner)
+                 else:
+-                    members[unmangled] = ObjectMember(unmangled, value)
++                    members[unmangled] = ObjectMember(unmangled, obj)
+         except AttributeError:
+             continue
+ 
+diff --git a/tests/roots/test-ext-autodoc/target/class_properties.py b/tests/roots/test-ext-autodoc/target/class_properties.py
+new file mode 100644
+index 0000000..2d62000
+--- /dev/null
++++ b/tests/roots/test-ext-autodoc/target/class_properties.py
+@@ -0,0 +1,21 @@
++import sys
++
++
++if sys.version_info >= (3, 9):
++    class ClassWithClassProperty:
++        """docstring"""
++
++        @classmethod
++        @property
++        def clsprop(cls) -> int:
++            """docstring"""
++            return 1
++else:
++    # Placeholder used on older Python versions where classmethods cannot
++    # wrap properties.  The tests which rely on the real implementation
++    # are skipped in that case.
++    class ClassWithClassProperty:
++        """docstring"""
++
++        pass
++
+diff --git a/tests/test_ext_autodoc_autoclass.py b/tests/test_ext_autodoc_autoclass.py
+index 59ee1a9..25f0bac 100644
+--- a/tests/test_ext_autodoc_autoclass.py
++++ b/tests/test_ext_autodoc_autoclass.py
+@@ -221,6 +221,30 @@ def test_properties(app):
+     ]
+ 
+ 
++@pytest.mark.skipif(sys.version_info < (3, 9),
++                    reason='classmethod + property is supported since Python 3.9')
++@pytest.mark.sphinx('html', testroot='ext-autodoc')
++def test_classmethod_property(app):
++    options = {"members": None}
++    actual = do_autodoc(app, 'class',
++                        'target.class_properties.ClassWithClassProperty', options)
++    assert list(actual) == [
++        '',
++        '.. py:class:: ClassWithClassProperty()',
++        '   :module: target.class_properties',
++        '',
++        '   docstring',
++        '',
++        '',
++        '   .. py:property:: ClassWithClassProperty.clsprop',
++        '      :module: target.class_properties',
++        '      :type: int',
++        '',
++        '      docstring',
++        '',
++    ]
++
++
+ @pytest.mark.sphinx('html', testroot='ext-autodoc')
+ def test_slots_attribute(app):
+     options = {"members": None}
+diff --git a/tests/test_ext_autodoc_autoproperty.py b/tests/test_ext_autodoc_autoproperty.py
+index ee25aa8..c3056c1 100644
+--- a/tests/test_ext_autodoc_autoproperty.py
++++ b/tests/test_ext_autodoc_autoproperty.py
+@@ -9,6 +9,8 @@
+     :license: BSD, see LICENSE for details.
+ """
+ 
++import sys
++
+ import pytest
+ 
+ from .test_ext_autodoc import do_autodoc
+@@ -26,3 +28,20 @@ def test_properties(app):
+         '   docstring',
+         '',
+     ]
++
++
++@pytest.mark.skipif(sys.version_info < (3, 9),
++                    reason='classmethod + property is supported since Python 3.9')
++@pytest.mark.sphinx('html', testroot='ext-autodoc')
++def test_classmethod_property(app):
++    actual = do_autodoc(app, 'property',
++                        'target.class_properties.ClassWithClassProperty.clsprop')
++    assert list(actual) == [
++        '',
++        '.. py:property:: ClassWithClassProperty.clsprop',
++        '   :module: target.class_properties',
++        '   :type: int',
++        '',
++        '   docstring',
++        '',
++    ]

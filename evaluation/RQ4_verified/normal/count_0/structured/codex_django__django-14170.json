@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/functions/datetime.py",
+    "tests/db_functions/datetime/test_extract_trunc.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:YearLookup",
+    "django/db/models/lookups.py:YearExact",
+    "django/db/models/functions/datetime.py:ExtractIsoYear",
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:YearLookup.as_sql",
+      "confidence": 0.74,
+      "confidence_reason": "Applies the BETWEEN shortcut whenever rhs is a literal; iso_year filters hit this path and need to avoid it to keep ISO week-year semantics."
+    },
+    {
+      "path": "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+      "confidence": 0.6,
+      "confidence_reason": "Returns the BETWEEN template used for equality; iso_year filters that reach this method generate wrong clauses, so either this method or its usage must change."
+    },
+    {
+      "path": "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup",
+      "confidence": 0.55,
+      "confidence_reason": "This test currently enforces BETWEEN for both 'year' and 'iso_year'; it needs updating to assert the correct behavior and to cover the regression described in the issue."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "django/db/models/lookups.py:YearExact.get_direct_rhs_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup",
+    "django/db/models/lookups.py:YearLookup",
+    "django/db/models/lookups.py:YearExact",
+    "django/db/models/functions/datetime.py:ExtractIsoYear"
+  ]
+}

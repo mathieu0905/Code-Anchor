@@ -1,0 +1,17 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/mathematica.py\",\"confidence\":0.91,\"confidence_reason\":\"`parse_mathematica` and the `MathematicaParser` implementation live here; the tokenizer’s `_literal` regex is ASCII-only (`[A-Za-z][A-Za-z0-9]*`), so Greek letters like λ are dropped before the AST step, producing the reported SyntaxError.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py\",\"confidence\":0.58,\"confidence_reason\":\"Existing tokenizer/translation regression tests are in this file; new coverage for Unicode identifiers (λ, α, …) would belong here to guard any tokenizer change.\"},{\"path\":\"doc/src/modules/parsing.rst\",\"confidence\":0.34,\"confidence_reason\":\"This user-facing documentation section explains `parse_mathematica`; if Unicode symbol support changes, the doc/example snippets should be updated to mention the behaviour.\"],\"found_modules\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser\",\"confidence\":0.9,\"confidence_reason\":\"The class owns `_literal`, `_get_tokenizer`, `_from_mathematica_to_tokens`, and `_is_op`; its ASCII-only literal pattern directly causes λ to be treated as an operator, preventing AST creation.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/mathematica.py:parse_mathematica\",\"confidence\":0.66,\"confidence_reason\":\"Entry point used in the failing example; any fix must flow through this wrapper to ensure it instantiates a parser that understands Unicode identifiers.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer\",\"confidence\":0.82,\"confidence_reason\":\"Builds the regex combining `_literal` with other tokens; extending `_literal` to include Unicode letters (or using `\\w`/Unicode categories) is needed so λ is tokenized as a symbol.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens\",\"confidence\":0.78,\"confidence_reason\":\"Consumes the tokenizer output; when `_get_tokenizer` can finally emit Unicode literals, this routine must continue to pass them downstream instead of discarding them.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._is_op\",\"confidence\":0.73,\"confidence_reason\":\"Determines whether a token is an operator by rechecking `_literal`; once `_literal` allows Greek letters, this checker must stay consistent so implicit multiplication logic still works.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/parsing/mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:parse_mathematica",
+    "sympy/parsing/mathematica.py:_get_tokenizer",
+    "sympy/parsing/mathematica.py:_from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:_is_op"
+  ]
+}

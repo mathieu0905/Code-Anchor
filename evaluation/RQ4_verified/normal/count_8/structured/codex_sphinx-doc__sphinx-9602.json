@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/domains/python.py\",\"confidence\":0.86,\"confidence_reason\":\"Literal annotations ultimately flow through `_parse_annotation` and `type_to_xref` in sphinx/domains/python.py:110 and :83, so this file hosts the helpers that currently turn `Literal[True]` into a `py:class` reference and would need the guard against literal values.\"},{\"path\":\"tests/test_domain_py.py\",\"confidence\":0.58,\"confidence_reason\":\"tests/test_domain_py.py:278 already exercises `_parse_annotation`; extending it with a `Literal[True]` case is the natural place to lock in the expected behavior and prove the nitpick regression is fixed.\"},{\"path\":\"sphinx/ext/autodoc/typehints.py\",\"confidence\":0.41,\"confidence_reason\":\"record_typehints at sphinx/ext/autodoc/typehints.py:23 feeds annotation strings into the Python domain; confirming whether Literal annotations arrive quoted or preprocessed may require slight adjustments or at least tests touching this file.\"],\"found_modules\":[{\"path\":\"sphinx/domains/python.py:PyObject\",\"confidence\":0.71,\"confidence_reason\":\"`PyObject.handle_signature` (sphinx/domains/python.py:425) invokes `_parse_arglist`/`_parse_annotation` for every parameter and return type, so ensuring it doesn’t emit nitpicky warnings for Literal values depends on this class’ integration points.\"},{\"path\":\"sphinx/domains/python.py:PyVariable\",\"confidence\":0.46,\"confidence_reason\":\"`PyVariable.handle_signature` (sphinx/domains/python.py:650) parses the optional ``:type:`` option through `_parse_annotation`, so literals in field annotations will keep warning unless this class benefits from the literal-aware change.\"},{\"path\":\"sphinx/domains/python.py:PyAttribute\",\"confidence\":0.45,\"confidence_reason\":\"`PyAttribute.handle_signature` at sphinx/domains/python.py:811 also pipes ``:type:`` strings into `_parse_annotation`; once literals are treated as plain text, this class will show the corrected behavior for autodoc’d attributes.\"],\"found_functions\":[{\"path\":\"sphinx/domains/python.py:type_to_xref\",\"confidence\":0.79,\"confidence_reason\":\"`type_to_xref` (sphinx/domains/python.py:83) always creates a `py:class` pending_xref for any token except `None`, which is why `True` and other literal values trigger nitpick warnings; it likely needs to recognize literals and emit plain text.\"},{\"path\":\"sphinx/domains/python.py:_parse_annotation\",\"confidence\":0.9,\"confidence_reason\":\"`_parse_annotation` at sphinx/domains/python.py:110 iterates over AST nodes and blindly wraps every `nodes.Text` in `type_to_xref`; it should detect `ast.Constant` literal values such as booleans/ints/strings and leave them as text so nitpicky builds don’t look up nonexistent classes.\"},{\"path\":\"sphinx/domains/python.py:_parse_arglist\",\"confidence\":0.63,\"confidence_reason\":\"`_parse_arglist` (sphinx/domains/python.py:189) is the entry point that formats function parameters and annotations for signatures; it calls `_parse_annotation` for each parameter, so any literal-aware fix must be compatible with how this routine injects the resulting nodes.\"}],\"raw_output_loc\":[\"tests/test_domain_py.py:278 already checks `_parse_annotation`; add a `Literal[True]` expectation here to guard the fix against regressions.\"]}"
+  ],
+  "found_files": [
+    "sphinx/domains/python.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyObject",
+    "sphinx/domains/python.py:PyVariable",
+    "sphinx/domains/python.py:PyAttribute"
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:_parse_arglist"
+  ]
+}

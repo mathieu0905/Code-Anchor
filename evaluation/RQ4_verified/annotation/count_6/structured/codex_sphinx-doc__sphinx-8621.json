@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "sphinx/writers/html5.py",
+    "tests/test_markup.py"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html5.py:HTML5Translator",
+    "tests/test_markup.py:verify",
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+    "sphinx/builders/html/transforms.py:KeyboardTransform.is_multiwords_key",
+    "sphinx/writers/html5.py:HTML5Translator.visit_literal"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+      "confidence": 0.86,
+      "confidence_reason": "Lines 70-94 split the literal text using the regex and build nested <kbd>; the bug occurs because this loop creates empty literals when '-'/'+'/'^' should be standalone keys, so the logic or splitting must change here."
+    },
+    {
+      "path": "sphinx/builders/html/transforms.py:KeyboardTransform.is_multiwords_key",
+      "confidence": 0.52,
+      "confidence_reason": "This helper (lines 101-106) governs when a three-token sequence should be merged (e.g. 'Caps Lock'); adjustments here may be needed so that literal '-'/'+' keys are not folded incorrectly."
+    },
+    {
+      "path": "sphinx/writers/html5.py:HTML5Translator.visit_literal",
+      "confidence": 0.35,
+      "confidence_reason": "Lines 907-918 detect 'kbd' classes and open <kbd> tags; reviewing this ensures that whatever structure the transform emits (single literal vs compound) still renders without extra empty elements."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/builders/html/transforms.py#L37-L107 documents the regex-based KeyboardTransform logic currently splitting on -/+/^ regardless of context.",
+    "tests/test_markup.py#L381-L448 lists existing :kbd: regression cases and highlights the missing coverage for :kbd:`+` or :kbd:`Shift-+`."
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+    "sphinx/builders/html/transforms.py:KeyboardTransform.is_multiwords_key",
+    "sphinx/writers/html5.py:HTML5Translator.visit_literal",
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html5.py:HTML5Translator",
+    "tests/test_markup.py:verify"
+  ]
+}

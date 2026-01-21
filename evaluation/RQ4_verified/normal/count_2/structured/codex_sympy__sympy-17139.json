@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56helper",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:_TR56"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.9,
+      "confidence_reason": "Function `_TR56` performs the problematic `rv.exp < 0` / `rv.exp > max` comparisons that trigger `TypeError` for complex exponents like `I`, so its conditional logic must be revised."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.8,
+      "confidence_reason": "TR6 invokes `_TR56` for cosine powers and is explicitly mentioned in the traceback; it may need to filter or special-case inputs with non-real exponents."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR5",
+      "confidence": 0.65,
+      "confidence_reason": "TR5 reuses `_TR56` for sine powers, so any guard added for complex exponents should also protect this function to maintain consistent behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:_TR56helper"
+  ]
+}

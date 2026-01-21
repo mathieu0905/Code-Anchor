@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/stackplot.py\",\"confidence\":0.78,\"confidence_reason\":\"The reported error stems directly from stackplot’s attempt to call axes.set_prop_cycle when the caller supplies colors=['C2', ...]; fixing the behavior (e.g., by avoiding cycler mutation or resolving CN values before cycling) must happen inside this file.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.52,\"confidence_reason\":\"stackplot manipulates the Axes property cycle via _AxesBase.set_prop_cycle and uses axes._get_lines.get_next_color; ensuring stackplot doesn’t disturb the cycler, or providing an API to temporarily override colors, requires understanding/modifying this Axes infrastructure.\"},{\"path\":\"lib/matplotlib/rcsetup.py\",\"confidence\":0.4,\"confidence_reason\":\"The ValueError originates from validate_color_for_prop_cycle disallowing 'C#' references when set_prop_cycle is called; if the resolution involves allowing such references or preprocessing them, this validator is the choke point.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.78,\"confidence_reason\":\"Function sets Axes prop cycle and feeds colors to fill_between; it must be updated to honor user-provided CN colors without mutating the global cycler.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.set_prop_cycle\",\"confidence\":0.52,\"confidence_reason\":\"Provides the machinery stackplot triggers; a change here (e.g., temporary cycles or allowing references) might be necessary to keep the existing cycle intact.\"},{\"path\":\"lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle\",\"confidence\":0.4,\"confidence_reason\":\"Raises the exception when 'C2' is sent to set_prop_cycle, so any fix that relaxes or bypasses this restriction must touch this validator.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.78,\"confidence_reason\":\"Stacks data, calls axes.set_prop_cycle, and draws fill_between areas; the bug shows up through this logic, so it’s the primary function needing adjustment.\"},{\"path\":\"lib/matplotlib/axes/_base.py:set_prop_cycle\",\"confidence\":0.52,\"confidence_reason\":\"Called by stackplot to replace the Axes cycler; modifications here could provide a safer way for stackplot to use custom colors without affecting the global cycle.\"},{\"path\":\"lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle\",\"confidence\":0.4,\"confidence_reason\":\"Throws the ValueError for 'C#' entries, so handling cycle references (if that’s the chosen fix) must change this function.\"}],\"raw_output_loc\":[\"Stack trace reference in issue: lib/matplotlib/stackplot.py:73, lib/matplotlib/axes/_base.py:1575, lib/matplotlib/rcsetup.py:285\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/stackplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle"
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/rcsetup.py:validate_color_for_prop_cycle"
+  ]
+}

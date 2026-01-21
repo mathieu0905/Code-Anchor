@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.83,\"confidence_reason\":\"Axes.hist implements every histogram variant; the step-specific branch (~lines 6800-7050) converts bin counts into the Polygon drawn with density=True, so any mis-scaling that only appears when histtype='step' must originate here.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.55,\"confidence_reason\":\"Autoscaling for patches is driven by Axes._update_patch_limits; step histograms are Polygons created through Axes.fill, so incorrect y-limits when density=True would stem from how this file updates limits for non-rectangular patches.\"},{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.51,\"confidence_reason\":\"The helper Axes.fill (around line 5134) is what histtype='step' uses to add the Polygon to the axes; if fill is treating open polygons differently or not marking autoscale correctly, fixes would also be made here.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.81,\"confidence_reason\":\"The Axes class hosts both hist() and fill(); the bug is scoped to Axes histograms, so changes would occur inside this module.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes\",\"confidence\":0.55,\"confidence_reason\":\"Autoscaling logic for patches lives in the base Axes implementation, and a failure to expand density limits for step polygons would involve this module.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.hist\",\"confidence\":0.83,\"confidence_reason\":\"The histtype='step' branch builds the Polygon used for the density plot; incorrect autoscaling or normalization when density=True must be corrected here.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.fill\",\"confidence\":0.51,\"confidence_reason\":\"Step histograms call Axes.fill to add their polygons; ensuring the added artist requests proper autoscaling (or uses the right baseline) would require modifications to this function.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes._update_patch_limits\",\"confidence\":0.55,\"confidence_reason\":\"This method computes the data limits contributed by any patch; if the step histogram polygon lacks proper y-extents, adjusting the logic here would fix the density axis scaling issue.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:hist",
+    "lib/matplotlib/axes/_axes.py:fill",
+    "lib/matplotlib/axes/_base.py:_update_patch_limits"
+  ]
+}

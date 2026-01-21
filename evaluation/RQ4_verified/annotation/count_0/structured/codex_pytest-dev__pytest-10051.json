@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.86,
+      "confidence_reason": "This function currently rebinds self.records to a new list, breaking anyone who holds the old reference (such as caplog.get_records() caches); changing it to clear in-place would fix the reported bug."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.7,
+      "confidence_reason": "Delegates to handler.reset() and is the public API the issue mentions; must ensure it truly clears the lists seen by both caplog.records and caplog.get_records()."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.61,
+      "confidence_reason": "Returns the stored handler.records for each stage (lines 369-381); needs review to confirm it always reflects the handler mutated by clear(), or to adjust if additional synchronization is required."
+    }
+  ],
+  "raw_output_loc": [
+    "src/_pytest/logging.py#L260-L752",
+    "testing/logging/test_fixture.py#L1-L210"
+  ],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ]
+}

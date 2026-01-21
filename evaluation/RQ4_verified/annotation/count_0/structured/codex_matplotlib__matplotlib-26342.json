@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/tests/test_contour.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/tri/tricontour.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/contour.py:ContourSet",
+    "lib/matplotlib/tri/tricontour.py:TriContourSet",
+    "lib/matplotlib/collections.py:PathCollection",
+    "lib/matplotlib/contour.py:ContourSet.__init__",
+    "lib/matplotlib/contour.py:ContourSet.set_paths",
+    "lib/matplotlib/collections.py:PathCollection.set_paths"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/contour.py:ContourSet.__init__",
+      "confidence": 0.42,
+      "confidence_reason": "The constructor populates self.collections with PathCollections (lines 985‑1050); adding a setter must maintain the invariants established here."
+    },
+    {
+      "path": "lib/matplotlib/contour.py:ContourSet.set_paths",
+      "confidence": 0.9,
+      "confidence_reason": "This new method needs to be implemented to replace the manual mutation Cartopy performs; it should iterate over self.collections and call each collection’s set_paths."
+    },
+    {
+      "path": "lib/matplotlib/collections.py:PathCollection.set_paths",
+      "confidence": 0.45,
+      "confidence_reason": "ContourSet.set_paths will reuse this existing API on every underlying PathCollection, so its behavior and expectations drive how the new ContourSet method must work."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/contour.py:ContourSet.__init__",
+    "lib/matplotlib/contour.py:ContourSet.set_paths",
+    "lib/matplotlib/collections.py:PathCollection.set_paths",
+    "lib/matplotlib/contour.py:ContourSet",
+    "lib/matplotlib/tri/tricontour.py:TriContourSet",
+    "lib/matplotlib/collections.py:PathCollection"
+  ]
+}

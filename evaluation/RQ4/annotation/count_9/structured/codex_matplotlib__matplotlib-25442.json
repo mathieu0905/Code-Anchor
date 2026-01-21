@@ -1,0 +1,22 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/offsetbox.py\",\"confidence\":0.86,\"confidence_reason\":\"Traceback ends in DraggableBase.on_release/_check_still_parented (lib/matplotlib/offsetbox.py:2069-2095) where the canvas property (line 2022) dereferences self.ref_artist.figure even after the artist has been removed; fix almost certainly belongs in this file.\"},{\"path\":\"lib/matplotlib/text.py\",\"confidence\":0.55,\"confidence_reason\":\"_AnnotationBase.draggable (lib/matplotlib/text.py:2067-2099) is how mplcursors marks the tooltip annotations as draggable, so any cleanup or new bookkeeping to avoid stale DraggableBase helpers likely needs changes here.\"},{\"path\":\"lib/matplotlib/artist.py\",\"confidence\":0.42,\"confidence_reason\":\"Artist.remove (lib/matplotlib/artist.py:325-358) sets figure to None without touching any attached draggable helper, making this file a likely place to hook automatic disconnects when annotations are removed.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase\",\"confidence\":0.86,\"confidence_reason\":\"DraggableBase controls the pick/release callbacks and keeps the canvas reference (lines 2008-2105); it is exactly where the AttributeError originates when mplcursor removes an annotation.\"},{\"path\":\"lib/matplotlib/text.py:_AnnotationBase\",\"confidence\":0.55,\"confidence_reason\":\"_AnnotationBase.draggable (around line 2067) instantiates DraggableAnnotation helpers and never tears them down when the artist is removed, so module-level changes here could prevent dangling callbacks.\"},{\"path\":\"lib/matplotlib/artist.py:Artist\",\"confidence\":0.42,\"confidence_reason\":\"Artist.remove (line 325) is the generic removal hook for annotations and other draggable artists; ensuring it notifies or disconnects attached DraggableBase helpers would prevent orphaned callbacks.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented\",\"confidence\":0.85,\"confidence_reason\":\"Method at lib/matplotlib/offsetbox.py:2083 detects when ref_artist.figure is None and immediately calls disconnect, which currently fails because disconnect still uses self.ref_artist.figure.canvas; logic here must change to avoid invoking a dead canvas.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.disconnect\",\"confidence\":0.84,\"confidence_reason\":\"Function at lib/matplotlib/offsetbox.py:2095-2104 loops over self.cids and calls self.canvas.mpl_disconnect, directly triggering the AttributeError when the artist has been removed; needs to cache the original canvas or guard against None.\"},{\"path\":\"lib/matplotlib/offsetbox.py:DraggableBase.on_release\",\"confidence\":0.78,\"confidence_reason\":\"on_release (lib/matplotlib/offsetbox.py:2069-2076) calls _check_still_parented before testing got_artist, which keeps firing for already-removed annotations; reordering or short-circuiting here may reduce the chance of hitting the failing disconnect.\"},{\"path\":\"lib/matplotlib/text.py:_AnnotationBase.draggable\",\"confidence\":0.55,\"confidence_reason\":\"Method at lib/matplotlib/text.py:2067-2099 toggles draggability but never hooks into Artist.remove, so stale DraggableAnnotation helpers remain subscribed; augmenting this function to register cleanup would address the root cause.\"},{\"path\":\"lib/matplotlib/artist.py:Artist.remove\",\"confidence\":0.42,\"confidence_reason\":\"Artist.remove (lib/matplotlib/artist.py:325-358) detaches the artist from the figure yet leaves any DraggableBase helpers connected; adding code here to check for _draggable and disconnect it would prevent the reported AttributeError.\"}],\"raw_output_loc\":[\"Stack trace in issue ends at lib/matplotlib/offsetbox.py:2022/2069 (DraggableBase canvas/on_release), confirming the failure location.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/artist.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/text.py:_AnnotationBase",
+    "lib/matplotlib/artist.py:Artist"
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:_check_still_parented",
+    "lib/matplotlib/offsetbox.py:disconnect",
+    "lib/matplotlib/offsetbox.py:on_release",
+    "lib/matplotlib/text.py:draggable",
+    "lib/matplotlib/artist.py:remove"
+  ]
+}

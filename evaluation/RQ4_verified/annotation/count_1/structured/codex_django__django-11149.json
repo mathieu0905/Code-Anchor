@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_views/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "django/contrib/admin/options.py:_has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:get_inline_formsets",
+    "django/contrib/admin/options.py:_create_formsets"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:_has_any_perms_for_target_model",
+      "confidence": 0.68,
+      "confidence_reason": "For auto-created ManyToMany inlines this helper remaps permissions to the related model. A bug here would let view-only users slip through because the target permissions aren’t resolved correctly; the fix likely needs to adjust this logic."
+    },
+    {
+      "path": "django/contrib/admin/options.py:get_inline_formsets",
+      "confidence": 0.63,
+      "confidence_reason": "This method builds InlineAdminFormSets and sets has_add/change/delete flags plus tweaks formset.extra/max_num; if view-only parents still get editable inlines, the flagging here must be corrected to force read-only inline formsets."
+    },
+    {
+      "path": "django/contrib/admin/options.py:_create_formsets",
+      "confidence": 0.56,
+      "confidence_reason": "_create_formsets() instantiates the inline formsets and already has special handling for view-only inlines; ensuring auto-created M2M inlines don’t expose mutable forms will require adjustments in this routine before helpers render them."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue described in ticket #8060 comment 34 (referenced in the prompt)"
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:_has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:get_inline_formsets",
+    "django/contrib/admin/options.py:_create_formsets",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/base/schema.py",
+    "django/db/backends/mysql/introspection.py",
+    "django/db/migrations/autodetector.py"
+  ],
+  "found_modules": [
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/backends/mysql/introspection.py:DatabaseIntrospection",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/backends/mysql/introspection.py:get_constraints",
+    "django/db/migrations/autodetector.py:create_altered_indexes",
+    "django/db/migrations/autodetector.py:generate_altered_index_together"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/base/schema.py:_delete_composed_index",
+      "confidence": 0.87,
+      "confidence_reason": "This helper currently raises ValueError when multiple constraints share the same columns; it must be updated to ignore unique constraints (or other meta-defined indexes) when deleting index_together entries."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:alter_index_together",
+      "confidence": 0.78,
+      "confidence_reason": "This method determines which composite indexes are removed; it needs awareness of indexes defined via Meta.indexes or unique_together so it doesn’t attempt to drop indexes that are still represented elsewhere."
+    },
+    {
+      "path": "django/db/backends/mysql/introspection.py:get_constraints",
+      "confidence": 0.69,
+      "confidence_reason": "It populates the 'unique' and 'index' flags that _constraint_names uses; for MySQL, unique indexes currently look identical to plain ones, which causes the wrong number of constraints to be returned."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:create_altered_indexes",
+      "confidence": 0.56,
+      "confidence_reason": "This comparison builds the lists of added/removed Meta.indexes; enhancing it (and its consumers) to recognize indexes that already existed via index_together would prevent emitting redundant AddIndex/RemoveIndex operations."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:generate_altered_index_together",
+      "confidence": 0.55,
+      "confidence_reason": "This method emits AlterIndexTogether operations whenever the Meta.index_together set changes; it should be coordinated with the new index handling so that moving an index definition doesn’t translate into real schema drops."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/backends/mysql/introspection.py:get_constraints",
+    "django/db/migrations/autodetector.py:create_altered_indexes",
+    "django/db/migrations/autodetector.py:generate_altered_index_together",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/backends/mysql/introspection.py:DatabaseIntrospection",
+    "django/db/migrations/autodetector.py:MigrationAutodetector"
+  ]
+}

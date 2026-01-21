@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/tmpdir.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:_pytest.tmpdir",
+    "testing/test_tmpdir.py:module",
+    "src/_pytest/tmpdir.py:tmpdir",
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+      "confidence": 0.82,
+      "confidence_reason": "Directly constructs the root path `temproot / f\"pytest-of-{user}\"`; without filtering user characters this raises FileNotFoundError, so logic here must sanitize or create parents appropriately."
+    },
+    {
+      "path": "src/_pytest/tmpdir.py:get_user",
+      "confidence": 0.74,
+      "confidence_reason": "Currently returns the raw result of getpass.getuser(); needs to normalize/strip invalid filesystem characters before TempPathFactory uses it."
+    },
+    {
+      "path": "testing/test_tmpdir.py:test_get_user",
+      "confidence": 0.52,
+      "confidence_reason": "Existing Windows-specific test ensures get_user falls back when env vars missing; extending or adding similar tests here for domain-style usernames validates the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: setting LOGNAME=contoso\\john_doe causes TempPathFactory.getbasetemp (src/_pytest/tmpdir.py:114) to call rootdir.mkdir() with an invalid name, triggering FileNotFoundError."
+  ],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user",
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:tmpdir",
+    "testing/test_tmpdir.py:module"
+  ]
+}

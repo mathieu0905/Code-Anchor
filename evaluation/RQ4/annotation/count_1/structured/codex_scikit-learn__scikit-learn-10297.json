@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py",
+    "doc/modules/classes.rst"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+      "confidence": 0.85,
+      "confidence_reason": "This initializer is where store_cv_values should be accepted and forwarded to super; currently its signature stops at class_weight, explaining the unexpected keyword error."
+    },
+    {
+      "path": "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+      "confidence": 0.58,
+      "confidence_reason": "This method performs the actual GCV fitting and populates cv_values_ when store_cv_values is True; RidgeClassifierCV relies on it so any flag passing must be verified here."
+    },
+    {
+      "path": "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+      "confidence": 0.5,
+      "confidence_reason": "Currently ensures only RidgeCV honors store_cv_values; extending or duplicating this test for RidgeClassifierCV will validate the bugfix and guard against regression."
+    }
+  ],
+  "raw_output_loc": [
+    "sklearn/linear_model/ridge.py:1403-1513 – docstring advertises store_cv_values but __init__ lacks it, causing the TypeError reported.",
+    "sklearn/linear_model/tests/test_ridge.py:737-760 – existing test covers RidgeCV.store_cv_values; no analogous coverage exists for RidgeClassifierCV."
+  ],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV"
+  ]
+}

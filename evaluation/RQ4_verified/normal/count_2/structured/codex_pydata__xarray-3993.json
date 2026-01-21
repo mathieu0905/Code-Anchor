@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/tests/test_dataset.py",
+    "doc/whats-new.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:TestDataset",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/core/dataset.py:Dataset._integrate_one"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.92,
+      "confidence_reason": "The issue is specifically about this method exposing `dim` instead of `coord`; its signature, validation, and warning logic must be rewritten."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.integrate",
+      "confidence": 0.75,
+      "confidence_reason": "DataArray.integrate wraps this method, so any interface change must ensure the delegated call still passes the correct argument names and documentation stays consistent."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset._integrate_one",
+      "confidence": 0.64,
+      "confidence_reason": "This helper performs the actual trapezoidal integration per coordinate; reviewing it ensures no lingering `dim` assumptions remain when the public API shifts to `coord`. Tests may rely on its behavior when validating the new keyword."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/core/dataset.py:Dataset._integrate_one",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_dataset.py:TestDataset"
+  ]
+}

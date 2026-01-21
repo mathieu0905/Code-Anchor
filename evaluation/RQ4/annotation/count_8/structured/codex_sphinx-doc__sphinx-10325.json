@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "tests/test_ext_autodoc.py",
+    "doc/usage/extensions/autodoc.rst"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.84,
+      "confidence_reason": "Currently returns a single string (default `'object'`), so the option parser needs to be enhanced here to split comma-separated names and store them in a structure that downstream code can inspect."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.8,
+      "confidence_reason": "Its nested `is_filtered_inherited_member` only checks for equality with one class name and immediately filters everything below that base; it must be updated to accept multiple names (likely a set) to satisfy the feature request."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.58,
+      "confidence_reason": "This method decides whether to return all members based on the truthiness of `self.options.inherited_members`; when the option becomes a list/set, this logic must still enable inherited member collection and possibly handle an empty selection."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/__init__.py#L295-L304 explains the current single-string implementation of :inherited-members:.",
+    "sphinx/ext/autodoc/__init__.py#L1033-L1044 shows the filtering logic that only matches one ancestor name.",
+    "doc/usage/extensions/autodoc.rst#L246-L275 documents the existing single-class syntax for :inherited-members:.",
+    "tests/test_ext_autodoc.py#L1106-L1146 covers the present behavior of :inherited-members: and highlights where new tests should go."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter"
+  ]
+}

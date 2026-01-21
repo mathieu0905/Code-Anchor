@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest",
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy"
+  ],
+  "found_functions": [
+    {
+      "path": "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+      "confidence": 0.9,
+      "confidence_reason": "At line ~139 this function starts each redirect by doing `prepared_request = req.copy()`, ignoring the current response’s request; modifying it to base new requests on `resp.request` (or update `req` each loop) will keep the HTTP method from reverting to the original POST."
+    },
+    {
+      "path": "requests/sessions.py:Session.send",
+      "confidence": 0.58,
+      "confidence_reason": "Send (line ~599) calls resolve_redirects with the original PreparedRequest; if resolve_redirects needs the latest prepared request, send may have to pass or update that reference to maintain method fidelity."
+    },
+    {
+      "path": "requests/models.py:PreparedRequest.copy",
+      "confidence": 0.49,
+      "confidence_reason": "This helper (line ~423) defines how PreparedRequest instances are duplicated during redirects; ensuring it preserves mutated state between redirects may be necessary depending on the chosen fix strategy."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduced by tracing requests/sessions.py:139-210"
+  ],
+  "found_entities": [
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy",
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ]
+}

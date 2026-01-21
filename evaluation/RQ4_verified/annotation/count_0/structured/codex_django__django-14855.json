@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/contrib/admin/helpers.py\",\"confidence\":0.63,\"confidence_reason\":\"Read-only field rendering happens here (see django/contrib/admin/helpers.py:284-362); this is where reverse() must learn about the admin site name to generate the correct link for ForeignKey readonly_fields.\"},{\"path\":\"django/contrib/admin/models.py\",\"confidence\":0.45,\"confidence_reason\":\"LogEntry.get_admin_url in django/contrib/admin/models.py:227-239 also builds admin object URLs without passing current_app, so links shown in the 'Recent actions' panel of a custom AdminSite will point at /admin/ instead of the branded site.\"},{\"path\":\"tests/admin_views/tests.py\",\"confidence\":0.36,\"confidence_reason\":\"ReadonlyTest in tests/admin_views/tests.py exercises readonly_fields behaviour; adding a regression test for a custom AdminSite would go here to lock in the expected URL prefix.\"],\"found_modules\":[{\"path\":\"django/contrib/admin/helpers.py:AdminReadonlyField\",\"confidence\":0.64,\"confidence_reason\":\"AdminReadonlyField is responsible for assembling the HTML shown for readonly_fields; it already has access to model_admin/admin_site so it’s the natural place to inject the correct namespace into any generated admin URLs.\"},{\"path\":\"django/contrib/admin/models.py:LogEntry\",\"confidence\":0.45,\"confidence_reason\":\"LogEntry exposes get_admin_url used across the admin (index page, history view). Its current reverse('admin:...') call ignores the site namespace, leading to the same bug reported for readonly links.\"},{\"path\":\"tests/admin_views/tests.py:ReadonlyTest\",\"confidence\":0.35,\"confidence_reason\":\"This test class drives the admin’s readonly field rendering, so it should be extended to cover the custom admin-site scenario once AdminReadonlyField is updated.\"],\"found_functions\":[{\"path\":\"django/contrib/admin/helpers.py:AdminReadonlyField.contents\",\"confidence\":0.64,\"confidence_reason\":\"contents() (django/contrib/admin/helpers.py:334-362) is where readonly field values are turned into markup; this is where the reverse() call needs to include current_app so FK links respect the custom admin namespace.\"},{\"path\":\"django/contrib/admin/models.py:LogEntry.get_admin_url\",\"confidence\":0.46,\"confidence_reason\":\"get_admin_url() (django/contrib/admin/models.py:227-239) currently does reverse('admin:%s_%s_change', args=[quote(...)]) without current_app, reproducing the same wrong-prefix behaviour for log entries on non-default admin sites.\"},{\"path\":\"tests/admin_views/tests.py:ReadonlyTest.test_readonly_onetoone_backwards_ref\",\"confidence\":0.34,\"confidence_reason\":\"test_readonly_onetoone_backwards_ref (tests/admin_views/tests.py:6726-6745) already validates readonly relations; it can be adapted to instantiate a custom AdminSite and assert that the rendered link uses that site’s URL prefix, proving the fix.\"}],\"raw_output_loc\":[\"django/contrib/admin/helpers.py:284-362\",\"django/contrib/admin/models.py:227-239\",\"tests/admin_views/tests.py:6726-6745\"]}"
+  ],
+  "found_files": [
+    "django/contrib/admin/helpers.py",
+    "django/contrib/admin/models.py",
+    "tests/admin_views/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/helpers.py:AdminReadonlyField",
+    "django/contrib/admin/models.py:LogEntry",
+    "tests/admin_views/tests.py:ReadonlyTest"
+  ],
+  "found_entities": [
+    "django/contrib/admin/helpers.py:contents",
+    "django/contrib/admin/models.py:get_admin_url"
+  ]
+}

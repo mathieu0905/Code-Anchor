@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py",
+    "test_requests.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest",
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy"
+  ],
+  "found_functions": [
+    {
+      "path": "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+      "confidence": 0.9,
+      "confidence_reason": "Bug stems from `prepared_request = req.copy()` and `method = req.method` resetting each cycle; updating this function to base new requests on the previous response’s request will preserve the 303→307 method change."
+    },
+    {
+      "path": "requests/sessions.py:Session.send",
+      "confidence": 0.62,
+      "confidence_reason": "Sends the initial PreparedRequest and then seeds resolve_redirects with that same object; depending on the chosen fix it may need to pass the current request or update how history is tracked."
+    },
+    {
+      "path": "requests/models.py:PreparedRequest.copy",
+      "confidence": 0.55,
+      "confidence_reason": "Any change to copying resp.request inside resolve_redirects relies on this helper correctly cloning all mutable fields (method, headers, body, cookies), so it is a critical touchpoint."
+    }
+  ],
+  "raw_output_loc": [
+    "Redirect chain described in issue: POST /do_something -> 303 -> GET /new_thing_1513 -> 307 -> //failover.example.com/new_thing_1513"
+  ],
+  "found_entities": [
+    "requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+    "requests/sessions.py:Session.send",
+    "requests/models.py:PreparedRequest.copy",
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ]
+}

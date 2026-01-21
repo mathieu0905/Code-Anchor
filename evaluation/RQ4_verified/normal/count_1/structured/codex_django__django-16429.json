@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/timesince.py\",\"confidence\":0.93,\"confidence_reason\":\"Bug manifests inside this module’s `timesince()` logic where the pivot datetime is rebuilt without preserving `tzinfo`, causing naive/aware subtraction failures when USE_TZ=True.\"},{\"path\":\"tests/utils_tests/test_timesince.py\",\"confidence\":0.72,\"confidence_reason\":\"Core regression tests for `timesince()` live here; adding the reported `test_long_interval_with_tz` ensures the util function handles >1 month aware datetimes.\"},{\"path\":\"tests/template_tests/filter_tests/test_timesince.py\",\"confidence\":0.45,\"confidence_reason\":\"Template filter coverage should mirror util behavior, so extending these tests (e.g., with a long aware interval) guards the user-facing filter that delegates to `timesince()`.\"] ,\"found_modules\":[{\"path\":\"django/utils/timesince.py:<module>\",\"confidence\":0.93,\"confidence_reason\":\"The module-level implementation of timesince/timeuntil controls how aware datetimes are normalized and must preserve tzinfo when creating the month/year pivot.\"},{\"path\":\"tests/utils_tests/test_timesince.py:TimesinceTests\",\"confidence\":0.72,\"confidence_reason\":\"This test case groups direct unit tests for `django.utils.timesince`; it’s the natural place to add the failing scenario described in the issue.\"},{\"path\":\"tests/template_tests/filter_tests/test_timesince.py:TimesinceTests\",\"confidence\":0.45,\"confidence_reason\":\"Template-level tests validate the `timesince` filter with timezone-aware inputs; expanding this class ensures end-to-end coverage after the fix.\"}],\"found_functions\":[{\"path\":\"django/utils/timesince.py:timesince\",\"confidence\":0.93,\"confidence_reason\":\"`timesince()` constructs the `pivot` datetime without tzinfo, which triggers `TypeError` when subtracting from an aware `now`; the fix must ensure the pivot inherits the original tzinfo.\"},{\"path\":\"django/utils/timesince.py:timeuntil\",\"confidence\":0.6,\"confidence_reason\":\"`timeuntil()` wraps `timesince()` with `reversed=True`, so any tz-awareness adjustment in `timesince()` must keep this helper working identically for aware datetimes.\"},{\"path\":\"tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz\",\"confidence\":0.68,\"confidence_reason\":\"The issue’s provided regression test (timesince of `now - 31 days` under USE_TZ=True) belongs here to lock in the expected \\\"1 month\\\" output without raising `TypeError`.\"}],\"raw_output_loc\":[\"Issue describes `timesince()` failing at https://github.com/django/django/blob/d2310f6473593d28c14b63a72253408b568e100a/django/utils/timesince.py#L93-L100 due to naive pivot datetime.\"]}"
+  ],
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "tests/template_tests/filter_tests/test_timesince.py"
+  ],
+  "found_modules": [
+    "django/utils/timesince.py:<module>",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests"
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:test_long_interval_with_tz"
+  ]
+}

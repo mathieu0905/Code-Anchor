@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "tests/expressions/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "tests/expressions/tests.py:BasicExpressionsTests",
+    "django/db/models/sql/query.py:get_count",
+    "django/db/models/sql/query.py:get_aggregation",
+    "django/db/models/query.py:QuerySet.count"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:get_count",
+      "confidence": 0.86,
+      "confidence_reason": "This function explicitly adds Count('*') on top of whatever annotations already exist and never prunes them, which is why the generated SQL still contains unused annotations."
+    },
+    {
+      "path": "django/db/models/sql/query.py:get_aggregation",
+      "confidence": 0.58,
+      "confidence_reason": "get_count() delegates to get_aggregation(); if we decide to mask or drop unused annotations, this helper must respect that mask when it assembles the SELECT list, otherwise the extra columns keep leaking into the final SQL."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.count",
+      "confidence": 0.55,
+      "confidence_reason": "API entry point that chooses whether to reuse cached results or hit the database; it may need to instruct the underlying Query to ignore irrelevant annotations before calling Query.get_count()."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/models/sql/query.py:702-711 shows get_count() cloning the queryset, adding Count('*'), and calling get_aggregation() without removing pre-existing annotations.",
+    "django/db/models/query.py:613-624 contains QuerySet.count(), which is the only caller of Query.get_count() and therefore the hook for changing count semantics."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:get_count",
+    "django/db/models/sql/query.py:get_aggregation",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "tests/expressions/tests.py:BasicExpressionsTests"
+  ]
+}

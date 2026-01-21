@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/json.py",
+    "tests/model_fields/test_jsonfield.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "tests/model_fields/test_jsonfield.py:TestQuerying",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+      "confidence": 0.87,
+      "confidence_reason": "Lines 647-650 delegate rhs=True to super().as_sql(), so SQLite treats JSON null as missing; altering this method (likely by negating HasKey) is necessary to satisfy the spec."
+    },
+    {
+      "path": "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+      "confidence": 0.85,
+      "confidence_reason": "Lines 637-640 mirror the SQLite logic for Oracle; it must stop relying on IsNull for rhs=True and instead emit SQL that only matches absent keys (e.g., NOT JSON_EXISTS)."
+    },
+    {
+      "path": "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+      "confidence": 0.63,
+      "confidence_reason": "Lines 912-924 currently assert only value__a cases; changing the first assertion to value__j__isnull=True (as suggested) will expose the bug on SQLite/Oracle."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/model_fields/test_jsonfield.py:912 – update first assertion to use value__j__isnull=True so rows with JSON null are excluded as required."
+  ],
+  "found_entities": [
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite",
+    "django/db/models/fields/json.py:KeyTransformIsNull.as_oracle",
+    "tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key",
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "tests/model_fields/test_jsonfield.py:TestQuerying"
+  ]
+}

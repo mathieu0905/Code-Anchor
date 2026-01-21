@@ -1,0 +1,3093 @@
+[
+  {
+    "label": "annotation/count_0",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8667,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 14324100,
+        "cached_input_tokens": 3626496,
+        "output_tokens": 299672
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_0/trace",
+      "total_tokens": 18250268
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "pydata__xarray-4493",
+      "sympy__sympy-22005"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_1",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.9,
+        "10": 0.9667
+      },
+      "function": {
+        "5": 0.8667,
+        "10": 0.8667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 12429563,
+        "cached_input_tokens": 3373568,
+        "output_tokens": 245173
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_1/trace",
+      "total_tokens": 16048304
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "sympy__sympy-22005"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_2",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.8,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 13438573,
+        "cached_input_tokens": 4040192,
+        "output_tokens": 292132
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_2/trace",
+      "total_tokens": 17770897
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-14752",
+          "level": "module",
+          "expected": 2,
+          "matched": 1,
+          "missing_targets": [
+            "django/contrib/admin/views/autocomplete.py:AutocompleteJsonView.serialize_result"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-14752",
+          "level": "function",
+          "expected": 2,
+          "matched": 1,
+          "missing_targets": [
+            "django/contrib/admin/views/autocomplete.py:AutocompleteJsonView.serialize_result"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_3",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.8667,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.9,
+        "10": 0.9
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 13248997,
+        "cached_input_tokens": 3427456,
+        "output_tokens": 286851
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_3/trace",
+      "total_tokens": 16963304
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "pytest-dev__pytest-7220"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_4",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.7667,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8667,
+        "10": 0.8667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 14708932,
+        "cached_input_tokens": 4537856,
+        "output_tokens": 262631
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_4/trace",
+      "total_tokens": 19509419
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-25311",
+      "pydata__xarray-4493",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-25311",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/offsetbox.py:DraggableBase"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_5",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.7667,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 13899380,
+        "cached_input_tokens": 4199808,
+        "output_tokens": 294426
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_5/trace",
+      "total_tokens": 18393614
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "pytest-dev__pytest-7220",
+      "sympy__sympy-17139"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_6",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.7667,
+        "10": 0.8333
+      },
+      "function": {
+        "5": 0.8,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 12702608,
+        "cached_input_tokens": 3808768,
+        "output_tokens": 275898
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_6/trace",
+      "total_tokens": 16787274
+    },
+    "function_misses": [
+      "django__django-15738",
+      "mwaskom__seaborn-3010",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "sympy__sympy-24102"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_7",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.8667,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8667,
+        "10": 0.8667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 15759653,
+        "cached_input_tokens": 4795264,
+        "output_tokens": 298066
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_7/trace",
+      "total_tokens": 20852983
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "sympy__sympy-21627",
+      "sympy__sympy-24102"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_8",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8333,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.8667,
+        "10": 0.8667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 17060069,
+        "cached_input_tokens": 5159552,
+        "output_tokens": 298440
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_8/trace",
+      "total_tokens": 22518061
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "mwaskom__seaborn-3010",
+      "sympy__sympy-17139"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "annotation/count_9",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.7667,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 15673380,
+        "cached_input_tokens": 4477824,
+        "output_tokens": 284240
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/annotation/count_9/trace",
+      "total_tokens": 20435444
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-25311",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-20212",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/core/power.py:Pow.__new__"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-25311",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/offsetbox.py:DraggableBase"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-20212",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/core/power.py:Pow.__new__"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_0",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8333,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 18757253,
+        "cached_input_tokens": 5231488,
+        "output_tokens": 329076
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_0/trace",
+      "total_tokens": 24317817
+    },
+    "function_misses": [
+      "django__django-15738",
+      "pydata__xarray-4493",
+      "sympy__sympy-17139",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_1",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.9,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.9,
+        "10": 0.9
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 19467034,
+        "cached_input_tokens": 6569216,
+        "output_tokens": 279989
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_1/trace",
+      "total_tokens": 26316239
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-25311",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-25311",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/offsetbox.py:DraggableBase"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_2",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 1.0,
+        "5": 1.0
+      },
+      "module": {
+        "5": 0.8333,
+        "10": 0.9667
+      },
+      "function": {
+        "5": 0.9,
+        "10": 0.9
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 14924168,
+        "cached_input_tokens": 3832064,
+        "output_tokens": 273453
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_2/trace",
+      "total_tokens": 19029685
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "sympy__sympy-17139"
+    ],
+    "mismatches": {
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_3",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8333,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 13535108,
+        "cached_input_tokens": 3685760,
+        "output_tokens": 280908
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_3/trace",
+      "total_tokens": 17501776
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-25311",
+      "pydata__xarray-4493",
+      "sympy__sympy-22005"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-25311",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/offsetbox.py:DraggableBase"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_4",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.8333,
+        "10": 0.8333
+      },
+      "function": {
+        "5": 0.7333,
+        "10": 0.7667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 15667078,
+        "cached_input_tokens": 4210432,
+        "output_tokens": 284213
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_4/trace",
+      "total_tokens": 20161723
+    },
+    "function_misses": [
+      "django__django-11422",
+      "django__django-15320",
+      "django__django-15738",
+      "pytest-dev__pytest-7220",
+      "sympy__sympy-17139",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-11422",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/utils/autoreload.py:iter_modules_and_files"
+          ]
+        },
+        {
+          "instance_id": "django__django-14752",
+          "level": "module",
+          "expected": 2,
+          "matched": 1,
+          "missing_targets": [
+            "django/contrib/admin/views/autocomplete.py:AutocompleteJsonView.serialize_result"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-11422",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/utils/autoreload.py:iter_modules_and_files"
+          ]
+        },
+        {
+          "instance_id": "django__django-14752",
+          "level": "function",
+          "expected": 2,
+          "matched": 1,
+          "missing_targets": [
+            "django/contrib/admin/views/autocomplete.py:AutocompleteJsonView.serialize_result"
+          ]
+        },
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_5",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8,
+        "10": 0.8667
+      },
+      "function": {
+        "5": 0.7667,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 16678579,
+        "cached_input_tokens": 4968960,
+        "output_tokens": 287267
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_5/trace",
+      "total_tokens": 21934806
+    },
+    "function_misses": [
+      "django__django-15738",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sphinx-doc__sphinx-8595",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sphinx-doc__sphinx-8595",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_object_members"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_6",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8333,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8333,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 17002174,
+        "cached_input_tokens": 4927744,
+        "output_tokens": 276478
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_6/trace",
+      "total_tokens": 22206396
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "sympy__sympy-21627",
+      "sympy__sympy-24102"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-24102",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_7",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.8667,
+        "10": 0.9333
+      },
+      "function": {
+        "5": 0.8667,
+        "10": 0.9
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 15561508,
+        "cached_input_tokens": 4562688,
+        "output_tokens": 297771
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_7/trace",
+      "total_tokens": 20421967
+    },
+    "function_misses": [
+      "django__django-15738",
+      "pydata__xarray-4493",
+      "sympy__sympy-22005"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-20212",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/core/power.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-22005",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/solvers/polysys.py:solve_generic"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_8",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8667,
+        "3": 0.9667,
+        "5": 0.9667
+      },
+      "module": {
+        "5": 0.8,
+        "10": 0.9
+      },
+      "function": {
+        "5": 0.8,
+        "10": 0.8333
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 14530048,
+        "cached_input_tokens": 4052736,
+        "output_tokens": 288748
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_8/trace",
+      "total_tokens": 18871532
+    },
+    "function_misses": [
+      "django__django-15320",
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15320",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/models/expressions.py:Subquery"
+          ]
+        },
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "pydata__xarray-4493",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "xarray/core/variable.py:as_variable"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "normal/count_9",
+    "count": 30,
+    "instances": [
+      "django__django-11422",
+      "django__django-11848",
+      "django__django-12284",
+      "django__django-12470",
+      "django__django-13321",
+      "django__django-13925",
+      "django__django-14752",
+      "django__django-15320",
+      "django__django-15738",
+      "django__django-15789",
+      "django__django-16910",
+      "matplotlib__matplotlib-23987",
+      "matplotlib__matplotlib-25311",
+      "mwaskom__seaborn-3010",
+      "psf__requests-863",
+      "pydata__xarray-3364",
+      "pydata__xarray-4094",
+      "pydata__xarray-4493",
+      "pytest-dev__pytest-7220",
+      "scikit-learn__scikit-learn-13497",
+      "scikit-learn__scikit-learn-13779",
+      "scikit-learn__scikit-learn-14092",
+      "sphinx-doc__sphinx-8595",
+      "sympy__sympy-13177",
+      "sympy__sympy-15609",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627",
+      "sympy__sympy-22005",
+      "sympy__sympy-24102"
+    ],
+    "metrics": {
+      "file": {
+        "1": 0.8,
+        "3": 0.9333,
+        "5": 0.9333
+      },
+      "module": {
+        "5": 0.7667,
+        "10": 0.8333
+      },
+      "function": {
+        "5": 0.7333,
+        "10": 0.7667
+      }
+    },
+    "trace_usage": {
+      "totals": {
+        "input_tokens": 15623971,
+        "cached_input_tokens": 4975232,
+        "output_tokens": 298995
+      },
+      "subset_size": 30,
+      "source_dir": "RQ4/normal/count_9/trace",
+      "total_tokens": 20898198
+    },
+    "function_misses": [
+      "django__django-15738",
+      "matplotlib__matplotlib-23987",
+      "mwaskom__seaborn-3010",
+      "pytest-dev__pytest-7220",
+      "sympy__sympy-17139",
+      "sympy__sympy-20212",
+      "sympy__sympy-21627"
+    ],
+    "mismatches": {
+      "file": [
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "file",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py"
+          ]
+        }
+      ],
+      "module": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-20212",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/core/power.py:Pow.__new__"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "module",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ],
+      "function": [
+        {
+          "instance_id": "django__django-15738",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "django/db/migrations/autodetector.py:MigrationAutodetector._generate_added_field"
+          ]
+        },
+        {
+          "instance_id": "matplotlib__matplotlib-23987",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "lib/matplotlib/figure.py:Figure"
+          ]
+        },
+        {
+          "instance_id": "mwaskom__seaborn-3010",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "seaborn/_stats/regression.py:PolyFit.__call__"
+          ]
+        },
+        {
+          "instance_id": "pytest-dev__pytest-7220",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "src/_pytest/nodes.py:Node._repr_failure_py"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-17139",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/simplify/fu.py:_TR56"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-20212",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/core/power.py:Pow.__new__"
+          ]
+        },
+        {
+          "instance_id": "sympy__sympy-21627",
+          "level": "function",
+          "expected": 1,
+          "matched": 0,
+          "missing_targets": [
+            "sympy/functions/elementary/complexes.py:Abs.eval"
+          ]
+        }
+      ]
+    }
+  }
+]

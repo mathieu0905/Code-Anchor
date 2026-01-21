@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/utils.py",
+    "django/core/mail/message.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_encoding"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.83,
+      "confidence_reason": "Currently returns socket.getfqdn() verbatim; adding try/except to encode('idna') here would normalize the cached hostname before anyone uses it, solving the Message‑ID crash."
+    },
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.68,
+      "confidence_reason": "Sets msg['Message-ID'] = make_msgid(domain=DNS_NAME) (line 260); updating this method to coerce str(DNS_NAME) to ASCII (via IDNA or helper) prevents Header.from_email from attempting to encode unicode hostnames into latin-1."
+    },
+    {
+      "path": "tests/mail/tests.py:MailTests.test_encoding",
+      "confidence": 0.54,
+      "confidence_reason": "This existing test (lines 368‑404) forces iso-8859-1 email encoding and currently fails when DNS_NAME is unicode; extending or accompanying it with a patched DNS_NAME assertion verifies the bug is fixed and guards against regressions."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_encoding",
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests"
+  ]
+}

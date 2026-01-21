@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_lookups.py",
+    "django/db/models/lookups.py",
+    "django/db/models/base.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_lookups.py:get_normalized_value",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_lookups.py:get_normalized_value",
+      "confidence": 0.78,
+      "confidence_reason": "Needs to detect LazyObject/SimpleLazyObject inputs so relational comparisons evaluate to primary keys before hitting integer casting."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+      "confidence": 0.63,
+      "confidence_reason": "This method calls get_normalized_value() and then the target field’s get_prep_value(); ensuring lazy RHS values are forced here prevents the TypeError for nested subquery annotations."
+    },
+    {
+      "path": "django/db/models/lookups.py:Lookup.get_prep_lookup",
+      "confidence": 0.55,
+      "confidence_reason": "Kicks off RHS preparation for all lookups and directly triggers the failing int() call; it’s a natural fallback spot to coerce SimpleLazyObject instances into their wrapped values."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/fields/related_lookups.py:get_normalized_value",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/lookups.py:Lookup"
+  ]
+}

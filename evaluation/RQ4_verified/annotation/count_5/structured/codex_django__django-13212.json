@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/tests.py",
+    "docs/ref/validators.txt"
+  ],
+  "found_modules": [
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "Primary place where regex-based validation errors are raised; needs params={'value': value} so any custom message using %(value)s actually interpolates the bad input."
+    },
+    {
+      "path": "django/core/validators.py:EmailValidator.__call__",
+      "confidence": 0.66,
+      "confidence_reason": "Throws ValidationError for malformed user or domain parts; must supply the value to match the issue’s request."
+    },
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.61,
+      "confidence_reason": "Multiple error branches (non-string input, wrong scheme, invalid IDN, overly long host) currently omit the value parameter, preventing %(value)s from being substituted."
+    }
+  ],
+  "raw_output_loc": [
+    "docs/ref/validators.txt:24"
+  ],
+  "found_entities": [
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:URLValidator"
+  ]
+}

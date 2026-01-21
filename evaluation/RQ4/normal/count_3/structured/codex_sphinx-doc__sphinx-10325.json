@@ -1,0 +1,22 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.94,\"confidence_reason\":\"Contains the core autodoc implementation; the inherited-members option is parsed here and the filtering logic in Documenter/ClassDocumenter currently assumes a single class name.\"},{\"path\":\"doc/usage/extensions/autodoc.rst\",\"confidence\":0.67,\"confidence_reason\":\"User-facing description of :inherited-members: (around lines 250-269) must be updated to explain that lists of base classes are now supported.\"},{\"path\":\"tests/test_ext_autodoc.py\",\"confidence\":0.57,\"confidence_reason\":\"Existing regression tests cover :inherited-members: behavior (e.g., tests at lines 764-800); new list-based cases should be added/updated here.\"},{\"path\":\"tests/test_ext_autodoc_autoclass.py\",\"confidence\":0.46,\"confidence_reason\":\"Autoclass-specific tests exercise inherited member reporting; they need adjustments to ensure multiple base exclusions behave correctly.\"},{\"path\":\"tests/roots/test-root/autodoc.txt\",\"confidence\":0.32,\"confidence_reason\":\"Sample reST source used by the autodoc tests includes :inherited-members: directives, so fixtures may need tweaks to cover list-valued usage.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter\",\"confidence\":0.92,\"confidence_reason\":\"Documenter handles member discovery/filtering and currently filters inherited members by comparing a single class name; must be generalized to accept multiple names.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter\",\"confidence\":0.81,\"confidence_reason\":\"ClassDocumenter.get_object_members relies on the inherited-members option to decide which bases to pull from; its logic assumes one exclusion target.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ModuleDocumenter\",\"confidence\":0.63,\"confidence_reason\":\"ModuleDocumenter exposes the :inherited-members: option in its option_spec and propagates it to the child documenters; needs to accept list semantics and pass them through.\"}],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:inherited_members_option\",\"confidence\":0.94,\"confidence_reason\":\"This option parser currently returns a single class name (defaulting to 'object'); it must be enhanced to parse and normalize multiple class names.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.filter_members\",\"confidence\":0.89,\"confidence_reason\":\"The helper is_filtered_inherited_member compares the option to cls.__name__ assuming a single string; must be updated so multiple class names are respected when filtering inherited members.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members\",\"confidence\":0.78,\"confidence_reason\":\"Decides whether to include members from all bases or only directly defined ones based on the inherited-members option; needs to interpret list-valued settings correctly.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.get_object_members\",\"confidence\":0.65,\"confidence_reason\":\"Base implementation for non-class documenters uses the inherited-members option to decide whether to include inherited members; it should remain consistent with the new option semantics.\"}],\"raw_output_loc\":[\"doc/usage/extensions/autodoc.rst:250-269 documents current single-class semantics of :inherited-members: and highlights where documentation must be updated.\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py",
+    "tests/test_ext_autodoc_autoclass.py",
+    "tests/roots/test-root/autodoc.txt"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:filter_members",
+    "sphinx/ext/autodoc/__init__.py:get_object_members"
+  ]
+}

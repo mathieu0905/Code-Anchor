@@ -1,0 +1,61 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/apps/registry.py",
+    "django/db/migrations/state.py",
+    "django/db/models/fields/related.py",
+    "django/db/models/utils.py"
+  ],
+  "found_modules": [
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps",
+    "django/db/models/fields/related.py:<module>",
+    "django/db/models/utils.py:<module>",
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "django/db/migrations/state.py:StateApps.__init__",
+    "django/db/models/fields/related.py:lazy_related_operation",
+    "django/db/models/utils.py:make_model_tuple"
+  ],
+  "found_functions": [
+    {
+      "path": "django/apps/registry.py:Apps.lazy_model_operation",
+      "confidence": 0.79,
+      "confidence_reason": "Stores pending callbacks keyed by tuples returned from make_model_tuple without normalizing app labels; mixed-case apps therefore never flush their pending FK operations."
+    },
+    {
+      "path": "django/apps/registry.py:Apps.do_pending_operations",
+      "confidence": 0.76,
+      "confidence_reason": "Looks up pending callbacks using model._meta.app_label, which retains the case from AppConfig; if the stored key was lower/upper case, the lookup fails and the ValueError is raised."
+    },
+    {
+      "path": "django/db/migrations/state.py:StateApps.__init__",
+      "confidence": 0.7,
+      "confidence_reason": "Builds AppConfigStub entries and immediately calls _check_lazy_references; when migration states use lower-case app labels but the real config is mixed-case, this initializer triggers the reported crash."
+    },
+    {
+      "path": "django/db/models/fields/related.py:lazy_related_operation",
+      "confidence": 0.63,
+      "confidence_reason": "Computes model_keys = make_model_tuple(...) and feeds them to Apps.lazy_model_operation; adding normalization or registry lookups here would prevent mixed-case string targets from creating unreachable pending operations."
+    },
+    {
+      "path": "django/db/models/utils.py:make_model_tuple",
+      "confidence": 0.58,
+      "confidence_reason": "Splits \"app_label.Model\" strings and leaves the app label untouched; updating this helper to emit canonical labels would fix every downstream user, including lazy relations and migration operations."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro error: ValueError raised by django/core/checks/model_checks._check_lazy_references because the FK target key ('dj_reglogin', 'category') never matches the registered model ('DJ_RegLogin', 'category') in the Apps registry."
+  ],
+  "found_entities": [
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "django/db/migrations/state.py:StateApps.__init__",
+    "django/db/models/fields/related.py:lazy_related_operation",
+    "django/db/models/utils.py:make_model_tuple",
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps",
+    "django/db/models/fields/related.py:<module>",
+    "django/db/models/utils.py:<module>"
+  ]
+}

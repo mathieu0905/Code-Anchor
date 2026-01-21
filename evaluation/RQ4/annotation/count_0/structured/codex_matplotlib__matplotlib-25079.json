@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/colors.py",
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/cm.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/colors.py:Normalize",
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:Normalize.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale_None",
+    "lib/matplotlib/colorbar.py:Colorbar._process_values"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/colors.py:Normalize.autoscale",
+      "confidence": 0.86,
+      "confidence_reason": "Called by ScalarMappable.autoscale; it sets vmin=vmax=None before recomputing ranges, so listeners (Colorbar) observe None/0 during the transition and end up writing invalid limits for LogNorm. Needs to block callbacks or batch updates."
+    },
+    {
+      "path": "lib/matplotlib/colors.py:Normalize.autoscale_None",
+      "confidence": 0.83,
+      "confidence_reason": "Also invoked directly (including from autoscale); it updates vmin and vmax one at a time, emitting callbacks in between. When both bounds were None, Colorbar responds by setting 0/1, so this function should update bounds atomically or defer callbacks."
+    },
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar._process_values",
+      "confidence": 0.81,
+      "confidence_reason": "Whenever the associated norm lacks both bounds, this routine unconditionally writes 0/1 into the shared norm (lines ~1294–1300), which is invalid for LogNorm. Adjusting this logic to respect the norm’s domain or avoid touching the shared norm would prevent the failure."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/colorbar.py:1294-1300 shows Colorbar writing 0/1 into the norm when norm.scaled() is False, which invalidates LogNorm when autoscale temporarily clears vmin/vmax.",
+    "lib/matplotlib/colors.py:1784-1806 (Normalize.autoscale / autoscale_None) sequentially assign vmin/vmax and fire callbacks, allowing Colorbar._process_values to run while the norm has None bounds."
+  ],
+  "found_entities": [
+    "lib/matplotlib/colors.py:Normalize.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale_None",
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colors.py:Normalize",
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:_build_repr",
+    "sklearn/model_selection/tests/test_split.py:test_build_repr"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+      "confidence": 0.84,
+      "confidence_reason": "The bug stems from the absence of this method; adding a __repr__ that delegates to _build_repr will align RepeatedKFold/RepeatedStratifiedKFold with other splitters."
+    },
+    {
+      "path": "sklearn/model_selection/_split.py:_build_repr",
+      "confidence": 0.77,
+      "confidence_reason": "Existing helper used by BaseCrossValidator to produce readable repr strings; RepeatedKFold/RepeatedStratifiedKFold should reuse it for consistency."
+    },
+    {
+      "path": "sklearn/model_selection/tests/test_split.py:test_build_repr",
+      "confidence": 0.6,
+      "confidence_reason": "Current unit test ensuring _build_repr works; nearby is the logical spot to add regression tests asserting repr output for RepeatedKFold and RepeatedStratifiedKFold after the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits.__repr__",
+    "sklearn/model_selection/_split.py:_build_repr",
+    "sklearn/model_selection/tests/test_split.py:test_build_repr",
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ]
+}

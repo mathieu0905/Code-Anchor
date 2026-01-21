@@ -1,0 +1,50 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/polys/polytools.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/printing/str.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/latex.py:LatexPrinter._print_PolyElement",
+    "sympy/polys/polytools.py:Poly.terms",
+    "sympy/printing/str.py:StrPrinter._print_Poly"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Poly",
+      "confidence": 0.9,
+      "confidence_reason": "Currently converts the Poly to an Expr via as_expr() before printing, which reorders terms; rewriting this function to iterate over expr.terms() (like StrPrinter) should fix the bug."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_PolyElement",
+      "confidence": 0.54,
+      "confidence_reason": "This method already formats poly elements by delegating to poly.str with correct ordering; aligning _print_Poly with this helper or reusing its logic is likely part of the fix."
+    },
+    {
+      "path": "sympy/polys/polytools.py:Poly.terms",
+      "confidence": 0.51,
+      "confidence_reason": "Provides the ordered sequence of (monomial, coefficient) pairs used by StrPrinter; latex should iterate over this to maintain descending degree order."
+    },
+    {
+      "path": "sympy/printing/str.py:StrPrinter._print_Poly",
+      "confidence": 0.47,
+      "confidence_reason": "Demonstrates the desired behavior—building the string from Poly.terms. The latex fix can mirror this implementation to achieve the correct ordering."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/printing/latex.py:LatexPrinter._print_PolyElement",
+    "sympy/polys/polytools.py:Poly.terms",
+    "sympy/printing/str.py:StrPrinter._print_Poly",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/str.py:StrPrinter"
+  ]
+}

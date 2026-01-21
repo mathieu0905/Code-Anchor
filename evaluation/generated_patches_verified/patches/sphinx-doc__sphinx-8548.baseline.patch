@@ -1,0 +1,106 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index ddfd2b3..7bf13cb 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -595,14 +595,29 @@ class Documenter:
+         # set sourcename and add content from attribute documentation
+         sourcename = self.get_sourcename()
+         if self.analyzer:
+-            attr_docs = self.analyzer.find_attr_docs()
+             if self.objpath:
+-                key = ('.'.join(self.objpath[:-1]), self.objpath[-1])
+-                if key in attr_docs:
++                attr_docs = self.analyzer.find_attr_docs()
++                namespace = '.'.join(self.objpath[:-1])
++                name = self.objpath[-1]
++                key = (namespace, name)
++
++                if key not in attr_docs and self.parent is not None:
++                    # The attribute might be inherited from a base class.  In that case
++                    # the cached docstring is stored under the base class' qualname in
++                    # attr_docs.  Look through the MRO and use the first matching one.
++                    for cls in getattr(self.parent, '__mro__', ())[1:]:
++                        qualname = getattr(cls, '__qualname__', None)
++                        if qualname:
++                            basekey = (qualname, name)
++                            if basekey in attr_docs:
++                                key = basekey
++                                break
++
++                if key in self.analyzer.attr_docs:
+                     no_docstring = True
+                     # make a copy of docstring for attributes to avoid cache
+                     # the change of autodoc-process-docstring event.
+-                    docstrings = [list(attr_docs[key])]
++                    docstrings = [list(self.analyzer.attr_docs[key])]
+ 
+                     for i, line in enumerate(self.process_doc(docstrings)):
+                         self.add_line(line, sourcename, i)
+@@ -682,8 +697,6 @@ class Documenter:
+         ret = []
+ 
+         # search for members in source code too
+-        namespace = '.'.join(self.objpath)  # will be empty for modules
+-
+         if self.analyzer:
+             attr_docs = self.analyzer.find_attr_docs()
+         else:
+@@ -729,6 +742,7 @@ class Documenter:
+                 isprivate = membername.startswith('_')
+ 
+             keep = False
++            has_attrdoc = False
+             if safe_getattr(member, '__sphinx_mock__', None) is not None:
+                 # mocked module or object
+                 pass
+@@ -746,17 +760,22 @@ class Documenter:
+                         keep = has_doc or self.options.undoc_members
+                 else:
+                     keep = False
+-            elif (namespace, membername) in attr_docs:
+-                if want_all and isprivate:
+-                    if self.options.private_members is None:
+-                        keep = False
+-                    else:
+-                        keep = membername in self.options.private_members
++            elif attr_docs:
++                namespace = '.'.join(self.objpath) if self.objpath else ''  # will be empty for modules
++                if (namespace, membername) in attr_docs:
++                    has_attrdoc = True
++                elif inspect.isclass(self.object):
++                    # The attribute might be defined (and documented) on a base
++                    # class.  Check attr_docs for base classes as well.
++                    for cls in self.object.__mro__[1:]:
++                        qualname = getattr(cls, '__qualname__', None)
++                        if qualname and (qualname, membername) in attr_docs:
++                            has_attrdoc = True
++                            break
+                 else:
+-                    # keep documented attributes
+-                    keep = True
+-                isattr = True
+-            elif want_all and isprivate:
++                    pass
++
++            if not has_attrdoc and want_all and isprivate:
+                 if has_doc or self.options.undoc_members:
+                     if self.options.private_members is None:
+                         keep = False
+@@ -773,6 +792,17 @@ class Documenter:
+                     # ignore undocumented members if :undoc-members: is not given
+                     keep = has_doc or self.options.undoc_members
+ 
++            if has_attrdoc:
++                if want_all and isprivate:
++                    if self.options.private_members is None:
++                        keep = False
++                    else:
++                        keep = membername in self.options.private_members
++                else:
++                    # keep documented attributes
++                    keep = True
++                isattr = True
++
+             if isinstance(obj, ObjectMember) and obj.skipped:
+                 # forcedly skipped member (ex. a module attribute not defined in __all__)
+                 keep = False

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/tests.py",
+    "tests/validators/invalid_urls.txt"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:RegexValidator",
+    "tests/validators/tests.py:TestSimpleValidators",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:TestSimpleValidators.test_url_validator_rejects_invalid_userinfo"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "Method (lines 110-149) calls the regex and can add explicit checks on `urlsplit(value).netloc` to reject unencoded `:`, `@`, `/` in user info."
+    },
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.37,
+      "confidence_reason": "This parent method performs the actual regex match; any adjustment to how the pattern handles credential characters is enforced here."
+    },
+    {
+      "path": "tests/validators/tests.py:TestSimpleValidators.test_url_validator_rejects_invalid_userinfo",
+      "confidence": 0.52,
+      "confidence_reason": "A new explicit test inside this class should assert that URLs like `http://foo/bar@example.com` raise ValidationError, guarding the updated behavior."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 1738 §3.1 forbids raw ':', '@', '/' inside user/password; example failing URL mentioned in issue: http://foo/bar@example.com."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:TestSimpleValidators.test_url_validator_rejects_invalid_userinfo",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:RegexValidator",
+    "tests/validators/tests.py:TestSimpleValidators"
+  ]
+}

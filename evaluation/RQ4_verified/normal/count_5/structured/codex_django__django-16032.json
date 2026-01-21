@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/fields/related_lookups.py",
+    "django/db/models/sql/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In.get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:RelatedIn.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.add_annotation"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:In.get_prep_lookup",
+      "confidence": 0.81,
+      "confidence_reason": "This method checks self.rhs.has_select_fields before clearing the select clause. Because alias() forces has_select_fields True, the method leaves multiple columns in the subquery and triggers the reported OperationalError."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedIn.get_prep_lookup",
+      "confidence": 0.66,
+      "confidence_reason": "RelatedIn handles the specific book__in filter in the repro; it has the same has_select_fields guard, so the bad SELECT propagates even before In is called."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.57,
+      "confidence_reason": "Alias() calls _annotate(select=False) which reaches Query.add_annotation; the branch for select=False sets annotation_select_mask based on existing annotations, making has_select_fields True. Adjusting this logic would prevent alias() from blocking the SELECT clearing for subqueries."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/models/lookups.py:333-441 shows the has_select_fields check that controls SELECT clearing for __in.",
+    "django/db/models/fields/related_lookups.py:90-130 mirrors that logic for related lookups (book__in).",
+    "django/db/models/sql/query.py:1109-1130 contains Query.add_annotation handling select=False from QuerySet.alias(), which flips annotation_select_mask and affects has_select_fields."
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:In.get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:RelatedIn.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/sql/query.py:Query"
+  ]
+}

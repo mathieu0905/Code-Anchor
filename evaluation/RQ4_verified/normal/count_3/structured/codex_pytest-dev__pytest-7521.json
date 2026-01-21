@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.86,\"confidence_reason\":\"capfd ultimately delegates to `FDCapture/FDCaptureBinary` in this file; their setup around src/_pytest/capture.py:349-488 builds the text temp file using `EncodedFile` and performs the `snap()` read that currently turns `\\\\r` into `\\\\n`.\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.58,\"confidence_reason\":\"`TestFDCapture` (testing/test_capture.py:877+) hosts the behavioural tests for fd-based capture and is the natural place to add a regression that asserts `capfd.readouterr()` preserves carriage returns.\"},{\"path\":\"doc/en/capture.rst\",\"confidence\":0.34,\"confidence_reason\":\"The capture documentation doesn’t mention that capfd should return the exact byte sequences written; once the bug is fixed this doc (doc/en/capture.rst) should be updated to describe the expectation and the regression note.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:FDCaptureBinary\",\"confidence\":0.84,\"confidence_reason\":\"`FDCaptureBinary` (src/_pytest/capture.py:349-467) constructs the temporary file via `EncodedFile` without forcing `newline=''`, which makes Python translate bare `\\\\r` when `snap()` reads the buffer.\"},{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.8,\"confidence_reason\":\"`FDCapture` (src/_pytest/capture.py:469-488) exposes the text-facing `snap()` used by capfd; it currently reads through the text wrapper so any newline normalization done in the wrapper leaks into user-visible output.\"},{\"path\":\"testing/test_capture.py:TestFDCapture\",\"confidence\":0.56,\"confidence_reason\":\"`TestFDCapture` (testing/test_capture.py:877-1010) exercises fd capture semantics; expanding this class with a CR-preservation test ensures the regression is covered.\"],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:FDCaptureBinary.__init__\",\"confidence\":0.84,\"confidence_reason\":\"The constructor (src/_pytest/capture.py:357-398) instantiates `EncodedFile(...)` without passing `newline=''` or similar, so the text wrapper normalizes lone `\\\\r` when the buffer is later decoded.\"},{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.8,\"confidence_reason\":\"`snap()` (src/_pytest/capture.py:478-484) reads from the text-mode file object and returns the string used by `capfd.readouterr()`; altering this to read raw bytes (or otherwise bypass newline translation) is required to keep `\\\\r` intact.\"},{\"path\":\"testing/test_capture.py:TestFDCapture.test_capfd_sys_stdout_mode\",\"confidence\":0.5,\"confidence_reason\":\"This is the closest existing direct test of the `capfd` fixture (testing/test_capture.py:970); extending it or adding a sibling method here to assert that `capfd.readouterr()` preserves trailing `\\\\r` will prevent regressions.\"}],\"raw_output_loc\":[\"Inspected src/_pytest/capture.py lines 349-488 and testing/test_capture.py lines 877-1010 via `nl -ba` and `sed` to trace how capfd buffers are created and read.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture",
+    "testing/test_capture.py:TestFDCapture"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:__init__",
+    "src/_pytest/capture.py:snap",
+    "testing/test_capture.py:test_capfd_sys_stdout_mode"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/config/__init__.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/config/__init__.py:Config",
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py",
+    "src/_pytest/config/__init__.py:Config.notify_exception"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+      "confidence": 0.8,
+      "confidence_reason": "Directly responsible for turning absolute paths into relative ones via py.path.local().bestrelpath; needs to be taught to use config.invocation_dir (or a passed-in base) instead of whatever cwd a fixture set."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+      "confidence": 0.64,
+      "confidence_reason": "Creates FormattedExcinfo instances and exposes the abspath flag; extending this function to accept a base-directory argument would let pytest keep paths relative to the original invocation dir even after chdir."
+    },
+    {
+      "path": "src/_pytest/nodes.py:Node._repr_failure_py",
+      "confidence": 0.61,
+      "confidence_reason": "Primary caller of ExceptionInfo.getrepr for test failures; currently just checks os.getcwd() to decide abspath, so it should pass config.invocation_dir (or similar) down so failures stay tied to the invocation directory."
+    },
+    {
+      "path": "src/_pytest/config/__init__.py:Config.notify_exception",
+      "confidence": 0.41,
+      "confidence_reason": "Also formats exceptions via excinfo.getrepr; when a new base-path parameter is introduced, this helper must supply invocation_dir to keep internal error paths correct as well."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: test_path_error.py fixture changes cwd, causing failure line to show as ../test_path_error.py (see problem statement)."
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py",
+    "src/_pytest/config/__init__.py:Config.notify_exception",
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/config/__init__.py:Config"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "django/db/migrations/operations/models.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "django/db/migrations/serializer.py:serializer_factory",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.84,
+      "confidence_reason": "Returns 'models.Model' for models.Model without returning the accompanying import set, which is why migrations referencing models.Model in bases end up without 'from django.db import models'."
+    },
+    {
+      "path": "django/db/migrations/writer.py:MigrationWriter.as_string",
+      "confidence": 0.67,
+      "confidence_reason": "Collects import sets from OperationWriter/Serializer and merges them; after fixing TypeSerializer to emit the import, this function must keep the entry so the migration file imports models."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:serializer_factory",
+      "confidence": 0.45,
+      "confidence_reason": "Selects TypeSerializer whenever a type (like models.Model) is serialized, so the fix for missing imports relies on this factory continuing to feed the TypeSerializer output and import set into MigrationWriter."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "django/db/migrations/serializer.py:serializer_factory",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter"
+  ]
+}

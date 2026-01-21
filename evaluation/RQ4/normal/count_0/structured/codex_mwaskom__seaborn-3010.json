@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.79,\"confidence_reason\":\"Traceback shows failure inside PolyFit._fit_predict when np.polyfit receives NaNs; this file defines the stat and currently never filters missing x/y before fitting.\"},{\"path\":\"tests/_stats/test_regression.py\",\"confidence\":0.54,\"confidence_reason\":\"Existing regression-stat tests live here; adding a case with None/NaN inputs will prevent regressions once PolyFit handles missing data.\"},{\"path\":\"seaborn/_core/groupby.py\",\"confidence\":0.31,\"confidence_reason\":\"GroupBy.apply is the entry point that feeds per-group data slices into stats; if broader NA filtering is preferred before stats run, it would be implemented here.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.79,\"confidence_reason\":\"PolyFit is directly responsible for fitting curves and emits NaN-containing arrays into numpy.polyfit, triggering the reported LinAlgError on missing data.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit\",\"confidence\":0.54,\"confidence_reason\":\"This test class exercises PolyFit behavior and is the natural place to add coverage for missing inputs to lock in the fix.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy\",\"confidence\":0.31,\"confidence_reason\":\"GroupBy controls how raw data is partitioned before stats execute; adjusting it to drop null rows for the required value columns is another potential fix location.\"],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.79,\"confidence_reason\":\"This method pulls `x`/`y` vectors from the DataFrame and directly calls numpy.polyfit; inserting NA filtering or guards here would make PolyFit robust.\"},{\"path\":\"seaborn/_stats/regression.py:PolyFit.__call__\",\"confidence\":0.56,\"confidence_reason\":\"__call__ wires the stat into GroupBy.apply; it could pre-clean the incoming data frame (e.g., dropna on `x`/`y`) before delegating to _fit_predict.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit.test_no_grouper\",\"confidence\":0.42,\"confidence_reason\":\"This test already checks PolyFit basics without grouping and can be extended (or paired with a new test) to include None/NaN data and verify the fix.\"],\"raw_output_loc\":[\"Stacktrace pinpoints seaborn/_stats/regression.py line 30 where np.polyfit is called with NA values.\"]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/groupby.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/groupby.py:GroupBy"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "seaborn/_stats/regression.py:__call__",
+    "tests/_stats/test_regression.py:test_no_grouper"
+  ]
+}

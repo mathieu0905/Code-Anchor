@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/quantity.py",
+    "astropy/units/core.py",
+    "astropy/units/tests/test_quantity.py"
+  ],
+  "found_modules": [
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation",
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/quantity.py:Quantity.__new__",
+      "confidence": 0.92,
+      "confidence_reason": "The `np.can_cast(np.float32, value.dtype)` logic used to decide if casting to float is needed misclassifies float16 inputs, causing their promotion to float64."
+    },
+    {
+      "path": "astropy/units/core.py:UnitBase.__rmul__",
+      "confidence": 0.55,
+      "confidence_reason": "When evaluating `np.float16 * u.km`, this method builds the quantity; ensuring it propagates the scalar’s dtype (or cooperates with the fixed `Quantity.__new__`) is necessary."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype",
+      "confidence": 0.45,
+      "confidence_reason": "To prevent regressions, this test should include a float16 case verifying that the dtype of scalar quantities remains float16 instead of being promoted."
+    }
+  ],
+  "raw_output_loc": [
+    "Reviewed astropy/units/quantity.py (sed lines 196-420) and found dtype coercion blocks (rg hits at lines 299 & 380).",
+    "Inspected astropy/units/core.py (sed lines 650-760) to confirm scalar*unit path calls `Quantity(m, self)`.",
+    "Checked astropy/units/tests/test_quantity.py (sed lines 1-200) for existing dtype preservation tests."
+  ],
+  "found_entities": [
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype",
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation"
+  ]
+}

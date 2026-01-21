@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.94,
+      "confidence_reason": "hit=kern in s at lines ~640–660 references kern even when no kern was created, directly causing the UnboundLocalError; the fix belongs here."
+    },
+    {
+      "path": "sympy/core/sympify.py:kernS._clear",
+      "confidence": 0.55,
+      "confidence_reason": "Once kern creation is guarded, ensure the cleanup helper still substitutes the placeholder correctly; this nested function depends on the kern variable as well."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.67,
+      "confidence_reason": "Adding an assertion for kernS('(2*x)/(x-1)') (and similar strings without spaces) inside this test will catch the reported regression."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:603-690 shows the faulty hit=kern in s assignment and Sentinel cleanup.",
+    "sympy/core/tests/test_sympify.py:816-843 exercises kernS and is the natural place for the new regression test."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ]
+}

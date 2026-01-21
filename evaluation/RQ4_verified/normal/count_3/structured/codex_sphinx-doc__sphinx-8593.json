@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/pycode/__init__.py",
+    "tests/test_ext_autodoc_private_members.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:DataDocumenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer.find_attr_docs"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.9,
+      "confidence_reason": "Determines whether members are treated as private by checking `extract_metadata(doc)` against the member’s docstring only. Needs to also inspect analyzer.find_attr_docs[(namespace, name)] so `_foo` with `#: :meta public:` isn’t skipped."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.49,
+      "confidence_reason": "This method injects attribute comments from ModuleAnalyzer into the docstring stream. When enabling metadata-based filtering for variables, we must ensure these comment blocks still flow through so the :meta field reaches the builder and tests."
+    },
+    {
+      "path": "sphinx/pycode/__init__.py:ModuleAnalyzer.find_attr_docs",
+      "confidence": 0.52,
+      "confidence_reason": "Generates the comment text (`[':meta public:', '']`) that downstream code should parse. If the new behavior requires any normalization of comment lines before passing to `extract_metadata`, adjustments would live here."
+    }
+  ],
+  "raw_output_loc": [
+    "ModuleAnalyzer sample run confirmed attr_docs contains ':meta public:' for `_foo = None  #: :meta public:` (python snippet executed during triage)."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer.find_attr_docs",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:DataDocumenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer"
+  ]
+}

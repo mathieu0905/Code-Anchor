@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:<module>",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/tests/test_sympy_parser.py:<module>",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:parse_expr",
+      "confidence": 0.83,
+      "confidence_reason": "In the branch starting near line 1145 the function recompiles user code through evaluateFalse when evaluate=False, but nothing downstream prevents Python from computing comparisons immediately, so this routine needs to ensure the transformed code builds Lt/Gt objects instead."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.78,
+      "confidence_reason": "This helper (lines ~1160-1170) creates a transformer for arithmetic nodes only; it must be extended to translate ast.Compare nodes into SymPy relational constructors with evaluate=False."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.8,
+      "confidence_reason": "The only custom visitor currently rewrites ast.BinOp nodes; adding analogous handling for ast.Compare (and perhaps leveraging the operators map) in this method or a new visit_Compare is necessary so parse_expr('1 < 2', evaluate=False) yields Lt(1, 2, evaluate=False)."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: parse_expr('1 < 2', evaluate=False) currently returns True instead of Lt(1, 2, evaluate=False)."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:<module>",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/tests/test_sympy_parser.py:<module>"
+  ]
+}

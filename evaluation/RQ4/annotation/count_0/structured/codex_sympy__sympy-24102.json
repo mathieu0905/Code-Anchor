@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+      "confidence": 0.88,
+      "confidence_reason": "Builds the combined regex from `_literal` (line 684); because the literal pattern only includes `[A-Za-z]`, Unicode names like λ fail to emit tokens, so adjusting this method’s patterns fixes the bug."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+      "confidence": 0.77,
+      "confidence_reason": "Consumes the regex tokenizer (737-769) and returns the token stream used downstream; when `_get_tokenizer` misses λ, this method produces an empty list that later causes `_parse_after_braces` to raise the reported SyntaxError."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+      "confidence": 0.63,
+      "confidence_reason": "Determines whether a token is an operator by matching `_literal` and `_number` (741-748); with λ failing the literal regex, `_is_op` categorizes it as an operator, so its logic (or the underlying regex) needs to accept Unicode letters to parse identifiers correctly."
+    }
+  ],
+  "raw_output_loc": [
+    "parse_mathematica('λ') currently raises \"SyntaxError: unable to create a single AST for the expression\" because the tokenizer never emits a literal token for λ."
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer"
+  ]
+}

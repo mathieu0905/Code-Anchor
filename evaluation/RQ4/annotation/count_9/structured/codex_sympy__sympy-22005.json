@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+      "confidence": 0.88,
+      "confidence_reason": "This helper currently checks only len(univariate)==1 before solving, which lets a single univariate polynomial in y pretend the 2-variable system is zero-dimensional; adding a len(gens)==1 guard here aligns with the provided failing example."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic",
+      "confidence": 0.67,
+      "confidence_reason": "It builds the Groebner basis and calls _solve_reduced_system; any higher-level detection that the Groebner basis implies infinitely many solutions would be routed through this function."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_poly_system",
+      "confidence": 0.55,
+      "confidence_reason": "Public entry point observed in the issue; verifying it raises NotImplemented when a single polynomial in y is provided with generators (x, y) may require tweaks or propagation of the stricter check added downstream."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/solvers/polysys.py:230-290",
+    "sympy/solvers/tests/test_polysys.py:40-70"
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ]
+}

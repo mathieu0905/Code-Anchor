@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/contour.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/contour.pyi",
+    "lib/matplotlib/tests/test_contour.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/contour.py:ContourSet",
+    "lib/matplotlib/collections.py:Collection",
+    "lib/matplotlib/contour.pyi:ContourSet",
+    "lib/matplotlib/collections.py:Collection.set_paths",
+    "lib/matplotlib/contour.py:ContourSet._process_args",
+    "lib/matplotlib/contour.py:ContourSet._make_paths_from_contour_generator"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/collections.py:Collection.set_paths",
+      "confidence": 0.82,
+      "confidence_reason": "Line ~209 currently raises NotImplementedError, which is exactly why cs.set_paths() fails; ContourSet must override or this function must be adjusted so the method becomes usable."
+    },
+    {
+      "path": "lib/matplotlib/contour.py:ContourSet._process_args",
+      "confidence": 0.69,
+      "confidence_reason": "Lines ~1040-1085 build self._paths via direct assignment and set the cached mins/maxs; introducing set_paths should happen here so any new setter logic (recomputing bounds, invalidating caches) gets reused."
+    },
+    {
+      "path": "lib/matplotlib/contour.py:ContourSet._make_paths_from_contour_generator",
+      "confidence": 0.63,
+      "confidence_reason": "Lines ~1095-1130 create paths lazily and currently return a list later stuffed into self._paths; this should also call the new set_paths to keep cached bounds and downstream users in sync when generating contours on demand."
+    }
+  ],
+  "raw_output_loc": [
+    "Cartopy workaround motivating this change: https://github.com/SciTools/cartopy/blob/2ed668c17b4e52421f15c5be3761719c75c5311a/lib/cartopy/mpl/contour.py#L89-L108"
+  ],
+  "found_entities": [
+    "lib/matplotlib/collections.py:Collection.set_paths",
+    "lib/matplotlib/contour.py:ContourSet._process_args",
+    "lib/matplotlib/contour.py:ContourSet._make_paths_from_contour_generator",
+    "lib/matplotlib/contour.py:ContourSet",
+    "lib/matplotlib/collections.py:Collection",
+    "lib/matplotlib/contour.pyi:ContourSet"
+  ]
+}

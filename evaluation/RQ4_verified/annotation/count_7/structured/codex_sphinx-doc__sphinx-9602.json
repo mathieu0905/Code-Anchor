@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/domains/python.py\",\"confidence\":0.68,\"confidence_reason\":\"Literal annotations are parsed and converted into pending py:class xrefs here both for signatures (_parse_annotation/type_to_xref) and for type fields (PyXrefMixin). The current logic should suppress cross references inside Literal but apparently still emits references for values such as True, so fixes will have to touch this file.\"},{\"path\":\"sphinx/util/docfields.py\",\"confidence\":0.54,\"confidence_reason\":\"DocFieldTransformer and TypedField.make_field are the components that turn :type: fields (including the ones injected by autodoc) into cross-reference nodes using the PyXrefMixin. If Literal values in autodoc-added type fields are being treated as classes, adjustments at this level may be needed to flag Literal arguments as non-xref content.\"},{\"path\":\"sphinx/ext/autodoc/typehints.py\",\"confidence\":0.42,\"confidence_reason\":\"Autodoc injects signature/description type information through merge_typehints; if it renders Literal[...] strings in a form that later causes PyXrefMixin to mis-detect the literal values, the formatting here might also need to change in tandem with the domain logic.\"],\"found_modules\":[{\"path\":\"sphinx/domains/python.py:PyXrefMixin\",\"confidence\":0.68,\"confidence_reason\":\"make_xrefs is responsible for splitting a type string into tokens and deciding which pieces get wrapped in py:class references. It has special handling for 'Literal', so any failure to suppress cross references for Literal values points directly at this mixin.\"},{\"path\":\"sphinx/domains/python.py:_parse_annotation\",\"confidence\":0.63,\"confidence_reason\":\"Function/method signatures route all annotations through _parse_annotation before creating pending_xref nodes via type_to_xref. Ensuring literals like True/False become literal nodes instead of cross references must be done here.\"},{\"path\":\"sphinx/util/docfields.py:TypedField\",\"confidence\":0.49,\"confidence_reason\":\"TypedField.make_field pulls the stored type nodes from DocFieldTransformer and feeds them into make_xrefs (PyXrefMixin). If Literal arguments injected by autodoc arrive here as simple Text nodes, this is where they become erroneous py:class references.\"],\"found_functions\":[{\"path\":\"sphinx/domains/python.py:PyXrefMixin.make_xrefs\",\"confidence\":0.68,\"confidence_reason\":\"Implements the delimiter-based splitting and literal detection for type references. The symptom ('True' is treated as a class) indicates this method is not marking Literal arguments correctly, so it is the prime candidate for modification.\"},{\"path\":\"sphinx/domains/python.py:_parse_annotation\",\"confidence\":0.63,\"confidence_reason\":\"Builds the desc_sig_* nodes for annotations in signatures and ultimately triggers type_to_xref; extending it to emit literal nodes for Literal constants would prevent nitpick errors in function signatures.\"},{\"path\":\"sphinx/util/docfields.py:TypedField.make_field\",\"confidence\":0.49,\"confidence_reason\":\"This method consumes the stored nodes for :type: fields and calls make_xrefs on plain text values. Adding detection for Literal[...] here (or deciding when to skip make_xrefs) would stop DocFieldTransformer from producing py:class references for literal values in autodoc-generated field lists.\"}],\"raw_output_loc\":[\"Issue context: https://github.com/sphinx-doc/sphinx/issues/9602 (nitpicky Literal values).\"]}"
+  ],
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/docfields.py",
+    "sphinx/ext/autodoc/typehints.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/util/docfields.py:TypedField"
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:make_xrefs",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/util/docfields.py:make_field"
+  ]
+}

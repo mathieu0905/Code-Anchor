@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"astropy/units/quantity.py\",\"confidence\":0.9,\"confidence_reason\":\"Quantity construction logic at lines 272-384 forces any dtype that cannot safely receive np.float32 to float, so np.float16 scalars fall through and get upcast; this is exactly where float16 handling must be relaxed.\"},{\"path\":\"astropy/units/tests/test_quantity.py\",\"confidence\":0.66,\"confidence_reason\":\"TestQuantityCreation.test_preserve_dtype (lines 127-151) already exercises dtype preservation for float32 and similar cases, so adding a regression test for float16 behavior belongs here.\"},{\"path\":\"astropy/units/core.py\",\"confidence\":0.43,\"confidence_reason\":\"UnitBase.__rmul__ (lines 703-718) is the entry point for expressions like np.float16(1) * u.km; verifying this path does not enforce an unintended dtype conversion may be needed alongside the Quantity constructor fix.\"],\"found_modules\":[{\"path\":\"astropy/units/quantity.py:Quantity\",\"confidence\":0.9,\"confidence_reason\":\"The Quantity class owns the __new__ constructor that decides when to cast inputs to float; float16 support must be handled here.\"},{\"path\":\"astropy/units/tests/test_quantity.py:TestQuantityCreation\",\"confidence\":0.65,\"confidence_reason\":\"This test class groups initialization-related tests (including dtype preservation) and should house a new case covering np.float16 quantities.\"},{\"path\":\"astropy/units/core.py:UnitBase\",\"confidence\":0.42,\"confidence_reason\":\"UnitBase mediates scalar×unit operations through __rmul__, so it is the upstream module feeding float16 scalars into Quantity.__new__ and must be checked for unintended coercions.\"],\"found_functions\":[{\"path\":\"astropy/units/quantity.py:Quantity.__new__\",\"confidence\":0.92,\"confidence_reason\":\"Lines 299 and 380 call np.can_cast(np.float32, value.dtype) and upcast anything failing this test to float64; adjusting this condition is the direct fix for float16 quantities.\"},{\"path\":\"astropy/units/tests/test_quantity.py:TestQuantityCreation.test_preserve_dtype\",\"confidence\":0.68,\"confidence_reason\":\"This test currently asserts float32 is preserved during Quantity construction and should be extended with float16 to prevent regressions.\"},{\"path\":\"astropy/units/core.py:UnitBase.__rmul__\",\"confidence\":0.4,\"confidence_reason\":\"When a numpy scalar multiplies a unit, __rmul__ wraps it via Quantity(m, self); ensuring it does not impose its own dtype conversion complements fixes in the constructor.\"}],\"raw_output_loc\":[\"Issue reproduced: np.float16(1) * u.km hits Quantity.__new__ and dtype logic around astropy/units/quantity.py:299-383.\"]}"
+  ],
+  "found_files": [
+    "astropy/units/quantity.py",
+    "astropy/units/tests/test_quantity.py",
+    "astropy/units/core.py"
+  ],
+  "found_modules": [
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation",
+    "astropy/units/core.py:UnitBase"
+  ],
+  "found_entities": [
+    "astropy/units/quantity.py:__new__",
+    "astropy/units/tests/test_quantity.py:test_preserve_dtype",
+    "astropy/units/core.py:__rmul__"
+  ]
+}

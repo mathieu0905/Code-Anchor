@@ -1,0 +1,40 @@
+Swe_Bench_Lite-Annotated: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Lite-Annotated_Easy: evaluating 273 / 273 requested prediction(s) (273 total entries).
+Swe_Bench_Lite-Annotated_Full: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Lite-Original: evaluating 274 / 274 requested prediction(s) (274 total entries).
+Swe_Bench_Verified-Annotated: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Swe_Bench_Verified-Annotated_Easy: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Swe_Bench_Verified-Annotated_Full: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Swe_Bench_Verified-Original: evaluating 500 / 500 requested prediction(s) (500 total entries).
+Mode                              Instances     File Acc@1     File Acc@3     File Acc@5   Module Acc@5  Module Acc@10 Function Acc@5 Function Acc@10
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+swe_bench_lite-annotated                274         0.8978         0.9745         0.9745         0.8066         0.8723         0.8540          0.8577
+swe_bench_lite-annotated_easy           273         0.8645         0.9524         0.9560         0.7436         0.8352         0.8242          0.8278
+swe_bench_lite-annotated_full           274         0.8869         0.9672         0.9672         0.7810         0.8650         0.8540          0.8577
+swe_bench_lite-original                 274         0.9124         0.9672         0.9672         0.7810         0.8504         0.8321          0.8358
+swe_bench_verified-annotated            500         0.8480         0.8620         0.8640         0.5520         0.6220         0.6308          0.6369
+swe_bench_verified-annotated_easy       500         0.8580         0.8640         0.8720         0.5740         0.6280         0.6329          0.6389
+swe_bench_verified-annotated_full       500         0.8620         0.8700         0.8760         0.5620         0.6300         0.6288          0.6389
+swe_bench_verified-original             500         0.8520         0.8680         0.8720         0.5280         0.6080         0.6187          0.6227
+
+Average token usage per instance (input + cached + output):
+  swe_bench_lite-annotated: total=544,297.2 (input=413,498.2, cached=121,121.2, output=9,677.9)
+  swe_bench_lite-annotated_easy: total=566,160.7 (input=418,397.8, cached=135,559.0, output=12,203.8)
+  swe_bench_lite-annotated_full: total=673,872.8 (input=511,715.8, cached=151,107.3, output=11,049.7)
+    missing trace files: 2 / 274
+  swe_bench_lite-original: total=392,986.7 (input=284,519.0, cached=98,465.6, output=10,002.1)
+  swe_bench_verified-annotated: total=816,637.8 (input=613,085.7, cached=191,779.1, output=11,772.9)
+    missing trace files: 1 / 500
+  swe_bench_verified-annotated_easy: total=619,991.6 (input=456,864.1, cached=151,482.1, output=11,645.4)
+  swe_bench_verified-annotated_full: total=851,931.0 (input=646,512.9, cached=193,353.0, output=12,065.2)
+  swe_bench_verified-original: total=560,210.1 (input=406,456.4, cached=141,737.5, output=12,016.2)
+
+Average interaction rounds per instance:
+  swe_bench_lite-annotated: 33.74 (n=274)
+  swe_bench_lite-annotated_easy: 55.04 (n=273)
+  swe_bench_lite-annotated_full: 38.61 (n=272)
+  swe_bench_lite-original: 35.32 (n=274)
+  swe_bench_verified-annotated: 40.93 (n=499)
+  swe_bench_verified-annotated_easy: 41.69 (n=500)
+  swe_bench_verified-annotated_full: 41.64 (n=500)
+  swe_bench_verified-original: 42.43 (n=500)

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/compiler.py\",\"confidence\":0.82,\"confidence_reason\":\"Compiler is where order_by clauses are expanded; find_ordering_name() recursively pulls in related model Meta.ordering and currently assumes plain strings, which matches the crash reported when an expression bubbles up from a parent.\"},{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.61,\"confidence_reason\":\"Query objects store the requested ordering before it reaches the compiler; helpers like get_order_dir() and add_ordering() dictate what data types are propagated and therefore must be audited for expression support.\"},{\"path\":\"django/db/models/options.py\",\"confidence\":0.38,\"confidence_reason\":\"Meta.ordering is captured and inherited via Options; multi-table inheritance pulls a parent’s ordering from here, so any normalization of expression-based ordering or safeguards against invalid types would happen in this layer.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler\",\"confidence\":0.79,\"confidence_reason\":\"SQLCompiler drives ORDER BY SQL emission; its methods both read the Query.order_by state and expand relation-based ordering, so changes here directly address the failing code path.\"},{\"path\":\"django/db/models/sql/query.py:Query\",\"confidence\":0.58,\"confidence_reason\":\"Query represents the ORM state before compilation; ensuring it accepts and preserves expression-based ordering (especially when users call order_by('parent')) may be required to keep the compiler from seeing unexpected objects.\"},{\"path\":\"django/db/models/options.py:Options\",\"confidence\":0.36,\"confidence_reason\":\"Options encapsulates the declared Meta.ordering for each model and its parents; validating or transforming expression entries at definition time could prevent downstream crashes when these values are re-used.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name\",\"confidence\":0.84,\"confidence_reason\":\"When a queryset orders by a relation, this method loads the related model’s opts.ordering and immediately calls get_order_dir() on each element; it doesn’t check for OrderBy/Expression instances, which is exactly where the stack trace shows the crash.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_order_by\",\"confidence\":0.67,\"confidence_reason\":\"This method assembles the final ORDER BY list and already distinguishes expressions vs. strings, but it sets up the recursion into find_ordering_name() for relations; ensuring expression entries from Meta.ordering are routed through the expression branch likely needs tweaks here.\"},{\"path\":\"django/db/models/sql/query.py:Query.add_ordering\",\"confidence\":0.41,\"confidence_reason\":\"order_by() calls end up here, and it enforces ORDER_PATTERN validation; if supporting expression-based defaults requires coercing relation placeholders into expressions earlier, this is the place to adapt before SQLCompiler sees them.\"],\"raw_output_loc\":[\"django/db/models/sql/compiler.py#L705-L731 shows find_ordering_name() recursing into opts.ordering items and passing them directly to get_order_dir() without checking for expressions.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/options.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/options.py:Options"
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/query.py:add_ordering"
+  ]
+}

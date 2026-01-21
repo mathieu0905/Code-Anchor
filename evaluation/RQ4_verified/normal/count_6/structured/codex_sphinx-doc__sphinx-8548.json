@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "tests/test_ext_autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter",
+    "sphinx/ext/autodoc/importer.py:get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.68,
+      "confidence_reason": "This method retrieves attribute docstrings via analyzer.find_attr_docs() using (namespace, attr); it must fall back to base-class namespaces for inherited members."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.57,
+      "confidence_reason": "Determines whether members count as documented by checking attr_docs[(namespace, name)]; needs enhancements so inherited attributes are treated as documented when their base class provides the docstring."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_object_members",
+      "confidence": 0.41,
+      "confidence_reason": "Extends the member list with analyzer-sourced instance attributes but compares namespaces strictly, so inherited data members with cached docs are skipped unless this function checks parent namespaces."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue #741 description"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/importer.py:get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter"
+  ]
+}

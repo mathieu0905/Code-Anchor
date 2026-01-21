@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/mathematica.py\",\"confidence\":0.86,\"confidence_reason\":\"Contains the Mathematica printer implementation; missing logic for Max/LatticeOp results directly in the observed Max(2, x) output.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py\",\"confidence\":0.63,\"confidence_reason\":\"Holds the regression tests for mathematica_code; needs coverage asserting Max/Min formatting to prevent future regressions.\"},{\"path\":\"sympy/functions/elementary/miscellaneous.py\",\"confidence\":0.39,\"confidence_reason\":\"Defines the Max class itself; if the printer is left unchanged, the class could supply a _mcode method to produce Mathematica syntax, so it’s another plausible fix location.\"],\"found_modules\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter\",\"confidence\":0.86,\"confidence_reason\":\"This printer class controls how SymPy expressions map to Mathematica syntax; it currently lacks Max/LatticeOp handling.\"},{\"path\":\"sympy/functions/elementary/miscellaneous.py:Max\",\"confidence\":0.4,\"confidence_reason\":\"SymPy’s Max is implemented here; adding an explicit Mathematica printer hook (_mcode) is an alternate way to correct the output.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py:test_Function\",\"confidence\":0.36,\"confidence_reason\":\"Closest existing test exercising function printing; extending it (or adding a new test nearby) is necessary to cover Max/Min rendering.\"],\"found_functions\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_LatticeOp\",\"confidence\":0.77,\"confidence_reason\":\"No override exists, so LatticeOp derivatives like Max fall back to StrPrinter’s parentheses form; implementing this method to emit Mathematica-style brackets fixes the bug.\"},{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_Function\",\"confidence\":0.52,\"confidence_reason\":\"If Max were routed through the generic function handler, it would already print with brackets; understanding or adjusting dispatch here may be part of the change.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py:test_Function\",\"confidence\":0.36,\"confidence_reason\":\"Extending this test (or adding a sibling) is the natural place to assert that mathematica_code(Max(x,2)) returns 'Max[x, 2]'.\"],\"raw_output_loc\":[\"python check: from sympy import symbols, mathematica_code, Max; print(mathematica_code(Max(x,2))) -> Max(2, x)\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "sympy/functions/elementary/miscellaneous.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/functions/elementary/miscellaneous.py:Max",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ],
+  "found_entities": [
+    "sympy/printing/mathematica.py:_print_LatticeOp",
+    "sympy/printing/mathematica.py:_print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ]
+}

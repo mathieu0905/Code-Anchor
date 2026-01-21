@@ -1,0 +1,16 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python-envs.pythonProjects": [],
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/bower_components": true,
+        "**/*.code-search": true,
+        "**/workspace/*": true
+    },
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/bower_components/**": true,
+        "**/workspace/**": true
+    }
+}

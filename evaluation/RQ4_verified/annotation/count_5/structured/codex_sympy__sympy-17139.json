@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/simplify/fu.py\",\"confidence\":0.92,\"confidence_reason\":\"Traceback shows crash while TR6 runs helper _TR56 in this file; inspecting code reveals direct comparisons rv.exp<0 and >max on possibly complex exponents, matching the failure.\"},{\"path\":\"sympy/simplify/tests/test_fu.py\",\"confidence\":0.47,\"confidence_reason\":\"Regression tests for Fu transforms live here; reproducing simplify(cos(x)**I) or similar should be asserted to avoid future regressions once _TR56 is updated.\"},{\"path\":\"sympy/simplify/tests/test_trigsimp.py\",\"confidence\":0.35,\"confidence_reason\":\"trigsimp() invokes futrig/TR6, so a high-level test capturing simplify(cos(x)**I) likely belongs here to guard the overall simplify pipeline.\"],\"found_modules\":[{\"path\":\"sympy/simplify/fu.py:_TR56\",\"confidence\":0.91,\"confidence_reason\":\"Helper responsible for rewriting even powers of trig functions; its internal logic currently compares rv.exp numerically, causing the invalid comparison for complex exponents.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.58,\"confidence_reason\":\"TR6 delegates to _TR56 and is the specific rule triggered in the failing simplify(cos(x)**I) call, so ensuring TR6 only touches valid exponents is essential.\"},{\"path\":\"sympy/simplify/fu.py:TR5\",\"confidence\":0.41,\"confidence_reason\":\"Also relies on _TR56; any fix to guard exponent comparisons should cover both TR5 (sin powers) and TR6 to keep behavior consistent.\"],\"found_functions\":[{\"path\":\"sympy/simplify/fu.py:_TR56._f\",\"confidence\":0.91,\"confidence_reason\":\"Inner function directly executes the problematic `(rv.exp < 0) == True` and `(rv.exp > max) == True` comparisons; guarding these checks against non-real/non-integer exponents will prevent the crash.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.58,\"confidence_reason\":\"Calls `_TR56(rv, cos, sin, ...)`; adjustments may be needed so TR6 skips exponents without well-defined ordering, or to pass flags causing _TR56 to ignore them.\"},{\"path\":\"sympy/simplify/fu.py:TR5\",\"confidence\":0.41,\"confidence_reason\":\"Shares the same helper logic for sin powers; once _TR56._f is updated, TR5 should also be exercised/tested to ensure the new guard works symmetrically.\"],\"raw_output_loc\":[\"Issue reproduced via simplify(cos(x)**I) -> fu.TR6 -> _TR56._f in sympy/simplify/fu.py lines ~636-704.\"]}"
+  ],
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/tests/test_fu.py",
+    "sympy/simplify/tests/test_trigsimp.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5"
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5"
+  ]
+}

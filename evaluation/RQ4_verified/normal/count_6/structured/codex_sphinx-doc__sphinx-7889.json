@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py",
+    "tests/test_ext_autodoc_mock.py",
+    "tests/test_ext_autodoc_configs.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "tests/test_ext_autodoc_mock.py:test_MockObject"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.95,
+      "confidence_reason": "The reported exception comes from concatenating `module + '.' + name` where `name` can be a TypeVar; this helper must sanitize non-string keys before building the subclass."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.86,
+      "confidence_reason": "Generic subscripting invokes this method, which passes its `key` directly to _make_subclass; it likely needs to coerce or normalize TypeVar keys to avoid the crash."
+    },
+    {
+      "path": "tests/test_ext_autodoc_mock.py:test_MockObject",
+      "confidence": 0.61,
+      "confidence_reason": "The existing test exercises subclassing mocked attributes; extending it (or adding a sibling test) to cover `mock.SomeClass[TypeVar]` would detect the regression described in the issue."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "tests/test_ext_autodoc_mock.py:test_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockObject"
+  ]
+}

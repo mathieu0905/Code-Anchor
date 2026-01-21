@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.84,\"confidence_reason\":\"capfd fixture, FDCapture, MultiCapture, safe_text_dupfile, and EncodedFile are all defined here; the conversion of captured FD output to text happens in this file, so it directly controls whether carriage returns survive readouterr().\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.53,\"confidence_reason\":\"Existing capture regression tests live here; reproducing the reported failure (capfd losing '\\\\r') will require a new test alongside the other capfd regressions in this file.\"},{\"path\":\"doc/en/capture.rst\",\"confidence\":0.27,\"confidence_reason\":\"Documentation for capfd/capsys behavior resides here and must stay accurate once the regression is fixed (user explicitly checked docs), so this file likely needs an explanatory update.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.81,\"confidence_reason\":\"FDCapture is the class backing the capfd fixture; its logic determines how bytes captured from file descriptors are decoded to str, so any unintended '\\\\r'→'\\\\n' normalization almost certainly originates here.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture\",\"confidence\":0.63,\"confidence_reason\":\"CaptureFixture orchestrates start/stop and exposes readouterr(); if buffers are manipulated incorrectly (e.g., normalizing newlines before returning), this class is where the fix must be applied.\"},{\"path\":\"src/_pytest/capture.py:EncodedFile\",\"confidence\":0.44,\"confidence_reason\":\"EncodedFile is the text wrapper handed to sys.stdout/stderr while capfd is active; if newline translation is happening while writing to the tmpfile, the wrapper’s behavior must be adjusted here.\"],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.78,\"confidence_reason\":\"snap() reads the captured bytes and decodes them to str right before MultiCapture returns them from readouterr(); any CR→LF conversion during decoding would happen inside this method.\"},{\"path\":\"src/_pytest/capture.py:CaptureFixture.readouterr\",\"confidence\":0.66,\"confidence_reason\":\"This method concatenates buffered data and is the implementation behind capfd.readouterr(); if carriage returns are being stripped when data is combined/reset, the bug lies here.\"},{\"path\":\"src/_pytest/capture.py:safe_text_dupfile\",\"confidence\":0.52,\"confidence_reason\":\"safe_text_dupfile duplicates the FD into a text-capable temp file that sys.stdout/sys.stderr write into while capfd runs; if the file is opened with newline translation causing '\\\\r' to become '\\\\n', the parameters handled here must change.\"}],\"raw_output_loc\":[\"Issue reproduction from description: capfd fixture returning 'Greetings from DOS\\\\n' instead of retaining the '\\\\r' from print(..., end='\\\\r').\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/capture.py:EncodedFile"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:snap",
+    "src/_pytest/capture.py:readouterr",
+    "src/_pytest/capture.py:safe_text_dupfile"
+  ]
+}

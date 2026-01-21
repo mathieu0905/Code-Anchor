@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+      "confidence": 0.83,
+      "confidence_reason": "Builds the regex used for tokenization (lines 605‑620) starting from _literal, so expanding Unicode ranges must be wired in here for tokens like λ to exist."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+      "confidence": 0.78,
+      "confidence_reason": "Determines whether a token is an operator by matching against _literal and numbers (lines 669‑676); once the literal regex is widened this method must be updated accordingly to treat λ-style identifiers as symbols, not operators."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+      "confidence": 0.7,
+      "confidence_reason": "Uses the tokenizer output (lines 622‑667) to build the token stream; currently any character not matched by _get_tokenizer results in missing tokens and later SyntaxError, so ensuring Unicode identifiers survive through this method is required."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/manager.py",
+    "tests/custom_managers/tests.py",
+    "tests/custom_managers/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/manager.py:BaseManager",
+    "tests/custom_managers/models.py:CustomQuerySet",
+    "tests/custom_managers/tests.py:CustomManagerTests",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "tests/custom_managers/tests.py:CustomManagerTests.test_queryset_copied_to_default"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods",
+      "confidence": 0.9,
+      "confidence_reason": "Central helper that inspects the queryset and builds manager methods—needs to wrap each generated method with functools.wraps or set __wrapped__ for accurate inspect.signature results."
+    },
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods.<locals>.create_method",
+      "confidence": 0.86,
+      "confidence_reason": "Nested factory defining the actual manager_method wrappers; this is where the __wrapped__/wraps logic must be applied so inspect.signature can unwrap to the original queryset method."
+    },
+    {
+      "path": "tests/custom_managers/tests.py:CustomManagerTests.test_queryset_copied_to_default",
+      "confidence": 0.55,
+      "confidence_reason": "This test already verifies queryset methods are copied to managers; extending it (or adding a sibling test) to assert correct inspect.signature output is the natural spot for regression coverage."
+    }
+  ],
+  "raw_output_loc": [
+    "Bug described in BaseManager wrapper logic around https://github.com/django/django/blob/main/django/db/models/manager.py#L84"
+  ],
+  "found_entities": [
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "tests/custom_managers/tests.py:CustomManagerTests.test_queryset_copied_to_default",
+    "django/db/models/manager.py:BaseManager",
+    "tests/custom_managers/models.py:CustomQuerySet",
+    "tests/custom_managers/tests.py:CustomManagerTests"
+  ]
+}

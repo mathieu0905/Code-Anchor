@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "django/db/models/fields/__init__.py",
+    "django/db/models/enums.py"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:CharField",
+    "django/db/models/fields/__init__.py:IntegerField",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/fields/__init__.py:CharField.to_python",
+    "django/db/models/fields/__init__.py:IntegerField.to_python",
+    "django/db/models/enums.py:Choices.__str__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.78,
+      "confidence_reason": "This method loops through each concrete field and calls setattr() with the raw value; hooking here to call field.to_python or unwrap Enum choices is the most direct way to ensure new objects expose primitive types."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:CharField.to_python",
+      "confidence": 0.67,
+      "confidence_reason": "When to_python() is asked to convert a TextChoices member, it should return the underlying string; currently it treats any str subclass as already correct, so it must be updated to detect Enum members."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:IntegerField.to_python",
+      "confidence": 0.6,
+      "confidence_reason": "Similarly, IntegerField.to_python() should return the integer when handed an IntegerChoices member; once Model.__init__ invokes to_python, this method guarantees integer results."
+    },
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.52,
+      "confidence_reason": "Because the issue complains that str(enum_member) yields 'MyChoice.FIRST_CHOICE', verifying that this override always returns self.value (and is reached for TextChoices/IntegerChoices members) is a key part of diagnosing/fixing the type mismatch."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/model_fields/test_charfield.py: existing regression only checks TextChoices after refresh_from_db; to prevent regressions you’d add coverage here (and similarly for IntegerChoices) that inspects freshly created instances before a reload."
+  ],
+  "found_entities": [
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/fields/__init__.py:CharField.to_python",
+    "django/db/models/fields/__init__.py:IntegerField.to_python",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:CharField",
+    "django/db/models/fields/__init__.py:IntegerField",
+    "django/db/models/enums.py:Choices"
+  ]
+}

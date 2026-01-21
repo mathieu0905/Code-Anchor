@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "django/db/models/query_utils.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/query_utils.py:refs_expression",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query.py:QuerySet.count",
+      "confidence": 0.55,
+      "confidence_reason": "This method currently hands the Query to get_count without regard for annotations; it likely needs to orchestrate or trigger the stripping of unused annotations when count() is called."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.get_count",
+      "confidence": 0.74,
+      "confidence_reason": "This method clones the Query and adds Count('*'); it’s the ideal spot to drop annotations that aren’t referenced by filters/orderings before calling get_aggregation, preventing needless GROUP BY/subqueries."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.get_aggregation",
+      "confidence": 0.67,
+      "confidence_reason": "get_aggregation() decides when to wrap the query in a subquery based on existing annotations; it must be taught to ignore annotations that have been masked out so COUNT queries don’t pull them in."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro example: Book.objects.annotate(Count('chapters')).count() behaves like Book.objects.count() but still drags the annotation into the generated SQL, so the fix must stop count() from including unused annotations."
+  ],
+  "found_entities": [
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/query_utils.py:refs_expression"
+  ]
+}

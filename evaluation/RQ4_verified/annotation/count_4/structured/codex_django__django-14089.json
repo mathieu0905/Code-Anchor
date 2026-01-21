@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/ref/utils.txt",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "docs/ref/utils.txt:django.utils.datastructures",
+    "django/utils.py:datastructures",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_len"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.88,
+      "confidence_reason": "A __reversed__ method doesn’t exist yet; adding it alongside __iter__ (django/utils/datastructures.py:86-112) is the direct way to make OrderedSet compatible with Python’s reversed()."
+    },
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__iter__",
+      "confidence": 0.54,
+      "confidence_reason": "OrderedSet.__iter__ (django/utils/datastructures.py:86-90) defines the forward ordering; implementing __reversed__ should mirror this ordering, so this method needs to be referenced/kept consistent."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_len",
+      "confidence": 0.46,
+      "confidence_reason": "Tests near tests/utils_tests/test_datastructures.py:61 already assert OrderedSet length/ordering; placing new reversed() assertions adjacent (either inside this test or as a sibling test) ensures behavior is exercised."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "django/utils/datastructures.py:OrderedSet.__iter__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_len",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "django/utils.py:datastructures"
+  ]
+}

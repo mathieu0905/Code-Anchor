@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.88,
+      "confidence_reason": "This method shows how arithmetic operators are converted to SymPy constructors with `evaluate=False`; analogous logic for relational `ast.Compare` nodes is missing and likely needs to be added here or in a sibling visitor."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.69,
+      "confidence_reason": "If new AST handling for comparisons is added, `evaluateFalse` must return a valid `ast.Expression` using the enhanced transformer, so this function needs review to ensure it emits the right tree."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:parse_expr",
+      "confidence": 0.6,
+      "confidence_reason": "This API interprets `evaluate=False` by compiling the transformed code; confirming it doesn’t accidentally bypass the new relational handling (or needs extra guards) requires changes or at least scrutiny here."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/parsing/sympy_parser.py:911-1150",
+    "sympy/parsing/tests/test_sympy_parser.py:182-220"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer"
+  ]
+}

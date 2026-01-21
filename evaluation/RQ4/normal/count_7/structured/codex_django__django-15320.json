@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/query.py",
+    "tests/queries/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests",
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/expressions.py:Subquery.__init__",
+      "confidence": 0.86,
+      "confidence_reason": "Needs to mark the underlying Query as a subquery (set query.subquery = True) so that Query.as_sql() returns parenthesized SQL."
+    },
+    {
+      "path": "django/db/models/expressions.py:Subquery.as_sql",
+      "confidence": 0.82,
+      "confidence_reason": "Currently slices subquery_sql[1:-1]; if the query isn't flagged as a subquery this removes valid characters. Logic must be revisited."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.as_sql",
+      "confidence": 0.72,
+      "confidence_reason": "Controls how the subquery flag affects SQL generation; understanding its behavior is necessary for fixing Subquery output."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/expressions.py:Subquery.__init__",
+    "django/db/models/expressions.py:Subquery.as_sql",
+    "django/db/models/sql/query.py:Query.as_sql",
+    "django/db/models/expressions.py:Subquery",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:SubqueryTests"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/messages/storage/cookie.py",
+    "django/contrib/messages/storage/session.py",
+    "tests/messages_tests/test_cookie.py"
+  ],
+  "found_modules": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/session.py:SessionStorage",
+    "tests/messages_tests/test_cookie.py:CookieTests",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+    "tests/messages_tests/test_cookie.py:CookieTests.test_json_encoder_decoder"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+      "confidence": 0.92,
+      "confidence_reason": "The function appends extra_tags only when truthy (`if obj.extra_tags`), which converts empty strings to None on decode; it’s the core faulty logic."
+    },
+    {
+      "path": "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+      "confidence": 0.48,
+      "confidence_reason": "This method instantiates MessageEncoder and encodes every stored message for session backends; ensuring empty extra_tags survive requires confirming this serialization path."
+    },
+    {
+      "path": "tests/messages_tests/test_cookie.py:CookieTests.test_json_encoder_decoder",
+      "confidence": 0.41,
+      "confidence_reason": "This test already covers round-tripping Message objects with MessageEncoder/Decoder; extending it (or a similar test) to assert empty extra_tags survive will prevent regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction snippet uses django/contrib/messages/storage/base.Message with extra_tags='', encoded via MessageEncoder and decoded via MessageDecoder."
+  ],
+  "found_entities": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+    "tests/messages_tests/test_cookie.py:CookieTests.test_json_encoder_decoder",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/session.py:SessionStorage",
+    "tests/messages_tests/test_cookie.py:CookieTests"
+  ]
+}

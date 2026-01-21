@@ -1,0 +1,57 @@
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d0..8d66e1b 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -34,10 +34,14 @@ def _multi_decorate(decorators, method):
+ 
+     def _wrapper(self, *args, **kwargs):
+         # bound_method has the signature that 'decorator' expects i.e. no
+-        # 'self' argument, but it's a closure over self so it can call
+-        # 'func'. Also, wrap method.__get__() in a function because new
+-        # attributes can't be set on bound method objects, only on functions.
++        # 'self' argument, but it's a closure over self so it can call 'func'.
++        # Also, wrap method.__get__() in a function because new attributes
++        # can't be set on bound method objects, only on functions.
+         bound_method = partial(method.__get__(self, type(self)))
++        # Make bound_method look like the original function so decorators that
++        # rely on attributes such as __name__ (e.g. when using functools.wraps)
++        # continue to work as expected.
++        update_wrapper(bound_method, method)
+         for dec in decorators:
+             bound_method = dec(bound_method)
+         return bound_method(*args, **kwargs)
+diff --git a/tests/decorators/tests.py b/tests/decorators/tests.py
+index 46b01c1..1611f03 100644
+--- a/tests/decorators/tests.py
++++ b/tests/decorators/tests.py
+@@ -305,6 +305,30 @@ class MethodDecoratorTests(SimpleTestCase):
+ 
+         self.assertIs(Test().method(), False)
+ 
++    def test_preserve_wrapper_assignments(self):
++        """
++        method_decorator() should preserve attributes accessed by wrappers.
++        """
++
++        def logger(func):
++            @wraps(func)
++            def inner(*args, **kwargs):
++                # Access an attribute that functools.partial doesn't define by
++                # default. This will fail if method_decorator() doesn't make
++                # the wrapped function look like the original method.
++                name = func.__name__
++                result = func(*args, **kwargs)
++                return '%s:%s' % (name, result)
++
++            return inner
++
++        class Test:
++            @method_decorator(logger)
++            def hello_world(self):
++                return 'hello'
++
++        self.assertEqual(Test().hello_world(), 'hello_world:hello')
++
+     def test_descriptors(self):
+ 
+         def original_dec(wrapped):

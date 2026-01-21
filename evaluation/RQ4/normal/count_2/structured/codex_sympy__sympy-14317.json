@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.86,\"confidence_reason\":\"LatexPrinter._print_Poly builds the Poly representation by calling poly.as_expr(), so monomials are emitted in whatever order Add chooses; this is where ordering must be changed to match str/pretty.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.56,\"confidence_reason\":\"test_latex_Poly only checks simple cases and never asserts the ordering of monomials, so a regression test guarding the desired ordering has to be added here.\"},{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.42,\"confidence_reason\":\"Poly.terms (and related helpers) already return monomials in the logical order used by str; LatexPrinter should iterate via this API, so understanding/possibly reusing this code is necessary.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.86,\"confidence_reason\":\"This printer class owns _print_Poly; updating its logic to iterate through Poly.terms will align latex output with the other printers.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_Poly\",\"confidence\":0.56,\"confidence_reason\":\"The regression should be captured by extending this test to assert the order of the printed monomials.\"},{\"path\":\"sympy/polys/polytools.py:Poly\",\"confidence\":0.42,\"confidence_reason\":\"Poly.terms/monoms define the canonical ordering; LatexPrinter likely needs to reuse this behavior, so this class’s ordering utilities must be referenced.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:_print_Poly\",\"confidence\":0.86,\"confidence_reason\":\"Currently joins args by printing poly.as_expr(), which scrambles monomial order; it should instead format each term in descending order similar to the str printer.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_Poly\",\"confidence\":0.56,\"confidence_reason\":\"Needs a new assertion verifying that latex(Poly(...)) keeps the monomials ordered from highest to lowest degree.\"},{\"path\":\"sympy/polys/polytools.py:Poly.terms\",\"confidence\":0.42,\"confidence_reason\":\"Provides the correctly ordered list of (monomial, coeff) pairs; LatexPrinter._print_Poly should leverage this method to ensure a consistent ordering.\"],\"raw_output_loc\":[\"sympy/printing/latex.py:1855-1864 shows LatexPrinter._print_Poly using poly.as_expr(), which loses the Poly term ordering.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/polys/polytools.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly",
+    "sympy/polys/polytools.py:Poly"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly",
+    "sympy/polys/polytools.py:terms"
+  ]
+}

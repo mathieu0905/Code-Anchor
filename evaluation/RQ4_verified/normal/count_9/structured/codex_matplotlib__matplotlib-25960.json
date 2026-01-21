@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.78,\"confidence_reason\":\"Both `Figure.subfigures` and the `SubFigure` implementation live here; inspection shows the subfigure transform is computed purely from width/height ratios so the passed `wspace`/`hspace` never affect layout.\"},{\"path\":\"lib/matplotlib/gridspec.py\",\"confidence\":0.49,\"confidence_reason\":\"`GridSpec`/`SubplotSpec` are responsible for translating subplot params (including wspace/hspace) into bounding boxes; the fix likely needs to reuse `SubplotSpec.get_position` or related helpers to position SubFigures.\"},{\"path\":\"lib/matplotlib/_constrained_layout.py\",\"confidence\":0.27,\"confidence_reason\":\"This module calls `_redo_transform_rel_fig` when constrained layout rearranges subfigures; any change to how subfigures consume `wspace`/`hspace` must stay compatible with this caller, so it needs review.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.74,\"confidence_reason\":\"`Figure.subfigures` takes the user’s `wspace`/`hspace` arguments and hands them to a GridSpec, but nothing downstream uses them, so this class is central to the bug.\"},{\"path\":\"lib/matplotlib/figure.py:SubFigure\",\"confidence\":0.72,\"confidence_reason\":\"`SubFigure` owns `_redo_transform_rel_fig`, the routine that places subfigures; it currently ignores spacing, so this class clearly requires updates.\"},{\"path\":\"lib/matplotlib/gridspec.py:SubplotSpec\",\"confidence\":0.46,\"confidence_reason\":\"`SubplotSpec.get_position` already computes positions respecting spacing; the fix will likely involve using this method (or similar GridSpec logic) when a SubFigure queries its slot.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/figure.py:Figure.subfigures\",\"confidence\":0.74,\"confidence_reason\":\"This method exposes the `wspace`/`hspace` arguments that are reported broken; tracing shows the values are passed into a GridSpec but never influence the actual subfigure placement.\"},{\"path\":\"lib/matplotlib/figure.py:SubFigure._redo_transform_rel_fig\",\"confidence\":0.72,\"confidence_reason\":\"This function derives each subfigure’s `bbox_relative` using only width/height ratios, so any requested spacing is lost; adjusting it to consult the GridSpec/SubplotSpec positions should make the spacing work.\"},{\"path\":\"lib/matplotlib/gridspec.py:SubplotSpec.get_position\",\"confidence\":0.46,\"confidence_reason\":\"Provides the bounding box for a grid slot taking subplot params (including spacing) into account; SubFigure should be updated to use this instead of recomputing bounds manually.\"}],\"raw_output_loc\":[\"Issue references Figure.subfigures docstring at lib/matplotlib/figure.py:1550-1569 describing expected wspace/hspace behavior.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/gridspec.py",
+    "lib/matplotlib/_constrained_layout.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/figure.py:SubFigure",
+    "lib/matplotlib/gridspec.py:SubplotSpec"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:subfigures",
+    "lib/matplotlib/figure.py:_redo_transform_rel_fig",
+    "lib/matplotlib/gridspec.py:get_position"
+  ]
+}

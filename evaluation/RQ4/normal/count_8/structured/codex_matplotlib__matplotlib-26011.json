@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.79,\"confidence_reason\":\"Axis._set_lim currently guards callback emission inside an `if emit` block and calls shared axes with `emit=False`, matching the reported behavior where shared axes never emit `xlim_changed`; the fix must alter this file’s propagation logic.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.55,\"confidence_reason\":\"Axes.set_xlim funnels limit changes through Axis._set_lim and is responsible for propagating the `emit` flag and shared-axis groups; any adjustment to how shared siblings emit callbacks may also need tweaks here (e.g., how emit defaults or share groups are prepared).\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.34,\"confidence_reason\":\"A regression test should be added here to ensure `xlim_changed` callbacks fire on shared axes; this file already houses numerous shared-axis tests.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.79,\"confidence_reason\":\"Axis manages `_get_shared_axes`, callback firing, and limit propagation; the bug arises from its shared-axis handling.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes\",\"confidence\":0.55,\"confidence_reason\":\"Axes exposes `set_xlim`/`sharex` API and owns `self.callbacks`; coordinating how emit behaves for siblings likely needs class-level changes.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_axes_module\",\"confidence\":0.34,\"confidence_reason\":\"This module contains axes-related regression tests and is the natural place to encode the failing scenario for shared-axis callbacks.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.82,\"confidence_reason\":\"This method fires `self.axes.callbacks.process('xlim_changed', ...)` only when `emit` is True and calls sibling axes with `emit=False`, preventing their callbacks from running; modification here directly addresses the issue.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes.set_xlim\",\"confidence\":0.51,\"confidence_reason\":\"This is the public entry point that passes `emit` down to Axis._set_lim and determines when limit changes should notify listeners; it may need to adjust the flag or explicitly trigger callbacks on siblings.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_shared_axis_callback_emission\",\"confidence\":0.34,\"confidence_reason\":\"A new test function verifying that callbacks connected to a shared axis fire when the other axis changes will document and guard against this regression.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:test_axes_module"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/tests/test_axes.py:test_shared_axis_callback_emission"
+  ]
+}

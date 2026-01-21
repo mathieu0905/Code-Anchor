@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "docs/ref/utils.txt",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:module",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "docs/ref/utils.txt:django.utils.http",
+    "django/utils.py:http",
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/http.py:parse_http_date",
+      "confidence": 0.94,
+      "confidence_reason": "Implements the flawed 2-digit year mapping; must compare against the current year and adjust to the most recent matching century per RFC 7231."
+    },
+    {
+      "path": "django/utils/http.py:parse_http_date_safe",
+      "confidence": 0.55,
+      "confidence_reason": "Wraps parse_http_date(); verify it continues to propagate the corrected logic and error handling once the core parser changes."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70",
+      "confidence": 0.58,
+      "confidence_reason": "Currently asserts that years <70 map to 2000–2069; this test (and possibly new ones) must be updated to assert the dynamic 50-year interpretation."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 7231 requirement quoted in issue: two-digit years beyond 50 years in future must map to most recent matching year."
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_year_less_than_70",
+    "django/utils/http.py:module",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/utils.py:http"
+  ]
+}

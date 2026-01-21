@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/expr.py",
+    "sympy/core/tests/test_arit.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/expr.py:Expr",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/expr.py:Expr.__mod__"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.93,
+      "confidence_reason": "Contains the `if p.is_Pow ...` block shown in the issue; needs to ensure the base is integer before returning 0."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval.doit",
+      "confidence": 0.72,
+      "confidence_reason": "Nested helper actually performs the zero simplification; refining its checks prevents incorrect constant folding for non-integer bases."
+    },
+    {
+      "path": "sympy/core/expr.py:Expr.__mod__",
+      "confidence": 0.5,
+      "confidence_reason": "Operator overload funnels to Mod and may need minor adjustments or verification once Mod.eval stops simplifying non-integer powers."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue text cites the early-zero logic inside Mod.eval (sympy/core/mod.py) which ignores whether the base is integer."
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/expr.py:Expr.__mod__",
+    "sympy/core/mod.py:Mod",
+    "sympy/core/expr.py:Expr"
+  ]
+}

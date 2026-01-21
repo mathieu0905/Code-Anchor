@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/manager.py",
+    "django/db/models/query.py",
+    "tests/custom_managers/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/manager.py:_get_queryset_methods",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods.create_method",
+    "django/db/models/query.py:QuerySet.as_manager"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods",
+      "confidence": 0.82,
+      "confidence_reason": "This function builds the manager callables from queryset methods and is where metadata copying needs to be fixed so inspect.signature sees the real signature."
+    },
+    {
+      "path": "django/db/models/manager.py:BaseManager._get_queryset_methods.create_method",
+      "confidence": 0.8,
+      "confidence_reason": "The inner create_method defines manager_method, currently reassigning __name__/__doc__; replacing this with functools.wraps will preserve the full signature metadata."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.as_manager",
+      "confidence": 0.52,
+      "confidence_reason": "as_manager() invokes Manager.from_queryset(); validating that its returned manager still exposes correct signatures ensures the wrapping fix integrates cleanly with the QuerySet factory."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue description indicates BaseManager._get_queryset_methods in django/db/models/manager.py is responsible for the incorrect inspect.signature behavior."
+  ],
+  "found_entities": [
+    "django/db/models/manager.py:BaseManager._get_queryset_methods",
+    "django/db/models/manager.py:BaseManager._get_queryset_methods.create_method",
+    "django/db/models/query.py:QuerySet.as_manager",
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/manager.py:_get_queryset_methods",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

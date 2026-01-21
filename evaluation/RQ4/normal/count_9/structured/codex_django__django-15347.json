@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/messages/storage/cookie.py",
+    "django/contrib/messages/storage/session.py",
+    "django/contrib/messages/storage/base.py"
+  ],
+  "found_modules": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/session.py:SessionStorage",
+    "django/contrib/messages/storage/base.py:Message",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+    "django/contrib/messages/storage/base.py:Message._prepare"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+      "confidence": 0.83,
+      "confidence_reason": "Line 22 checks `if obj.extra_tags:` instead of `is not None`, so empty-string extra tags never reach the serialized list and decode back as None."
+    },
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+      "confidence": 0.5,
+      "confidence_reason": "Lines 33-43 unpack the serialized list into Message(*obj[2:]); it assumes missing entries mean None, so decoding logic must stay in sync with any encoder fix to reinstate empty extra_tags."
+    },
+    {
+      "path": "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+      "confidence": 0.45,
+      "confidence_reason": "Lines 43-45 create a MessageEncoder to persist messages into the session; verifying/adjusting this path ensures sessions benefit from the corrected encoding semantics."
+    },
+    {
+      "path": "django/contrib/messages/storage/base.py:Message._prepare",
+      "confidence": 0.34,
+      "confidence_reason": "Lines 19-25 coerce extra_tags prior to serialization; understanding this preparation is necessary when ensuring empty strings survive the encode/decode roundtrip."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+    "django/contrib/messages/storage/base.py:Message._prepare",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/session.py:SessionStorage",
+    "django/contrib/messages/storage/base.py:Message"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/python.py\",\"confidence\":0.9,\"confidence_reason\":\"The regression appears right in the discovery hook at lines 282‑289 where `pytest_collect_file` now unconditionally appends `'__init__.py'` to `python_files`, forcing every package `__init__` to be collected and imported.\"},{\"path\":\"src/_pytest/main.py\",\"confidence\":0.72,\"confidence_reason\":\"`Session._collect` and `_collectfile` (lines 648‑755) drive the traversal of directories and call `pytest_collect_file` for every `__init__.py`; any change to skip importing random package inits by default must coordinate with this walker.\"},{\"path\":\"testing/test_collection.py\",\"confidence\":0.55,\"confidence_reason\":\"Existing acceptance tests such as `test_collect_pkg_init_only` (≈line 1569) encode the expected behavior that `__init__.py` is ignored unless `python_files` includes it; these tests will need updating or new coverage to prevent regressions.\"],\"found_modules\":[{\"path\":\"src/_pytest/python.py:Package\",\"confidence\":0.78,\"confidence_reason\":\"`Package.collect` (lines 901‑929) decides when a package’s `__init__.py` should be turned into a Module node by consulting `python_files`; that logic now conflicts with the hook change and is central to restoring the pre‑5.2.3 behavior.\"},{\"path\":\"src/_pytest/main.py:Session\",\"confidence\":0.7,\"confidence_reason\":\"`Session` owns `_collect`, `_collectfile`, and the `_pkg_roots` cache and thus orchestrates when package files are handed to `pytest_collect_file`; any fix may need to adjust how Session treats directory arguments or filters `__init__.py`.\"},{\"path\":\"src/_pytest/python.py:<module-level discovery hooks>\",\"confidence\":0.64,\"confidence_reason\":\"The module’s top-level collection hooks (particularly `pytest_collect_file`) define the default test-file matching behavior, so this module itself is a focus area for adjusting how `python_files` interacts with package `__init__` files.\"],\"found_functions\":[{\"path\":\"src/_pytest/python.py:pytest_collect_file\",\"confidence\":0.92,\"confidence_reason\":\"Lines 282‑289 explicitly append `'__init__.py'` to every `python_files` pattern, causing the regression; reverting or refining this hook is the most direct way to stop importing arbitrary package inits.\"},{\"path\":\"src/_pytest/python.py:Package.collect\",\"confidence\":0.77,\"confidence_reason\":\"This method (around lines 901‑924) double-checks `path_matches_patterns` for the package’s own `__init__.py`; its interaction with the new hook determines whether package files should be yielded at all and likely needs adjustment.\"},{\"path\":\"src/_pytest/main.py:Session._collect\",\"confidence\":0.69,\"confidence_reason\":\"The directory traversal in `_collect` (lines 648‑729) preloads every ancestor/package `__init__` into the node cache and hands them to `_collectfile`; to avoid importing “random” packages we may need to change how this traversal selects which `__init__` files are handed off.\"}],\"raw_output_loc\":[\"testing/test_collection.py:1569 documents the expected behavior (default pytest should report \\\"no tests\\\" for a lone __init__.py) and can be reused to reproduce/fix the regression.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:<module-leveldiscoveryhooks>"
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:collect",
+    "src/_pytest/main.py:_collect"
+  ]
+}

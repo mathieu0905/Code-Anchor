@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "testing/code/test_excinfo.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+      "confidence": 0.85,
+      "confidence_reason": "This method explicitly calls py.path.local().bestrelpath(path) using the process cwd; replacing that with a stored invocation_dir (or absolute path) is necessary to keep crash locations stable when tests chdir."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+      "confidence": 0.64,
+      "confidence_reason": "getrepr (lines 569-620) creates FormattedExcinfo and currently only exposes an abspath flag; to fix the bug it must accept and pass along the original base directory so FormattedExcinfo._makepath stops depending on os.getcwd()."
+    },
+    {
+      "path": "src/_pytest/nodes.py:Node._repr_failure_py",
+      "confidence": 0.58,
+      "confidence_reason": "This method (around line 332) is called for each failing item and determines how ExceptionInfo is transformed into the text shown in the terminal; it has access to config.invocation_dir, so it should provide that to getrepr to avoid the cwd drift introduced by fixtures."
+    }
+  ],
+  "raw_output_loc": [
+    "testing/code/test_excinfo.py already exercises FormattedExcinfo output; it will need adjustment or an extra regression test to cover cwd changes via fixtures."
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py",
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node"
+  ]
+}

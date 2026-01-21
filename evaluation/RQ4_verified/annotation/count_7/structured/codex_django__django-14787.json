@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt",
+    "MethodDecoratorTests/test_preserve_attributes.py",
+    "MethodDecoratorTests/test_new_attribute.py"
+  ],
+  "found_modules": [
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes.TestPlain",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_new_attribute.MyClass",
+    "MethodDecoratorTests/test_preserve_attributes.py:TestPlain",
+    "MethodDecoratorTests/test_new_attribute.py:MyClass",
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.9,
+      "confidence_reason": "Builds the partial-bound method passed to decorators; adding update_wrapper(bound_method, method) or similar here ensures __name__/__module__ exist before decorators access them."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.72,
+      "confidence_reason": "Entry point that calls _multi_decorate and constructs the returned decorator; any change ensuring wrapper assignments persist across method decoration must flow through this function."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.53,
+      "confidence_reason": "Currently asserts that method_decorator keeps __name__, __doc__, and custom attributes; adding a case that uses functools.wraps will directly guard against the reported regression."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue stems from functools.partial produced inside django/utils/decorators.py:_multi_decorate lacking __name__/__module__; decorators using functools.wraps (see Python docs) access these attributes immediately."
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "MethodDecoratorTests/test_preserve_attributes.py:TestPlain",
+    "MethodDecoratorTests/test_new_attribute.py:MyClass"
+  ]
+}

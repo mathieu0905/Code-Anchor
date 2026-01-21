@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "django/db/backends/base/schema.py",
+    "tests/migrations/test_operations.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "tests/migrations/test_operations.py:OperationTests",
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/migrations/operations/models.py:RenameIndex.state_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+      "confidence": 0.78,
+      "confidence_reason": "This method is responsible for reversing the rename; it currently leaves the database index with the new name when the old name was auto-generated, leading to the PostgreSQL \"relation already exists\" error on reapply."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+      "confidence": 0.56,
+      "confidence_reason": "Forward renames should be idempotent and may need to detect when the source index already has the target name after a failed backwards run; guarding here prevents crashes when reapplying."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.state_forwards",
+      "confidence": 0.52,
+      "confidence_reason": "State tracking must reflect the restored auto-generated name so subsequent operations use the correct identifier; ensuring the state matches the real database name avoids repeated failures."
+    },
+    {
+      "path": "tests/migrations/test_operations.py:OperationTests.test_rename_index",
+      "confidence": 0.41,
+      "confidence_reason": "A regression test that applies RenameIndex, rolls it back (restoring the auto name), and reapplies it will reproduce the reported PostgreSQL error and validate the fix."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name",
+      "confidence": 0.38,
+      "confidence_reason": "When the original index was unnamed, the backwards rename must recreate the automatically generated name using the same helper that built it initially."
+    }
+  ],
+  "raw_output_loc": [
+    "PostgreSQL error mentioned in issue: django.db.utils.ProgrammingError: relation \"new_pony_test_idx\" already exists when reapplying RenameIndex after backwards."
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/migrations/operations/models.py:RenameIndex.state_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name",
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "tests/migrations/test_operations.py:OperationTests"
+  ]
+}

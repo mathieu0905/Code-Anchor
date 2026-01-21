@@ -1,0 +1,35 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/datastructures.py",
+    "tests/utils_tests/test_datastructures.py",
+    "docs/releases/3.2.txt"
+  ],
+  "found_modules": [
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests",
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/datastructures.py:OrderedSet.__reversed__",
+      "confidence": 0.84,
+      "confidence_reason": "A new dunder must be added (likely wrapping reversed(self.dict)) so reversed() can introspect the container."
+    },
+    {
+      "path": "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+      "confidence": 0.62,
+      "confidence_reason": "A dedicated test validating reversed(OrderedSet([...])) yields the reversed order will confirm the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "OrderedSet defined in django/utils/datastructures.py; tests covering it live in tests/utils_tests/test_datastructures.py."
+  ],
+  "found_entities": [
+    "django/utils/datastructures.py:OrderedSet.__reversed__",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests.test_reversed",
+    "django/utils/datastructures.py:OrderedSet",
+    "tests/utils_tests/test_datastructures.py:OrderedSetTests"
+  ]
+}

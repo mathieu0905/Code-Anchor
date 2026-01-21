@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/template/defaultfilters.py",
+    "tests/template_tests/filter_tests/test_join.py",
+    "docs/ref/templates/builtins.txt"
+  ],
+  "found_modules": [
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05"
+  ],
+  "found_functions": [
+    {
+      "path": "django/template/defaultfilters.py:join",
+      "confidence": 0.91,
+      "confidence_reason": "Currently wraps the joiner with conditional_escape() regardless of the autoescape flag; the fix should guard this call or otherwise respect autoescape."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+      "confidence": 0.76,
+      "confidence_reason": "Verifies template behavior with autoescape off; extending or duplicating this test to use a variable joiner will reproduce the bug and confirm the fix."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05",
+      "confidence": 0.6,
+      "confidence_reason": "This test already checks that variable joiners are escaped under autoescape on; adding a complementary variant here where autoescape is off will assert the desired behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests"
+  ]
+}

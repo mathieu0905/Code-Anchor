@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:module",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/tests/test_polysys.py:module",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:solve_poly_system",
+      "confidence": 0.74,
+      "confidence_reason": "Top-level API invoked in the repro; currently bubbles through to solve_generic and returns [(1,)] even though there are infinitely many solutions in x, so it must ensure only zero-dimensional systems are delegated."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+      "confidence": 0.9,
+      "confidence_reason": "This recursive helper inspects the Groebner basis, filters univariate polynomials, and returns tuples; adding a guard such as `len(univariate)==1 and len(gens)==1` here prevents truncating solutions when free generators remain."
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.58,
+      "confidence_reason": "Existing regression suite covers NotImplemented scenarios; augmenting this function with the new Poly(x-1, x, y) and Poly(y-1, x, y) cases will lock in the desired behavior."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/solvers/polysys.py:282-337 show how _solve_reduced_system filters univariate Groebner elements and currently returns roots even if len(gens)>len(system).",
+    "sympy/solvers/tests/test_polysys.py:35-73 exercises solve_poly_system and already asserts NotImplemented for other non-zero-dimensional cases, making it the right place for the new tests."
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:module",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/tests/test_polysys.py:module"
+  ]
+}

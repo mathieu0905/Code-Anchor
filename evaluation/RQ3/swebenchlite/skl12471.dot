@@ -1,0 +1,26 @@
+digraph Navigation {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f5f5f5"];
+  subgraph cluster_0 {
+    label="ghost (steps=2)";
+    color="#c62828";
+    ghost_1 [label="1. sklearn/preprocessing/_encoders.py\n(step 3)", fillcolor="#c628281A"];
+    ghost_2 [label="2. sklearn/preprocessing/tests/test_encoders.py\n(step 12)", fillcolor="#c628281A"];
+    ghost_1 -> ghost_2 [color="#c62828"];
+  }
+  subgraph cluster_1 {
+    label="base (steps=6)";
+    color="#283593";
+    base_1 [label="1. sklearn/preprocessing/_encoders.py\n(step 4)", fillcolor="#2835931A"];
+    base_2 [label="2. sklearn/preprocessing/label.py\n(step 5)", fillcolor="#2835931A"];
+    base_1 -> base_2 [color="#283593"];
+    base_3 [label="3. sklearn/preprocessing/_encoders.py\n(step 7)", fillcolor="#2835931A"];
+    base_2 -> base_3 [color="#283593"];
+    base_4 [label="4. sklearn/preprocessing/tests/test_encoders.py\n(step 11)", fillcolor="#2835931A"];
+    base_3 -> base_4 [color="#283593"];
+    base_5 [label="5. sklearn/preprocessing/_encoders.py\n(step 12)", fillcolor="#2835931A"];
+    base_4 -> base_5 [color="#283593"];
+    base_6 [label="6. sklearn/compose/tests/test_column_transformer.py\n(step 14)", fillcolor="#2835931A"];
+    base_5 -> base_6 [color="#283593"];
+  }
+}

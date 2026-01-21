@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/calibration.py\",\"confidence\":0.84,\"confidence_reason\":\"The crash occurs inside `_CalibratedClassifier.predict_proba` (around lines 706‑775) when it tries to stuff the calibrator output into a NumPy column; whatever change we make—casting the calibrator output, or forcing a default output configuration—must happen in this file.\"},{\"path\":\"sklearn/isotonic.py\",\"confidence\":0.68,\"confidence_reason\":\"`CalibratedClassifierCV` creates `IsotonicRegression` calibrators, and this estimator’s `predict` delegates to `transform`, which is automatically wrapped to honor `set_config(transform_output=\\\"pandas\\\")`; the regression therefore stems from logic in this file (see `IsotonicRegression.predict` around line 400).\"},{\"path\":\"sklearn/tests/test_calibration.py\",\"confidence\":0.46,\"confidence_reason\":\"A regression test reproducing the `set_config(transform_output=\\\"pandas\\\")` scenario should live next to the existing calibration tests (e.g., `test_calibration.py` already exercises `_CalibratedClassifier`), so this file likely needs updates to lock in the fix.\"],\"found_modules\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier\",\"confidence\":0.82,\"confidence_reason\":\"This helper holds the failing `predict_proba`; it assumes each calibrator returns a 1‑D NumPy array and therefore needs to normalize/reshape anything coming from `IsotonicRegression` under pandas output.\"},{\"path\":\"sklearn/calibration.py:CalibratedClassifierCV\",\"confidence\":0.63,\"confidence_reason\":\"`CalibratedClassifierCV.predict_proba` aggregates outputs from each `_CalibratedClassifier`; if any of those remain pandas objects we still need to coerce them to numeric arrays before averaging, so this class may also require safeguards.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression\",\"confidence\":0.58,\"confidence_reason\":\"Because `predict` simply calls `transform`, the global `transform_output` config affects predictions; we probably need to override `predict` (or disable auto wrapping) so that calibration always receives raw arrays.\"}],\"found_functions\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier.predict_proba\",\"confidence\":0.84,\"confidence_reason\":\"Line ~728 assigns `calibrator.predict(this_pred)` straight into `proba[:, class_idx]`; converting the calibrator output to `np.asarray(...).reshape(-1)` here would prevent the broadcast error when the calibrator yields a pandas DataFrame.\"},{\"path\":\"sklearn/calibration.py:CalibratedClassifierCV.predict_proba\",\"confidence\":0.62,\"confidence_reason\":\"Lines ~455‑479 build `mean_proba` as a NumPy array but then add each calibrated classifier’s output without any type checks; even after fixing the inner calibrator we may need to call `np.asarray(proba)` here to ensure the aggregation stays numeric.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression.predict\",\"confidence\":0.58,\"confidence_reason\":\"Around line 400 the method returns `self.transform(T)` directly; because `transform` is wrapped by `_SetOutputMixin`, `predict` inherits the pandas DataFrame wrapping, so updating this function to always return a flat NumPy vector (or to temporarily reset the output config) would stop the regression at its source.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/tests/test_calibration.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:predict_proba"
+  ]
+}

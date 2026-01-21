@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+      "confidence": 0.88,
+      "confidence_reason": "The constructor only accepts `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`, `class_weight`, so passing `store_cv_values` raises the error. The fix is to add the parameter and forward it to `_BaseRidgeCV`."
+    },
+    {
+      "path": "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+      "confidence": 0.55,
+      "confidence_reason": "Once `store_cv_values` is wired into `RidgeClassifierCV`, this method’s existing logic (which handles `store_cv_values` and populates `cv_values_`) will be used; verifying compatibility here is essential."
+    },
+    {
+      "path": "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+      "confidence": 0.52,
+      "confidence_reason": "This test currently checks only `RidgeCV`; extending it (or adding a sibling test) to instantiate `RidgeClassifierCV` with `store_cv_values=True` will reproduce the bug and guard the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeCV"
+  ]
+}

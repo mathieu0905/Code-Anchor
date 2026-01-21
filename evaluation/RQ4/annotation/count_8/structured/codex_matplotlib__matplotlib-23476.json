@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.76,
+      "confidence_reason": "Lines 2210‑2229 overwrite figure._original_dpi with the current (already scaled) figure.dpi when a new canvas is created, so subsequent _set_device_pixel_ratio calls multiply the DPI again after unpickling."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.6,
+      "confidence_reason": "Lines 2777‑2813 recompute figure DPI as ratio * figure._original_dpi; if _original_dpi was clobbered during canvas recreation, this method doubles the DPI. Safeguards here (or use of saved originals) would stop the runaway growth."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.65,
+      "confidence_reason": "Lines 3581‑3605 call FigureCanvasBase(self) after restoring the dict, but do not preserve the prior _original_dpi before it is reset; storing/restoring that attribute here would keep the DPI constant across pickles."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ]
+}

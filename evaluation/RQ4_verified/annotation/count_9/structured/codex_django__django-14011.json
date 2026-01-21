@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/servers/basehttp.py\",\"confidence\":0.87,\"confidence_reason\":\"ThreadedWSGIServer is defined here (around line 130) and is the server class LiveServerThread uses. It currently just mixes in ThreadingMixIn without cleaning up database connections per worker thread, which matches the reported leak.\"},{\"path\":\"django/test/testcases.py\",\"confidence\":0.78,\"confidence_reason\":\"LiveServerThread.run/_create_server (around lines 2036-2068) spin up ThreadedWSGIServer and only call connections.close_all() when the server thread exits. The LiveServer infrastructure in this file needs to integrate with whatever fix ensures per-thread cleanup.\"},{\"path\":\"tests/servers/test_liveserverthread.py\",\"confidence\":0.6,\"confidence_reason\":\"This test module already checks LiveServerThread closes connections, but it never exercises the threaded request path. Extending/adding tests here would verify the regression around ThreadedWSGIServer closing DB handles.\"],\"found_modules\":[{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer\",\"confidence\":0.87,\"confidence_reason\":\"This class is the threaded server implementation; it needs to wrap process_request_thread (or similar) so each spawned thread closes its DB connections.\"},{\"path\":\"django/test/testcases.py:LiveServerThread\",\"confidence\":0.78,\"confidence_reason\":\"LiveServerThread orchestrates server start/stop and currently only cleans connections for the main server thread. Any server-side cleanup hook must be wired through this class.\"},{\"path\":\"tests/servers/test_liveserverthread.py:LiveServerThreadTest\",\"confidence\":0.58,\"confidence_reason\":\"The regression tests for connection cleanup live in this class; they should be enhanced to cover threaded request handling so the fix can be verified.\"],\"found_functions\":[{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread\",\"confidence\":0.85,\"confidence_reason\":\"ThreadedWSGIServer doesn’t override process_request_thread today, so no code closes database connections after each worker thread. Adding logic here to call connections.close_all() in a finally block would directly address the bug.\"},{\"path\":\"django/test/testcases.py:LiveServerThread.run\",\"confidence\":0.77,\"confidence_reason\":\"run() (lines 2036-2060) sets up ThreadedWSGIServer and only closes connections when the server thread exits. It will likely need to pass any cleanup hooks or connection overrides down to the server so that per-request threads can be cleaned safely.\"},{\"path\":\"tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections\",\"confidence\":0.58,\"confidence_reason\":\"This existing test asserts connections are closed after running LiveServerThread, but it doesn’t fire a threaded request. Updating/duplicating it to make an HTTP call through ThreadedWSGIServer would confirm the fix.\"}],\"raw_output_loc\":[\"ThreadedWSGIServer definition at django/core/servers/basehttp.py:130 shows no thread cleanup hook; LiveServerThread.run at django/test/testcases.py:2036 closes connections only once on shutdown.\"]}"
+  ],
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ],
+  "found_entities": [
+    "django/core/servers/basehttp.py:process_request_thread",
+    "django/test/testcases.py:run",
+    "tests/servers/test_liveserverthread.py:test_closes_connections"
+  ]
+}

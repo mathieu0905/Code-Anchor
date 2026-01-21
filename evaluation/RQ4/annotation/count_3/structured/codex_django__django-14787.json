@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.8,
+      "confidence_reason": "Creates the `partial` object used by method decorators; needs to copy `__name__`/`__module__` (e.g., via `update_wrapper`) before other decorators call `wraps` on it."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.74,
+      "confidence_reason": "Defines `_dec` and wires `_multi_decorate`; any change to how wrappers are produced or updated (e.g., calling `_update_method_wrapper` on the initial partial) flows through this function."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.55,
+      "confidence_reason": "This test already checks attribute preservation for decorated methods; expanding it (or adding a sibling test) to exercise decorators that call `functools.wraps` on the partial would verify the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.87,\"confidence_reason\":\"Figure creation and layout handling live here; the warning is emitted by Figure.subplots_adjust and the constructor currently activates the constrained layout engine even when the user passes False.\"},{\"path\":\"lib/matplotlib/layout_engine.py\",\"confidence\":0.42,\"confidence_reason\":\"Defines ConstrainedLayoutEngine.adjust_compatible and the layout-engine placeholders used by Figure; any fix that toggles engines on or off must stay compatible with these classes.\"},{\"path\":\"lib/matplotlib/pyplot.py\",\"confidence\":0.33,\"confidence_reason\":\"pyplot.subplots/figure forward the constrained_layout kwarg into the Figure constructor, so verifying the kwarg flow (and possibly normalizing deprecated kwargs) happens here.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.82,\"confidence_reason\":\"Figure holds both the constructor logic that mistakenly turns on constrained layout for False and the subplots_adjust method that raises the warning.\"},{\"path\":\"lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine\",\"confidence\":0.44,\"confidence_reason\":\"This module defines the layout engine class whose adjust_compatible flag causes subplots_adjust to warn; ensuring it isn’t instantiated when disabled is key.\"},{\"path\":\"lib/matplotlib/pyplot.py:subplots\",\"confidence\":0.35,\"confidence_reason\":\"subplots builds fig_kw from user kwargs; making sure constrained_layout=False does not end up forcing layout activation starts with how this helper forwards the parameter.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/figure.py:Figure.__init__\",\"confidence\":0.88,\"confidence_reason\":\"Lines ~2321–2435 currently call set_layout_engine('constrained') whenever constrained_layout is not None, so passing False still installs the constrained layout engine—this is the root cause.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.set_layout_engine\",\"confidence\":0.57,\"confidence_reason\":\"set_layout_engine decides what engine instance is attached; any change to allow disabling or honoring False/None needs to interact with this logic (possibly routing False to 'none' or None).\"},{\"path\":\"lib/matplotlib/figure.py:Figure.subplots_adjust\",\"confidence\":0.46,\"confidence_reason\":\"This method emits the warning when an incompatible layout engine is active; verifying that the engine is None when constrained_layout=False (and thus suppressing the warning) happens here.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/layout_engine.py",
+    "lib/matplotlib/pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine",
+    "lib/matplotlib/pyplot.py:subplots"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:__init__",
+    "lib/matplotlib/figure.py:set_layout_engine",
+    "lib/matplotlib/figure.py:subplots_adjust"
+  ]
+}

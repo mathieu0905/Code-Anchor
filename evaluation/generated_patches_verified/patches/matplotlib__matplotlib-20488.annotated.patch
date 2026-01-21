@@ -1,0 +1,52 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index e0c42c5..35683fd 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -1467,14 +1467,26 @@ def _make_norm_from_scale(scale_cls, base_norm_cls=None, *, init=None):
+                 raise ValueError("vmin must be less or equal to vmax")
+             if self.vmin == self.vmax:
+                 return np.full_like(value, 0)
++            # For log-like norms (LogNorm), explicitly validate *vmin* and
++            # *vmax* in data space instead of relying on the transform; this
++            # avoids spurious failures on some NumPy versions for very large
++            # but valid ranges (see ghissue #18415 / #18458).
++            if isinstance(self._scale, scale.LogScale):
++                if (self.vmin is None or self.vmax is None or
++                        not np.isfinite([self.vmin, self.vmax]).all() or
++                        self.vmin <= 0 or self.vmax <= 0):
++                    raise ValueError("Invalid vmin or vmax")
+             if clip is None:
+                 clip = self.clip
+             if clip:
+                 value = np.clip(value, self.vmin, self.vmax)
+             t_value = self._trf.transform(value).reshape(np.shape(value))
+             t_vmin, t_vmax = self._trf.transform([self.vmin, self.vmax])
+-            if not np.isfinite([t_vmin, t_vmax]).all():
+-                raise ValueError("Invalid vmin or vmax")
++            # For non-log scales, still guard against transforms that produce
++            # non-finite values for the limits.
++            if not isinstance(self._scale, scale.LogScale):
++                if not np.isfinite([t_vmin, t_vmax]).all():
++                    raise ValueError("Invalid vmin or vmax")
+             t_value -= t_vmin
+             t_value /= (t_vmax - t_vmin)
+             t_value = np.ma.masked_invalid(t_value, copy=False)
+@@ -1485,9 +1497,16 @@ def _make_norm_from_scale(scale_cls, base_norm_cls=None, *, init=None):
+                 raise ValueError("Not invertible until scaled")
+             if self.vmin > self.vmax:
+                 raise ValueError("vmin must be less or equal to vmax")
++            # Mirror the validation logic from __call__ for log-like norms.
++            if isinstance(self._scale, scale.LogScale):
++                if (self.vmin is None or self.vmax is None or
++                        not np.isfinite([self.vmin, self.vmax]).all() or
++                        self.vmin <= 0 or self.vmax <= 0):
++                    raise ValueError("Invalid vmin or vmax")
+             t_vmin, t_vmax = self._trf.transform([self.vmin, self.vmax])
+-            if not np.isfinite([t_vmin, t_vmax]).all():
+-                raise ValueError("Invalid vmin or vmax")
++            if not isinstance(self._scale, scale.LogScale):
++                if not np.isfinite([t_vmin, t_vmax]).all():
++                    raise ValueError("Invalid vmin or vmax")
+             value, is_scalar = self.process_value(value)
+             rescaled = value * (t_vmax - t_vmin)
+             rescaled += t_vmin

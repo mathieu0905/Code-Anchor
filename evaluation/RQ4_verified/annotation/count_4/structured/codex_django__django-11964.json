@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/__init__.py",
+    "django/db/models/base.py",
+    "tests/model_fields/test_charfield.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/base.py:Model",
+    "tests/model_fields/test_charfield.py:TestCharField",
+    "django/db/models/fields/__init__.py:Field.pre_save",
+    "django/db/models/base.py:Model._save_table",
+    "tests/model_fields/test_charfield.py:test_assignment_from_choice_enum"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/__init__.py:Field.pre_save",
+      "confidence": 0.74,
+      "confidence_reason": "Currently returns the raw attribute; to fix the report we need to detect enum.Enum instances (including TextChoices/IntegerChoices) and assign their .value back to the model before saving."
+    },
+    {
+      "path": "django/db/models/base.py:Model._save_table",
+      "confidence": 0.51,
+      "confidence_reason": "This method loops over concrete fields, calls f.pre_save(), and writes values into the DB; if Field.pre_save starts mutating Enum values, _save_table/save_base must ensure the normalized value ends up in instance.__dict__ so QuerySet.create() returns the corrected type."
+    },
+    {
+      "path": "tests/model_fields/test_charfield.py:test_assignment_from_choice_enum",
+      "confidence": 0.36,
+      "confidence_reason": "Augmenting this existing regression test (or adding a sibling) to assert that Post.objects.create(...).title is already a plain str before refresh will reproduce the reported bug and verify the new Field behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/fields/__init__.py:Field.pre_save",
+    "django/db/models/base.py:Model._save_table",
+    "tests/model_fields/test_charfield.py:test_assignment_from_choice_enum",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/base.py:Model",
+    "tests/model_fields/test_charfield.py:TestCharField"
+  ]
+}

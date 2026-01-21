@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/backend_bases.py\",\"confidence\":0.74,\"confidence_reason\":\"`FigureCanvasBase` reinitializes figures during unpickling, forcing `_original_dpi` to the already-scaled `figure.dpi`, which is what triggers the doubled DPI when `_set_device_pixel_ratio` runs.\"},{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.66,\"confidence_reason\":\"`Figure.__setstate__` is responsible for recreating the canvas on unpickling; it currently overwrites the stored `_original_dpi` when it calls `FigureCanvasBase(self)`, so the state restoration logic likely needs to protect that attribute.\"},{\"path\":\"lib/matplotlib/backends/backend_macosx.py\",\"confidence\":0.35,\"confidence_reason\":\"Only the macOS backend exhibits the DPI doubling, and `FigureCanvasMac.resize/update` relies on the device pixel ratio; any fix must be compatible with how this backend sets that ratio.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase\",\"confidence\":0.74,\"confidence_reason\":\"This class both constructs canvases for unpickled figures and stores `_original_dpi`; preserving/restoring that field here would prevent DPI from being multiplied repeatedly.\"},{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.66,\"confidence_reason\":\"`Figure.__setstate__` controls the pickling lifecycle and can stash the original DPI before the canvas is recreated, so changes here are needed to keep `_original_dpi` intact across pickle/unpickle.\"},{\"path\":\"lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac\",\"confidence\":0.34,\"confidence_reason\":\"macOS-specific canvas interacts with `device_pixel_ratio` and resizes figures, so any change to the DPI restoration must still let this class compute logical sizes correctly.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__\",\"confidence\":0.77,\"confidence_reason\":\"Line ~1656 unconditionally executes `figure._original_dpi = figure.dpi`; when unpickling, this overwrites the saved original DPI (pre-retina) so the next `_set_device_pixel_ratio` call doubles it.\"},{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio\",\"confidence\":0.62,\"confidence_reason\":\"Lines ~2071–2107 multiply the stored `_original_dpi` by the retina ratio; because `_original_dpi` was reset to `figure.dpi`, this method causes the doubling, so ensuring it uses the preserved value fixes the symptom.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.__setstate__\",\"confidence\":0.66,\"confidence_reason\":\"Lines ~2985–3030 restore the figure state and then instantiate a new `FigureCanvasBase`; capturing `_original_dpi` from the pickle and reassigning it after the canvas is created would stop the DPI drift.\"],\"raw_output_loc\":[\"Figure unpickling path: `lib/matplotlib/figure.py:2985-3035` shows canvas recreation.\",\"Canvas DPI handling: `lib/matplotlib/backend_bases.py:1650-2110` controls `_original_dpi` and device pixel ratio updates.\",\"Mac backend relies on this DPI scaling: `lib/matplotlib/backends/backend_macosx.py:70-120`.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:__init__",
+    "lib/matplotlib/backend_bases.py:_set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:__setstate__"
+  ]
+}

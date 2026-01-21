@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "django/db/models/sql/compiler.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/sql/query.py:Query.solve_lookup_type",
+    "django/db/models/sql/query.py:Query.add_ordering"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.get_count",
+      "confidence": 0.9,
+      "confidence_reason": "This method currently clones the Query and adds Count('*') without pruning existing annotations, which is exactly why COUNT queries keep unnecessary annotated joins."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.get_aggregation",
+      "confidence": 0.72,
+      "confidence_reason": "It decides when to wrap the query in a subquery based on `existing_annotations`; to drop unused annotations, this logic must ignore or strip those aliases before forcing a subquery."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.solve_lookup_type",
+      "confidence": 0.55,
+      "confidence_reason": "Filters referencing annotation aliases are detected here; to avoid stripping annotations that filters depend on, this method is the natural place to mark which aliases must be retained."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_ordering",
+      "confidence": 0.44,
+      "confidence_reason": "Order-by clauses can reference annotation aliases; since COUNT should only keep annotations still used for ordering, this hook can record such dependencies."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: Book.objects.annotate(Count('chapters')).count() emits SQL selecting COUNT('chapters') even though the annotation isn't referenced elsewhere."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/sql/query.py:Query.solve_lookup_type",
+    "django/db/models/sql/query.py:Query.add_ordering",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler"
+  ]
+}

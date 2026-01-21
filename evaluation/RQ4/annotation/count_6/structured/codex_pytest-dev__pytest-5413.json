@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/_code/code.py\",\"confidence\":0.78,\"confidence_reason\":\"Defines ExceptionInfo and ReprFileLocation; __str__ currently formats via ReprFileLocation, which truncates multi-line messages, directly causing the observed pytest.raises behavior.\"},{\"path\":\"testing/code/test_excinfo.py\",\"confidence\":0.52,\"confidence_reason\":\"Contains test_excinfo_str that asserts the old location-bearing __str__ output and will need to be updated (or supplemented) once ExceptionInfo.__str__ changes to mirror normal exceptions.\"},{\"path\":\"testing/python/raises.py\",\"confidence\":0.41,\"confidence_reason\":\"Houses pytest.raises-specific functional tests (e.g., TestRaises.test_raises_repr_inflight) where a regression test for the new str(excinfo) behavior should live.\"],\"found_modules\":[{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo\",\"confidence\":0.82,\"confidence_reason\":\"This class underpins the object returned by pytest.raises; its __str__ implementation is where the truncated message originates and must be adjusted to forward to the captured exception’s string.\"},{\"path\":\"src/_pytest/_code/code.py:ReprFileLocation\",\"confidence\":0.44,\"confidence_reason\":\"ExceptionInfo.__str__ funnels through ReprFileLocation, whose toterminal/str logic only keeps the first line; either this helper or its use needs to change if multi-line messages should survive.\"},{\"path\":\"src/_pytest/python_api.py:RaisesContext\",\"confidence\":0.33,\"confidence_reason\":\"Context manager returned by pytest.raises instantiates ExceptionInfo via for_later(); any docstring or type notes about what __str__ returns belong here once behavior changes.\"],\"found_functions\":[{\"path\":\"src/_pytest/_code/code.py:ExceptionInfo.__str__\",\"confidence\":0.86,\"confidence_reason\":\"Currently constructs a ReprFileLocation and therefore emits `<file>:<line>: <first line>` instead of the exception text; modifying this method to mirror `str(excinfo.value)` directly addresses the bug.\"},{\"path\":\"src/_pytest/_code/code.py:ReprFileLocation.toterminal\",\"confidence\":0.42,\"confidence_reason\":\"Truncates messages at the first newline before writing to the stream, which explains why multi-line exception text is lost; revisiting this behavior (or avoiding it) is key to the fix.\"},{\"path\":\"testing/python/raises.py:TestRaises.test_raises_repr_inflight\",\"confidence\":0.37,\"confidence_reason\":\"Existing pytest.raises context tests print str(excinfo); expanding or adjusting this method to assert the new string output will guard against regressions in the updated behavior.\"}],\"raw_output_loc\":[\"src/_pytest/_code/code.py:ExceptionInfo.__str__ currently builds a ReprFileLocation, which strips everything after the first newline via ReprFileLocation.toterminal, leading to the truncated str(excinfo) output reported in the issue.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "testing/code/test_excinfo.py",
+    "testing/python/raises.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:RaisesContext"
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:__str__",
+    "src/_pytest/_code/code.py:toterminal",
+    "testing/python/raises.py:test_raises_repr_inflight"
+  ]
+}

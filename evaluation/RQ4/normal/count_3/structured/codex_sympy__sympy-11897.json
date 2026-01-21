@@ -1,0 +1,59 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/functions/elementary/exponential.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/printing/pretty/pretty.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/functions/elementary/exponential.py:ExpBase",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_print_Pow",
+    "sympy/printing/latex.py:_print_ExpBase",
+    "sympy/functions/elementary/exponential.py:ExpBase.as_numer_denom",
+    "sympy/simplify/radsimp.py:fraction"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_Mul",
+      "confidence": 0.78,
+      "confidence_reason": "Lines 348‑417 split products into numerators/denominators via fraction(); it currently emits \\frac{1}{2 x + 2 y} for 1/(x+y)/2, so adjustments here are needed to preserve parentheses like the pretty printer."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_Pow",
+      "confidence": 0.65,
+      "confidence_reason": "Around 440‑485 this method decides when to turn negative powers into divisions (by delegating to _print_Mul); ensuring it doesn’t overreact to assumption-driven negativity is key for exp(-x)."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_ExpBase",
+      "confidence": 0.58,
+      "confidence_reason": "Near 883 it formats e^{argument}; if the argument has been flipped to positive via assumption logic, this is where the printer ends up showing 1/e^{x} instead of e^{-x}, so guarding against that belongs here."
+    },
+    {
+      "path": "sympy/functions/elementary/exponential.py:ExpBase.as_numer_denom",
+      "confidence": 0.54,
+      "confidence_reason": "In lines ~60‑120 this method checks arg.is_negative and, when true, returns (1, exp(x)); since fraction() (doc example) reuses this, preventing assumption-based rewriting for display likely needs tweaks here."
+    },
+    {
+      "path": "sympy/simplify/radsimp.py:fraction",
+      "confidence": 0.47,
+      "confidence_reason": "Documented around 902‑1010, fraction(expr, exact) governs how products are decomposed for printing; its current behavior (e.g., fraction(exp(-x)) = (1, exp(x))) explains both the exp and 1/(x+y)/2 anomalies."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproductions from problem statement: latex(exp(-x)*log(x)) → '\\frac{1}{e^{x}} \\log{\\left (x \\right )}', latex(1/(x + y)/2) → '\\frac{1}{2 x + 2 y}'"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_print_Pow",
+    "sympy/printing/latex.py:_print_ExpBase",
+    "sympy/functions/elementary/exponential.py:ExpBase.as_numer_denom",
+    "sympy/simplify/radsimp.py:fraction",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/functions/elementary/exponential.py:ExpBase",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter"
+  ]
+}

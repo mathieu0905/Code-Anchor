@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.86,\"confidence_reason\":\"The implementations of residue-based helpers live here, and the observed failure stems from nthroot_mod (lines ~903-964) not treating the a ≡ 0 (mod p) case specially before delegating to routines that assume invertibility.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.62,\"confidence_reason\":\"Existing tests around nthroot_mod (lines ~185-205) miss the zero-residue scenario, so reproducing and guarding the regression requires updates here.\"},{\"path\":\"doc/src/modules/ntheory.rst\",\"confidence\":0.34,\"confidence_reason\":\"This module documents nthroot_mod via autodoc (lines 163-167); if behavior changes to mention zero roots, the corresponding documentation entry should be adjusted to match.\"],\"found_modules\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:module\",\"confidence\":0.84,\"confidence_reason\":\"Module hosts nthroot_mod and related helpers, so the fix must be made at this module level to intercept the zero-residue case before later algorithms run.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:module\",\"confidence\":0.55,\"confidence_reason\":\"Test module already exercises nthroot_mod; adding a new regression test for a ≡ 0 (mod p) belongs here.\"},{\"path\":\"doc/src/modules/ntheory.rst:nthroot_mod\",\"confidence\":0.30,\"confidence_reason\":\"The documentation section for nthroot_mod should describe that x ≡ 0 is included when a is divisible by p; verifying/updating this section keeps docs in sync.\"],\"found_functions\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:nthroot_mod\",\"confidence\":0.93,\"confidence_reason\":\"Primary function exhibiting the bug; it currently validates residues but never short-circuits to return x ≡ 0 when a % p == 0, so callers miss that solution.\"},{\"path\":\"sympy/ntheory/residue_ntheory.py:_nthroot_mod1\",\"confidence\":0.52,\"confidence_reason\":\"nthroot_mod dispatches here when (p−1) mod n = 0; this helper assumes inputs with multiplicative inverses, so either it or its caller must guard against the zero-residue case.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:test_nthroot_mod\",\"confidence\":0.50,\"confidence_reason\":\"The test helper exercising nthroot_mod needs an additional assertion for n-th roots of zero modulo primes (e.g., nthroot_mod(17*17,5,17) → 0) to catch regressions.\"],\"raw_output_loc\":[\"sympy/ntheory/residue_ntheory.py:903-964\",\"sympy/ntheory/tests/test_residue.py:185-207\",\"doc/src/modules/ntheory.rst:163-167\"]}"
+  ],
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:module",
+    "sympy/ntheory/tests/test_residue.py:module",
+    "doc/src/modules/ntheory.rst:nthroot_mod"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_nthroot_mod"
+  ]
+}

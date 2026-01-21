@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:URLField.to_python",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.87,
+      "confidence_reason": "Two urlsplit() calls (IPv6 netloc check and hostname length check) lack try/except, so ValueError bubbles out; fix should catch and re-raise ValidationError."
+    },
+    {
+      "path": "django/forms/fields.py:URLField.to_python",
+      "confidence": 0.52,
+      "confidence_reason": "Clean() ultimately reuses this to normalize URLs; ensuring ValueError isn’t raised upstream may require confirming how validators integrate with this method."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+      "confidence": 0.43,
+      "confidence_reason": "Closest existing test to extend with a malformed IPv6 input to assert ValidationError instead of ValueError, validating the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: forms.URLField().clean('////]@N.AN') raises ValueError via urllib.parse.urlsplit when called inside URLValidator after regex validation."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:URLField.to_python",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ]
+}

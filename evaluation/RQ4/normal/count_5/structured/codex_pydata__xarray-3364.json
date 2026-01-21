@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/concat.py",
+    "xarray/tests/test_concat.py",
+    "doc/combining.rst"
+  ],
+  "found_modules": [
+    "xarray/core/concat.py:<module>",
+    "xarray/tests/test_concat.py:TestConcatDataset",
+    "xarray/tests/test_concat.py:TestConcatDataArray",
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/concat.py:concat",
+      "confidence": 0.74,
+      "confidence_reason": "The public API where any new keyword (e.g., to control handling of missing variables) needs to be defined and routed to the internal implementation."
+    },
+    {
+      "path": "xarray/core/concat.py:_dataset_concat",
+      "confidence": 0.86,
+      "confidence_reason": "Implements dataset concatenation, calls align, and currently raises ValueError when a variable is absent in some datasets—this is the exact spot to synthesize placeholders filled with the requested fill_value."
+    },
+    {
+      "path": "xarray/core/concat.py:_calc_concat_over",
+      "confidence": 0.53,
+      "confidence_reason": "Determines which variables are concatenated vs. merged and assumes each variable exists everywhere; it may need updates so that missing variables can be skipped or treated as filled."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/concat.py:301-350 shows _dataset_concat building result_vars and raising ValueError when variables_to_merge or concat_over keys are absent.",
+    "xarray/tests/test_concat.py:252-305 (TestConcatDataset.test_concat_errors) encodes the current ValueError expectation for variables missing from some datasets."
+  ],
+  "found_entities": [
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over",
+    "xarray/core/concat.py:<module>",
+    "xarray/tests/test_concat.py:TestConcatDataset",
+    "xarray/tests/test_concat.py:TestConcatDataArray"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/base/schema.py",
+    "django/db/migrations/autodetector.py",
+    "django/db/migrations/operations/models.py"
+  ],
+  "found_modules": [
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "django/db/migrations/operations/models.py:AlterTogetherOptionOperation",
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/migrations/autodetector.py:_generate_altered_foo_together",
+    "django/db/migrations/autodetector.py:create_altered_indexes",
+    "django/db/migrations/operations/models.py:AlterTogetherOptionOperation.database_forwards"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/base/schema.py:_delete_composed_index",
+      "confidence": 0.9,
+      "confidence_reason": "Currently raises `ValueError: Found wrong number of constraints` when both an index and unique constraint share the same columns; it needs to ignore unique constraints (e.g., by filtering on `unique=False`) when removing index_together entries."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:alter_index_together",
+      "confidence": 0.67,
+      "confidence_reason": "This method calls `_delete_composed_index()` for every tuple removed from index_together; it is the entry point that must avoid deleting indexes which remain covered by Meta.indexes."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:_generate_altered_foo_together",
+      "confidence": 0.72,
+      "confidence_reason": "This shared helper powers `generate_altered_index_together()` and currently emits AlterIndexTogether operations whenever tuple sets differ, even when the underlying index will be recreated via Meta.indexes; it should detect and skip those cases."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:create_altered_indexes",
+      "confidence": 0.64,
+      "confidence_reason": "Precomputes added/removed Meta.indexes without checking whether they correspond to removed index_together tuples, so enhancing this comparison can prevent redundant AddIndex/RemoveIndex pairs."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:AlterTogetherOptionOperation.database_forwards",
+      "confidence": 0.56,
+      "confidence_reason": "This method passes the raw old/new index_together sets to the schema editor; it may need to exclude tuples that are superseded by Meta.indexes so migrations stop instructing the backend to drop still-needed indexes."
+    }
+  ],
+  "raw_output_loc": [
+    "ValueError mentioned at django/db/backends/base/schema.py around lines 533-560"
+  ],
+  "found_entities": [
+    "django/db/backends/base/schema.py:_delete_composed_index",
+    "django/db/backends/base/schema.py:alter_index_together",
+    "django/db/migrations/autodetector.py:_generate_altered_foo_together",
+    "django/db/migrations/autodetector.py:create_altered_indexes",
+    "django/db/migrations/operations/models.py:AlterTogetherOptionOperation.database_forwards",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "django/db/migrations/operations/models.py:AlterTogetherOptionOperation"
+  ]
+}

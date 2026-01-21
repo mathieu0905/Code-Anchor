@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/legend.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/text.py:Text",
+    "lib/matplotlib/legend.py:Legend",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.on_release",
+    "lib/matplotlib/text.py:Text.draggable",
+    "lib/matplotlib/legend.py:Legend.set_draggable"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.86,
+      "confidence_reason": "Method (lines 1552–1557) detects when the artist’s figure is `None` and calls `disconnect()`, which currently re-enters the failing `canvas` property; will need to change how it handles a missing figure/canvas."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.84,
+      "confidence_reason": "Method (lines 1559–1568) always dereferences `self.canvas` even after the figure is gone, producing the AttributeError in the report; storing the canvas early or checking for `None` must be done here."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.on_release",
+      "confidence": 0.63,
+      "confidence_reason": "Releases (lines 1543–1549) call `_check_still_parented()` before `self.canvas.mpl_disconnect(self._c1)`—same unsafe access path; may need to use a cached canvas or guard against `None`."
+    },
+    {
+      "path": "lib/matplotlib/text.py:Text.draggable",
+      "confidence": 0.5,
+      "confidence_reason": "Function (lines 1605–1630) controls creation/destruction of the DraggableAnnotation helper; ensuring it disconnects when annotations are removed prevents stale DraggableBase instances that trigger the bug."
+    },
+    {
+      "path": "lib/matplotlib/legend.py:Legend.set_draggable",
+      "confidence": 0.41,
+      "confidence_reason": "Function (lines 1171–1204) manages DraggableLegend helpers and needs to mirror any change in how DraggableBase stores canvases or disconnects so other draggable artists do not regress."
+    }
+  ],
+  "raw_output_loc": [
+    "See lib/matplotlib/offsetbox.py#L1497-L1568, lib/matplotlib/text.py#L1605-L1630, lib/matplotlib/legend.py#L1171-L1204."
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.on_release",
+    "lib/matplotlib/text.py:Text.draggable",
+    "lib/matplotlib/legend.py:Legend.set_draggable",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/text.py:Text",
+    "lib/matplotlib/legend.py:Legend"
+  ]
+}

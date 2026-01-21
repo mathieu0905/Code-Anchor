@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "testing/test_assertion.py"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestFormatExplanation",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_BoolOp"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+      "confidence": 0.94,
+      "confidence_reason": "visit_Call_35 (src/_pytest/assertion/rewrite.py:1196-1235) constructs the explanation for every call expression on modern Python, so it must be extended to recognize `all`/`any` and emit expanded statements instead of a bare `where False = all(...)`."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+      "confidence": 0.84,
+      "confidence_reason": "Older Python versions use visit_Call_legacy (src/_pytest/assertion/rewrite.py:1242-1270); any special casing for `all`/`any` must also be applied here to keep consistent behaviour."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_BoolOp",
+      "confidence": 0.76,
+      "confidence_reason": "visit_BoolOp (src/_pytest/assertion/rewrite.py:1136-1168) already produces detailed explanations for `and`/`or` chains; once `all`/`any` are desugared into bool-op style evaluations, this method (and its `_format_boolop` helper) will be reused and may need adjustments."
+    }
+  ],
+  "raw_output_loc": [
+    "sed -n '880,1180p' src/_pytest/assertion/rewrite.py",
+    "nl -ba testing/test_assertrewrite.py | sed -n '680,760p'"
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_BoolOp",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestFormatExplanation"
+  ]
+}

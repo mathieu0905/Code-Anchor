@@ -1,0 +1,57 @@
+diff --git a/astropy/timeseries/core.py b/astropy/timeseries/core.py
+index c279f35..514a695 100644
+--- a/astropy/timeseries/core.py
++++ b/astropy/timeseries/core.py
+@@ -76,6 +76,23 @@ class BaseTimeSeries(QTable):
+ 
+             elif self.colnames[:len(required_columns)] != required_columns:
+ 
++                # If the first required column is still present but we are
++                # missing one or more of the other required columns, provide
++                # an explicit message about the missing required columns instead
++                # of the generic "first column" message which can be
++                # misleading in this case (e.g. when a non-time required
++                # column has been removed).
++                if (not self._required_columns_relax and self.colnames
++                        and self.colnames[0] == required_columns[0]):
++                    missing = [name for name in required_columns
++                               if name not in self.colnames]
++                    if missing:
++                        missing_plural = 's' if len(missing) > 1 else ''
++                        raise ValueError(
++                            "{} object is invalid - missing required column{} '{}'"
++                            .format(self.__class__.__name__, missing_plural,
++                                    "', '".join(missing)))
++
+                 raise ValueError("{} object is invalid - expected '{}' "
+                                  "as the first column{} but found '{}'"
+                                  .format(self.__class__.__name__, required_columns[0], plural, self.colnames[0]))
+diff --git a/astropy/timeseries/tests/test_sampled.py b/astropy/timeseries/tests/test_sampled.py
+index bcc06d9..acdbe7f 100644
+--- a/astropy/timeseries/tests/test_sampled.py
++++ b/astropy/timeseries/tests/test_sampled.py
+@@ -396,6 +396,24 @@ def test_required_columns():
+                                  "'time' as the first column but found 'banana'")
+ 
+ 
++def test_additional_required_columns_missing():
++
++    # If additional required columns are specified and one of them is removed,
++    # make sure the resulting error message clearly indicates that required
++    # columns are missing rather than giving a misleading "first column"
++    # message.
++
++    time = Time([100000, 100001, 100002], format='jd')
++    ts = TimeSeries(time=time, data={"flux": [99.9, 99.8, 99.7]})
++    ts._required_columns = ["time", "flux"]
++
++    with pytest.raises(ValueError) as exc:
++        ts.remove_column("flux")
++
++    assert exc.value.args[0] == ("TimeSeries object is invalid - missing "
++                                 "required column 'flux'")
++
++
+ @pytest.mark.parametrize('cls', [BoxLeastSquares, LombScargle])
+ def test_periodogram(cls):
+ 

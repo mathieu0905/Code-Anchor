@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/typing.py",
+    "sphinx/ext/autodoc/typehints.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/util/typing.py:stringify_annotation",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+      "confidence": 0.72,
+      "confidence_reason": "This loop currently flips an in_literal flag only when the token literally equals 'Literal'/'typing.Literal'. Extending it (e.g., to account for typing_extensions, whitespace, or resetting logic) would stop booleans like True from being fed to make_xref and triggering nitpicky py:class warnings."
+    },
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.63,
+      "confidence_reason": "Responsible for turning signature annotations into docutils nodes. Its Literal branch wraps children in literal nodes; if certain Literal tokens (bools, numbers) still reach type_to_xref, adjustments here are required."
+    },
+    {
+      "path": "sphinx/util/typing.py:stringify_annotation",
+      "confidence": 0.52,
+      "confidence_reason": "Determines how Literal objects are rendered (e.g., including module prefixes or quotes). Emitting a normalized token that PyXrefMixin recognizes as a Literal is essential to prevent later misclassification of the Literal arguments."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.41,
+      "confidence_reason": "Injects annotation text into :type/:rtype: fields. If the inserted nodes are plain Text that later get split incorrectly, this function is the place to adjust how Literal annotations are wrapped so the domain can identify them properly."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue context: nitpicky builds warn `py:class` missing for Literal values like `True`, so inspect Python domain cross-reference handling and autodoc typehint injection."
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/util/typing.py:stringify_annotation",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/domains/python.py:PyXrefMixin"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/base.py\",\"confidence\":0.78,\"confidence_reason\":\"Model.check() funnels into _check_constraints(), but that method currently only warns about backend capabilities and never validates UniqueConstraint.fields, so nonexistent fields pass silently.\"},{\"path\":\"tests/invalid_models_tests/test_models.py\",\"confidence\":0.66,\"confidence_reason\":\"ConstraintsTests already exercises constraint-related system checks; adding a regression test for a UniqueConstraint pointing to a missing field belongs here.\"},{\"path\":\"django/db/models/constraints.py\",\"confidence\":0.58,\"confidence_reason\":\"UniqueConstraint stores the user-specified field names that ModelBase._check_constraints must inspect, so its definition may need to expose/validate fields for the new check.\"},{\"path\":\"docs/ref/checks.txt\",\"confidence\":0.44,\"confidence_reason\":\"The E012/E013 documentation currently references indexes/index_together/unique_together only; once UniqueConstraint triggers that error, the docs must mention it.\"],\"found_modules\":[{\"path\":\"django/db/models/base.py:ModelBase\",\"confidence\":0.78,\"confidence_reason\":\"ModelBase orchestrates model system checks; enhancing its constraint checks ensures makemigrations catches invalid UniqueConstraint fields.\"},{\"path\":\"tests/invalid_models_tests/test_models.py:ConstraintsTests\",\"confidence\":0.64,\"confidence_reason\":\"This test class already targets constraint-related checks, so it’s the natural place to add coverage ensuring UniqueConstraint raises models.E012 when referencing missing fields.\"},{\"path\":\"django/db/models/constraints.py:UniqueConstraint\",\"confidence\":0.57,\"confidence_reason\":\"The UniqueConstraint class holds the fields list consumed by system checks; verifying or exposing these fields happens here.\"],\"found_functions\":[{\"path\":\"django/db/models/base.py:_check_constraints\",\"confidence\":0.79,\"confidence_reason\":\"Needs to iterate over cls._meta.constraints, call _check_local_fields() for UniqueConstraint.fields, and emit models.E012 before migrations run.\"},{\"path\":\"django/db/models/base.py:_check_local_fields\",\"confidence\":0.72,\"confidence_reason\":\"Already generates models.E012/E013/E016 for other options; reusing or extending it for UniqueConstraint fields ensures consistent error messages.\"},{\"path\":\"tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition\",\"confidence\":0.55,\"confidence_reason\":\"Nearby constraint tests demonstrate how warnings/errors are asserted; a new test (e.g., test_unique_constraint_pointing_to_missing_field) should be added alongside this method to lock in the new behavior.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/models/base.py",
+    "tests/invalid_models_tests/test_models.py",
+    "django/db/models/constraints.py",
+    "docs/ref/checks.txt"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:ModelBase",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "django/db/models/constraints.py:UniqueConstraint"
+  ],
+  "found_entities": [
+    "django/db/models/base.py:_check_constraints",
+    "django/db/models/base.py:_check_local_fields",
+    "tests/invalid_models_tests/test_models.py:test_unique_constraint_with_condition"
+  ]
+}

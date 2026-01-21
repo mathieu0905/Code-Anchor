@@ -1,0 +1,92 @@
+diff --git a/sphinx/ext/napoleon/docstring.py b/sphinx/ext/napoleon/docstring.py
+index b3daa06..81920e8 100644
+--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -391,16 +391,26 @@ class GoogleDocstring:
+                                 ) -> List[str]:
+         lines = []
+         for _name, _type, _desc in fields:
++            # Support multiple parameters sharing the same type and description
++            # (e.g. ``x1, x2 : array_like, optional`` in NumPy/Google style).
++            # Each parameter name should get its own ``:param:``/``:type:`` pair
++            # so that Sphinx can render them correctly and the *optional* flag
++            # is not lost for any argument.
++            param_names = [name.strip() for name in _name.split(',')] if ',' in _name else [_name]
++
+             _desc = self._strip_empty(_desc)
+             if any(_desc):
+                 _desc = self._fix_field_desc(_desc)
+-                field = ':%s %s: ' % (field_role, _name)
+-                lines.extend(self._format_block(field, _desc))
+-            else:
+-                lines.append(':%s %s:' % (field_role, _name))
+ 
+-            if _type:
+-                lines.append(':%s %s: %s' % (type_role, _name, _type))
++            for param_name in param_names:
++                if any(_desc):
++                    field = ':%s %s: ' % (field_role, param_name)
++                    lines.extend(self._format_block(field, _desc))
++                else:
++                    lines.append(':%s %s:' % (field_role, param_name))
++
++                if _type:
++                    lines.append(':%s %s: %s' % (type_role, param_name, _type))
+         return lines + ['']
+ 
+     def _format_field(self, _name: str, _type: str, _desc: List[str]) -> List[str]:
+diff --git a/tests/test_ext_napoleon_docstring.py b/tests/test_ext_napoleon_docstring.py
+index bf3c878..ddcab75 100644
+--- a/tests/test_ext_napoleon_docstring.py
++++ b/tests/test_ext_napoleon_docstring.py
+@@ -413,6 +413,27 @@ This class should only be used by runtimes.
+ """
+         self.assertEqual(expected, actual)
+ 
++    def test_multiple_parameters_share_type(self):
++        docstring = """\
++Summary.
++
++Args:
++    x1, x2 (array_like, optional): Input arrays.
++"""
++
++        expected = """\
++Summary.
++
++:param x1: Input arrays.
++:type x1: array_like, optional
++:param x2: Input arrays.
++:type x2: array_like, optional
++"""
++        config = Config(napoleon_use_param=True)
++        actual = str(GoogleDocstring(docstring, config))
++
++        self.assertEqual(expected, actual)
++
+     def test_attributes_with_class_reference(self):
+         docstring = """\
+ Attributes:
+@@ -2250,3 +2271,22 @@ class TestNumpyDocstring:
+         actual = numpy_docstring._escape_args_and_kwargs(name)
+ 
+         assert actual == expected
++
++    def test_multiple_parameters_share_type(self):
++        docstring = dedent("""\
++            Parameters
++            ----------
++            x1, x2 : array_like, optional
++                Input arrays.
++        """)
++        expected = dedent("""\
++            :param x1: Input arrays.
++            :type x1: :class:`array_like`, *optional*
++            :param x2: Input arrays.
++            :type x2: :class:`array_like`, *optional*
++        """)
++
++        config = Config(napoleon_use_param=True)
++        actual = str(NumpyDocstring(docstring, config))
++
++        assert actual == expected

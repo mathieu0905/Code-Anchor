@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.66,\"confidence_reason\":\"The Documenter core (e.g., filter_members, add_content, AttributeDocumenter) is where attribute docstrings are pulled from ModuleAnalyzer; these routines currently only look for (namespace, attrname) matches tied to the class being documented, so inherited data members are skipped.\"},{\"path\":\"sphinx/ext/autodoc/importer.py\",\"confidence\":0.44,\"confidence_reason\":\"Class member discovery and ObjectMember construction happen here; ensuring inherited attributes carry along their defining class (and docstring metadata) is essential so Documenter can query the right namespace.\"},{\"path\":\"sphinx/pycode/__init__.py\",\"confidence\":0.31,\"confidence_reason\":\"ModuleAnalyzer caches attr_docs keyed by (qualname, attr); understanding or adjusting how these keys are produced/queried is necessary if inherited namespaces must be consulted.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter\",\"confidence\":0.66,\"confidence_reason\":\"Documenter orchestrates attr doc lookup via self.analyzer; its current namespace handling (only '.'.join(self.objpath)) causes inherited attributes’ docstrings to be missed.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:AttributeDocumenter\",\"confidence\":0.42,\"confidence_reason\":\"AttributeDocumenter relies on Documenter’s attr doc prefetch and its own get_attribute_comment; its behavior must align with any fix for inherited namespace lookup so attributes use the right cached comments.\"},{\"path\":\"sphinx/ext/autodoc/importer.py:ObjectMember\",\"confidence\":0.33,\"confidence_reason\":\"ObjectMember instances store member metadata passed through the pipeline; ensuring they preserve the owning class/namespace for inherited data attributes will enable later lookups.\"],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.filter_members\",\"confidence\":0.66,\"confidence_reason\":\"Lines ~995‑1108 compute `namespace = '.'.join(self.objpath)` and only check `(namespace, membername)` in attr_docs, so inherited attributes never match; this is the logic that must be extended to consult base-class namespaces.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.add_content\",\"confidence\":0.47,\"confidence_reason\":\"Lines ~895‑925 pull attribute docstrings from analyzer using only the immediate class namespace; to render inherited data members correctly, this method has to fall back to the defining class’s namespace when available.\"},{\"path\":\"sphinx/ext/autodoc/importer.py:get_class_members\",\"confidence\":0.4,\"confidence_reason\":\"Lines ~300‑380 crawl class MRO to build ObjectMember entries; ensuring that inherited attributes carry their source class and cached docstring so downstream code can search the correct (namespace, attrname) pair is part of the fix.\"}],\"raw_output_loc\":[\"Issue summary: autodoc inherited-members ignores base-class attribute docs because cached attr_docs are looked up only under the subclass namespace.\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter",
+    "sphinx/ext/autodoc/importer.py:ObjectMember"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:filter_members",
+    "sphinx/ext/autodoc/__init__.py:add_content",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ]
+}

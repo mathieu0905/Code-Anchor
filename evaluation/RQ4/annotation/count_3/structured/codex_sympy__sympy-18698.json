@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/polytools.py"
+  ],
+  "found_modules": [
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:sqf_list",
+    "sympy/polys/polytools.py:_generic_factor_list"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/polytools.py:sqf_list",
+      "confidence": 0.7,
+      "confidence_reason": "The public API exposed in polytools simply forwards to _generic_factor_list(method='sqf'), so any fix must ensure this wrapper asks for a combined polynomial rather than per-factor processing."
+    },
+    {
+      "path": "sympy/polys/polytools.py:_generic_factor_list",
+      "confidence": 0.65,
+      "confidence_reason": "This routine (7297-7336) builds the numerator/denominator and calls _symbolic_factor_list. Adjusting it to always polify the entire expression for the sqf case or to combine factors with identical multiplicity would directly address the inconsistency."
+    },
+    {
+      "path": "sympy/polys/polytools.py:_symbolic_factor_list",
+      "confidence": 0.83,
+      "confidence_reason": "Core logic (7216-7271) that recurses through expression factors is the source of the double multiplicity entries; modifying how it aggregates factors for method='sqf' will make sqf_list combine (x-2) and (x-3) into a single multiplicity-3 factor."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/polys/polytools.py:7216-7336"
+  ],
+  "found_entities": [
+    "sympy/polys/polytools.py:sqf_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:_symbolic_factor_list"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "testing/code/test_excinfo.py",
+    "testing/python/raises.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "testing/code/test_excinfo.py:<module>",
+    "testing/python/raises.py:TestRaises",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.85,
+      "confidence_reason": "This method builds the string returned to users of pytest.raises, so modifying it (e.g., to emit str(self.value) or avoid newline truncation) directly fixes the observed issue."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+      "confidence": 0.74,
+      "confidence_reason": "The method slices self.message up to the first newline, which causes the lost lines; relaxing this logic would allow full exception text to reach ExceptionInfo.__str__."
+    },
+    {
+      "path": "testing/code/test_excinfo.py:test_excinfo_str",
+      "confidence": 0.46,
+      "confidence_reason": "Currently assumes str(excinfo) ends with the exception type; it should be adapted to assert the full multi-line message so the new semantics are locked in."
+    },
+    {
+      "path": "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+      "confidence": 0.4,
+      "confidence_reason": "Already prints str(excinfo) inside a pytest.raises block; extending this test (or nearby ones) to assert multi-line messages would verify the fix in the scenario reported by users."
+    }
+  ],
+  "raw_output_loc": [
+    "src/_pytest/_code/code.py: ExceptionInfo.__str__ returns ReprFileLocation(...), and ReprFileLocation.toterminal strips everything after the first newline, which explains why str(excinfo) only shows the first line of the message."
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "testing/code/test_excinfo.py:<module>",
+    "testing/python/raises.py:TestRaises"
+  ]
+}

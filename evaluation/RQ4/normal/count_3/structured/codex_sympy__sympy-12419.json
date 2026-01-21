@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py",
+    "sympy/matrices/expressions/tests/test_matexpr.py",
+    "sympy/concrete/tests/test_sums_products.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement",
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/tests/test_matexpr.py:test_Identity"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:Identity._entry",
+      "confidence": 0.95,
+      "confidence_reason": "This method currently returns S.One when i == j and S.Zero otherwise, so for symbolic summation indices (distinct Symbols) it always gives 0. Updating it to return KroneckerDelta(i, j) (or an equivalent symbolic condition) will fix the incorrect total sum."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+      "confidence": 0.63,
+      "confidence_reason": "__getitem__ validates indices and calls _entry; ensuring it continues to work once Identity._entry becomes symbolic (and doesn’t prematurely evaluate to zero) keeps indexing and summations consistent."
+    },
+    {
+      "path": "sympy/matrices/expressions/tests/test_matexpr.py:test_Identity",
+      "confidence": 0.48,
+      "confidence_reason": "This existing test already checks Identity behaviour and is the natural place to add assertions about symbolic entries/sums (e.g., nested Sum over Identity entries giving n) so the regression is covered."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/matrices/expressions/matexpr.py:223-285,439-485 show MatrixExpr.__getitem__ and Identity._entry using direct equality on indices."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/tests/test_matexpr.py:test_Identity",
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement"
+  ]
+}

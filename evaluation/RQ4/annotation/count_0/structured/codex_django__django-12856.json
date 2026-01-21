@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "tests/invalid_models_tests/test_models.py",
+    "docs/ref/checks.txt"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model._check_constraints",
+      "confidence": 0.85,
+      "confidence_reason": "Needs to call _check_local_fields for each UniqueConstraint so nonexistent fields trigger models.E012, matching unique_together behavior described in the bug."
+    },
+    {
+      "path": "django/db/models/base.py:Model._check_local_fields",
+      "confidence": 0.56,
+      "confidence_reason": "Provides the shared logic that raises models.E012/E013/E016; _check_constraints should reuse it for UniqueConstraint.field validation."
+    },
+    {
+      "path": "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+      "confidence": 0.38,
+      "confidence_reason": "Existing constraint tests live here; adding a new test (next to this method) that defines a UniqueConstraint on a nonexistent field will ensure the new check fires during Model.check()."
+    }
+  ],
+  "raw_output_loc": [
+    "docs/ref/checks.txt:311"
+  ],
+  "found_entities": [
+    "django/db/models/base.py:Model._check_constraints",
+    "django/db/models/base.py:Model._check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+    "django/db/models/base.py:Model",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests"
+  ]
+}

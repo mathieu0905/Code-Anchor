@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collectfile"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.84,
+      "confidence_reason": "This hook currently checks `python_files + [\"__init__.py\"]` before instantiating collectors (lines 282‑294); reverting or narrowing that addition would stop collecting arbitrary `__init__.py` files."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.62,
+      "confidence_reason": "`Package.collect` inspects its own `__init__.py` and walks child nodes; altering its first block so that it never yields the package module unless it matches `python_files` would prevent the unwanted import."
+    },
+    {
+      "path": "src/_pytest/main.py:Session._collectfile",
+      "confidence": 0.53,
+      "confidence_reason": "This method (lines 735‑764) is the entry point that calls `pytest_collect_file`; introducing a guard here to skip non‑requested `__init__.py` files would also address the regression."
+    }
+  ],
+  "raw_output_loc": [
+    "src/_pytest/python.py:282-295 shows the added [\"__init__.py\"] pattern in pytest_collect_file.",
+    "src/_pytest/python.py:900-930 documents Package.collect’s handling of package __init__ modules.",
+    "src/_pytest/main.py:700-770 covers Session._collectfile’s delegation to pytest_collect_file."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collectfile",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ]
+}

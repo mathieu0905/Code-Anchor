@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/importer.py:<module>",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.78,
+      "confidence_reason": "This method sets `namespace = '.'.join(self.objpath)` and only treats `(namespace, membername)` entries in attr_docs as documented, so inherited attributes (whose docs live under the base class namespace) are filtered out."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.76,
+      "confidence_reason": "Attribute documenters call this code path, which looks up `key = ('.'.join(self.objpath[:-1]), self.objpath[-1])` in attr_docs without falling back to base-class namespaces, so inherited data members never get their cached comments injected."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.63,
+      "confidence_reason": "Even when `inherited-members` is set, this method relies on get_class_members output tied to the current class’s namespace, so it needs to be adjusted to retrieve base-class attr docs or request them from the helper."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members",
+      "confidence": 0.55,
+      "confidence_reason": "The helper iterates analyzer.attr_docs but only appends entries when `namespace == '.'.join(objpath)`, preventing cached comments for base-class attributes from ever reaching ClassDocumenter."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/__init__.py#L598-L770 uses attr_docs key lookups tied to the current objpath; no fallback for parent namespaces explains why inherited attributes lack docstrings.",
+    "sphinx/ext/autodoc/importer.py#L250-L320 appends analyzer.attr_docs only when the namespace matches the documented class, so inherited attr comments are dropped before autodoc sees them."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/importer.py:<module>"
+  ]
+}

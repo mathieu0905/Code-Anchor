@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.87,
+      "confidence_reason": "Method defines the wrapper that inspects annotations and currently attempts to re-cast returns unconditionally, producing the AttributeError when annotation is None."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.79,
+      "confidence_reason": "Nested function performs the actual return conversion (`return_ <<= valid_targets[0]`); it must skip that branch when the annotation is None/NoneType."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+      "confidence": 0.56,
+      "confidence_reason": "Direct regression for the issue; verify that a function (or constructor) annotated with -> None passes through unmodified without triggering unit conversion."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations",
+    "astropy/units/tests/test_quantity_decorator.py:TestTypeAnnotations"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "django/contrib/admin/templates/admin/edit_inline/tabular.html"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+      "confidence": 0.9,
+      "confidence_reason": "For auto-created through models (lines 2114-2121) this method returns has_view_permission, which is exactly why a view-only user can add relations; it should require change permission instead."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+      "confidence": 0.87,
+      "confidence_reason": "Same block (lines 2123-2130) equates change permission with view permission for auto-created inlines, so fixing this function is necessary to stop edits when the user lacks change rights."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission",
+      "confidence": 0.74,
+      "confidence_reason": "Delete permission (lines 2132-2139) is also mapped to view-only checks, allowing users without change/delete permission to drop relations; it likely must be tied to change-level rights."
+    }
+  ],
+  "raw_output_loc": [
+    "InlineModelAdmin permission overrides in django/contrib/admin/options.py:2114-2154 explain why view-only users can modify ManyToMany TabularInline rows."
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_delete_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet"
+  ]
+}

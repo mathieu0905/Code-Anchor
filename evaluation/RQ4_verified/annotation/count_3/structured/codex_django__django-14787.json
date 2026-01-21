@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator",
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.95,
+      "confidence_reason": "Responsible for converting function decorators into method decorators; must ensure the wrapper returned by _multi_decorate exposes expected attributes even when decorators use functools.wraps."
+    },
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.9,
+      "confidence_reason": "Creates the partial-bound method handed to decorators; the current use of functools.partial produces objects without __name__/__module__, so this helper must be adjusted to wrap callables that preserve metadata."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.63,
+      "confidence_reason": "Closest existing test validating attribute preservation; extending it (or adding a sibling test) to cover decorators using functools.wraps will reproduce the reported AttributeError and confirm the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/decorators.py:method_decorator",
+    "django/utils/decorators.py:_multi_decorate",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator"
+  ]
+}

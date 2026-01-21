@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_napoleon_docstring.py:module",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:_parse_returns_section"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.75,
+      "confidence_reason": "merge_typehints (around lines 71‑118) decides which field lists to amend and branches on autodoc_typehints_description_target; it needs to understand Napoleon's doc nodes for the 'documented' case."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.7,
+      "confidence_reason": "augment_descriptions_with_types (lines 192‑220) records which params/returns have descriptions by parsing field names; this parsing likely fails for Napoleon-generated 'Returns' entries, so updating it is central to the fix."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_parse_returns_section",
+      "confidence": 0.55,
+      "confidence_reason": "_parse_returns_section (lines 1105‑1128) determines whether a :returns: node is emitted; if multi-line return sections or napoleon_use_rtype prevent a :returns: field from being generated, autodoc will think the return is undocumented, so this logic must be reviewed."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:_parse_returns_section",
+    "sphinx/ext/autodoc/typehints.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_napoleon_docstring.py:module"
+  ]
+}

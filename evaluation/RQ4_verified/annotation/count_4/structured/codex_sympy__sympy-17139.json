@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.86,
+      "confidence_reason": "The helper performs `(rv.exp < 0)`/`(rv.exp > max)` directly, which raises the TypeError when the exponent is complex; it must avoid relational comparisons for non-real exponents."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.74,
+      "confidence_reason": "This rule rewrites cosine powers via _TR56; for bases like `cos(x)**I` it should early-exit rather than calling the helper with invalid exponents."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR5",
+      "confidence": 0.72,
+      "confidence_reason": "The symmetric sine rule also uses _TR56 and would trigger the same invalid comparison for `sin(x)**I`; any fix in the helper must consider TR5’s usage."
+    },
+    {
+      "path": "sympy/simplify/trigsimp.py:_futrig",
+      "confidence": 0.41,
+      "confidence_reason": "_futrig schedules the TR6 rule within the greedy strategy; if preventing the crash requires checking exponents before invoking TR6, the logic belongs here."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace in issue description points to sympy/simplify/fu.py:_TR56 during TR6 execution."
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/physics/units/unitsystem.py\",\"confidence\":0.78,\"confidence_reason\":\"Contains UnitSystem._collect_factor_and_dimension (lines 152-205) whose Add and Function branches compare dimensions by direct equality and never normalize dimensionless combinations, which triggers the reported ValueError for 100 + exp(second/(ohm*farad)).\"},{\"path\":\"sympy/physics/units/dimensions.py\",\"confidence\":0.46,\"confidence_reason\":\"Holds DimensionSystem.is_dimensionless and equivalent_dims (around lines 420-470) that provide canonical dimension checks; the fix likely needs to reuse or extend these helpers so UnitSystem can collapse Dimension(time/(capacitance*impedance)) to Dimension(1) or compare dimensions semantically.\"},{\"path\":\"sympy/physics/units/tests/test_quantities.py\",\"confidence\":0.31,\"confidence_reason\":\"Existing regression tests for UnitSystem._collect_factor_and_dimension live here (see test_issue_20288 ~line 520); reproducing the failing exp(second/(ohm*farad)) scenario and ensuring it stays fixed belongs in this suite.\"],\"found_modules\":[{\"path\":\"sympy/physics/units/unitsystem.py:UnitSystem\",\"confidence\":0.78,\"confidence_reason\":\"UnitSystem orchestrates dimension extraction and is where equality-based checks/discovering dimensionless exponents must be improved.\"},{\"path\":\"sympy/physics/units/dimensions.py:DimensionSystem\",\"confidence\":0.46,\"confidence_reason\":\"DimensionSystem already knows how to determine whether two dimensions are equivalent or dimensionless, so integrating those capabilities (or adding helper APIs) is essential for the UnitSystem fix.\"}],\"found_functions\":[{\"path\":\"sympy/physics/units/unitsystem.py:UnitSystem._collect_factor_and_dimension\",\"confidence\":0.78,\"confidence_reason\":\"This recursive dispatcher handles Mul/Add/Function cases and currently returns Dimension(time/(capacitance*impedance)) for the exponent; revising its Add/Function logic to consult DimensionSystem will resolve the mis-detected dimensionless exponent.\"},{\"path\":\"sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless\",\"confidence\":0.46,\"confidence_reason\":\"Provides the canonical check needed to collapse derived-unit ratios to Dimension(1); likely must be invoked (or extended) when UnitSystem processes function arguments and sums.\"},{\"path\":\"sympy/physics/units/dimensions.py:DimensionSystem.equivalent_dims\",\"confidence\":0.42,\"confidence_reason\":\"Comparing derived dimensions semantically rather than by raw Expr equality would prevent the ValueError during addition; UnitSystem probably needs to call this helper when verifying addend compatibility.\"}],\"raw_output_loc\":[\"Issue reproduced via SI._collect_factor_and_dimension(100 + exp(second/(ohm*farad))) raising ValueError because exp term retains Dimension(time/(capacitance*impedance)) instead of Dimension(1).\"]}"
+  ],
+  "found_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem"
+  ],
+  "found_entities": [
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:is_dimensionless",
+    "sympy/physics/units/dimensions.py:equivalent_dims"
+  ]
+}

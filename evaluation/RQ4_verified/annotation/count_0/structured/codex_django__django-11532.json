@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/mail/message.py\",\"confidence\":0.76,\"confidence_reason\":\"The Message-ID header is created here with `make_msgid(domain=DNS_NAME)` and subsequently encoded using the email’s charset; if DNS_NAME contains non-ASCII characters and the message uses a non-Unicode encoding, this is the code path that triggers the reported UnicodeEncodeError.\"},{\"path\":\"django/core/mail/utils.py\",\"confidence\":0.64,\"confidence_reason\":\"`DNS_NAME` is defined here via CachedDnsName and is reused for both SMTP HELO and Message-ID generation; ensuring it returns a punycode string (or wrapping accesses to it) is the natural place to fix hostnames containing non-ASCII characters.\"},{\"path\":\"tests/mail/tests.py\",\"confidence\":0.41,\"confidence_reason\":\"The failing behavior is already covered by `MailTests.test_non_ascii_dns_non_unicode_email`; any fix should be validated or adjusted here by asserting the punycoded Message-ID, so this test module is directly involved.\"],\"found_modules\":[{\"path\":\"django/core/mail/message.py:EmailMessage\",\"confidence\":0.73,\"confidence_reason\":\"`EmailMessage.message()` assembles headers, including Message-ID, and relies on DNS_NAME; the domain normalization must occur within this class or immediately before passing the domain to `make_msgid`.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName\",\"confidence\":0.64,\"confidence_reason\":\"This helper caches the fully qualified domain name and is the shared source for DNS_NAME; updating it to punycode the hostname (or exposing a punycoded accessor) addresses the root cause before any headers use it.\"},{\"path\":\"tests/mail/tests.py:MailTests\",\"confidence\":0.41,\"confidence_reason\":\"MailTests includes the regression test for non-ASCII hostnames; modifying or extending this class verifies the fix and demonstrates the intended behavior.\"],\"found_functions\":[{\"path\":\"django/core/mail/message.py:EmailMessage.message\",\"confidence\":0.78,\"confidence_reason\":\"The function sets `msg['Message-ID'] = make_msgid(domain=DNS_NAME)`; encoding failures arise here when DNS_NAME is non-ASCII under non-Unicode encodings, so the fix likely normalizes/punycodes the domain in this method.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName.get_fqdn\",\"confidence\":0.62,\"confidence_reason\":\"`get_fqdn()` lazily retrieves and caches `socket.getfqdn()`; converting the return value to punycode (or ensuring the cached value is ASCII-safe) at this point prevents downstream header encoding errors.\"},{\"path\":\"tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email\",\"confidence\":0.45,\"confidence_reason\":\"This test covers the scenario where the DNS name is non-ASCII and the message encoding is ISO-8859-1; it should assert the punycoded Message-ID and will need to pass once the fix lands.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests"
+  ],
+  "found_entities": [
+    "django/core/mail/message.py:message"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/variable.py\",\"confidence\":0.78,\"confidence_reason\":\"Both the Dataset constructor and update path eventually instantiate Variables from user input; this module’s conversion helpers call DataArray.values, which eagerly computes dask arrays.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.63,\"confidence_reason\":\"Dataset.__init__ and Dataset.update go through merge_data_and_coords/dataset_update_method → collect_variables_and_indexes, so fixes ensuring tuple inputs preserve laziness must touch this merge scaffolding.\"},{\"path\":\"xarray/core/dataset.py\",\"confidence\":0.41,\"confidence_reason\":\"The public APIs that expose the bug (Dataset.__init__ and Dataset.update) live here and depend on the merge helpers, so any adjustments or regression tests will reference this file.\"],\"found_modules\":[{\"path\":\"xarray/core/variable.py:Variable\",\"confidence\":0.66,\"confidence_reason\":\"Variable.__init__ relies on as_compatible_data; when the provided data is a dask-backed DataArray wrapped inside a (dims, data) tuple, the constructor forces computation.\"},{\"path\":\"xarray/core/dataset.py:Dataset\",\"confidence\":0.52,\"confidence_reason\":\"Dataset.update and Dataset.__init__ delegate to merge_data_and_coords/dataset_update_method, so ensuring they no longer materialize chunks likely requires touching the Dataset class or its helper calls.\"},{\"path\":\"xarray/core/merge.py:dataset_update_method\",\"confidence\":0.46,\"confidence_reason\":\"This helper prepares the objects that update merges; it currently feeds tuple inputs straight into as_variable, triggering the eager conversion that destroys chunking.\"],\"found_functions\":[{\"path\":\"xarray/core/variable.py:as_compatible_data\",\"confidence\":0.86,\"confidence_reason\":\"This function grabs getattr(data,\\\"values\\\", data); when data is a dask-backed DataArray supplied inside a (dims, data) tuple, calling .values computes immediately, explaining why Dataset.update or constructor drop chunking.\"},{\"path\":\"xarray/core/variable.py:as_variable\",\"confidence\":0.69,\"confidence_reason\":\"as_variable converts tuples to Variable(*obj) without unwrapping DataArray inputs, so DataArray objects embedded in tuples never hit the early DataArray branch and instead go through as_compatible_data, forcing evaluation.\"},{\"path\":\"xarray/core/merge.py:collect_variables_and_indexes\",\"confidence\":0.56,\"confidence_reason\":\"This function processes user-provided mappings for both the constructor and update; it could detect tuple entries whose payload is a DataArray and unwrap their .variable before Variable creation, preventing eager computation.\"],\"raw_output_loc\":[\"xarray/core/variable.py:189-230\",\"xarray/core/merge.py:239-330\",\"xarray/core/dataset.py:3800-3920\"]}"
+  ],
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/variable.py:Variable",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/core/merge.py:dataset_update_method"
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/merge.py:collect_variables_and_indexes"
+  ]
+}

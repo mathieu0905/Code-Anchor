@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/sql/compiler.py",
+    "tests/ordering/tests.py",
+    "tests/ordering/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/ordering/tests.py:OrderingTests",
+    "tests/ordering/models.py:Article",
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:get_order_dir",
+      "confidence": 0.73,
+      "confidence_reason": "This helper currently does `field[0]` assuming a string; when Meta.ordering includes OrderBy instances (e.g., from expressions) it raises the reported TypeError, so it must be taught to accept expression objects."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.64,
+      "confidence_reason": "Determines which ordering specs are sent to get_order_dir and flips default directions; ensuring it short-circuits OrderBy expressions from Meta.ordering when evaluating parent/child order_by() is key to fixing the crash."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+      "confidence": 0.55,
+      "confidence_reason": "When ordering by a relation (e.g., child -> parent pointer) this method appends the related model’s Meta.ordering; it presently invokes get_order_dir unconditionally, so it must detect OrderBy/expressions before that step in order to support the reported scenario."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/ordering/tests.py:612 documents existing support for Meta.ordering expressions, so extending it with a case that orders a parent model during multi-table inheritance will reproduce the failure."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/ordering/tests.py:OrderingTests",
+    "tests/ordering/models.py:Article"
+  ]
+}

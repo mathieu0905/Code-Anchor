@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/computation.py",
+    "xarray/core/ops.py",
+    "xarray/core/merge.py"
+  ],
+  "found_modules": [
+    "xarray/core/computation.py:module",
+    "xarray/core/ops.py:module",
+    "xarray/core/merge.py:module",
+    "xarray/core/computation.py:where",
+    "xarray/core/ops.py:where_method",
+    "xarray/core/computation.py:build_output_coords",
+    "xarray/core/merge.py:merge_coordinates_without_align"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/computation.py:where",
+      "confidence": 0.82,
+      "confidence_reason": "Top-level `xr.where` delegates to `apply_ufunc`; to preserve coordinate attrs when `keep_attrs=True` it must pass through the flag appropriately and possibly adjust how attrs are copied before coords are attached."
+    },
+    {
+      "path": "xarray/core/ops.py:where_method",
+      "confidence": 0.77,
+      "confidence_reason": "`DataWithCoords.where` funnels into this helper, which currently sets `keep_attrs=True` on the ufunc call; modifying it to keep coordinate attrs separate from data-variable attrs is central to the fix."
+    },
+    {
+      "path": "xarray/core/computation.py:build_output_coords",
+      "confidence": 0.64,
+      "confidence_reason": "This helper merges coordinate Variables from all arguments before constructing the result; ensuring that coordinate attrs survive requires adjusting how it reuses or copies coord Variable objects."
+    },
+    {
+      "path": "xarray/core/merge.py:merge_coordinates_without_align",
+      "confidence": 0.58,
+      "confidence_reason": "The actual merge of coord Variables happens here using `merge_collected`; preventing metadata overwrites (e.g., by copying or prioritizing attrs from the coordinate inputs) likely needs changes in this function."
+    }
+  ],
+  "raw_output_loc": [
+    "MVCE: xr.where(True, ds.air, ds.air, keep_attrs=True).time.attrs"
+  ],
+  "found_entities": [
+    "xarray/core/computation.py:where",
+    "xarray/core/ops.py:where_method",
+    "xarray/core/computation.py:build_output_coords",
+    "xarray/core/merge.py:merge_coordinates_without_align",
+    "xarray/core/computation.py:module",
+    "xarray/core/ops.py:module",
+    "xarray/core/merge.py:module"
+  ]
+}

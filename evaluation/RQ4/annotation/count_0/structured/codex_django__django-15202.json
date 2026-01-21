@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:Field",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:Field.run_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.91,
+      "confidence_reason": "After the regex check succeeds, __call__ calls urlsplit() again to revalidate IPv6 hosts and hostname length (lines 224 & 236) with no try/except, so urlsplit() raises ValueError ('Invalid IPv6 URL'), matching the reported stack trace."
+    },
+    {
+      "path": "django/forms/fields.py:Field.run_validators",
+      "confidence": 0.55,
+      "confidence_reason": "run_validators() (line 295+) iterates over validators and only catches ValidationError; if URLValidator emits ValueError the exception propagates, so either this method needs defensive handling or the validator must be fixed."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+      "confidence": 0.46,
+      "confidence_reason": "This test enumerates invalid URLs expected to raise ValidationError; extending it with the IPv6 malformed string ('////]@N.AN') will reproduce the bug and confirm the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "django/core/validators.py#L211-L236 shows the unchecked urlsplit() calls that surface 'Invalid IPv6 URL'.",
+    "django/forms/fields.py#L295-L321 illustrates Field.run_validators() where ValueError currently escapes.",
+    "tests/forms_tests/field_tests/test_urlfield.py#L109-L150 lists invalid URL cases to extend with the failing IPv6 example."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:Field.run_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:Field",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ]
+}

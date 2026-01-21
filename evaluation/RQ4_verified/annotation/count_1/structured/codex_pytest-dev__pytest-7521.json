@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/capture.py:MultiCapture",
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:FDCaptureBinary.snap",
+    "src/_pytest/capture.py:CaptureFixture.readouterr",
+    "src/_pytest/capture.py:MultiCapture.readouterr"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/capture.py:FDCapture.snap",
+      "confidence": 0.77,
+      "confidence_reason": "Decodes the bytes returned by FDCaptureBinary into text before delivering them to the fixture; enforcing newline normalization here would yield the observed '\\n'."
+    },
+    {
+      "path": "src/_pytest/capture.py:FDCaptureBinary.snap",
+      "confidence": 0.71,
+      "confidence_reason": "Reads and truncates the temporary file containing captured bytes; if it opens/seeks the file in text mode or strips '\\r' during read, the fixture output changes."
+    },
+    {
+      "path": "src/_pytest/capture.py:CaptureFixture.readouterr",
+      "confidence": 0.63,
+      "confidence_reason": "Combines buffered chunks with the current MultiCapture snapshot and resets buffers; any sanitization (such as replacing '\\r') at this stage would affect end users."
+    },
+    {
+      "path": "src/_pytest/capture.py:MultiCapture.readouterr",
+      "confidence": 0.52,
+      "confidence_reason": "Creates the CaptureResult returned to fixtures by calling each capture’s snap(); if it were to normalize text there, both stdout and stderr would lose '\\r'."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproducer: `print('Greetings from DOS', end='\\r'); out, _ = capfd.readouterr(); assert out.endswith('\\r')` fails on 6.0.0rc1 because `out` ends with `\\n`."
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:FDCaptureBinary.snap",
+    "src/_pytest/capture.py:CaptureFixture.readouterr",
+    "src/_pytest/capture.py:MultiCapture.readouterr",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/capture.py:MultiCapture"
+  ]
+}

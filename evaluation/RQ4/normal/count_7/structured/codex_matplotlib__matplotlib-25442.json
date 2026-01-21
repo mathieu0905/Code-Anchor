@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+      "confidence": 0.83,
+      "confidence_reason": "This property currently returns `self.ref_artist.figure.canvas`; once the figure is cleared (common when mplcursors removes annotations) the property dereferences `None`, producing the reported AttributeError."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.8,
+      "confidence_reason": "This method detects when the reference artist lost its figure and immediately calls `self.disconnect()`, which still accesses the `canvas` property; it needs to cache/guard the canvas before the figure disappears."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.78,
+      "confidence_reason": "Disconnect iterates over stored callback ids and calls `self.canvas.mpl_disconnect`, so when `_check_still_parented` calls it after the figure is gone it hits the property bug; this function likely needs to use a cached canvas reference or handle missing figures gracefully."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase.canvas",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation"
+  ]
+}

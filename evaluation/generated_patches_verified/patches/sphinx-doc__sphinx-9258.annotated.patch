@@ -1,0 +1,160 @@
+diff --git a/sphinx/util/i18n.py b/sphinx/util/i18n.py
+index f7298e2..d782b25 100644
+--- a/sphinx/util/i18n.py
++++ b/sphinx/util/i18n.py
+@@ -14,15 +14,27 @@ from datetime import datetime, timezone
+ from os import path
+ from typing import TYPE_CHECKING, Callable, Generator, List, NamedTuple, Optional, Tuple, Union
+ 
+-import babel.dates
+-from babel.messages.mofile import write_mo
+-from babel.messages.pofile import read_po
+-
+ from sphinx.errors import SphinxError
+ from sphinx.locale import __
+ from sphinx.util import logging
+ from sphinx.util.osutil import SEP, canon_path, relpath
+ 
++try:
++    import babel.dates  # type: ignore
++    from babel.messages.mofile import write_mo  # type: ignore
++    from babel.messages.pofile import read_po  # type: ignore
++except ImportError:  # pragma: no cover
++    # Babel is optional at runtime for most operations.  When it is not
++    # available we provide small stubs so that importing this module and
++    # building docs without i18n metadata still works.
++    babel = None
++
++    def write_mo(*args, **kwargs) -> None:
++        pass
++
++    def read_po(*args, **kwargs):
++        return None
++
+ if TYPE_CHECKING:
+     from sphinx.environment import BuildEnvironment
+ 
+@@ -174,24 +186,42 @@ date_format_re = re.compile('(%s)' % '|'.join(date_format_mappings))
+ 
+ 
+ def babel_format_date(date: datetime, format: str, locale: Optional[str],
+-                      formatter: Callable = babel.dates.format_date) -> str:
++                      formatter: Callable = None) -> str:
++    """Format *date* using Babel if available, otherwise fall back to strftime.
++
++    When Babel is not installed we don't support advanced locale-aware
++    formatting, but importing Sphinx and building basic documentation should
++    still work.  In that case, *format* is treated as a plain ``strftime``
++    format string.
++    """
++    if formatter is None and 'babel' in globals() and getattr(babel, 'dates', None):
++        formatter = babel.dates.format_date
++
+     if locale is None:
+         locale = 'en'
+ 
+     # Check if we have the tzinfo attribute. If not we cannot do any time
+     # related formats.
+-    if not hasattr(date, 'tzinfo'):
++    if not hasattr(date, 'tzinfo') and getattr(babel, 'dates', None):
+         formatter = babel.dates.format_date
+ 
+-    try:
+-        return formatter(date, format, locale=locale)
+-    except (ValueError, babel.core.UnknownLocaleError):
+-        # fallback to English
+-        return formatter(date, format, locale='en')
+-    except AttributeError:
+-        logger.warning(__('Invalid date format. Quote the string by single quote '
+-                          'if you want to output it directly: %s'), format)
+-        return format
++    if getattr(babel, 'dates', None):
++        try:
++            return formatter(date, format, locale=locale)
++        except (ValueError, babel.core.UnknownLocaleError):
++            # fallback to English
++            return formatter(date, format, locale='en')
++        except AttributeError:
++            logger.warning(__('Invalid date format. Quote the string by single '
++                              'quote if you want to output it directly: %s'),
++                           format)
++            return format
++    else:  # pragma: no cover - executed only when Babel is not installed
++        # Best-effort fallback: interpret *format* as an strftime pattern.
++        try:
++            return date.strftime(format)
++        except Exception:
++            return format
+ 
+ 
+ def format_date(format: str, date: datetime = None, language: Optional[str] = None) -> str:
+@@ -213,12 +243,15 @@ def format_date(format: str, date: datetime = None, language: Optional[str] = No
+             # Check if we have to use a different babel formatter then
+             # format_datetime, because we only want to format a date
+             # or a time.
+-            if token == '%x':
+-                function = babel.dates.format_date
+-            elif token == '%X':
+-                function = babel.dates.format_time
++            if getattr(babel, 'dates', None):
++                if token == '%x':
++                    function = babel.dates.format_date
++                elif token == '%X':
++                    function = babel.dates.format_time
++                else:
++                    function = babel.dates.format_datetime
+             else:
+-                function = babel.dates.format_datetime
++                function = None
+ 
+             result.append(babel_format_date(date, babel_format, locale=language,
+                                             formatter=function))
+diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py
+index af6edca..610b6b5 100644
+--- a/sphinx/util/typing.py
++++ b/sphinx/util/typing.py
+@@ -34,7 +34,14 @@ else:
+             return ref._eval_type(globalns, localns)
+ 
+ if sys.version_info > (3, 10):
+-    from types import Union as types_Union
++    # ``types.Union`` was introduced in Python 3.10 but removed again in 3.12
++    # in favor of ``types.UnionType``.  Import it conditionally so importing
++    # this module keeps working on all supported runtimes, while still letting
++    # us detect ``X | Y`` style union objects via ``isinstance(..., types_Union)``.
++    try:
++        from types import Union as types_Union  # type: ignore[attr-defined]
++    except ImportError:
++        from types import UnionType as types_Union  # type: ignore[attr-defined]
+ else:
+     types_Union = None
+ 
+@@ -114,8 +121,12 @@ def restify(cls: Optional[Type]) -> str:
+     elif inspect.isNewType(cls):
+         return ':class:`%s`' % cls.__name__
+     elif types_Union and isinstance(cls, types_Union):
+-        if len(cls.__args__) > 1 and None in cls.__args__:
+-            args = ' | '.join(restify(a) for a in cls.__args__ if a)
++        # PEP 604 union types (``X | Y``).  On Python 3.10+ these are
++        # instances of ``types.UnionType`` (or ``types.Union`` on 3.10/3.11)
++        # with ``__args__`` holding the member types.
++        if len(cls.__args__) > 1 and NoneType in cls.__args__:
++            # Optional style union: move the ``None`` part outside.
++            args = ' | '.join(restify(a) for a in cls.__args__ if a is not NoneType)
+             return 'Optional[%s]' % args
+         else:
+             return ' | '.join(restify(a) for a in cls.__args__)
+@@ -356,8 +367,11 @@ def _stringify_py37(annotation: Any) -> str:
+                 args = ', '.join(stringify(a) for a in annotation.__args__)
+                 return 'Union[%s]' % args
+         elif qualname == 'types.Union':
+-            if len(annotation.__args__) > 1 and None in annotation.__args__:
+-                args = ' | '.join(stringify(a) for a in annotation.__args__ if a)
++            # PEP 604 union types (``X | Y``)
++            if len(annotation.__args__) > 1 and NoneType in annotation.__args__:
++                args = ' | '.join(stringify(a)
++                                  for a in annotation.__args__
++                                  if a is not NoneType)
+                 return 'Optional[%s]' % args
+             else:
+                 return ' | '.join(stringify(a) for a in annotation.__args__)

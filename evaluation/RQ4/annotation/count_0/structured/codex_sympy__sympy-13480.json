@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/tests/test_hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:tanh",
+    "sympy/functions/elementary/trigonometric.py:cot",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:tanh.eval",
+    "sympy/functions/elementary/trigonometric.py:cot.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.9,
+      "confidence_reason": "Lines 920-957 define `coth.eval` where the NameError arises because `cotm` is referenced without definition after `_peeloff_ipi`, so this function needs the primary fix."
+    },
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:tanh.eval",
+      "confidence": 0.45,
+      "confidence_reason": "The neighboring `tanh.eval` function (around lines 700-760) uses identical additive logic without the typo, so comparing and aligning it with `coth.eval` is crucial to avoid future regressions."
+    },
+    {
+      "path": "sympy/functions/elementary/trigonometric.py:cot.eval",
+      "confidence": 0.3,
+      "confidence_reason": "`coth.eval` calls `cot` when the argument is purely imaginary; ensuring `cot.eval` (lines ~1820-1895) handles similar `_peeloff_pi` scenarios consistently prevents cascading issues when fixing `coth`."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/functions/elementary/hyperbolic.py:920-957 shows the undefined `cotm` reference inside `coth.eval`, matching the NameError in the report.",
+    "sympy/functions/elementary/tests/test_hyperbolic.py:293-340 contains `test_coth`, which currently lacks a regression for `coth(log(tan(x)))` substitutions."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:tanh.eval",
+    "sympy/functions/elementary/trigonometric.py:cot.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:tanh",
+    "sympy/functions/elementary/trigonometric.py:cot"
+  ]
+}

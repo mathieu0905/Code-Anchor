@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.78,\"confidence_reason\":\"Axes.hist lives here and the histtype=='step' branch (≈lines 7080‑7260) is the only path that draws the problematic step polygons, so any change to how density data affects autoscaling must happen in this file.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.51,\"confidence_reason\":\"Autoscaling logic (autoscale_view/_update_patch_limits) is centralized here; step histograms rely on these routines when the Polygon patches created above are added, so bugs in y‑limit expansion would surface from this file.\"},{\"path\":\"lib/matplotlib/patches.py\",\"confidence\":0.34,\"confidence_reason\":\"StepPatch/Polygon definitions here determine how stair/step shapes expose their vertices to autoscaling; aligning hist’s step output with StepPatch behavior will likely need updates in this file as well.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.78,\"confidence_reason\":\"Axes.hist and Axes.stairs both belong to this class; the step histogram code path is implemented manually here, so it is the primary suspect for improper density scaling.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase\",\"confidence\":0.51,\"confidence_reason\":\"_AxesBase supplies autoscale_view and _update_patch_limits which govern how added patches expand axis limits; if step hist patches fail to move the y‑limits, the issue lives in this module.\"},{\"path\":\"lib/matplotlib/patches.py:StepPatch\",\"confidence\":0.34,\"confidence_reason\":\"StepPatch encapsulates stair-step polygons; ensuring histtype='step' behaves like Axes.stairs may require using or modifying this class so limits follow the true density heights.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.hist\",\"confidence\":0.78,\"confidence_reason\":\"The histtype.startswith('step') block constructs the polygon vertices (arrays x/y) but never explicitly updates data limits after applying density scaling, so this function needs inspection to ensure autoscale sees the density peaks.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits\",\"confidence\":0.49,\"confidence_reason\":\"When Axes.fill adds the step polygons, this routine decides how their vertices affect limits; if alternating top/bottom vertices from the step histogram get filtered out, the y max would stay too low, so this method is a likely fix location.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.stairs\",\"confidence\":0.36,\"confidence_reason\":\"This helper already wraps StepPatch, baseline handling, and limit updates for step plots; histtype='step' may need to delegate here (or adopt its logic) to make density histograms autoscale correctly.\"],\"raw_output_loc\":[\"lib/matplotlib/axes/_axes.py:7080-7260 contains the step-specific polygon construction that currently fails to expand the y-axis when density=True.\",\"lib/matplotlib/axes/_base.py:2882-2910 (_update_patch_limits) filters polygon vertices before updating dataLim; if it discards the top of the density step, autoscaling would stick to previous limits.\",\"lib/matplotlib/axes/_axes.py:7266-7335 defines Axes.stairs/StepPatch usage, suggesting a reusable path for fixing the step histogram density view.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:hist",
+    "lib/matplotlib/axes/_base.py:_update_patch_limits",
+    "lib/matplotlib/axes/_axes.py:stairs"
+  ]
+}

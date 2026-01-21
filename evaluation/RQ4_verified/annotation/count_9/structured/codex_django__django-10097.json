@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/tests.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:RegexValidator",
+    "tests/validators/tests.py:TestValidators",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "The __call__ method (django/core/validators.py:207-247) orchestrates the regex check and any fallback IDN handling; enforcing stricter userinfo behavior may require extra validation logic here besides the regex tweak."
+    },
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.5,
+      "confidence_reason": "Because URLValidator ultimately invokes RegexValidator.__call__ (django/core/validators.py:115-130) to run the pattern, any change to how matches are interpreted (such as tightening what counts as a match) happens through this hook."
+    },
+    {
+      "path": "tests/validators/tests.py:TestValidators.test_validators",
+      "confidence": 0.65,
+      "confidence_reason": "This test method (tests/validators/tests.py:371-388) iterates through TEST_DATA built from invalid_urls.txt; adding the new invalid username/password cases will require ensuring this function continues to assert ValidationError."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/validators/invalid_urls.txt includes sample bad URLs like http://foo/bar@example.com and http://invalid-.com/?m=foo@example.com that illustrate the issue."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:RegexValidator",
+    "tests/validators/tests.py:TestValidators"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "testing/code/test_excinfo.py",
+    "doc/en/assert.rst",
+    "src/_pytest/python_api.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:RaisesContext",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "testing/code/test_excinfo.py:test_excinfo_str"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.88,
+      "confidence_reason": "This method currently returns str(ReprFileLocation(..., self.exconly())), so str(excinfo) only emits '<path>:line: first_line'; changing it to mirror str(exception) (e.g. str(self.value)) would resolve the user-visible issue."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+      "confidence": 0.55,
+      "confidence_reason": "Drops any text after the first newline when rendering the ReprFileLocation, which is why multi-line exception messages are truncated; depending on the chosen fix this behavior might need to change or be bypassed."
+    },
+    {
+      "path": "testing/code/test_excinfo.py:test_excinfo_str",
+      "confidence": 0.64,
+      "confidence_reason": "Encodes the existing expectation that str(ExceptionInfo) contains the file/line prefix; this test must be rewritten to cover the new semantics (and likely add a regression check for multi-line messages)."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:RaisesContext"
+  ]
+}

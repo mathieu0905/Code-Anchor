@@ -1,0 +1,64 @@
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index ad4d7d9..4cfd248 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -156,11 +156,30 @@ def __init__(self, settings=None):
+             "times": r" \times "
+         }
+ 
+-        self._settings['mul_symbol_latex'] = \
+-            mul_symbol_table[self._settings['mul_symbol']]
++        # Support the legacy named options for mul_symbol while also allowing
++        # arbitrary user-specified separators.  For known names we keep the
++        # existing behaviour; otherwise we treat the setting as the literal
++        # LaTeX code to insert between multiplicative factors.
++        mul_symbol = self._settings['mul_symbol']
+ 
+-        self._settings['mul_symbol_latex_numbers'] = \
+-            mul_symbol_table[self._settings['mul_symbol'] or 'dot']
++        if mul_symbol in mul_symbol_table:
++            mul_symbol_latex = mul_symbol_table[mul_symbol]
++        else:
++            mul_symbol_latex = mul_symbol
++
++        self._settings['mul_symbol_latex'] = mul_symbol_latex
++
++        # For numbers we have always used a dot by default (even when
++        # mul_symbol is None).  Preserve that behaviour but use the custom
++        # separator for non-None values that are not the default.
++        if mul_symbol is None:
++            mul_symbol_latex_numbers = mul_symbol_table['dot']
++        elif mul_symbol in mul_symbol_table:
++            mul_symbol_latex_numbers = mul_symbol_table[mul_symbol]
++        else:
++            mul_symbol_latex_numbers = mul_symbol_latex
++
++        self._settings['mul_symbol_latex_numbers'] = mul_symbol_latex_numbers
+ 
+         self._delim_dict = {'(': ')', '[': ']'}
+ 
+@@ -2155,7 +2174,8 @@ def latex(expr, **settings):
+     \frac{1}{2 \pi} \int r\, dr
+ 
+     mul_symbol: The symbol to use for multiplication. Can be one of None,
+-    "ldot", "dot", or "times".
++    "ldot", "dot", or "times", or an arbitrary LaTeX string.  For custom
++    strings the value is inserted between factors exactly as given.
+ 
+     >>> print(latex((2*tau)**sin(Rational(7,2)), mul_symbol="times"))
+     \left(2 \times \tau\right)^{\sin{\left (\frac{7}{2} \right )}}
+diff --git a/sympy/printing/tests/test_latex.py b/sympy/printing/tests/test_latex.py
+index ef4724e..8f54032 100644
+--- a/sympy/printing/tests/test_latex.py
++++ b/sympy/printing/tests/test_latex.py
+@@ -991,6 +991,10 @@ def test_latex_mul_symbol():
+     assert latex(4*x, mul_symbol='dot') == "4 \\cdot x"
+     assert latex(4*x, mul_symbol='ldot') == r"4 \,.\, x"
+ 
++    # Allow arbitrary user-specified symbols (not just the predefined names)
++    assert latex(4*4**x, mul_symbol='\\,') == r"4\,4^{x}"
++    assert latex(4*x, mul_symbol='\\,') == r"4\,x"
++
+ 
+ def test_latex_issue_4381():
+     y = 4*4**log(2)

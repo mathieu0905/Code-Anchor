@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/test_quantity_annotations.py",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.as_decorator"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.84,
+      "confidence_reason": "Wraps the target function and manages signature/return handling; needs to skip unit conversion when the declared return is `None`."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.77,
+      "confidence_reason": "Inner function performing argument and return validation; the failing code path that tries to convert `return_` regardless of annotation is inside this wrapper."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.as_decorator",
+      "confidence": 0.55,
+      "confidence_reason": "Factory method constructing the decorator; any change to how return annotations are handled must keep this entry point in sync, especially when no decorator kwargs are provided."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.as_decorator",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none"
+  ]
+}

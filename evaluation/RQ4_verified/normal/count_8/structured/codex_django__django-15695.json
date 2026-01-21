@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "tests/migrations/test_operations.py",
+    "django/db/backends/base/schema.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "tests/migrations/test_operations.py:OperationTests",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index_unnamed_index"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+      "confidence": 0.95,
+      "confidence_reason": "Currently treats unnamed indexes as a no-op (lines 968-985), which leaves the renamed index in place and causes the duplicate-name error on PostgreSQL when the forward rename is attempted again."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+      "confidence": 0.77,
+      "confidence_reason": "Responsible for finding the existing unnamed index via `_constraint_names` (lines 934-966). To restore the old auto-generated name later, this method may need to capture that name or otherwise coordinate with backward logic."
+    },
+    {
+      "path": "tests/migrations/test_operations.py:OperationTests.test_rename_index_unnamed_index",
+      "confidence": 0.73,
+      "confidence_reason": "This test (lines 2964-3001) presently asserts that rolling back an unnamed index rename is a no-op. It must instead verify that the original auto-generated name is restored and that a second `database_forwards()` call succeeds."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/migrations/test_operations.py:2984-2994 – current test leaves the renamed index in place after rollback, so re-applying `RenameIndex` hits the `relation ... already exists` error described in the issue."
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "tests/migrations/test_operations.py:OperationTests.test_rename_index_unnamed_index",
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "tests/migrations/test_operations.py:OperationTests",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor"
+  ]
+}

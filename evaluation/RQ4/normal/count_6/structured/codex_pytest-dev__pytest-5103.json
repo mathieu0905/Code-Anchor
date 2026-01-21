@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/assertion/rewrite.py\",\"confidence\":0.94,\"confidence_reason\":\"Assertion rewriting is implemented here; methods like AssertionRewriter.visit_Call_* (around src/_pytest/assertion/rewrite.py:967-1028) currently just saferepr the result of builtin calls, so adding all/any unrolling logic must happen in this file.\"},{\"path\":\"testing/test_assertrewrite.py\",\"confidence\":0.68,\"confidence_reason\":\"This module (see TestAssertionRewrite near testing/test_assertrewrite.py:71-420) contains unit tests that inspect rewritten assert messages via getmsg(), making it the natural place to codify how all/any should now report failures.\"},{\"path\":\"testing/test_assertion.py\",\"confidence\":0.48,\"confidence_reason\":\"Integration tests here (e.g., TestImportHookInstallation at testing/test_assertion.py:33-285) exercise assertion rewriting in full pytest runs; adding a regression for assert all/any ensures the improved reporting works end-to-end.\"],\"found_modules\":[{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter\",\"confidence\":0.93,\"confidence_reason\":\"AssertionRewriter coordinates AST rewriting, and its visit_* methods decide how expressions like all/any are lowered, so it must be updated to expand those calls into per-item asserts.\"},{\"path\":\"testing/test_assertrewrite.py:TestAssertionRewrite\",\"confidence\":0.66,\"confidence_reason\":\"This class bundles the low-level rewrite tests (see methods around testing/test_assertrewrite.py:260-420); adding scenarios for assert all()/any() keeps the contract of the new rewrite in check.\"},{\"path\":\"testing/test_assertion.py:TestFormatExplanation\",\"confidence\":0.45,\"confidence_reason\":\"Once all/any evaluations get unrolled they will produce nested explanation strings; TestFormatExplanation (testing/test_assertion.py:736-820) is where formatting quirks are validated and may need coverage for the new output structure.\"],\"found_functions\":[{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35\",\"confidence\":0.92,\"confidence_reason\":\"The Python ≥3.5 call visitor (lines 967-992) currently wraps any call result generically; it needs new logic to detect builtin all/any with comprehensions and emit the expanded iteration/assert steps that give meaningful reports.\"},{\"path\":\"src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy\",\"confidence\":0.82,\"confidence_reason\":\"Older-Python call handling (src/_pytest/assertion/rewrite.py:1000-1028) mirrors visit_Call_35, so the same unrolling behavior for all/any must be implemented here to keep Py2/Py34 users in sync.\"},{\"path\":\"testing/test_assertrewrite.py:TestAssertionRewrite.test_boolop\",\"confidence\":0.65,\"confidence_reason\":\"This existing test (testing/test_assertrewrite.py:289-314) asserts how rewritten boolean expressions are explained; extending or adding to it with assert all/any cases will verify the new reporting strings produced by the rewrite.\"}],\"raw_output_loc\":[\"GitHub issue: \\\"Unroll the iterable for all/any calls to get better reports\\\"\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "testing/test_assertion.py"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestFormatExplanation"
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:visit_Call_legacy",
+    "testing/test_assertrewrite.py:test_boolop"
+  ]
+}

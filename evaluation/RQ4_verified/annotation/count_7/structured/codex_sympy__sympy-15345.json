@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+    "sympy/printing/mathematica.py:mathematica_code"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.76,
+      "confidence_reason": "Responsible for emitting Mathematica-style function calls with square brackets; needs adjustment to ensure Max/Min do not fall back to parentheses."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+      "confidence": 0.65,
+      "confidence_reason": "Alias used for Max/Min; regression indicates Max objects may not be routed through this case, so this method (or its dispatch setup) should be examined."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:mathematica_code",
+      "confidence": 0.32,
+      "confidence_reason": "Entry point selecting MCodePrinter; verifying settings passed here (e.g., user_functions) ensures Max remains recognized as a Mathematica built-in."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+    "sympy/printing/mathematica.py:mathematica_code",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ]
+}

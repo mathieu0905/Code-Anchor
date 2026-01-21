@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.95,
+      "confidence_reason": "This option converter (lines 112-118) currently returns a single class name (defaulting to 'object'); it must be rewritten to parse and normalize comma-separated class lists."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.87,
+      "confidence_reason": "The helper is_filtered_inherited_member inside filter_members (lines 661-790) compares cls.__name__ to a single stored value; it needs to accept multiple names so inherited members from any listed base are skipped."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.76,
+      "confidence_reason": "This method (lines 1712-1735) uses the truthiness of options.inherited_members both to decide whether to include inherited members and to filter by one base class; supporting a list requires updates here."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:246-266 – documents current single-class :inherited-members: behavior that must change.",
+    "tests/test_ext_autodoc.py:762-804 – regression tests covering :inherited-members: Base/None today."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter"
+  ]
+}

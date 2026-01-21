@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/polytools.py",
+    "sympy/polys.py"
+  ],
+  "found_modules": [
+    "sympy/polys/polytools.py:sympy.polys.polytools",
+    "sympy/polys.py:polytools",
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:sqf_list",
+    "sympy/polys/polytools.py:sqf"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/polytools.py:_symbolic_factor_list",
+      "confidence": 0.78,
+      "confidence_reason": "This helper iterates over each multiplicative term and calls Poly.sqf_list on each base separately. For method='sqf' that means (x-2)**3 and (x-3)**3 never get combined even though Poly.sqf_list would merge them. Logic here needs to detect sqf mode and operate on the entire product to keep multiplicities consistent."
+    },
+    {
+      "path": "sympy/polys/polytools.py:_generic_factor_list",
+      "confidence": 0.71,
+      "confidence_reason": "sqf_list delegates here for non-Poly expressions. It drives _symbolic_factor_list on numerator/denominator before sorting factors, so the incorrect per-term splitting originates from this pipeline. Adjusting this function (e.g., converting the whole expression to a Poly when method='sqf') would propagate the correct aggregation to sqf_list."
+    },
+    {
+      "path": "sympy/polys/polytools.py:sqf_list",
+      "confidence": 0.74,
+      "confidence_reason": "Public API returning (coeff, factors) currently calls _generic_factor_list, so it inherits the faulty splitting. Updating this wrapper to build a Poly and invoke Poly.sqf_list (or otherwise post-process _generic_factor_list’s output) is necessary for the external behavior to match Poly.sqf_list."
+    },
+    {
+      "path": "sympy/polys/polytools.py:sqf",
+      "confidence": 0.72,
+      "confidence_reason": "sqf uses _generic_factor/_symbolic_factor (same pipeline) and therefore produces (x-2)**3*(x-3)**3 instead of ((x-2)*(x-3))**3. Once the helpers are fixed, sqf should rebuild the expression from the combined factors, so this function is part of the affected surface API."
+    }
+  ],
+  "raw_output_loc": [
+    "python - <<'PY' ... sqf_list((x**2 + 1)*(x - 1)**2*(x - 2)**3*(x - 3)**3) -> (1, [(x**2 + 1, 1), (x - 1, 2), (x - 3, 3), (x - 2, 3)]) while Poly(...).sqf_list() -> (1, [(Poly(x**2 + 1),1), (Poly(x - 1),2), (Poly(x**2 - 5*x + 6),3)])"
+  ],
+  "found_entities": [
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:sqf_list",
+    "sympy/polys/polytools.py:sqf",
+    "sympy/polys.py:polytools"
+  ]
+}

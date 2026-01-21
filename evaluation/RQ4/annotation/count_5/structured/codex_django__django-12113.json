@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/sqlite3/creation.py",
+    "django/test/utils.py",
+    "tests/backends/sqlite/tests.py",
+    "tests/admin_views/test_multidb.py"
+  ],
+  "found_modules": [
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "tests/backends/sqlite/tests.py:Tests",
+    "tests/admin_views/test_multidb.py:MultiDatabaseTests",
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/backends/sqlite/tests.py:Tests.test_memory_db_test_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+      "confidence": 0.85,
+      "confidence_reason": "This method currently bases the signature on settings_dict['NAME'] instead of the configured test DB path; as a result distinct TEST names like test_default.sqlite3/test_other.sqlite3 are treated as the same DB, leading to the locking error."
+    },
+    {
+      "path": "django/test/utils.py:get_unique_databases_and_mirrors",
+      "confidence": 0.55,
+      "confidence_reason": "This helper consumes the backend-specific signatures to decide which aliases are mirrors; verifying it respects the updated SQLite signature is required so each alias with a unique TEST name gets its own test database."
+    },
+    {
+      "path": "tests/backends/sqlite/tests.py:Tests.test_memory_db_test_name",
+      "confidence": 0.36,
+      "confidence_reason": "Existing SQLite tests already cover special naming behavior; extending this function (or adding a sibling) to assert unique TEST names produce separate DB signatures would lock in the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/backends/sqlite/tests.py:Tests.test_memory_db_test_name",
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "tests/backends/sqlite/tests.py:Tests",
+    "tests/admin_views/test_multidb.py:MultiDatabaseTests"
+  ]
+}

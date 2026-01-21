@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.86,\"confidence_reason\":\"PolyFit is implemented here and the failing stack trace points directly into this file when encountering None/NaN values.\"},{\"path\":\"tests/_stats/test_regression.py\",\"confidence\":0.58,\"confidence_reason\":\"Regression stats already have unit coverage here, so reproducing the missing-value case and preventing regressions would require updates in this test module.\"},{\"path\":\"seaborn/_core/plot.py\",\"confidence\":0.55,\"confidence_reason\":\"Plotter._compute_stats orchestrates the stat call and currently forwards data without dropping missing x/y entries, so handling or filtering NA rows before PolyFit runs may belong here for broader consistency.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.86,\"confidence_reason\":\"This class wraps the polynomial fitting logic and presently assumes complete numeric x/y arrays, causing the reported LinAlgError when None is present.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit\",\"confidence\":0.58,\"confidence_reason\":\"Existing PolyFit behavioral tests live in this class; adding a case that includes None/NaN inputs will verify the fix.\"},{\"path\":\"seaborn/_core/plot.py:Plotter\",\"confidence\":0.55,\"confidence_reason\":\"Plotter manages orienting data and invoking stats; ensuring missing values are dropped or sanitized before handing data to PolyFit may require touching this class.\"],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.86,\"confidence_reason\":\"This method pulls x/y out of the DataFrame and calls np.polyfit without any NA filtering, which must change to ignore missing data before fitting.\"},{\"path\":\"seaborn/_stats/regression.py:PolyFit.__call__\",\"confidence\":0.63,\"confidence_reason\":\"Entry point for the stat; it could drop NA rows or otherwise preprocess the DataFrame prior to groupby.apply so PolyFit remains robust.\"},{\"path\":\"seaborn/_core/plot.py:Plotter._compute_stats\",\"confidence\":0.55,\"confidence_reason\":\"When coordinating stats, this method could centrally remove rows where the stat’s coordinate variables are missing, preventing similar crashes across stats (PolyFit included).\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/plot.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "seaborn/_stats/regression.py:__call__",
+    "seaborn/_core/plot.py:_compute_stats"
+  ]
+}

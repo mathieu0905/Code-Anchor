@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.86,
+      "confidence_reason": "Lines ~988‑1058 build `namespace = '.'.join(self.objpath)` and only check `(namespace, membername)` in the analyzer cache, so inherited attributes whose docstrings live under the base-class namespace are treated as undocumented and excluded."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.68,
+      "confidence_reason": "Lines ~868‑915 fetch cached attribute docstrings via `key = ('.'.join(self.objpath[:-1]), self.objpath[-1])`; for inherited data members this key points to the subclass, so the cached base-class entry is never used—this is the precise failure described in the issue."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members",
+      "confidence": 0.59,
+      "confidence_reason": "Lines ~214‑320 populate ObjectMember entries and attach cached docstrings from ModuleAnalyzer only when `ns == qualname`; inherited attributes end up tied to the subclass namespace, preventing later lookups for the base-class namespace and causing autodoc to miss their docstrings."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reference: Bitbucket #741 (autodoc inherited-members for data attributes)"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter"
+  ]
+}

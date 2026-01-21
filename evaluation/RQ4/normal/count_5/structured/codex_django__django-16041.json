@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "tests/forms_tests/tests/test_formsets.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormSetTests",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormSetTests.test_form_kwargs_empty_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.84,
+      "confidence_reason": "Property currently passes empty_permitted=True and also unfiltered form_kwargs; when form_kwargs contains empty_permitted a duplicate keyword causes the crash, so logic must ignore that kw for empty_form."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.58,
+      "confidence_reason": "Returns a copy of form_kwargs regardless of index; may need to filter or override empty_permitted specifically when index is None before empty_form construction."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_formsets.py:FormSetTests.test_form_kwargs_empty_form",
+      "confidence": 0.55,
+      "confidence_reason": "Existing test asserts custom kwargs propagate to empty_form; extending it (or a neighboring test) to cover empty_permitted ensures the bug is prevented in the future."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormSetTests.test_form_kwargs_empty_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormSetTests"
+  ]
+}

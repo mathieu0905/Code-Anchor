@@ -1,0 +1,23 @@
+{
+  "raw_output_loc": [
+    "{\"status\": \"done\", \"found_files\": [{\"path\": \"django/db/models/query_utils.py\", \"confidence\": 0.86, \"confidence_reason\": \"Field descriptors are implemented by DeferredAttribute (lines 114-148) and currently just return whatever is stored in instance.__dict__ without converting enum-based choices, so this file needs logic to coerce TextChoices/IntegerChoices to their primitive values on access/assignment.\"}, {\"path\": \"django/db/models/base.py\", \"confidence\": 0.72, \"confidence_reason\": \"Model.__init__ (around lines 405-488) assigns incoming field values via plain setattr without calling field.to_python, letting Enum members get stored untouched; any fix must consider this constructor path (and similar setters like refresh_from_db) to ensure descriptors normalize the value.\"}, {\"path\": \"tests/model_fields/test_charfield.py\", \"confidence\": 0.56, \"confidence_reason\": \"TestCharField.test_assignment_from_choice_enum (lines 31-45) only inspects values after refresh_from_db, so adjustments here can reproduce the reported regression by asserting the freshly created instance already returns a plain string.\"}, {\"path\": \"tests/model_fields/test_integerfield.py\", \"confidence\": 0.47, \"confidence_reason\": \"IntegerChoices suffer from the same issue and the existing IntegerFieldTests (around lines 80-110) only check raw ints; extending this test module will verify the fix for integer-based enums.\"], \"found_modules\": [{\"path\": \"django/db/models/query_utils.py:DeferredAttribute\", \"confidence\": 0.86, \"confidence_reason\": \"This descriptor controls attribute reads/writes for most concrete fields and currently lacks any normalization of enum.Enum assignments, directly causing TextChoices/IntegerChoices values to leak out unchanged.\"}, {\"path\": \"django/db/models/base.py:Model\", \"confidence\": 0.72, \"confidence_reason\": \"The Model class orchestrates initial assignment of field values (see __init__) and any systemic solution must ensure these assignments go through the coercion logic so enum defaults or constructor kwargs are normalized.\"}, {\"path\": \"tests/model_fields/test_charfield.py:TestCharField\", \"confidence\": 0.55, \"confidence_reason\": \"The existing TextChoices regression test lives in this class; enhancing it to cover freshly created instances will document the expected behavior and guard the fix.\"}, {\"path\": \"tests/model_fields/test_integerfield.py:IntegerFieldTests\", \"confidence\": 0.47, \"confidence_reason\": \"Integer choice behavior is validated here, so adding coverage for IntegerChoices ensures both enum flavours are handled.\"], \"found_functions\": [{\"path\": \"django/db/models/query_utils.py:DeferredAttribute.__get__\", \"confidence\": 0.86, \"confidence_reason\": \"The getter (lines 120-148) simply returns the cached raw value from instance.__dict__ and is the natural hook to unwrap enum.Enum members to their .value before handing them to user code.\"}, {\"path\": \"django/db/models/base.py:Model.__init__\", \"confidence\": 0.72, \"confidence_reason\": \"During construction (lines 405-486) this method stores kwargs directly via setattr, so it must either trigger the descriptor’s coercion or call field.to_python itself to avoid persisting enum members.\"}, {\"path\": \"tests/model_fields/test_charfield.py:TestCharField.test_assignment_from_choice_enum\", \"confidence\": 0.55, \"confidence_reason\": \"This test currently only verifies values after a DB round-trip; updating it to assert that the in-memory object exposes a string immediately will reproduce and then guard against the bug.\"}, {\"path\": \"tests/model_fields/test_integerfield.py:IntegerFieldTests.test_types\", \"confidence\": 0.47, \"confidence_reason\": \"Expanding this test (around line 85) to include IntegerChoices input will confirm that freshly created instances produce ints instead of enum members.\"], \"raw_output_loc\": []}"
+  ],
+  "found_files": [
+    "django/db/models/query_utils.py",
+    "django/db/models/base.py",
+    "tests/model_fields/test_charfield.py",
+    "tests/model_fields/test_integerfield.py"
+  ],
+  "found_modules": [
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "tests/model_fields/test_charfield.py:TestCharField",
+    "tests/model_fields/test_integerfield.py:IntegerFieldTests"
+  ],
+  "found_entities": [
+    "django/db/models/query_utils.py:__get__",
+    "django/db/models/base.py:__init__",
+    "tests/model_fields/test_charfield.py:test_assignment_from_choice_enum",
+    "tests/model_fields/test_integerfield.py:test_types"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/apps/registry.py",
+    "django/db/models/fields/related.py",
+    "django/db/models/utils.py",
+    "django/db/migrations/state.py"
+  ],
+  "found_modules": [
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps",
+    "django/apps/registry.py:Apps.get_app_config",
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/db/models/fields/related.py:lazy_related_operation"
+  ],
+  "found_functions": [
+    {
+      "path": "django/apps/registry.py:Apps.get_app_config",
+      "confidence": 0.8,
+      "confidence_reason": "_check_lazy_references calls get_app_config('dj_reglogin'), which raises because the registry only stores 'DJ_RegLogin'; making this lookup case-insensitive (or mapping to the canonical label) is essential."
+    },
+    {
+      "path": "django/apps/registry.py:Apps.lazy_model_operation",
+      "confidence": 0.78,
+      "confidence_reason": "lazy_model_operation stores pending callbacks under the tuple supplied by lazy_related_operation; normalizing the app label here (after consulting the registry) keeps the keys aligned with register_model()."
+    },
+    {
+      "path": "django/db/models/fields/related.py:lazy_related_operation",
+      "confidence": 0.66,
+      "confidence_reason": "This helper currently injects make_model_tuple() output directly into lazy_model_operation(); it must either normalize those tuples itself or cooperate with a normalized registry to stop scheduling operations under lower-case app labels."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/apps/registry.py:Apps.get_app_config",
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/db/models/fields/related.py:lazy_related_operation",
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps"
+  ]
+}

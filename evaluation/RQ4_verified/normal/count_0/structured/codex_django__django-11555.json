@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/compiler.py\",\"confidence\":0.78,\"confidence_reason\":\"SQLCompiler orchestrates ORDER BY construction. Its find_ordering_name() recursion (lines 700‑728) is what pulls in a related model’s Meta.ordering during multi-table inheritance, so this file is directly on the failing code path.\"},{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.61,\"confidence_reason\":\"get_order_dir() (lines 2212‑2223) is called by the compiler to split prefixes; it currently assumes the value is a string and crashes when it receives the OrderBy object coming from the parent Meta ordering.\"},{\"path\":\"django/db/models/options.py\",\"confidence\":0.33,\"confidence_reason\":\"Options.contribute_to_class() (lines 65‑170) stores Meta.ordering entries—including expressions—for models and their parents. Ensuring these values are normalized or cloned properly before the compiler consumes them may be needed so multi-table inheritance orderings don’t break.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler\",\"confidence\":0.79,\"confidence_reason\":\"SQLCompiler owns get_order_by()/find_ordering_name(), the code fetching parent ordering when traversing relations. The bug surfaces as soon as that logic tries to interpret an expression-based Meta.ordering entry from a parent model.\"},{\"path\":\"django/db/models/sql/query.py:Query\",\"confidence\":0.57,\"confidence_reason\":\"Query exposes the ordering data that SQLCompiler consumes and provides get_order_dir(), so any change to accept OrderBy objects from Meta.ordering will involve this class/module.\"},{\"path\":\"django/db/models/options.py:Options\",\"confidence\":0.31,\"confidence_reason\":\"Options keeps the canonical Meta.ordering definition for both concrete models and their parents. How it stores/returns expression objects influences what SQLCompiler receives when following parent relations.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name\",\"confidence\":0.86,\"confidence_reason\":\"When ordering across a relation, this method (lines 700‑728) unconditionally passes each parent Meta.ordering entry to get_order_dir(), which fails if the entry is already an OrderBy/expression. The fix most likely lives here (e.g., detect expressions before calling get_order_dir).\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_order_by\",\"confidence\":0.64,\"confidence_reason\":\"This method (lines 254‑335) decides which ordering clauses to apply and when to call find_ordering_name(). It may need tweaks so relation-based order_by use the already-resolved OrderBy expressions rather than forcing them through string parsing.\"},{\"path\":\"django/db/models/sql/query.py:get_order_dir\",\"confidence\":0.59,\"confidence_reason\":\"The helper (lines 2212‑2223) assumes the input is indexable text. The observed crash happens because an OrderBy instance reaches this function; either it must be generalized here or the callers must guard before invoking it.\"}],\"raw_output_loc\":[\"Problem occurs when parent Meta.ordering contains expressions: SQLCompiler.find_ordering_name() recurses into opts.ordering and pushes those objects to get_order_dir(), which assumes a string and crashes under multi-table inheritance.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/options.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/options.py:Options"
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/query.py:get_order_dir"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/operations/models.py\",\"confidence\":0.9,\"confidence_reason\":\"Contains RenameIndex implementation; lines django/db/migrations/operations/models.py:916-986 show database_backwards is a no-op for unnamed indexes, which directly causes the stale index name and crash described.\"},{\"path\":\"tests/migrations/test_operations.py\",\"confidence\":0.63,\"confidence_reason\":\"OperationTests already cover RenameIndex (django/db/migrations/test_operations.py:2964-3001); need regression exercising backward + reapply flow to reproduce/guard against the crash.\"},{\"path\":\"django/db/backends/base/schema.py\",\"confidence\":0.38,\"confidence_reason\":\"SchemaEditor.rename_index (django/db/backends/base/schema.py:496-504) emits the failing SQL when asked to rename an index to the same name; guarding here or ensuring it receives the restored name is part of the fix surface.\"],\"found_modules\":[{\"path\":\"django/db/migrations/operations/models.py:RenameIndex\",\"confidence\":0.9,\"confidence_reason\":\"Class encapsulates rename logic; its backward path must restore the auto-generated name when old_fields is used.\"},{\"path\":\"tests/migrations/test_operations.py:OperationTests\",\"confidence\":0.63,\"confidence_reason\":\"This test case suite exercises migration operations; extending test_rename_index_unnamed_index will verify the backward/forward cycle.\"},{\"path\":\"django/db/backends/base/schema.py:BaseDatabaseSchemaEditor\",\"confidence\":0.38,\"confidence_reason\":\"Holds rename_index helper that currently attempts to execute ALTER INDEX even when the names are identical; may need a guard to avoid repeating the PostgreSQL error surfaced in the issue.\"],\"found_functions\":[{\"path\":\"django/db/migrations/operations/models.py:RenameIndex.database_backwards\",\"confidence\":0.94,\"confidence_reason\":\"Lines 968-986 explicitly skip work when old_fields is provided; this must be updated to compute the original auto-generated name (likely via schema_editor._create_index_name) and issue the reverse rename so reapplying the migration doesn’t hit an existing relation.\"},{\"path\":\"django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.rename_index\",\"confidence\":0.47,\"confidence_reason\":\"Lines 496-504 execute ALTER INDEX without checking whether old/new names differ; when backwards leaves the DB at the new name, the next forward run hits the reported ProgrammingError, so this helper is part of the fault surface.\"},{\"path\":\"tests/migrations/test_operations.py:OperationTests.test_rename_index_unnamed_index\",\"confidence\":0.4,\"confidence_reason\":\"Lines 2964-3001 currently assert backwards is a no-op; this test must be expanded to cover backward rename + forward rerun to reproduce the crash and ensure the fix keeps the auto-generated name consistent.\"],\"raw_output_loc\":[\"django/db/migrations/operations/models.py:916-986\",\"tests/migrations/test_operations.py:2964-3001\",\"django/db/backends/base/schema.py:496-504\"]}"
+  ],
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "tests/migrations/test_operations.py",
+    "django/db/backends/base/schema.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "tests/migrations/test_operations.py:OperationTests",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor"
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:database_backwards",
+    "django/db/backends/base/schema.py:rename_index",
+    "tests/migrations/test_operations.py:test_rename_index_unnamed_index"
+  ]
+}

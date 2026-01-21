@@ -1,0 +1,256 @@
+Loaded 40 run records from evaluation/rq4_eval_summary.json across 2 dataset group(s).
+=== Dataset: swe-bench-lite ===
+
+=== Per-Task Function Variance ===
+annotation variance n=50 mean=0.0626 var=0.007555 std=0.0869 cv=1.3885 min=0.0000 max=0.2500
+  Top variance tasks: django__django-15320=0.250, sympy__sympy-20322=0.250, scikit-learn__scikit-learn-10297=0.240, sympy__sympy-11897=0.240, matplotlib__matplotlib-23987=0.210
+normal variance    n=50 mean=0.0726 var=0.010311 std=0.1015 cv=1.3987 min=0.0000 max=0.2500
+  Top variance tasks: scikit-learn__scikit-learn-25500=0.250, sympy__sympy-20322=0.250, django__django-12708=0.240, matplotlib__matplotlib-23987=0.240, matplotlib__matplotlib-25079=0.240
+[warn] Skipping variance plot (matplotlib missing): No module named 'matplotlib'
+  Wilcoxon signed-rank (variance) two-sided p= 0.3751, statistic=57.000
+  Directional test (annotation variance < normal) p=0.1876, statistic=57.000, mean Δ=-0.0100, r_rb=-0.255
+
+=== Localization Metrics ===
+
+-- Metric: file@1
+annotation         n=10 mean=0.8440 var=0.000384 std=0.0196 cv=0.0232 min=0.8200 max=0.8800
+  mean 95% CI: [0.8320, 0.8560]
+normal             n=10 mean=0.8600 var=0.000400 std=0.0200 cv=0.0233 min=0.8400 max=0.9000
+  mean 95% CI: [0.8480, 0.8740]
+  Δfile@1 (mean annotation-normal): -0.0160 | std diff: -0.0004
+  Paired Δmean (annotation-normal)=-0.0160, 95% CI [-0.0360, 0.0060], Wilcoxon p=0.2422, r_rb=-0.467, n=10
+
+-- Metric: file@3
+annotation         n=10 mean=0.9640 var=0.000384 std=0.0196 cv=0.0203 min=0.9200 max=0.9800
+  mean 95% CI: [0.9520, 0.9760]
+normal             n=10 mean=0.9640 var=0.000544 std=0.0233 cv=0.0242 min=0.9200 max=1.0000
+  mean 95% CI: [0.9500, 0.9780]
+  Δfile@3 (mean annotation-normal): +0.0000 | std diff: -0.0037
+  Paired Δmean (annotation-normal)=+0.0000, 95% CI [-0.0160, 0.0180], Wilcoxon p=1, r_rb=-0.048, n=10
+
+-- Metric: file@5
+annotation         n=10 mean=0.9640 var=0.000384 std=0.0196 cv=0.0203 min=0.9200 max=0.9800
+  mean 95% CI: [0.9520, 0.9760]
+normal             n=10 mean=0.9640 var=0.000544 std=0.0233 cv=0.0242 min=0.9200 max=1.0000
+  mean 95% CI: [0.9500, 0.9780]
+  Δfile@5 (mean annotation-normal): +0.0000 | std diff: -0.0037
+  Paired Δmean (annotation-normal)=+0.0000, 95% CI [-0.0160, 0.0180], Wilcoxon p=1, r_rb=-0.048, n=10
+
+-- Metric: function@10
+annotation         n=10 mean=0.7760 var=0.000624 std=0.0250 cv=0.0322 min=0.7400 max=0.8200
+  mean 95% CI: [0.7600, 0.7920]
+normal             n=10 mean=0.7400 var=0.001840 std=0.0429 cv=0.0580 min=0.6600 max=0.8400
+  mean 95% CI: [0.7140, 0.7680]
+  Δfunction@10 (mean annotation-normal): +0.0360 | std diff: -0.0179
+  Paired Δmean (annotation-normal)=+0.0360, 95% CI [0.0080, 0.0680], Wilcoxon p=0.0625, r_rb=+0.778, n=10
+
+-- Metric: function@5
+annotation         n=10 mean=0.7720 var=0.000496 std=0.0223 cv=0.0288 min=0.7400 max=0.8000
+  mean 95% CI: [0.7580, 0.7860]
+normal             n=10 mean=0.7400 var=0.001840 std=0.0429 cv=0.0580 min=0.6600 max=0.8400
+  mean 95% CI: [0.7140, 0.7680]
+  Δfunction@5 (mean annotation-normal): +0.0320 | std diff: -0.0206
+  Paired Δmean (annotation-normal)=+0.0320, 95% CI [0.0060, 0.0640], Wilcoxon p=0.09375, r_rb=+0.722, n=10
+
+-- Metric: module@10
+annotation         n=10 mean=0.8060 var=0.000484 std=0.0220 cv=0.0273 min=0.7600 max=0.8400
+  mean 95% CI: [0.7920, 0.8180]
+normal             n=10 mean=0.7780 var=0.001076 std=0.0328 cv=0.0422 min=0.7400 max=0.8600
+  mean 95% CI: [0.7600, 0.8000]
+  Δmodule@10 (mean annotation-normal): +0.0280 | std diff: -0.0108
+  Paired Δmean (annotation-normal)=+0.0280, 95% CI [0.0120, 0.0460], Wilcoxon p=0.02344, r_rb=+0.844, n=10
+
+-- Metric: module@5
+annotation         n=10 mean=0.7220 var=0.000836 std=0.0289 cv=0.0400 min=0.6800 max=0.7800
+  mean 95% CI: [0.7040, 0.7400]
+normal             n=10 mean=0.7020 var=0.001316 std=0.0363 cv=0.0517 min=0.6400 max=0.7600
+  mean 95% CI: [0.6800, 0.7240]
+  Δmodule@5 (mean annotation-normal): +0.0200 | std diff: -0.0074
+  Paired Δmean (annotation-normal)=+0.0200, 95% CI [-0.0100, 0.0500], Wilcoxon p=0.293, r_rb=+0.400, n=10
+
+=== Token Usage ===
+
+-- Metric: cached_input_tokens
+annotation         n=10 mean=8119808.0000 var=2381091395993.600098 std=1543078.5450 cv=0.1900 min=6428672.0000 max=11864192.0000
+  mean 95% CI: [7249498, 9115917]
+normal             n=10 mean=5847372.8000 var=237052065218.559998 std=486879.9290 cv=0.0833 min=4883456.0000 max=6603904.0000
+  mean 95% CI: [5540160, 6144934]
+  Δcached_input_tokens (mean annotation-normal): +2272435.2000 | std diff: +1056198.6160
+  Paired Δmean (annotation-normal)=+2272435, 95% CI [1320218, 3351142], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+-- Metric: input_tokens
+annotation         n=10 mean=26348895.2000 var=11147299557767.960938 std=3338757.1876 cv=0.1267 min=22298887.0000 max=34203899.0000
+  mean 95% CI: [24468285, 28528292]
+normal             n=10 mean=16270358.5000 var=1464859914858.649902 std=1210313.9737 cv=0.0744 min=14609678.0000 max=19008317.0000
+  mean 95% CI: [15588730, 17070836]
+  Δinput_tokens (mean annotation-normal): +10078536.7000 | std diff: +2128443.2139
+  Paired Δmean (annotation-normal)=+10078537, 95% CI [7737337, 12680244], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+-- Metric: output_tokens
+annotation         n=10 mean=554016.4000 var=492650390.040000 std=22195.7291 cv=0.0401 min=520781.0000 max=609428.0000
+  mean 95% CI: [541556, 568633]
+normal             n=10 mean=522163.8000 var=837716593.760000 std=28943.3342 cv=0.0554 min=478958.0000 max=589005.0000
+  mean 95% CI: [505658, 541335]
+  Δoutput_tokens (mean annotation-normal): +31852.6000 | std diff: -6747.6051
+  Paired Δmean (annotation-normal)=+31853, 95% CI [7947, 53673], Wilcoxon p=0.03711, r_rb=+0.745, n=10
+
+-- Metric: total_tokens
+annotation         n=10 mean=35022719.6000 var=23486237844150.839844 std=4846260.1915 cv=0.1384 min=29430413.0000 max=46677519.0000
+  mean 95% CI: [32303327, 38153830]
+normal             n=10 mean=22639895.1000 var=2665923527828.290039 std=1632765.6071 cv=0.0721 min=19982821.0000 max=26201226.0000
+  mean 95% CI: [21694573, 23709943]
+  Δtotal_tokens (mean annotation-normal): +12382824.5000 | std diff: +3213494.5844
+  Paired Δmean (annotation-normal)=+12382824, 95% CI [9112673, 16063246], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+=== Top Function-Level Misses ===
+annotation:
+  matplotlib__matplotlib-23476        10 misses
+  sympy__sympy-17630                  10 misses
+  sympy__sympy-11897                   6 misses
+  django__django-15320                 5 misses
+  sympy__sympy-20322                   5 misses
+  scikit-learn__scikit-learn-10297     4 misses
+  matplotlib__matplotlib-23987         3 misses
+  scikit-learn__scikit-learn-25500     3 misses
+  django__django-12708                 2 misses
+  mwaskom__seaborn-2848                2 misses
+normal:
+  matplotlib__matplotlib-23476        10 misses
+  sympy__sympy-17630                  10 misses
+  sympy__sympy-11897                   8 misses
+  sympy__sympy-22005                   7 misses
+  matplotlib__matplotlib-23987         6 misses
+  matplotlib__matplotlib-25079         6 misses
+  scikit-learn__scikit-learn-25500     5 misses
+  sympy__sympy-20322                   5 misses
+  django__django-12708                 4 misses
+  pytest-dev__pytest-5103              4 misses
+
+
+=== Dataset: swe-bench-verified ===
+
+=== Per-Task Function Variance ===
+annotation variance n=50 mean=0.0832 var=0.008406 std=0.0917 cv=1.1020 min=0.0000 max=0.2500
+  Top variance tasks: django__django-14787=0.250, matplotlib__matplotlib-26342=0.250, django__django-13212=0.240, django__django-14855=0.240, django__django-15957=0.240
+normal variance    n=50 mean=0.0916 var=0.010309 std=0.1015 cv=1.1085 min=0.0000 max=0.2500
+  Top variance tasks: django__django-11964=0.250, django__django-13112=0.250, matplotlib__matplotlib-24177=0.250, sphinx-doc__sphinx-8621=0.250, sympy__sympy-15345=0.250
+[warn] Skipping variance plot (matplotlib missing): No module named 'matplotlib'
+  Wilcoxon signed-rank (variance) two-sided p= 0.6489, statistic=210.500
+  Directional test (annotation variance < normal) p=0.3245, statistic=210.500, mean Δ=-0.0084, r_rb=-0.095
+
+=== Localization Metrics ===
+
+-- Metric: file@1
+annotation         n=10 mean=0.8260 var=0.001044 std=0.0323 cv=0.0391 min=0.7600 max=0.8800
+  mean 95% CI: [0.8060, 0.8460]
+normal             n=10 mean=0.8840 var=0.000384 std=0.0196 cv=0.0222 min=0.8600 max=0.9200
+  mean 95% CI: [0.8720, 0.8960]
+  Δfile@1 (mean annotation-normal): -0.0580 | std diff: +0.0127
+  Paired Δmean (annotation-normal)=-0.0580, 95% CI [-0.0880, -0.0320], Wilcoxon p=0.003906, r_rb=-1.000, n=10
+
+-- Metric: file@3
+annotation         n=10 mean=0.7560 var=0.000384 std=0.0196 cv=0.0259 min=0.7400 max=0.8000
+  mean 95% CI: [0.7460, 0.7700]
+normal             n=10 mean=0.7860 var=0.000404 std=0.0201 cv=0.0256 min=0.7600 max=0.8200
+  mean 95% CI: [0.7740, 0.8000]
+  Δfile@3 (mean annotation-normal): -0.0300 | std diff: -0.0005
+  Paired Δmean (annotation-normal)=-0.0300, 95% CI [-0.0440, -0.0160], Wilcoxon p=0.007812, r_rb=-1.000, n=10
+
+-- Metric: file@5
+annotation         n=10 mean=0.7700 var=0.000580 std=0.0241 cv=0.0313 min=0.7400 max=0.8200
+  mean 95% CI: [0.7560, 0.7860]
+normal             n=10 mean=0.7920 var=0.000496 std=0.0223 cv=0.0281 min=0.7600 max=0.8200
+  mean 95% CI: [0.7780, 0.8060]
+  Δfile@5 (mean annotation-normal): -0.0220 | std diff: +0.0018
+  Paired Δmean (annotation-normal)=-0.0220, 95% CI [-0.0380, -0.0080], Wilcoxon p=0.0625, r_rb=-1.000, n=10
+
+-- Metric: function@10
+annotation         n=10 mean=0.4680 var=0.000336 std=0.0183 cv=0.0392 min=0.4400 max=0.5000
+  mean 95% CI: [0.4560, 0.4800]
+normal             n=10 mean=0.4220 var=0.001636 std=0.0404 cv=0.0958 min=0.3400 max=0.4800
+  mean 95% CI: [0.3960, 0.4460]
+  Δfunction@10 (mean annotation-normal): +0.0460 | std diff: -0.0221
+  Paired Δmean (annotation-normal)=+0.0460, 95% CI [0.0180, 0.0740], Wilcoxon p=0.02344, r_rb=+0.917, n=10
+
+-- Metric: function@5
+annotation         n=10 mean=0.4580 var=0.000916 std=0.0303 cv=0.0661 min=0.4200 max=0.5000
+  mean 95% CI: [0.4400, 0.4760]
+normal             n=10 mean=0.4300 var=0.001300 std=0.0361 cv=0.0839 min=0.3600 max=0.4800
+  mean 95% CI: [0.4080, 0.4520]
+  Δfunction@5 (mean annotation-normal): +0.0280 | std diff: -0.0058
+  Paired Δmean (annotation-normal)=+0.0280, 95% CI [-0.0060, 0.0600], Wilcoxon p=0.1934, r_rb=+0.491, n=10
+
+-- Metric: module@10
+annotation         n=10 mean=0.4900 var=0.000340 std=0.0184 cv=0.0376 min=0.4600 max=0.5200
+  mean 95% CI: [0.4780, 0.5020]
+normal             n=10 mean=0.4680 var=0.000816 std=0.0286 cv=0.0610 min=0.4000 max=0.5000
+  mean 95% CI: [0.4500, 0.4840]
+  Δmodule@10 (mean annotation-normal): +0.0220 | std diff: -0.0101
+  Paired Δmean (annotation-normal)=+0.0220, 95% CI [-0.0020, 0.0480], Wilcoxon p=0.1562, r_rb=+0.714, n=10
+
+-- Metric: module@5
+annotation         n=10 mean=0.4260 var=0.000964 std=0.0310 cv=0.0729 min=0.3800 max=0.4800
+  mean 95% CI: [0.4060, 0.4460]
+normal             n=10 mean=0.4220 var=0.001396 std=0.0374 cv=0.0885 min=0.3600 max=0.4600
+  mean 95% CI: [0.4000, 0.4440]
+  Δmodule@5 (mean annotation-normal): +0.0040 | std diff: -0.0063
+  Paired Δmean (annotation-normal)=+0.0040, 95% CI [-0.0260, 0.0380], Wilcoxon p=0.8672, r_rb=-0.083, n=10
+
+=== Token Usage ===
+
+-- Metric: cached_input_tokens
+annotation         n=10 mean=12447027.2000 var=2848549008834.560059 std=1687764.5004 cv=0.1356 min=9912320.0000 max=15729408.0000
+  mean 95% CI: [11443315, 13505267]
+normal             n=10 mean=6060620.8000 var=319547304181.760010 std=565285.1530 cv=0.0933 min=4998912.0000 max=6799360.0000
+  mean 95% CI: [5697933, 6400525]
+  Δcached_input_tokens (mean annotation-normal): +6386406.4000 | std diff: +1122479.3474
+  Paired Δmean (annotation-normal)=+6386406, 95% CI [5411930, 7387674], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+-- Metric: input_tokens
+annotation         n=10 mean=39376212.5000 var=9547919845276.250000 std=3089970.8486 cv=0.0785 min=35729316.0000 max=46093576.0000
+  mean 95% CI: [37573911, 41351061]
+normal             n=10 mean=16928087.3000 var=1747086387360.010010 std=1321773.9547 cv=0.0781 min=14918807.0000 max=18868094.0000
+  mean 95% CI: [16080267, 17748128]
+  Δinput_tokens (mean annotation-normal): +22448125.2000 | std diff: +1768196.8939
+  Paired Δmean (annotation-normal)=+22448125, 95% CI [20554103, 24307966], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+-- Metric: output_tokens
+annotation         n=10 mean=690470.2000 var=1108368090.760000 std=33292.1626 cv=0.0482 min=639781.0000 max=733496.0000
+  mean 95% CI: [669444, 710661]
+normal             n=10 mean=528971.0000 var=878609787.000000 std=29641.3527 cv=0.0560 min=479144.0000 max=587088.0000
+  mean 95% CI: [511436, 548245]
+  Δoutput_tokens (mean annotation-normal): +161499.2000 | std diff: +3650.8100
+  Paired Δmean (annotation-normal)=+161499, 95% CI [131630, 189953], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+-- Metric: total_tokens
+annotation         n=10 mean=52513709.9000 var=21736193497367.890625 std=4662209.0791 cv=0.0888 min=46940105.0000 max=62527756.0000
+  mean 95% CI: [49767150, 55471780]
+normal             n=10 mean=23517679.1000 var=3402236873442.890137 std=1844515.3492 cv=0.0784 min=20430917.0000 max=26135384.0000
+  mean 95% CI: [22334895, 24655302]
+  Δtotal_tokens (mean annotation-normal): +28996030.8000 | std diff: +2817693.7299
+  Paired Δmean (annotation-normal)=+28996031, 95% CI [26175587, 31741029], Wilcoxon p=0.001953, r_rb=+1.000, n=10
+
+=== Top Function-Level Misses ===
+annotation:
+  sympy__sympy-24661                  10 misses
+  django__django-12663                 9 misses
+  django__django-14170                 9 misses
+  pytest-dev__pytest-7521              9 misses
+  sympy__sympy-12419                   9 misses
+  sympy__sympy-24066                   9 misses
+  django__django-13112                 8 misses
+  sympy__sympy-19346                   7 misses
+  django__django-13212                 6 misses
+  django__django-14855                 6 misses
+normal:
+  django__django-12663                10 misses
+  django__django-14787                10 misses
+  sympy__sympy-17139                  10 misses
+  sympy__sympy-24661                   9 misses
+  astropy__astropy-7336                8 misses
+  django__django-14170                 8 misses
+  django__django-15731                 8 misses
+  matplotlib__matplotlib-26342         6 misses
+  sphinx-doc__sphinx-8593              6 misses
+  sympy__sympy-19346                   6 misses
+

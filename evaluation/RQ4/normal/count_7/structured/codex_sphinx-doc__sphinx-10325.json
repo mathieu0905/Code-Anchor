@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py",
+    "tests/test_ext_autodoc_autoclass.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.89,
+      "confidence_reason": "Currently returns a single class name; needs to parse and store multiple ancestor identifiers so downstream code can filter them."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.82,
+      "confidence_reason": "Inner helper `is_filtered_inherited_member()` compares against a single class; it must be adapted to loop over/lookup multiple ignored bases."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+      "confidence": 0.6,
+      "confidence_reason": "Uses `self.options.inherited_members` to decide whether to include inherited members at all; verify behavior when option becomes a collection."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.59,
+      "confidence_reason": "Same inclusion logic for class members; must tolerate list/None inputs after parser changes."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:235-275 explains current single-class syntax and will need revision.",
+    "tests/test_ext_autodoc.py:762-788 capture existing behaviors for inherited-members and serve as a baseline for multi-class tests."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter"
+  ]
+}

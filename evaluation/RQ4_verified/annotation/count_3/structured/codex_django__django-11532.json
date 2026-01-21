@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/mail/message.py\",\"confidence\":0.62,\"confidence_reason\":\"Message-ID header is assembled here via make_msgid(DNS_NAME); failure occurs when this value contains non-ASCII characters so this file must be inspected.\"},{\"path\":\"django/core/mail/utils.py\",\"confidence\":0.49,\"confidence_reason\":\"DNS_NAME comes from this helper; ensuring CachedDnsName always returns a punycoded value (or exposing an ASCII getter) is key to preventing invalid Message-IDs.\"},{\"path\":\"tests/mail/tests.py\",\"confidence\":0.38,\"confidence_reason\":\"Contains the regression test exercising non-ASCII hostnames (e.g., test_non_ascii_dns_non_unicode_email) which currently fails and likely needs adjustment/addition when fixing the bug.\"],\"found_modules\":[{\"path\":\"django/core/mail/message.py:EmailMessage\",\"confidence\":0.62,\"confidence_reason\":\"EmailMessage.message builds the MIME headers and is where Message-ID is assigned; punycode conversion or encoding guards would live on this class.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName\",\"confidence\":0.49,\"confidence_reason\":\"This class wraps socket.getfqdn() and feeds EmailMessage; ensuring its returned domain is punycoded (or adding another method that is) addresses the faulty header content.\"},{\"path\":\"tests/mail/tests.py:MailTests\",\"confidence\":0.38,\"confidence_reason\":\"MailTests contains the failing scenario reproducing unicode DNS names; maintaining/updating this test suite is necessary to verify the fix.\"],\"found_functions\":[{\"path\":\"django/core/mail/message.py:EmailMessage.message\",\"confidence\":0.62,\"confidence_reason\":\"Sets msg['Message-ID'] = make_msgid(domain=DNS_NAME); this is exactly where punycoding or ASCII enforcement must be applied to avoid UnicodeEncodeError.\"},{\"path\":\"django/core/mail/utils.py:CachedDnsName.get_fqdn\",\"confidence\":0.49,\"confidence_reason\":\"Returns the stored hostname value; ensuring this method converts to punycode (and is used everywhere) prevents non-ASCII domains from propagating into headers.\"},{\"path\":\"tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email\",\"confidence\":0.38,\"confidence_reason\":\"Reproduces the reported crash; updating or extending this test verifies that Message-IDs now contain the punycoded domain.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests"
+  ],
+  "found_entities": [
+    "django/core/mail/message.py:message"
+  ]
+}

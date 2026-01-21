@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:parse_expr",
+      "confidence": 0.86,
+      "confidence_reason": "This is the public entry point that compiles the transformed code when `evaluate=False`; ensuring relationals respect the flag requires adjusting how it invokes `evaluateFalse` and possibly guarding evaluation here."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.8,
+      "confidence_reason": "`evaluateFalse` (lines 1090-1099) builds the AST that should replace Python operators with SymPy constructors; it currently toggles arithmetic but never maps comparison nodes, so the transformation needs to be enhanced here."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.77,
+      "confidence_reason": "This method shows how arithmetic operators are rewritten with `evaluate=False`; similar logic (likely a new `visit_Compare`) must be added beside it to handle `<`, `>`, `==`, etc., otherwise relationals bypass the SymPy constructors."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduced with `parse_expr('1 < 2', evaluate=False)` returning `True` instead of `Lt(1, 2, evaluate=False)`; see EvaluateFalseTransformer lacking Compare handling."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer"
+  ]
+}

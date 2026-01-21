@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py",
+    "doc/modules/grid_search.rst"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+      "confidence": 0.96,
+      "confidence_reason": "Constructor currently lacks a store_cv_values parameter and ignores any supplied keyword, directly causing the TypeError; it needs to accept the flag and pass it to super()."
+    },
+    {
+      "path": "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+      "confidence": 0.65,
+      "confidence_reason": "This method performs the heavy lifting for store_cv_values via _RidgeGCV; ensuring RidgeClassifierCV invokes it with the new flag (and updates any compatibility checks) is part of the required change."
+    },
+    {
+      "path": "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+      "confidence": 0.58,
+      "confidence_reason": "This test currently covers RidgeCV only; adding/adjusting a similar test here to create a RidgeClassifierCV with store_cv_values=True will exercise the new constructor path and guard against regressions."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV"
+  ]
+}

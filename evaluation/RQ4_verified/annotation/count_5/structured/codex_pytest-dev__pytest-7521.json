@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.78,\"confidence_reason\":\"`capfd` is implemented here via the `FDCapture` classes and fixtures; the observed newline conversion must arise in this module where captured fd output is read/decoded.\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.52,\"confidence_reason\":\"Existing capture regression tests live here, so reproducing the reported failure (capfd dropping `\\\\r`) would require adding/adjusting tests in this file.\"},{\"path\":\"src/_pytest/compat.py\",\"confidence\":0.34,\"confidence_reason\":\"Defines `CaptureIO`, the text stream used by `SysCapture`; any newline policy changes introduced here could leak into fd capture through the shared `SysCapture` wrapper and should be verified.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.74,\"confidence_reason\":\"`capfd` uses this class to capture fd 1/2; its handling of temporary files and decoding determines whether `\\\\r` characters survive.\"},{\"path\":\"src/_pytest/capture.py:FDCaptureBinary\",\"confidence\":0.67,\"confidence_reason\":\"Base class performs all fd redirection and snapshot reading; if files are opened in text mode or flushed differently, carriage returns will be normalized here.\"},{\"path\":\"src/_pytest/capture.py:EncodedFile\",\"confidence\":0.45,\"confidence_reason\":\"Wrapper around the duplicated file descriptor that encodes/decodes text; its newline/encoding behavior directly affects what characters are persisted.\"],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.72,\"confidence_reason\":\"Converts the raw bytes from the temporary file into text returned by `capfd.readouterr()`; any unintended newline translation would occur at this step.\"},{\"path\":\"src/_pytest/capture.py:FDCaptureBinary.snap\",\"confidence\":0.65,\"confidence_reason\":\"Reads and truncates the backing file that stores captured fd data; ensuring the file is opened in true binary mode here is key to preserving `\\\\r` characters.\"},{\"path\":\"src/_pytest/capture.py:safe_text_dupfile\",\"confidence\":0.55,\"confidence_reason\":\"Responsible for duplicating and reopening file descriptors for capture; if it opens them with a newline-translating text mode the captured data will have `\\\\r` converted.\"}],\"raw_output_loc\":[\"Issue reproduction in task statement shows `capfd.readouterr()` returning `'  0%\\\\n'` instead of `'  0%\\\\r'`, guiding the investigation toward the fd capture stack.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "src/_pytest/compat.py"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:EncodedFile"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:snap",
+    "src/_pytest/capture.py:safe_text_dupfile"
+  ]
+}

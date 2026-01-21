@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/__init__.py",
+    "django/db/models/lookups.py",
+    "django/db/models/sql/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/__init__.py:get_prep_value",
+    "django/db/models/lookups.py:get_prep_lookup",
+    "django/db/models/sql/query.py:resolve_lookup_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/__init__.py:get_prep_value",
+      "confidence": 0.74,
+      "confidence_reason": "This method currently calls int(value) for ForeignKeys and raises on SimpleLazyObject; enhancing it to unwrap or evaluate lazy objects would directly fix the regression shown in the stack trace."
+    },
+    {
+      "path": "django/db/models/lookups.py:get_prep_lookup",
+      "confidence": 0.64,
+      "confidence_reason": "Responsible for converting the RHS of lookups via the field’s get_prep_value; adding lazy-object handling here would prevent invalid values from reaching fields in the first place."
+    },
+    {
+      "path": "django/db/models/sql/query.py:resolve_lookup_value",
+      "confidence": 0.55,
+      "confidence_reason": "Every filter value passes through this method before lookup construction; forcing evaluation of SimpleLazyObject instances here would ensure annotations/subqueries receive concrete values."
+    }
+  ],
+  "raw_output_loc": [
+    "Traceback provided in issue shows failure at django/db/models/fields/__init__.py:968 inside Field.get_prep_value."
+  ],
+  "found_entities": [
+    "django/db/models/fields/__init__.py:get_prep_value",
+    "django/db/models/lookups.py:get_prep_lookup",
+    "django/db/models/sql/query.py:resolve_lookup_value",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/sql/query.py:Query"
+  ]
+}

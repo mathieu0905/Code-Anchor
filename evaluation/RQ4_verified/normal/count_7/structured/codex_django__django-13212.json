@@ -1,0 +1,61 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.74,
+      "confidence_reason": "This is the common entry point for regex-based validators (slug, integer list, etc.), and it currently raises ValidationError(self.message, code=self.code) without params; adding {'value': value} here directly addresses the feature request."
+    },
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.66,
+      "confidence_reason": "Each branch in URLValidator.__call__ raises ValidationError without including params; to let %(value)s be interpolated when overriding url validator messages, these raise sites need to pass the input value."
+    },
+    {
+      "path": "django/core/validators.py:EmailValidator.__call__",
+      "confidence": 0.63,
+      "confidence_reason": "EmailValidator implements the behaviour highlighted in the issue description; augmenting each ValidationError raise in __call__ with params={'value': value} enables messages like \"%(value)s is not a valid email\"."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv4_address",
+      "confidence": 0.55,
+      "confidence_reason": "This standalone validator raises ValidationError on invalid input without params, so adding the value parameter is required for consistent %(value)s support."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv6_address",
+      "confidence": 0.55,
+      "confidence_reason": "Same as validate_ipv4_address: raises ValidationError without params and should be updated to provide the rejecting value."
+    },
+    {
+      "path": "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+      "confidence": 0.51,
+      "confidence_reason": "This validator also raises ValidationError(self.message, code=self.code) and should supply the offending value to support %(value)s placeholders when its error message is customized."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator"
+  ]
+}

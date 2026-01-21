@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/functions/elementary/integers.py",
+    "sympy/core/sympify.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/core/sympify.py:sympify",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.7,
+      "confidence_reason": "Produces the transformed AST used when evaluate=False. Currently the resulting code evaluates ceiling(x/4 - 3/4) as 4*(ceiling(x/4) + (-1)*3*1/4), so the transformation is not preserving the original grouping of the ceiling argument."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.69,
+      "confidence_reason": "This method specifically rewrites subtraction/division into Add/Mul with evaluate=False. Its current flattening causes the minus to escape the ceiling call, so changes here (or an added visit_Call) are needed to keep the argument unevaluated."
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.58,
+      "confidence_reason": "Handles the evaluation of ceiling/floor. Because it pulls integral pieces outside (returning ipart + cls(spart, evaluate=False)), it magnifies the parser issue. Guarding this when evaluate=False is passed would stop ceiling from decomposing its argument."
+    },
+    {
+      "path": "sympy/core/sympify.py:sympify",
+      "confidence": 0.33,
+      "confidence_reason": "sympify() routes evaluate=False strings through parse_expr. If the transformation step doesn’t add evaluate=False to function calls or if extra transformations interfere, tweaks here might be required to keep expressions like ceiling(x/4 - 3/4) untouched."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy.sympify(\"4*ceiling(x/4 - 3/4)\", evaluate=False) currently produces 4*(ceiling(x/4) + (-1)*3*1/4) (check via sympy/srepr) whereas evaluate=True stays as 4*ceiling(x/4 - 3/4), so the inconsistency originates before simplify()."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/core/sympify.py:sympify",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:RoundFunction"
+  ]
+}

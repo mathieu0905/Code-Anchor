@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/computation.py\",\"confidence\":0.78,\"confidence_reason\":\"The top-level `xr.where` function (lines ~1775-1875) sets `keep_attrs=True` to a lambda that returns `x.attrs`; this value is then threaded through `apply_ufunc`, so this file contains the logic directly causing coordinate attrs to be overwritten.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.56,\"confidence_reason\":\"Coordinate and attribute merging is implemented here (`merge_coordinates_without_align`, `merge_attrs`). Because `apply_ufunc` passes the same `keep_attrs` callable down to these helpers, they currently apply the lambda intended for data variables to coordinates, so any fix likely needs to adjust behavior in this module as well.\"},{\"path\":\"xarray/core/common.py\",\"confidence\":0.32,\"confidence_reason\":\"`DataWithCoords.where` delegates to `ops.where_method`/`computation.where`; if the top-level fix requires harmonizing method vs function semantics for `keep_attrs`, this shared mixin is the entry point used by DataArray/Dataset methods that also rely on the same machinery.\"],\"found_modules\":[{\"path\":\"xarray/core/computation.py:where\",\"confidence\":0.82,\"confidence_reason\":\"This function rewrites `keep_attrs=True` into a lambda returning `x.attrs` before calling `apply_ufunc`, which is the regression introduced in #6461; altering this handling (e.g., reordering arguments or scoping the callable) is the most direct path to preserving coordinate attrs.\"},{\"path\":\"xarray/core/computation.py:build_output_coords_and_indexes\",\"confidence\":0.61,\"confidence_reason\":\"This helper merges coordinate variables while passing `combine_attrs=keep_attrs` to `merge_coordinates_without_align`. Because it uses the same `keep_attrs` object meant for data attributes, the new lambda is now applied to coordinates, explaining why coord attrs adopt variable attrs. Any fix needs to prevent this cross-contamination here.\"},{\"path\":\"xarray/core/merge.py:merge_attrs\",\"confidence\":0.54,\"confidence_reason\":\"All attribute combinations funnel through this function. Enhancing it (e.g., using the `context` parameter) to distinguish between coordinate and data attribute merges would let a callable `keep_attrs` treat coordinates differently, directly addressing the observed overwrite.\"],\"found_functions\":[{\"path\":\"xarray/core/computation.py:where\",\"confidence\":0.82,\"confidence_reason\":\"Logic around `keep_attrs` is unique to this function and is the source of `x`'s attrs flowing into coordinates; modifying it to avoid handing the lambda to coordinate-merging code should resolve the bug.\"},{\"path\":\"xarray/core/computation.py:build_output_coords_and_indexes\",\"confidence\":0.61,\"confidence_reason\":\"This function builds coords using `merge_coordinates_without_align` with `combine_attrs=keep_attrs`; because it's invoked from `apply_ufunc`, it's the immediate spot where the callable `keep_attrs` overwrites coordinate metadata.\"},{\"path\":\"xarray/core/merge.py:merge_attrs\",\"confidence\":0.54,\"confidence_reason\":\"By honoring callables for `combine_attrs`, this function now executes the lambda meant for variables even when merging coord attrs; leveraging its `context` argument or altering how it is invoked would allow coordinate attrs to stay intact.\"}],\"raw_output_loc\":[\"Issue MVCE: xr.where(True, ds.air, ds.air, keep_attrs=True) replaces ds.time.attrs with data variable attrs.\"]}"
+  ],
+  "found_files": [
+    "xarray/core/computation.py",
+    "xarray/core/merge.py",
+    "xarray/core/common.py"
+  ],
+  "found_modules": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/merge.py:merge_attrs"
+  ],
+  "found_entities": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/merge.py:merge_attrs"
+  ]
+}

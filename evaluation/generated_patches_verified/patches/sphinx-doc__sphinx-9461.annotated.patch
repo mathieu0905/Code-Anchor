@@ -1,0 +1,131 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 1cecb1f..89ec158 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -2666,6 +2666,31 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+     def document_members(self, all_members: bool = False) -> None:
+         pass
+ 
++    def import_object(self, raiseerror: bool = False) -> bool:
++        ret = super().import_object(raiseerror)
++        if not ret:
++            return ret
++
++        # For properties implemented as ``@classmethod`` + ``@property``,
++        # ``getattr()`` returns the value of the property instead of the
++        # descriptor object.  In that case, look up the original descriptor
++        # on the defining class and unwrap it back to the underlying property.
++        if self.parent and self.object_name:
++            for cls in inspect.getmro(self.parent):
++                try:
++                    namespace = safe_getattr(cls, '__dict__')
++                except AttributeError:
++                    continue
++
++                if self.object_name in namespace:
++                    descriptor = namespace[self.object_name]
++                    unwrapped = inspect.unwrap_all(descriptor)
++                    if inspect.isproperty(unwrapped):
++                        self.object = unwrapped
++                    break
++
++        return ret
++
+     def get_real_modname(self) -> str:
+         real_modname = self.get_attr(self.parent or self.object, '__module__', None)
+         return real_modname or self.modname
+diff --git a/sphinx/ext/autodoc/importer.py b/sphinx/ext/autodoc/importer.py
+index 1a8ea09..40e6632 100644
+--- a/sphinx/ext/autodoc/importer.py
++++ b/sphinx/ext/autodoc/importer.py
+@@ -18,7 +18,7 @@ from sphinx.ext.autodoc.mock import ismock, undecorate
+ from sphinx.pycode import ModuleAnalyzer, PycodeError
+ from sphinx.util import logging
+ from sphinx.util.inspect import (getannotations, getmro, getslots, isclass, isenumclass,
+-                                 safe_getattr)
++                                 isproperty, safe_getattr, unwrap_all)
+ 
+ if False:
+     # For type annotation
+@@ -279,11 +279,40 @@ def get_class_members(subject: Any, objpath: List[str], attrgetter: Callable
+                 value = undecorate(value)
+ 
+             unmangled = unmangle(subject, name)
+-            if unmangled and unmangled not in members:
+-                if name in obj_dict:
+-                    members[unmangled] = ObjectMember(unmangled, value, class_=subject)
+-                else:
+-                    members[unmangled] = ObjectMember(unmangled, value)
++            if not unmangled or unmangled in members:
++                continue
++
++            # Prefer the original descriptor from the class (or its bases)
++            # for properties.  This is needed for class properties implemented
++            # as ``@classmethod`` + ``@property`` on Python 3.9+, where
++            # ``getattr()`` returns the result of the property instead of the
++            # descriptor itself (see :issue:`9461`).
++            owner = None
++            original = None
++            for cls in getmro(subject):
++                try:
++                    namespace = safe_getattr(cls, '__dict__')
++                except AttributeError:
++                    continue
++
++                if name in namespace:
++                    owner = cls
++                    original = namespace[name]
++                    break
++
++            if original is not None:
++                unwrapped = unwrap_all(original)
++                if isproperty(unwrapped):
++                    if owner is subject:
++                        members[unmangled] = ObjectMember(unmangled, unwrapped, class_=subject)
++                    else:
++                        members[unmangled] = ObjectMember(unmangled, unwrapped, class_=owner)
++                    continue
++
++            if name in obj_dict:
++                members[unmangled] = ObjectMember(unmangled, value, class_=subject)
++            else:
++                members[unmangled] = ObjectMember(unmangled, value)
+         except AttributeError:
+             continue
+ 
+diff --git a/tests/roots/test-ext-autodoc/target/methods.py b/tests/roots/test-ext-autodoc/target/methods.py
+index ad5a6a9..5332218 100644
+--- a/tests/roots/test-ext-autodoc/target/methods.py
++++ b/tests/roots/test-ext-autodoc/target/methods.py
+@@ -17,6 +17,12 @@ class Base():
+     def prop(self):
+         pass
+ 
++    @classmethod
++    @property
++    def classprop(cls):
++        """a class level property"""
++        return 'class property'
++
+     partialmeth = partialmethod(meth)
+ 
+     async def coroutinemeth(self):
+diff --git a/tests/test_ext_autodoc.py b/tests/test_ext_autodoc.py
+index 4c16886..329f78e 100644
+--- a/tests/test_ext_autodoc.py
++++ b/tests/test_ext_autodoc.py
+@@ -1088,6 +1088,14 @@ def test_autodoc_cached_property(app):
+     ]
+ 
+ 
++@pytest.mark.sphinx('html', testroot='ext-autodoc')
++def test_autodoc_classmethod_property(app):
++    options = {"members": None,
++               "undoc-members": None}
++    actual = do_autodoc(app, 'class', 'target.methods.Base', options)
++    assert '.. py:property:: Base.classprop' in list(actual)
++
++
+ @pytest.mark.sphinx('html', testroot='ext-autodoc')
+ def test_autodoc_member_order(app):
+     # case member-order='bysource'

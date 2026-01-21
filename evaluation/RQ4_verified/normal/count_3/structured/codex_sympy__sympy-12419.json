@@ -1,0 +1,17 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/matrices/expressions/matexpr.py\",\"confidence\":0.91,\"confidence_reason\":\"Identity’s `_entry` routine lives here and currently returns literal 1/0 by comparing indices with Python equality, so `Identity(n)[i, j]` collapses to 0 for symbolic `i≠j`, exactly causing the nested Sum over matrix elements to vanish.\"},{\"path\":\"sympy/matrices/expressions/tests/test_matexpr.py\",\"confidence\":0.56,\"confidence_reason\":\"Existing Identity tests do not cover symbolic indexing, so a regression reproducing `Sum(Sum(Identity(n)[i,j], ...), ...) = n` should be added here to lock in the fix.\"},{\"path\":\"sympy/concrete/tests/test_sums_products.py\",\"confidence\":0.41,\"confidence_reason\":\"This file already checks behaviour of doubly-nested sums with `KroneckerDelta`; extending it with an Identity-based case ensures summation logic keeps working once Identity returns `KroneckerDelta(i, j)`.\"],\"found_modules\":[{\"path\":\"sympy/matrices/expressions/matexpr.py:Identity\",\"confidence\":0.9,\"confidence_reason\":\"Primary bug stems from this class’s `_entry` method treating symbolic indices as unequal, so it must be updated (likely to emit `KroneckerDelta`) for summations to see the right symbolic entries.\"},{\"path\":\"sympy/matrices/expressions/matexpr.py:MatrixElement\",\"confidence\":0.58,\"confidence_reason\":\"`MatrixElement.doit` is what eagerly evaluates `Identity(n)[i,j]` before the summations run; confirming it returns the updated `_entry` result (instead of numeric zero) is essential for the fix.\"}],\"found_functions\":[{\"path\":\"sympy/matrices/expressions/matexpr.py:Identity._entry\",\"confidence\":0.92,\"confidence_reason\":\"This method currently does `return S.One if i == j else S.Zero`, so any symbolic `i` versus `j` gives zero; replacing it with `KroneckerDelta(i, j)` (or equivalent) directly addresses the reported wrong sum.\"},{\"path\":\"sympy/matrices/expressions/matexpr.py:MatrixElement.doit\",\"confidence\":0.55,\"confidence_reason\":\"Because `.doit()` on `MatrixElement` calls the matrix’s `_entry`, it is the point where Identity entries collapse to zero; verifying this method propagates the new symbolic entry expression is part of the repair.\"},{\"path\":\"sympy/matrices/expressions/tests/test_matexpr.py:test_Identity\",\"confidence\":0.44,\"confidence_reason\":\"Augmenting this test (or a nearby new one) with checks like `Identity(n)[i, j] == KroneckerDelta(i, j)` and the double-sum equality reproduces the bug and guards the fix.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement"
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:_entry",
+    "sympy/matrices/expressions/matexpr.py:doit",
+    "sympy/matrices/expressions/tests/test_matexpr.py:test_Identity"
+  ]
+}

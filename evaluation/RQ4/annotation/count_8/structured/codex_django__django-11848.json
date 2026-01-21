@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "docs/ref/utils.txt",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:django.utils.http",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "docs/ref/utils.txt:django.utils.http",
+    "django/utils.py:http",
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/http.py:parse_http_date",
+      "confidence": 0.92,
+      "confidence_reason": "Lines 245‑270 contain the faulty 0–69 ⇒ 2000s / 70–99 ⇒ 1900s conversion; this is the core logic that must compare against the current year per RFC 7231."
+    },
+    {
+      "path": "django/utils/http.py:parse_http_date_safe",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 285‑292 delegate to parse_http_date() and expose the same bug to callers expecting graceful failure, so validating its behavior after the fix is necessary."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850",
+      "confidence": 0.66,
+      "confidence_reason": "Lines 627‑629 assert the current RFC 850 parsing result; this test needs to be adjusted (and likely supplemented) to reflect the new 50-year sliding window interpretation."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 7231 §7.1.1.1 requirement cited in issue: two-digit years that parse to >50 years in the future must be mapped to the most recent past year with the same suffix."
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850",
+    "django/utils.py:http",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests"
+  ]
+}

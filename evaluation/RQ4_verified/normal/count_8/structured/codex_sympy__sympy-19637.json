@@ -1,0 +1,31 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.9,
+      "confidence_reason": "Needs adjustment so `kern` is initialized (or the membership test is guarded) before use when there are no spaces in the expression."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.58,
+      "confidence_reason": "Should be extended with a reproducer such as `kernS('(2*x)/(x-1)')` to capture the fixed scenario."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:442-541 shows the preprocessing logic where `kern` is only created in the `' ' in s` block before being used unconditionally on line 516, explaining the UnboundLocalError.",
+    "sympy/core/tests/test_sympify.py:486-514 defines `test_kernS`, which currently lacks coverage for inputs without spaces and thus misses the reported regression."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

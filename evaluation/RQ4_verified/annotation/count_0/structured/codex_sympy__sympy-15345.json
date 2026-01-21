@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "sympy/printing/codeprinter.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.84,
+      "confidence_reason": "Determines how known SymPy functions map to Mathematica head syntax (‘Max[...]’); if Max is falling back to parentheses the logic here or the known_functions table must be corrected."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+      "confidence": 0.67,
+      "confidence_reason": "Alias meant to route Min/Max expressions through the Mathematica-specific function printer; ensuring this hook is used is essential for printing Max correctly."
+    },
+    {
+      "path": "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+      "confidence": 0.52,
+      "confidence_reason": "Provides the default parentheses-based formatting; the bug occurs when Mathematica printer fails to override this method for Max, so adjustments must prevent falling back to this implementation."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter"
+  ]
+}

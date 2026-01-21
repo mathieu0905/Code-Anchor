@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.71,\"confidence_reason\":\"Axis._set_lim (lib/matplotlib/axis.py:1593-1659) is where limit updates emit events and propagate to shared siblings; siblings are updated with emit=False so their callbacks never run, so changes here are needed to re-fire xlim_changed when limits are driven by a shared axis.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.55,\"confidence_reason\":\"_AxesBase.set_xlim and sharex in lib/matplotlib/axes/_base.py call the Axis helper and control the emit flag as well as how new shared axes inherit limits, so any fix must consider how these entry points forward emit and auto arguments.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.34,\"confidence_reason\":\"This test module already covers shared-axes behavior (e.g. test_shared_axes_autoscale, test_shared_axes_retick) and is the natural place to add a regression test verifying that xlim_changed callbacks fire on axes linked via sharex.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.71,\"confidence_reason\":\"Axis is responsible for propagating limit changes to other axes via _get_shared_axes; ensuring each Axis instance’s CallbackRegistry is notified despite emit=False must be handled within this class.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase\",\"confidence\":0.55,\"confidence_reason\":\"_AxesBase owns the public set_xlim/sharex APIs that currently suppress emit when syncing siblings; any behavioral change or new hooks must be coordinated in this class to avoid recursion while still dispatching callbacks.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.74,\"confidence_reason\":\"The method triggers self.axes.callbacks.process only when emit=True and then updates other shared axes with emit=False, which prevents their xlim_changed listeners from firing; logic here must be revised to manually emit for siblings without causing recursion.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.set_xlim\",\"confidence\":0.57,\"confidence_reason\":\"This public setter (lib/matplotlib/axes/_base.py:4289-4349) funnels user calls into Axis._set_lim and decides whether emit stays True, so it is part of the surface area that needs adjustments (e.g., forwarding emit differently or documenting the changed behavior).\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.sharex\",\"confidence\":0.45,\"confidence_reason\":\"When axes are linked (lib/matplotlib/axes/_base.py:1507-1555) this method calls set_xlim(..., emit=False) to copy limits, setting up the suppression that causes callbacks to be skipped; ensuring shared axes continue to sync while still emitting events likely requires tweaks here.\"],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex"
+  ]
+}

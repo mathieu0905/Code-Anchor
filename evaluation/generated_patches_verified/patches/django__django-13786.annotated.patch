@@ -1,0 +1,82 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index dddf7c6..1fc60eb 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -137,11 +137,17 @@ class CreateModel(ModelOperation):
+                 ),
+             ]
+         elif isinstance(operation, AlterModelOptions) and self.name_lower == operation.name_lower:
++            options = {**self.options, **operation.options}
++            # Mirror AlterModelOptions.state_forwards(): unset keys listed in
++            # ALTER_OPTION_KEYS when they aren't present in operation.options.
++            for key in operation.ALTER_OPTION_KEYS:
++                if key not in operation.options and key in options:
++                    options.pop(key)
+             return [
+                 CreateModel(
+                     self.name,
+                     fields=self.fields,
+-                    options={**self.options, **operation.options},
++                    options=options,
+                     bases=self.bases,
+                     managers=self.managers,
+                 ),
+diff --git a/tests/migrations/test_optimizer.py b/tests/migrations/test_optimizer.py
+index 2950635..c48b062 100644
+--- a/tests/migrations/test_optimizer.py
++++ b/tests/migrations/test_optimizer.py
+@@ -119,6 +119,54 @@ class OptimizerTests(SimpleTestCase):
+             ]
+         )
+ 
++    def test_create_alter_model_options_emptying(self):
++        """
++        AlterModelOptions with empty options should clear ALTER_OPTION_KEYS on
++        the optimized CreateModel operation.
++        """
++        self.assertOptimizesTo(
++            [
++                migrations.CreateModel(
++                    'Foo',
++                    fields=[],
++                    options={'permissions': [('can_groom', 'Can groom')]},
++                ),
++                migrations.AlterModelOptions(name='Foo', options={}),
++            ],
++            [
++                migrations.CreateModel('Foo', fields=[]),
++            ],
++        )
++
++    def test_create_alter_model_options_overwrite(self):
++        """
++        AlterModelOptions should replace and clear ALTER_OPTION_KEYS on the
++        optimized CreateModel operation, not merge them.
++        """
++        self.assertOptimizesTo(
++            [
++                migrations.CreateModel(
++                    'Foo',
++                    fields=[],
++                    options={
++                        'verbose_name': 'Foo',
++                        'ordering': ['name'],
++                    },
++                ),
++                migrations.AlterModelOptions(
++                    name='Foo',
++                    options={'ordering': ['-name']},
++                ),
++            ],
++            [
++                migrations.CreateModel(
++                    'Foo',
++                    fields=[],
++                    options={'ordering': ['-name']},
++                ),
++            ],
++        )
++
+     def _test_create_alter_foo_delete_model(self, alter_foo):
+         """
+         CreateModel, AlterModelTable, AlterUniqueTogether/AlterIndexTogether/

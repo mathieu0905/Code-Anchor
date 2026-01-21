@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/sympy_parser.py\",\"confidence\":0.84,\"confidence_reason\":\"evaluate=False parsing is implemented here; reproducing the issue shows parse_expr turns '4*ceiling(x/4-3/4)' into 4*(ceiling(x/4)-3/4) before simplify, so the AST rewriting in this file is the direct source of the inconsistency.\"},{\"path\":\"sympy/core/sympify.py\",\"confidence\":0.56,\"confidence_reason\":\"sympify() is the public API the user calls; it forwards the evaluate flag to parse_expr, so any fix must ensure this handoff (and possible post-processing) preserves unevaluated ceiling arguments.\"},{\"path\":\"sympy/functions/elementary/integers.py\",\"confidence\":0.32,\"confidence_reason\":\"the ceiling RoundFunction definition interprets the evaluate flag; while manual construction works, the parser-triggered evaluation routes through this class, so verifying its handling of pre-parsed unevaluated sums may be necessary when tightening the parser behavior.\"],\"found_modules\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer\",\"confidence\":0.83,\"confidence_reason\":\"This transformer rewrites BinOp nodes into Add/Mul with evaluate=False; the faulty expansion of the ceiling argument happens during visit_BinOp, so adjustments here should keep subtractions inside function calls unevaluated.\"},{\"path\":\"sympy/parsing/sympy_parser.py:parse_expr\",\"confidence\":0.62,\"confidence_reason\":\"parse_expr orchestrates stringify_expr, evaluateFalse, and eval; the evaluate=False branch may need tweaks to ensure compiled AST uses the intended transformer for function arguments like ceiling.\"},{\"path\":\"sympy/core/sympify.py:sympify\",\"confidence\":0.47,\"confidence_reason\":\"sympify funnels string input through parse_expr; confirming that evaluate=False propagates correctly (and that no later processing re-triggers evaluation) will be part of any fix.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp\",\"confidence\":0.82,\"confidence_reason\":\"visit_BinOp handles subtraction and division replacement; reproductions show it currently pulls the '-3/4' term outside ceiling, so its logic (especially for nested BinOps inside Call nodes) must be corrected.\"},{\"path\":\"sympy/parsing/sympy_parser.py:evaluateFalse\",\"confidence\":0.66,\"confidence_reason\":\"This helper applies the transformer before compilation; ensuring it preserves parentheses/function boundaries when evaluate=False is key to keeping ceiling arguments intact.\"},{\"path\":\"sympy/core/sympify.py:sympify\",\"confidence\":0.48,\"confidence_reason\":\"The user-visible API accepting evaluate=False ultimately calls parse_expr; verifying its interaction with the parser (and possibly adding regression tests) will be required to close the bug.\"}],\"raw_output_loc\":[\"Repro: parse_expr('4*ceiling(x/4 - 3/4)', evaluate=False) currently yields 4*(ceiling(x/4) - 3/4) in this checkout.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/core/sympify.py",
+    "sympy/functions/elementary/integers.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/core/sympify.py:sympify"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify"
+  ]
+}

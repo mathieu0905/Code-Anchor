@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/template/defaultfilters.py",
+    "tests/template_tests/filter_tests/test_join.py",
+    "docs/ref/templates/builtins.txt"
+  ],
+  "found_modules": [
+    "django/template/defaultfilters.py:module",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests",
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05"
+  ],
+  "found_functions": [
+    {
+      "path": "django/template/defaultfilters.py:join",
+      "confidence": 0.88,
+      "confidence_reason": "This function currently wraps the joiner with conditional_escape() unconditionally; respecting the autoescape flag here is essential to fix the bug."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+      "confidence": 0.55,
+      "confidence_reason": "This template-level test covers autoescape-off rendering but only with a literal joiner; it needs to be extended or complemented to cover variable joiners."
+    },
+    {
+      "path": "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05",
+      "confidence": 0.52,
+      "confidence_reason": "This test covers the behavior of joiners passed via the context, so it's the closest existing spot to add/adjust assertions for the unescaped joiner when autoescape is off."
+    }
+  ],
+  "raw_output_loc": [
+    "django/template/defaultfilters.py lines 902-910 show join() applying conditional_escape() to both list items and the joiner regardless of autoescape.",
+    "tests/template_tests/filter_tests/test_join.py lines 22-120 define JoinTests and existing cases for autoescape on/off and variable joiners.",
+    "docs/ref/templates/builtins.txt lines 2026-2045 contain the narrative description of the join template filter."
+  ],
+  "found_entities": [
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05",
+    "django/template/defaultfilters.py:module",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "tests/template_tests/filter_tests/test_join.py:FunctionTests"
+  ]
+}

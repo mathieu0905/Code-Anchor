@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/mathematica.py\",\"confidence\":0.8,\"confidence_reason\":\"Defines the Mathematica printer (MCodePrinter); lack of Max/Min handling here causes the incorrect parentheses output.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py\",\"confidence\":0.58,\"confidence_reason\":\"Holds regression tests for mathematica_code; needs new cases that exercise Max/Min printing to lock in the fix.\"},{\"path\":\"doc/src/modules/printing.rst\",\"confidence\":0.4,\"confidence_reason\":\"Documentation for mathematica_code includes examples; update to show correct Max behavior once printer is fixed.\"],\"found_modules\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter\",\"confidence\":0.78,\"confidence_reason\":\"Class responsible for converting SymPy expressions to Mathematica syntax; must gain logic for SymPy’s Max/Min expressions.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py\",\"confidence\":0.46,\"confidence_reason\":\"Module aggregates tests for the Mathematica printer; new unit tests for Max/Min output should live alongside existing coverage.\"},{\"path\":\"doc/src/modules/printing.rst\",\"confidence\":0.35,\"confidence_reason\":\"Module documents Mathematica printing; updating examples ensures users see the corrected Max translation.\"],\"found_functions\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_Function\",\"confidence\":0.65,\"confidence_reason\":\"Current generic function printer only works for subclasses of Function; reviewing or extending this method (or hooking Max into it) explains the incorrect `Max(…)` output.\"},{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_Max\",\"confidence\":0.6,\"confidence_reason\":\"No dedicated handler exists, so adding/adjusting this printer method is the direct path to emit `Max[...]` syntax.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py:test_Function\",\"confidence\":0.44,\"confidence_reason\":\"Existing test verifies general function printing; augmenting here (or via a new test) is necessary to capture the Max regression so it doesn’t recur.\"}],\"raw_output_loc\":[\"sympy/printing/mathematica.py:120-174 shows MCodePrinter but no Max/Min override, so Max defaults to StrPrinter parentheses.\",\"sympy/printing/tests/test_mathematica.py:1-50 verifies mathematica_code yet lacks Max coverage, explaining why issue slipped through.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "doc/src/modules/printing.rst"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/tests.py:test_mathematica",
+    "doc/src/modules.py:rst"
+  ],
+  "found_entities": [
+    "sympy/printing/mathematica.py:_print_Function",
+    "sympy/printing/mathematica.py:_print_Max"
+  ]
+}

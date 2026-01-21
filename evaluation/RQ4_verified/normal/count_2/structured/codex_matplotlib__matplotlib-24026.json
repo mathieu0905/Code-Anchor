@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.92,
+      "confidence_reason": "This function performs axes.set_prop_cycle when colors are provided and then fetches colors via axes._get_lines; removing or altering this behavior is essential to avoid CN alias failures."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.61,
+      "confidence_reason": "The method wrapping matplotlib.stackplot.stackplot may need adjustments (or at least careful review) to ensure forwarded color arguments continue to work with the revised implementation."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.53,
+      "confidence_reason": "This test exercises stackplot rendering and is the natural place to add a regression test confirming that providing colors like ['C2','C3'] no longer raises and doesn’t reset the Axes color cycle."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module"
+  ]
+}

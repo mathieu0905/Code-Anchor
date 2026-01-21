@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:URLField.to_python",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.88,
+      "confidence_reason": "Multiple urlsplit invocations in this method (IDN branch, IPv6 parsing, hostname length check) can raise ValueError; wrapping them with ValidationError will resolve the issue."
+    },
+    {
+      "path": "django/forms/fields.py:URLField.to_python",
+      "confidence": 0.5,
+      "confidence_reason": "This method pre-processes URLs before validators run; confirming its split_url helper already handles ValueError helps isolate the fix to the validator layer."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+      "confidence": 0.45,
+      "confidence_reason": "Extending this test to include the problematic input (e.g., '////]@N.AN') will reproduce the crash and verify the fix raises ValidationError."
+    }
+  ],
+  "raw_output_loc": [
+    "forms.URLField().clean('////]@N.AN') currently triggers ValueError originating from django/core/validators.py:urlsplit calls inside URLValidator.__call__."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:URLField.to_python",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ]
+}

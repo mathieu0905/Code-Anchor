@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_inlines/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+      "confidence": 0.82,
+      "confidence_reason": "For auto-created M2M through models this method currently only checks target model change perms; it's the likely place to enforce that view-only users cannot add relations."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+      "confidence": 0.74,
+      "confidence_reason": "This feeds InlineAdminFormSet and determines whether existing inline rows are editable; its auto-created logic may be allowing view-only edits inadvertently."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.63,
+      "confidence_reason": "This method disables inline edits when the parent model can't be edited; debugging why view-only users still see editable inlines starts here."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+      "confidence": 0.6,
+      "confidence_reason": "Determines which model's permissions are checked for auto-created through models; misidentifying the relevant model or required codename can give view-only users edit rights."
+    }
+  ],
+  "raw_output_loc": [
+    "Django ticket 8060 comment 34: regression report for view-only inline permissions."
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet"
+  ]
+}

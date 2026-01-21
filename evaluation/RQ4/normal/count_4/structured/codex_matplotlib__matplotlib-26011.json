@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains Axis._set_lim (around lines 1179‑1244), the code path that fires x/y/z limit change callbacks and forwards updates to shared axes while forcing emit=False, which directly suppresses sibling callbacks.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.86,\"confidence_reason\":\"Defines the public _AxesBase API (set_xlim, sharex, callback registry setup) that users call; any change to how limit updates propagate or emit flags are handled must be coordinated here.\"},{\"path\":\"lib/matplotlib/cbook.py\",\"confidence\":0.4,\"confidence_reason\":\"Provides both CallbackRegistry (used by Axes.callbacks) and Grouper (used to track shared axes), so verifying how callbacks are routed to siblings likely requires touching this file if new propagation logic is needed.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.93,\"confidence_reason\":\"Axis handles low‑level limit management; its _set_lim method currently emits callbacks only when emit=True and therefore fails to notify shared axes, matching the reported behavior.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase\",\"confidence\":0.86,\"confidence_reason\":\"_AxesBase owns user-facing helpers like set_xlim/sharex and the CallbackRegistry instance, so any fix must integrate with this class to ensure callbacks fire for all axes in a shared group.\"},{\"path\":\"lib/matplotlib/cbook.py:CallbackRegistry\",\"confidence\":0.35,\"confidence_reason\":\"Axes callbacks delegate to CallbackRegistry.process; if callbacks must be forwarded or re-fired for siblings, changes or extended usage of this module may be necessary.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.95,\"confidence_reason\":\"This method (lines 1179‑1244) updates view limits, emits the '{name}lim_changed' event, and loops over siblings calling _set_lim with emit=False, which is exactly why registered callbacks on shared axes never execute.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.set_xlim\",\"confidence\":0.86,\"confidence_reason\":\"User code calls set_xlim (around lines 3570‑3630), which immediately delegates to xaxis._set_lim with the emit flag; modifying when or how emit is forced is key to ensuring callbacks fire for all shared axes.\"},{\"path\":\"lib/matplotlib/axes/_base.py:_AxesBase.sharex\",\"confidence\":0.55,\"confidence_reason\":\"sharex (around lines 1210‑1235) joins axes into a shared Grouper and initializes limits via set_xlim(... emit=False); any fix ensuring callbacks propagate across shared axes must respect how sharex establishes the relationship and suppresses emissions today.\"],\"raw_output_loc\":[\"axis.py:1179-1244 shows emit-gated callback/loop over shared axes\",\"axes/_base.py:3570-3630 defines set_xlim wrapper and emit handling\",\"axes/_base.py:1210-1235 sharex joins axes and seeds limits with emit=False\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/cbook.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/cbook.py:CallbackRegistry"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"requests/sessions.py\",\"confidence\":0.9,\"confidence_reason\":\"Core redirect loop in SessionRedirectMixin (requests/sessions.py:139-238) currently copies the original PreparedRequest each iteration, directly causing the POST→GET→POST regression described in the issue.\"},{\"path\":\"requests/models.py\",\"confidence\":0.55,\"confidence_reason\":\"PreparedRequest.copy (requests/models.py:418-431) is the helper resolve_redirects uses; ensuring it duplicates the most recent request—including method mutations—is necessary to keep redirect chains consistent.\"},{\"path\":\"test_requests.py\",\"confidence\":0.42,\"confidence_reason\":\"Redirect behaviours are exercised in tests such as RequestsTestCase.test_HTTP_302_ALLOW_REDIRECT_GET (test_requests.py:221-374); coverage must be extended to reproduce the 303→307 scenario and guard the fix.\"],\"found_modules\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin\",\"confidence\":0.88,\"confidence_reason\":\"This mixin encapsulates redirect handling; its resolve_redirects loop is where the improper reuse of the original request occurs.\"},{\"path\":\"requests/sessions.py:Session\",\"confidence\":0.5,\"confidence_reason\":\"Session.send (requests/sessions.py:585-651) orchestrates responses/history passed into resolve_redirects; adjustments here may be needed to ensure subsequent iterations use the last PreparedRequest rather than the initial one.\"},{\"path\":\"requests/models.py:PreparedRequest\",\"confidence\":0.43,\"confidence_reason\":\"PreparedRequest.copy (within this class) is the cloning mechanism leveraged by resolve_redirects, so any change in how redirect iterations reuse the latest request may require tweaks here.\"],\"found_functions\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin.resolve_redirects\",\"confidence\":0.93,\"confidence_reason\":\"Lines 139-238 explicitly recompute prepared_request = req.copy() and method = req.method, so this function must be updated to base each iteration on resp.request instead of the original request.\"},{\"path\":\"requests/sessions.py:Session.send\",\"confidence\":0.52,\"confidence_reason\":\"Lines 585-651 call resolve_redirects with the initial request object; ensuring future redirects see the updated PreparedRequest might involve adjusting what is passed in or recorded in Response.history.\"},{\"path\":\"requests/models.py:PreparedRequest.copy\",\"confidence\":0.44,\"confidence_reason\":\"Lines 418-431 produce the shallow copy used during redirects; if the fix needs to copy from the latest response request, this helper must correctly preserve method/body/header changes.\"}],\"raw_output_loc\":[\"Issue reproduction: POST -> 303 See Other -> 307 Temporary Redirect chain forces resolve_redirects (requests/sessions.py) to reuse the original POST PreparedRequest, causing the final hop to send POST instead of the expected GET.\"]}"
+  ],
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py",
+    "test_requests/py.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ],
+  "found_entities": [
+    "requests/sessions.py:resolve_redirects",
+    "requests/sessions.py:send",
+    "requests/models.py:copy"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/template/defaultfilters.py\",\"confidence\":0.86,\"confidence_reason\":\"Bug stems from join filter logic at django/template/defaultfilters.py:901-909 where arg is always fed through conditional_escape even when autoescape=False.\"},{\"path\":\"tests/template_tests/filter_tests/test_join.py\",\"confidence\":0.64,\"confidence_reason\":\"Regression tests for join already live in tests/template_tests/filter_tests/test_join.py:25-158, so new coverage for autoescape-off with variable joiner should go here.\"},{\"path\":\"docs/ref/templates/builtins.txt\",\"confidence\":0.31,\"confidence_reason\":\"Docs describing the join filter at docs/ref/templates/builtins.txt:2031-2040 may need clarification about escaping behavior once code changes.\"],\"found_modules\":[{\"path\":\"django/template/defaultfilters.py:module\",\"confidence\":0.86,\"confidence_reason\":\"This module defines the join filter used in templates; its autoescape handling must be amended to avoid escaping the join string when autoescape is off.\"},{\"path\":\"tests/template_tests/filter_tests/test_join.py:JoinTests\",\"confidence\":0.62,\"confidence_reason\":\"Join-related template regression tests live in JoinTests, and it already covers autoescape cases; expanding it will verify the fix.\"},{\"path\":\"docs/ref/templates/builtins.txt:join\",\"confidence\":0.30,\"confidence_reason\":\"Join filter documentation needs to mention the new autoescape behavior to keep docs accurate.\"}],\"found_functions\":[{\"path\":\"django/template/defaultfilters.py:join\",\"confidence\":0.88,\"confidence_reason\":\"Function join (lines 901-909) unconditionally escapes the separator via conditional_escape(arg), directly causing the reported behavior.\"},{\"path\":\"tests/template_tests/filter_tests/test_join.py:JoinTests.test_join02\",\"confidence\":0.58,\"confidence_reason\":\"Existing autoescape-off test (lines 41-44) uses a literal separator; adapting/augmenting here to cover variable separators will reproduce the failure.\"},{\"path\":\"tests/template_tests/filter_tests/test_join.py:JoinTests.test_join05\",\"confidence\":0.45,\"confidence_reason\":\"Current test for unsafe joiners with context variables (lines 72-78) can be extended to an autoescape-off scenario to ensure separators remain unescaped when desired.\"}],\"raw_output_loc\":[\"django/template/defaultfilters.py:901-909\",\"tests/template_tests/filter_tests/test_join.py:25-158\",\"docs/ref/templates/builtins.txt:2031-2040\"]}"
+  ],
+  "found_files": [
+    "django/template/defaultfilters.py",
+    "tests/template_tests/filter_tests/test_join.py",
+    "docs/ref/templates/builtins.txt"
+  ],
+  "found_modules": [
+    "django/template/defaultfilters.py:module",
+    "tests/template_tests/filter_tests/test_join.py:JoinTests",
+    "docs/ref/templates/builtins.txt:join"
+  ],
+  "found_entities": [
+    "django/template/defaultfilters.py:join",
+    "tests/template_tests/filter_tests/test_join.py:test_join02",
+    "tests/template_tests/filter_tests/test_join.py:test_join05"
+  ]
+}

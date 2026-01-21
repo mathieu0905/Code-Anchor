@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+      "confidence": 0.85,
+      "confidence_reason": "Line ~528 assigns calibrator.predict(this_pred) into proba[:, class_idx]; when the calibrator returns a pandas DataFrame/Series this assignment raises, so coercion back to np.ndarray or flattening is needed here."
+    },
+    {
+      "path": "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+      "confidence": 0.54,
+      "confidence_reason": "Lines ~500‑555 accumulate outputs of each calibrated classifier; if any calibrator still emits pandas objects, this method must either convert them or ensure child calibrators are configured to output numpy before summing."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.predict",
+      "confidence": 0.6,
+      "confidence_reason": "Around lines 452‑470 predict simply calls transform, which is wrapped by the global set_output hook; ensuring predict always returns a NumPy vector (regardless of transform_output) would stop pandas containers from reaching calibration."
+    }
+  ],
+  "raw_output_loc": [
+    "sklearn/calibration.py:528-575",
+    "sklearn/isotonic.py:420-470",
+    "sklearn/utils/_set_output.py:1-200"
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ]
+}

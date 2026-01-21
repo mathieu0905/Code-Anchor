@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/manager.py\",\"confidence\":0.95,\"confidence_reason\":\"BaseManager._get_queryset_methods in this module clones QuerySet methods and currently only copies __name__ and __doc__, which is exactly why inspect.signature sees (*args, **kwargs). The wrapper generator needs to use functools.wraps or otherwise preserve the original callable metadata here.\"},{\"path\":\"django/db/models/query.py\",\"confidence\":0.63,\"confidence_reason\":\"QuerySet.as_manager() is the entry point that calls Manager.from_queryset() and produces the affected manager methods. Any change to how QuerySet methods are exposed on managers must be coordinated with this module.\"},{\"path\":\"tests/custom_managers/tests.py\",\"confidence\":0.47,\"confidence_reason\":\"This suite already verifies behavior of QuerySet methods copied onto managers, making it the natural place to add a regression test asserting inspect.signature(Person.objects.bulk_create) shows the real parameters.\"],\"found_modules\":[{\"path\":\"django/db/models/manager.py:BaseManager\",\"confidence\":0.93,\"confidence_reason\":\"BaseManager owns the from_queryset() machinery and _get_queryset_methods(), so this class is directly responsible for producing the incorrectly wrapped manager callables.\"},{\"path\":\"django/db/models/query.py:QuerySet\",\"confidence\":0.61,\"confidence_reason\":\"QuerySet.as_manager() builds Manager subclasses from QuerySet classes; understanding this class is essential to ensure manager methods retain signatures when copied.\"},{\"path\":\"tests/custom_managers/tests.py:CustomManagerTests\",\"confidence\":0.45,\"confidence_reason\":\"Existing tests in this class check how QuerySet methods are copied to managers, so extending it with an inspect.signature assertion will validate the fix.\"],\"found_functions\":[{\"path\":\"django/db/models/manager.py:BaseManager._get_queryset_methods\",\"confidence\":0.95,\"confidence_reason\":\"This helper iterates over QuerySet methods and defines manager_method wrappers, but only assigns __name__/__doc__; using functools.wraps here would preserve signatures and resolve the bug.\"},{\"path\":\"django/db/models/manager.py:BaseManager.from_queryset\",\"confidence\":0.58,\"confidence_reason\":\"This classmethod injects the wrappers returned by _get_queryset_methods onto a Manager subclass; any change to how wrappers are built must ensure from_queryset continues to wire them correctly.\"},{\"path\":\"django/db/models/query.py:QuerySet.as_manager\",\"confidence\":0.52,\"confidence_reason\":\"as_manager() invokes Manager.from_queryset() and marks the resulting manager differently; fixing signature propagation may require confirming this factory still produces managers with the right metadata.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/models/manager.py",
+    "django/db/models/query.py",
+    "tests/custom_managers/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/manager.py:BaseManager",
+    "django/db/models/query.py:QuerySet",
+    "tests/custom_managers/tests.py:CustomManagerTests"
+  ],
+  "found_entities": [
+    "django/db/models/manager.py:_get_queryset_methods",
+    "django/db/models/manager.py:from_queryset",
+    "django/db/models/query.py:as_manager"
+  ]
+}

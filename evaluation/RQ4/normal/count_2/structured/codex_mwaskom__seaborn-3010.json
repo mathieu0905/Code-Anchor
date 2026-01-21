@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.94,\"confidence_reason\":\"Contains the PolyFit stat used in the traceback; its current implementation feeds NaNs directly into numpy.polyfit, so this file must change to sanitize the input.\"},{\"path\":\"tests/_stats/test_regression.py\",\"confidence\":0.63,\"confidence_reason\":\"Existing PolyFit regression tests live here and should be extended with a case covering None/NaN values to prevent regressions.\"},{\"path\":\"seaborn/_core/groupby.py\",\"confidence\":0.44,\"confidence_reason\":\"GroupBy.apply is the last layer to touch the grouped dataframe before PolyFit runs; if missing data needs to be filtered centrally, this file is where that logic would reside.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.94,\"confidence_reason\":\"Problem occurs when this class’s stat processes data containing None; it must handle or drop missing values before fitting.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit\",\"confidence\":0.63,\"confidence_reason\":\"New regression test(s) for missing data tolerance belong to this test class to reproduce the reported failure.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy\",\"confidence\":0.44,\"confidence_reason\":\"If a general-purpose solution (e.g., filtering NaNs for stats) is needed, it would be implemented on this helper class that orchestrates the split-apply logic.\"],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.95,\"confidence_reason\":\"Directly calls numpy.polyfit without handling NaNs, leading to the LinAlgError; this method must drop missing x/y pairs before fitting.\"},{\"path\":\"seaborn/_stats/regression.py:PolyFit.__call__\",\"confidence\":0.52,\"confidence_reason\":\"Responsible for invoking the stat via GroupBy; may need to prefilter data or adjust orientation logic to ensure clean inputs per group.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy.apply\",\"confidence\":0.44,\"confidence_reason\":\"Provides the hook where per-group dataframes are passed to stats; could perform a generic dropna step or propagate metadata needed for PolyFit to do so safely.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/groupby.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/groupby.py:GroupBy"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "seaborn/_stats/regression.py:__call__",
+    "seaborn/_core/groupby.py:apply"
+  ]
+}

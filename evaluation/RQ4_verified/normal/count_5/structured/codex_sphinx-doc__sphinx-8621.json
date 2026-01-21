@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "sphinx/writers/html.py",
+    "sphinx/writers/html5.py",
+    "tests/test_markup.py"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html.py:HTMLTranslator",
+    "sphinx/writers/html5.py:HTML5Translator",
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+    "sphinx/writers/html.py:HTMLTranslator.visit_literal",
+    "sphinx/writers/html5.py:HTML5Translator.visit_literal"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+      "confidence": 0.91,
+      "confidence_reason": "The run method splits the last child text into alternating literals and separator Text nodes; its regex-based splitting is exactly where `-`, `+`, `^` get misinterpreted, so the parsing logic here needs to differentiate separators from literal keys."
+    },
+    {
+      "path": "sphinx/writers/html.py:HTMLTranslator.visit_literal",
+      "confidence": 0.52,
+      "confidence_reason": "This method emits `<kbd>` tags for literal nodes tagged with the `kbd` class; any fix to KeyboardTransform must keep the structure that this visitor expects, so adjustments or verification here may be required."
+    },
+    {
+      "path": "sphinx/writers/html5.py:HTML5Translator.visit_literal",
+      "confidence": 0.48,
+      "confidence_reason": "Same as the HTML translator but for HTML5 output; it must still correctly emit `<kbd>` wrappers for the nodes produced by the updated transform."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/builders/html/transforms.py:22-60",
+    "sphinx/writers/html.py:496-508",
+    "sphinx/writers/html5.py:447-459",
+    "tests/test_markup.py:237-310"
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+    "sphinx/writers/html.py:HTMLTranslator.visit_literal",
+    "sphinx/writers/html5.py:HTML5Translator.visit_literal",
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "sphinx/writers/html.py:HTMLTranslator",
+    "sphinx/writers/html5.py:HTML5Translator"
+  ]
+}

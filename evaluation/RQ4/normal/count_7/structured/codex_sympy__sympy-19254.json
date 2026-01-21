@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "doc/src/modules/polys/internals.rst",
+    "sympy/polys/compatibility.py"
+  ],
+  "found_modules": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.96,
+      "confidence_reason": "Primary location implementing the bound that needs to be swapped for Knuth–Cohen."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Handles the multivariate bound; must adopt the Knuth–Cohen formula."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.63,
+      "confidence_reason": "Assert uses specific numeric result tied to the old bound, so it will require adjustment for the new computation."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.62,
+      "confidence_reason": "Multivariate test that likewise needs updated expectations for the Knuth–Cohen bound."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound"
+  ]
+}

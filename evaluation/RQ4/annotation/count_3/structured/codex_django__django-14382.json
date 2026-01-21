@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py",
+    "django/core/management/commands/startproject.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "django/core/management/commands/startproject.py:Command",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.91,
+      "confidence_reason": "Lines ~60-110 contain the offending call self.validate_name(os.path.basename(target), 'directory'); needs to strip trailing os.sep before validation."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.77,
+      "confidence_reason": "Validates target identifiers; may need to tolerate sanitized directory names or adjustments if handle() begins passing stripped values."
+    },
+    {
+      "path": "django/core/management/commands/startapp.py:Command.handle",
+      "confidence": 0.42,
+      "confidence_reason": "Entry point pulling name/directory from CLI options and delegating to TemplateCommand; potential site to normalize directory args before passing them on."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "django/core/management/commands/startproject.py:Command"
+  ]
+}

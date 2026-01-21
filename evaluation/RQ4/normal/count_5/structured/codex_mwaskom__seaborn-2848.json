@@ -1,0 +1,66 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_oldcore.py",
+    "seaborn/axisgrid.py",
+    "seaborn/distributions.py",
+    "seaborn/relational.py"
+  ],
+  "found_modules": [
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/distributions.py:_DistributionPlotter",
+    "seaborn/relational.py:_ScatterPlotter",
+    "seaborn/_oldcore.py:HueMapping._lookup_single",
+    "seaborn/_oldcore.py:HueMapping.categorical_mapping",
+    "seaborn/axisgrid.py:PairGrid.__init__",
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/distributions.py:_DistributionPlotter.plot_univariate_histogram",
+    "seaborn/relational.py:_ScatterPlotter.plot"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_oldcore.py:HueMapping._lookup_single",
+      "confidence": 0.82,
+      "confidence_reason": "This method (around lines 125–150) tries to call `np.isnan(key)` when a categorical key is missing from the lookup, which is exactly the `ufunc 'isnan' not supported` error raised when hue_order excludes some data; it must be patched to skip or coerce those keys."
+    },
+    {
+      "path": "seaborn/_oldcore.py:HueMapping.categorical_mapping",
+      "confidence": 0.66,
+      "confidence_reason": "`categorical_mapping` (lines ~150–220) currently restricts the lookup table strictly to `order`, leaving unmatched hue values without colors; it likely needs to drop such rows or mark them as NA so downstream calls don’t reach `_lookup_single`."
+    },
+    {
+      "path": "seaborn/axisgrid.py:PairGrid.__init__",
+      "confidence": 0.61,
+      "confidence_reason": "In the constructor (lines ~1180–1320) PairGrid records `hue_order` but keeps `self.data`/`self.hue_vals` untouched; this is the natural place to filter out rows whose hue isn’t in the requested order so that delegated plotting functions never see them."
+    },
+    {
+      "path": "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+      "confidence": 0.55,
+      "confidence_reason": "This helper (lines ~1500–1570) composes the kwargs for scatter/hist calls by passing entire `hue` Series; ensuring it subsets those Series to `self._hue_order` before calling histplot/scatterplot would prevent the failure."
+    },
+    {
+      "path": "seaborn/distributions.py:_DistributionPlotter.plot_univariate_histogram",
+      "confidence": 0.5,
+      "confidence_reason": "Diagonal histograms are produced here (lines ~500–620); it iterates over hue subsets but also collects legend artists per hue—this routine needs to skip or drop any hue not in `var_levels['hue']` so it never requests colors for excluded levels."
+    },
+    {
+      "path": "seaborn/relational.py:_ScatterPlotter.plot",
+      "confidence": 0.45,
+      "confidence_reason": "When pairplot draws scatter panels, this method (lines ~540–600) calls `self._hue_map(data['hue'])`; updating it to prefilter `data` or replace unmapped hue values before calling the mapper is required for hue_order subsets to work."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "seaborn/_oldcore.py:HueMapping._lookup_single",
+    "seaborn/_oldcore.py:HueMapping.categorical_mapping",
+    "seaborn/axisgrid.py:PairGrid.__init__",
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/distributions.py:_DistributionPlotter.plot_univariate_histogram",
+    "seaborn/relational.py:_ScatterPlotter.plot",
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/distributions.py:_DistributionPlotter",
+    "seaborn/relational.py:_ScatterPlotter"
+  ]
+}

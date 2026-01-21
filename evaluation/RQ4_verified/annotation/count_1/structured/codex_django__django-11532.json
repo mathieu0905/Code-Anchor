@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.72,
+      "confidence_reason": "Directly sets msg['Message-ID'] = make_msgid(domain=DNS_NAME); converting DNS_NAME to punycode or forcing unicode handling must occur here."
+    },
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.61,
+      "confidence_reason": "Responsible for retrieving and caching socket.getfqdn(); applying punycode conversion (or fixing it if missing) here fixes the root value used by Message-ID."
+    },
+    {
+      "path": "tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email",
+      "confidence": 0.33,
+      "confidence_reason": "Test already patches socket.getfqdn() to return a non-ASCII hostname; updating/adding assertions here demonstrates the bug and validates the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "tests/mail/tests.py:MailTests.test_non_ascii_dns_non_unicode_email",
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/validators.py\",\"confidence\":0.86,\"confidence_reason\":\"URLValidator.__call__ currently runs urllib.parse.urlsplit outside of the guarded block when checking IPv6 hosts/hostnames, so a ValueError bubbles up during URLField.clean().\"},{\"path\":\"django/forms/fields.py\",\"confidence\":0.58,\"confidence_reason\":\"URLField.clean() delegates to Field.run_validators() with validators.URLValidator; reviewing this file shows where clean/to_python interplay occurs if additional guarding is needed.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py\",\"confidence\":0.46,\"confidence_reason\":\"Existing regression tests for URLField live here; adding the failing input ensures the ValueError scenario is covered.\"],\"found_modules\":[{\"path\":\"django/core/validators.py:URLValidator\",\"confidence\":0.86,\"confidence_reason\":\"This class implements URL validation and contains the urlsplit logic that currently raises ValueError for malformed IPv6 URLs.\"},{\"path\":\"django/forms/fields.py:URLField\",\"confidence\":0.56,\"confidence_reason\":\"URLField is the form field whose clean() pipeline exposes the bug; its to_python/url normalization may also need adjustments when validators raise non-ValidationError exceptions.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest\",\"confidence\":0.46,\"confidence_reason\":\"Regression coverage for URLField is provided by URLFieldTest, so the new invalid-input case should be added to this test class.\"],\"found_functions\":[{\"path\":\"django/core/validators.py:URLValidator.__call__\",\"confidence\":0.86,\"confidence_reason\":\"Method calls urlsplit multiple times after regex validation (for IDN punycode conversion, IPv6 checks, hostname length) without catching ValueError, as evidenced by the stack trace, so wrapping those calls is the direct fix.\"},{\"path\":\"django/forms/fields.py:URLField.to_python\",\"confidence\":0.53,\"confidence_reason\":\"The helper split_url() already catches ValueError, but this method is where scheme/netloc adjustments occur; ensuring it cooperates with stricter URLValidator handling keeps clean() consistent.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid\",\"confidence\":0.44,\"confidence_reason\":\"The invalid-input list in this test should gain the fuzzer-discovered string to verify clean() now raises ValidationError instead of ValueError.\"],\"raw_output_loc\":[\"django/core/validators.py (~63-120) shows URLValidator.__call__ performing urlsplit calls that can raise ValueError outside a try/except.\",\"django/forms/fields.py (~671-740) defines URLField and its to_python normalization that feeds URLValidator.\",\"tests/forms_tests/field_tests/test_urlfield.py (~1-120) contains URLFieldTest cases exercising clean() success and failure paths.\"]}"
+  ],
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ],
+  "found_entities": [
+    "django/core/validators.py:__call__",
+    "django/forms/fields.py:to_python",
+    "tests/forms_tests/field_tests/test_urlfield.py:test_urlfield_clean_invalid"
+  ]
+}

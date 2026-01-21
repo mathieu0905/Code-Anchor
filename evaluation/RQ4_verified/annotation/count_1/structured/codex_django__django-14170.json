@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/functions/datetime.py",
+    "django/db/models/lookups.py",
+    "tests/db_functions/datetime/test_extract_trunc.py"
+  ],
+  "found_modules": [
+    "django/db/models/functions/datetime.py:ExtractIsoYear",
+    "django/db/models/lookups.py:YearLookup",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests",
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func_boundaries"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:YearLookup.as_sql",
+      "confidence": 0.74,
+      "confidence_reason": "This method switches iso_year lookups over to BETWEEN via calendar bounds once rhs is a direct value, which directly causes the bug and is the critical logic to adjust or bypass."
+    },
+    {
+      "path": "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup",
+      "confidence": 0.62,
+      "confidence_reason": "The loop over ('year','iso_year') asserts that iso_year filters run through the BETWEEN optimization; the test must be reverted so iso_year expectations no longer enforce the buggy behavior."
+    },
+    {
+      "path": "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func_boundaries",
+      "confidence": 0.58,
+      "confidence_reason": "Extending this boundary-focused test to filter on __iso_year (and ensure dates like 2014-12-31 fall into iso_year 2015) will expose the regression and verify the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue context: Query optimization in YearLookup erroneously applies to __iso_year filters (see PR #14157 description)."
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:YearLookup.as_sql",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_year_exact_lookup",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests.test_extract_iso_year_func_boundaries",
+    "django/db/models/functions/datetime.py:ExtractIsoYear",
+    "django/db/models/lookups.py:YearLookup",
+    "tests/db_functions/datetime/test_extract_trunc.py:DateFunctionTests"
+  ]
+}

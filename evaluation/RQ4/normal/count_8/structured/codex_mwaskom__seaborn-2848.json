@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/axisgrid.py",
+    "seaborn/_oldcore.py",
+    "seaborn/relational.py"
+  ],
+  "found_modules": [
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/relational.py:_ScatterPlotter",
+    "seaborn/axisgrid.py:_plot_bivariate",
+    "seaborn/axisgrid.py:map_diag",
+    "seaborn/_oldcore.py:HueMapping._lookup_single"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/axisgrid.py:_plot_bivariate",
+      "confidence": 0.83,
+      "confidence_reason": "Lines 1544-1572 gather `x`, `y`, and optional `hue` data, then pass them plus (`hue_order`, `palette`) directly to the seaborn plotting functions. Currently no filtering removes rows whose hue is absent from the order, so those values reach HueMapping and cause the crash."
+    },
+    {
+      "path": "seaborn/axisgrid.py:map_diag",
+      "confidence": 0.72,
+      "confidence_reason": "Lines 1410-1471 handle diagonal plots when the provided function accepts `hue`. The method slices the full series without checking `self._hue_order`, so diag KDE/HIST plots will similarly forward unsupported hue values to `histplot`/`kdeplot`."
+    },
+    {
+      "path": "seaborn/_oldcore.py:HueMapping._lookup_single",
+      "confidence": 0.58,
+      "confidence_reason": "Lines 146-160 contain the exact `np.isnan(key)` fallback that triggers the reported TypeError when a hue level isn't in the lookup_table. Enhancing this method to silently ignore/filter unknown levels (or treating them as NaN) is another likely part of the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "seaborn/axisgrid.py:_plot_bivariate",
+    "seaborn/axisgrid.py:map_diag",
+    "seaborn/_oldcore.py:HueMapping._lookup_single",
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/relational.py:_ScatterPlotter"
+  ]
+}

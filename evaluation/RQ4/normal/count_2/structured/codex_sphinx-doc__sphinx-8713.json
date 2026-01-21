@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py",
+    "doc/usage/extensions/napoleon.rst"
+  ],
+  "found_modules": [
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest",
+    "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest.test_multiple_parameters"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+      "confidence": 0.86,
+      "confidence_reason": "Currently hard-codes _format_fields without checking napoleon_use_param, causing the bug; needs to mimic _parse_parameters_section (likely consuming fields with multiple=True and calling _format_docutils_params)."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+      "confidence": 0.62,
+      "confidence_reason": "Working implementation showing the desired conditional formatting; serves as template for how Other Parameters should behave when napoleon_use_param toggles."
+    },
+    {
+      "path": "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest.test_multiple_parameters",
+      "confidence": 0.47,
+      "confidence_reason": "Existing test verifying napoleon_use_param formatting for normal Parameters; analogous assertions for \"Other Parameters\" should be added nearby to catch regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/napoleon/docstring.py:684-694 shows Other Parameters bypassing napoleon_use_param."
+  ],
+  "found_entities": [
+    "sphinx/ext/napoleon/docstring.py:_parse_other_parameters_section",
+    "sphinx/ext/napoleon/docstring.py:_parse_parameters_section",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest.test_multiple_parameters",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:NumpyDocstring",
+    "tests/test_ext_napoleon_docstring.py:NumpyDocstringTest"
+  ]
+}

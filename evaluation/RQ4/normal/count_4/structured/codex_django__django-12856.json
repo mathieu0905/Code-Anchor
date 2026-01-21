@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/base.py\",\"confidence\":0.86,\"confidence_reason\":\"Model.check() and the option validation helpers live here; unlike unique_together/index_together, UniqueConstraint fields aren’t run through _check_local_fields, so makemigrations misses nonexistent fields.\"},{\"path\":\"tests/invalid_models_tests/test_models.py\",\"confidence\":0.64,\"confidence_reason\":\"Regression tests for option validation (including unique_together and constraints warnings) live here; adding a UniqueConstraint-on-missing-field test will capture the new error condition.\"},{\"path\":\"django/db/models/constraints.py\",\"confidence\":0.41,\"confidence_reason\":\"UniqueConstraint itself is defined here; if field validation isn’t added via Model._check_constraints, this class is the other locus where validation could happen or be documented.\"],\"found_modules\":[{\"path\":\"django/db/models/base.py:Model\",\"confidence\":0.82,\"confidence_reason\":\"The Model class orchestrates system checks via _check_constraints; ensuring UniqueConstraint fields trigger models.E012 requires modifying this class’s validation pipeline.\"},{\"path\":\"tests/invalid_models_tests/test_models.py:ConstraintsTests\",\"confidence\":0.58,\"confidence_reason\":\"Existing constraint-related system check tests sit in ConstraintsTests; extending it with a missing-field UniqueConstraint case verifies the new behavior.\"},{\"path\":\"django/db/models/constraints.py:UniqueConstraint\",\"confidence\":0.4,\"confidence_reason\":\"The constraint object stores the field names; depending on the implementation choice, it may need to guard against invalid field names or expose metadata for Model._check_constraints.\"],\"found_functions\":[{\"path\":\"django/db/models/base.py:_check_constraints\",\"confidence\":0.91,\"confidence_reason\":\"This method currently only emits backend capability warnings; it needs to iterate UniqueConstraint instances and reuse _check_local_fields so nonexistent fields raise models.E012 like unique_together does.\"},{\"path\":\"django/db/models/base.py:_check_local_fields\",\"confidence\":0.7,\"confidence_reason\":\"Already implements the E012/E013/E016 logic; UniqueConstraint validation should call this helper with the constraint’s field list, so the option string or error context may need tweaks.\"},{\"path\":\"tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition\",\"confidence\":0.45,\"confidence_reason\":\"This existing test demonstrates how UniqueConstraint checks are asserted; a sibling test (e.g., test_unique_constraint_pointing_to_missing_field) should be added alongside it to assert the new E012 failure.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/models/base.py",
+    "tests/invalid_models_tests/test_models.py",
+    "django/db/models/constraints.py"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "django/db/models/constraints.py:UniqueConstraint"
+  ],
+  "found_entities": [
+    "django/db/models/base.py:_check_constraints",
+    "django/db/models/base.py:_check_local_fields",
+    "tests/invalid_models_tests/test_models.py:test_unique_constraint_with_condition"
+  ]
+}

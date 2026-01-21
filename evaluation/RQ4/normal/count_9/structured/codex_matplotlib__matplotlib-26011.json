@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/axis.py\",\"confidence\":0.82,\"confidence_reason\":\"Axis._set_lim (around lines 1179‑1250) dispatches limit changes and loops over shared axes with emit=False, directly causing xlim callbacks to be skipped on siblings.\"},{\"path\":\"lib/matplotlib/axes/_base.py\",\"confidence\":0.58,\"confidence_reason\":\"Axes.set_xlim (around lines 3550‑3630) is the public entry point that passes the emit flag to Axis._set_lim and coordinates sharex groups; any change in event propagation likely needs adjustments here.\"},{\"path\":\"lib/mpl_toolkits/axes_grid1/parasite_axes.py\",\"confidence\":0.31,\"confidence_reason\":\"Parasite axes connect to 'xlim_changed' events (lines 10‑60). Ensuring events fire for shared axes matters here, so related logic/tests may live in this file.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axis.py:Axis\",\"confidence\":0.82,\"confidence_reason\":\"Axis orchestrates limit changes and shared-axis propagation; its _set_lim implementation currently skips callback emission on sibling axes.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes\",\"confidence\":0.58,\"confidence_reason\":\"Axes exposes set_xlim/set_xbound and stores _shared_x_axes groups; it controls how emit flags are forwarded, so behavior needs review here.\"},{\"path\":\"lib/mpl_toolkits/axes_grid1/parasite_axes.py:ParasiteAxesBase\",\"confidence\":0.31,\"confidence_reason\":\"Parasite axes rely on xlim/ylim callbacks from their hosts to stay synchronized, so their module is directly affected by the missing emissions.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/axis.py:Axis._set_lim\",\"confidence\":0.82,\"confidence_reason\":\"Contains the emit-gated callback dispatch and sharex/y propagation; siblings are updated with emit=False so their callbacks never run.\"},{\"path\":\"lib/matplotlib/axes/_base.py:Axes.set_xlim\",\"confidence\":0.58,\"confidence_reason\":\"User-facing setter that forwards emit/auto flags to the axis; may need to adjust how emit is used or add new flags to get callbacks on all shared axes.\"},{\"path\":\"lib/mpl_toolkits/axes_grid1/parasite_axes.py:ParasiteAxesBase._sync_lims\",\"confidence\":0.31,\"confidence_reason\":\"Registered as the callback for 'xlim_changed'/'ylim_changed'; since shared axes never emit, this hook doesn’t run, so verifying behavior here is key.\"}],\"raw_output_loc\":[\"lib/matplotlib/axis.py:1179-1250 shows emit flag handling for shared axes.\",\"lib/matplotlib/axes/_base.py:3550-3650 documents Axes.set_xlim public API and emit propagation.\",\"lib/mpl_toolkits/axes_grid1/parasite_axes.py:10-80 connects parasite axes to xlim_changed events relying on proper emission.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/mpl_toolkits/axes_grid1/parasite_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/mpl_toolkits/axes_grid1/parasite_axes.py:ParasiteAxesBase"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/mpl_toolkits/axes_grid1/parasite_axes.py:_sync_lims"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:PyCollector",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/python.py:PyCollector._mount_obj_if_needed",
+    "src/_pytest/main.py:Session._collect"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.82,
+      "confidence_reason": "Lines 170‑198 now force `__init__.py` through collection by appending it to `python_files` patterns, which is directly responsible for the repo reproducing the regression when scanning directories."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.8,
+      "confidence_reason": "Lines 642‑670 execute `_mount_obj_if_needed()` before checking for test files, causing immediate import of every package `__init__.py`; adjusting this method can defer or skip importing non-test packages."
+    },
+    {
+      "path": "src/_pytest/python.py:PyCollector._mount_obj_if_needed",
+      "confidence": 0.65,
+      "confidence_reason": "Lines 246‑271 implement the import hook used by Package; adding guards here (or overriding in Package) would control whether `__init__.py` is executed during collection."
+    },
+    {
+      "path": "src/_pytest/main.py:Session._collect",
+      "confidence": 0.64,
+      "confidence_reason": "Lines 521‑575 iterate directories, collecting every `__init__.py` into the cache; changing this flow (e.g., to only collect when tests match `python_files`) would eliminate random package imports."
+    }
+  ],
+  "raw_output_loc": [
+    "Existing regression tests around packages live under testing/test_collection.py:1185 (`test_collect_pkg_init_only`)."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/python.py:PyCollector._mount_obj_if_needed",
+    "src/_pytest/main.py:Session._collect",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:PyCollector"
+  ]
+}

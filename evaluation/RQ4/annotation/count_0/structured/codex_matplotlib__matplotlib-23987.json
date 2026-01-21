@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.82,\"confidence_reason\":\"Figure construction and layout helpers live here; the current __init__ unconditionally sets a constrained layout engine whenever the constrained_layout kwarg is *not None*, even when it is explicitly False, which leaves the engine active and leads to the warning in subplots_adjust.\"},{\"path\":\"lib/matplotlib/layout_engine.py\",\"confidence\":0.47,\"confidence_reason\":\"The ConstrainedLayoutEngine defined here is the object returned by Figure.get_layout_engine(); its adjust_compatible flag is what causes subplots_adjust/tight_layout to warn, so any change that keeps False from activating the engine or that alters the compatibility check would need adjustments in this module.\"},{\"path\":\"lib/matplotlib/pyplot.py\",\"confidence\":0.31,\"confidence_reason\":\"User code reproduces the warning through plt.subplots/plt.figure, which simply forward constrained_layout into Figure; ensuring these front-end helpers translate False into ‘none’ or otherwise disable the engine may also be necessary.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.83,\"confidence_reason\":\"Figure owns the _layout_engine attribute, the constructor logic that activates constrained layout, and the subplots_adjust method that emits the warning; this class is the nexus of the regression.\"},{\"path\":\"lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine\",\"confidence\":0.46,\"confidence_reason\":\"This layout engine reports adjust_compatible=False, which is what drives the warning; understanding whether it should remain attached when constrained_layout=False requires touching this class.\"},{\"path\":\"lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine\",\"confidence\":0.34,\"confidence_reason\":\"When set_layout_engine('none') is called a placeholder is installed to preserve colorbar state; if constrained_layout=False needs to disable the engine explicitly, interactions with this helper must be considered.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/figure.py:Figure.__init__\",\"confidence\":0.85,\"confidence_reason\":\"The constructor currently calls self.set_layout_engine(layout='constrained') whenever constrained_layout is not None (even when False), so disabling constrained layout via plt.subplots(..., constrained_layout=False) still leaves a ConstrainedLayoutEngine attached and triggers the warning. Logic here needs to treat False as ‘none’.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.set_layout_engine\",\"confidence\":0.64,\"confidence_reason\":\"This method interprets strings like 'none' and swaps layout engines; ensuring constrained_layout=False actually clears the engine will likely require calling this with 'none' or adjusting how it handles Falsy inputs, making this function part of the fix.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.subplots_adjust\",\"confidence\":0.53,\"confidence_reason\":\"This method checks get_layout_engine() and emits the warning when the engine is incompatible; after fixing engine initialization we may still need to ensure this guard only fires when the user really has a layout engine enabled, so auditing this function is necessary.\"}],\"raw_output_loc\":[\"Warning originates from Figure.subplots_adjust (lib/matplotlib/figure.py ~lines 1500-1545), which bails out whenever get_layout_engine() returns a ConstrainedLayoutEngine with adjust_compatible=False.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/layout_engine.py",
+    "lib/matplotlib/pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine",
+    "lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:__init__",
+    "lib/matplotlib/figure.py:set_layout_engine",
+    "lib/matplotlib/figure.py:subplots_adjust"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "src/_pytest/compat.py"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/compat.py:CaptureIO",
+    "testing/test_capture.py:TestCaptureFixture",
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:FDCaptureBinary.snap",
+    "src/_pytest/capture.py:CaptureFixture.readouterr",
+    "src/_pytest/compat.py:CaptureIO.getvalue",
+    "testing/test_capture.py:TestCaptureFixture.test_stdfd_functional"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/capture.py:FDCapture.snap",
+      "confidence": 0.82,
+      "confidence_reason": "`FDCapture.snap()` at `src/_pytest/capture.py:990-995` decodes the bytes coming from `FDCaptureBinary.snap()` into text; if decoding introduces newline translation, this method must be corrected to preserve `\\r`."
+    },
+    {
+      "path": "src/_pytest/capture.py:FDCaptureBinary.snap",
+      "confidence": 0.77,
+      "confidence_reason": "`FDCaptureBinary.snap()` (`src/_pytest/capture.py:917-922`) seeks the temp file, reads its contents, and truncates it; ensuring the file is opened in binary mode and returns raw bytes (without implicit newline conversion) is essential here."
+    },
+    {
+      "path": "src/_pytest/capture.py:CaptureFixture.readouterr",
+      "confidence": 0.64,
+      "confidence_reason": "`CaptureFixture.readouterr()` at `src/_pytest/capture.py:585-597` assembles the captured output returned by `capfd`; if it coerces the buffers through Python text concatenation that normalizes line endings, the regression would show up here."
+    },
+    {
+      "path": "src/_pytest/compat.py:CaptureIO.getvalue",
+      "confidence": 0.42,
+      "confidence_reason": "`CaptureIO.getvalue()` (`src/_pytest/compat.py:444-449`) decodes the buffered bytes into text; its configuration of `io.TextIOWrapper` is where newline translation is controlled when stdio is replaced, so verifying it keeps `\\r` intact helps prevent the reported issue."
+    },
+    {
+      "path": "testing/test_capture.py:TestCaptureFixture.test_stdfd_functional",
+      "confidence": 0.39,
+      "confidence_reason": "`TestCaptureFixture.test_stdfd_functional` (`testing/test_capture.py:708-720`) already exercises fd capture by writing bytes to fd 1; augmenting this area with an assertion about carriage returns (or adding a sibling test) is the natural place to reproduce the failure before patching capture internals."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction from the report: `test_capfd.py::test_cafd_includes_carriage_return` (prints with `end='\\r'` and inspects `capfd.readouterr()`)."
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:FDCaptureBinary.snap",
+    "src/_pytest/capture.py:CaptureFixture.readouterr",
+    "src/_pytest/compat.py:CaptureIO.getvalue",
+    "testing/test_capture.py:TestCaptureFixture.test_stdfd_functional",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/compat.py:CaptureIO",
+    "testing/test_capture.py:TestCaptureFixture"
+  ]
+}

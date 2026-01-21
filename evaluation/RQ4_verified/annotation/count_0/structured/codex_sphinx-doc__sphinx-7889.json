@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/mock.py\",\"confidence\":0.84,\"confidence_reason\":\"The stack trace points to autodoc’s mock module and this file contains _make_subclass plus the mock objects that fabricate placeholder classes; it directly concatenates names and triggers the reported TypeError when a generic TypeVar arrives.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.32,\"confidence_reason\":\"Autodoc itself wires in the mock helper; if the fix requires adjusting how autodoc passes generic type information to the mock machinery, this module is next in line to examine.\"},{\"path\":\"tests/test_ext_autodoc_mock.py\",\"confidence\":0.27,\"confidence_reason\":\"Any regression fix should add a test covering generics with autodoc_mock_imports, and this existing test module already exercises the mock behavior.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject\",\"confidence\":0.76,\"confidence_reason\":\"Generically-typed class mocks are produced by _MockObject.__new__/__getitem__, which call _make_subclass with arbitrary names; understanding how generics flow requires touching this class.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockModule\",\"confidence\":0.33,\"confidence_reason\":\"Module-level attributes also use _make_subclass and may encounter the same TypeVar issue; while less likely, this class’s __getattr__ reuses the same helper.\"}],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/mock.py:_make_subclass\",\"confidence\":0.91,\"confidence_reason\":\"The failure happens here: it blindly does `module + '.' + name`, so when `name` is a TypeVar the concatenation raises; this helper must be taught to coerce non-str values safely.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject.__new__\",\"confidence\":0.63,\"confidence_reason\":\"This constructor handles subclass creation when mocking generics, passing through the type parameter name to _make_subclass; verifying/coercing the argument here might also prevent the TypeError.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject.__getitem__\",\"confidence\":0.41,\"confidence_reason\":\"Generic index notation invokes __getitem__ to fabricate parameterized mocks; its forwarding of keys to _make_subclass should be inspected to ensure TypeVar handling is correct throughout.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "tests/test_ext_autodoc_mock.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_MockModule"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:__new__",
+    "sphinx/ext/autodoc/mock.py:__getitem__"
+  ]
+}

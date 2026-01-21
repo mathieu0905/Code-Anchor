@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/series/sequences.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/series/sequences.py:SeqBase",
+    "sympy/series/sequences.py:SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/series/sequences.py:SeqBase.__getitem__"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+      "confidence": 0.9,
+      "confidence_reason": "Directly formats sequences and currently inserts the escaped brackets; removing the unnecessary backslashes needs to happen here."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+      "confidence": 0.63,
+      "confidence_reason": "Aliased to `_print_SeqFormula`; any fix must ensure the periodic-sequence printer inherits the corrected bracket behavior."
+    },
+    {
+      "path": "sympy/series/sequences.py:SeqBase.__getitem__",
+      "confidence": 0.36,
+      "confidence_reason": "Provides the slicing (`s[:4]`) that `_print_SeqFormula` uses to build the preview list; confirming it returns raw SymPy expressions (not strings) is part of ensuring the display fix works overall."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:1647-1664 shows LaTeX rendering with `\\left\\[`/`\\right\\]`.",
+    "sympy/printing/tests/test_latex.py:620-662 asserts the escaped bracket output for SeqFormula/SeqPer/SeqAdd/SeqMul."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/series/sequences.py:SeqBase.__getitem__",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/series/sequences.py:SeqBase",
+    "sympy/series/sequences.py:SeqFormula"
+  ]
+}

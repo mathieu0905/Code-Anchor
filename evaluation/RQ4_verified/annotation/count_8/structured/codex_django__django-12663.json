@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/fields/__init__.py:Field.get_prep_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_lookup_value",
+      "confidence": 0.7,
+      "confidence_reason": "This function now only handles expressions and iterables, so lazy user objects survive untouched; adding logic here to unwrap/normalize SimpleLazyObject before lookups would restore the prior behaviour."
+    },
+    {
+      "path": "django/db/models/lookups.py:Lookup.get_prep_lookup",
+      "confidence": 0.58,
+      "confidence_reason": "The failing call stack shows this method calling lhs.output_field.get_prep_value() with the lazy object, so injecting SimpleLazyObject/model normalization here would directly avoid the TypeError."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:Field.get_prep_value",
+      "confidence": 0.53,
+      "confidence_reason": "IntegerField.get_prep_value() delegates to this base method before casting to int; augmenting it to unwrap SimpleLazyObject (similar to how Promise is handled) would ensure ints are passed downstream."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/lookups.py:Lookup.get_prep_lookup",
+    "django/db/models/fields/__init__.py:Field.get_prep_value",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/__init__.py:Field"
+  ]
+}

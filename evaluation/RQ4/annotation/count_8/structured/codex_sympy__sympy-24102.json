@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/mathematica.py\",\"confidence\":0.9,\"confidence_reason\":\"MathematicaParser defines the `_literal` regex at sympy/parsing/mathematica.py:684, builds the tokenizer in `_get_tokenizer` (lines 715-730), and tokenizes expressions (lines 737-782); this ASCII-only regex prevents Greek identifiers so the fix must happen here.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py\",\"confidence\":0.63,\"confidence_reason\":\"test_mathematica and test_parser_mathematica_tokenizer (sympy/parsing/tests/test_mathematica.py:26-152) cover the parser but never exercise Unicode identifiers, so new tests should be added/updated after fixing the tokenizer.\"},{\"path\":\"doc/src/explanation/active-deprecations.md\",\"confidence\":0.28,\"confidence_reason\":\"The doc section at doc/src/explanation/active-deprecations.md:214-236 introduces the new Mathematica parser; after fixing Unicode handling this documentation may need to mention the restored capability or remove caveats about unsupported symbols.\"],\"found_modules\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser\",\"confidence\":0.88,\"confidence_reason\":\"The MathematicParser class (sympy/parsing/mathematica.py:628-797) houses `_literal`, `_get_tokenizer`, `_from_mathematica_to_tokens`, and `_is_op`, all of which must be updated so identifiers can start with Greek letters.\"},{\"path\":\"sympy/parsing/mathematica.py:parse_mathematica\",\"confidence\":0.55,\"confidence_reason\":\"parse_mathematica (sympy/parsing/mathematica.py:63-122) is the public entry point that currently crashes on `λ`; ensuring it instantiates the updated tokenizer is part of the fix.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer\",\"confidence\":0.47,\"confidence_reason\":\"This test (sympy/parsing/tests/test_mathematica.py:107-152) exercises the tokenizer directly, so extending it with a case like `chain(\\\"λ\\\") == \\\"λ\\\"` will guard the fix.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py:test_mathematica\",\"confidence\":0.44,\"confidence_reason\":\"The high-level regression tests (sympy/parsing/tests/test_mathematica.py:26-100) confirm various inputs; adding `parse_mathematica('λ') == sympify('λ')` will capture the reported bug.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer\",\"confidence\":0.82,\"confidence_reason\":\"Lines 715-730 build the regex from `_literal`; expanding the pattern or compilation flags here determines whether Unicode letters such as λ are tokenized.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens\",\"confidence\":0.69,\"confidence_reason\":\"This method (sympy/parsing/mathematica.py:737-782) applies the regex to the user string; currently `parse_mathematica('λ')` produces no tokens and raises, so its handling of unmatched characters must be reconsidered once `_literal` changes.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._is_op\",\"confidence\":0.6,\"confidence_reason\":\"Operator detection (sympy/parsing/mathematica.py:789-797) also relies on `_literal`; updating it alongside the regex ensures Unicode names are treated as symbols rather than operators.\"}],\"raw_output_loc\":[\"Issue reproduced by reasoning over sympy/parsing/mathematica.py:684-797 and tests in sympy/parsing/tests/test_mathematica.py:26-152.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py",
+    "doc/src/explanation/active-deprecations.md"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/mathematica.py:parse_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_parser_mathematica_tokenizer",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica"
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:_get_tokenizer",
+    "sympy/parsing/mathematica.py:_from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:_is_op"
+  ]
+}

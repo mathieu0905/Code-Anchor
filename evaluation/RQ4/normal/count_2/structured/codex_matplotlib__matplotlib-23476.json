@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "src/_macosx.m"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "src/_macosx.m:View",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:updateDevicePixelRatio"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.8,
+      "confidence_reason": "At line ~1656 this method unconditionally sets figure._original_dpi = figure.dpi; during unpickling the figure already holds the scaled dpi, so this reset destroys the saved logical dpi and leads to doubling once device_pixel_ratio is applied again."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.74,
+      "confidence_reason": "Lines ~2071-2106 compute new dpi as ratio * figure._original_dpi; because __init__ overwrote _original_dpi, this multiplicative update doubles the dpi each time a macOS backend reattaches to a pickled figure."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.66,
+      "confidence_reason": "Around 3035 this method restores the figure state and then calls FigureCanvasBase(self); unless it preserves/restores _original_dpi around that call, the canvas init will reset it to the already-scaled dpi, causing the subsequent doubling."
+    },
+    {
+      "path": "src/_macosx.m:updateDevicePixelRatio",
+      "confidence": 0.44,
+      "confidence_reason": "This Objective-C method (≈1294) calls the canvas’ _set_device_pixel_ratio every time a Mac window reports its backing scale; because the saved figure’s dpi has already been scaled, this strict call path is where the user-observed doubling occurs on M1 Macs."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:updateDevicePixelRatio",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "src/_macosx.m:View"
+  ]
+}

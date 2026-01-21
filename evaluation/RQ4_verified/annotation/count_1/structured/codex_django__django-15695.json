@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/operations/models.py",
+    "django/db/migrations/state.py",
+    "django/db/backends/base/schema.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/migrations/state.py:ModelState",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/migrations/state.py:ModelState.get_index_by_name",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+      "confidence": 0.52,
+      "confidence_reason": "The crash happens when reverting and reapplying the operation because this method leaves the renamed index with the new name; it must recompute and restore the original auto-generated name."
+    },
+    {
+      "path": "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+      "confidence": 0.48,
+      "confidence_reason": "Forward application needs to handle cases where `old_name` wasn't provided (auto-generated) by deriving it from the state, so this method likely also needs adjustments."
+    },
+    {
+      "path": "django/db/migrations/state.py:ModelState.get_index_by_name",
+      "confidence": 0.35,
+      "confidence_reason": "`RenameIndex` relies on this lookup during forward/backward operations; it currently ignores implicit unique/`unique_together` indexes, so it must be enhanced to return their computed names."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name",
+      "confidence": 0.3,
+      "confidence_reason": "This helper replicates Django's auto-naming rules; `RenameIndex` should call it when the backwards path needs to recover the original name for an unnamed index."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/migrations/test_operations.py:2988-2997 (issue snippet showing RenameIndex backwards/forwards repro)"
+  ],
+  "found_entities": [
+    "django/db/migrations/operations/models.py:RenameIndex.database_backwards",
+    "django/db/migrations/operations/models.py:RenameIndex.database_forwards",
+    "django/db/migrations/state.py:ModelState.get_index_by_name",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._create_index_name",
+    "django/db/migrations/operations/models.py:RenameIndex",
+    "django/db/migrations/state.py:ModelState",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor"
+  ]
+}

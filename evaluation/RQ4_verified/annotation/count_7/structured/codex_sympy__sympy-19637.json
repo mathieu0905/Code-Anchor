@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.93,
+      "confidence_reason": "Direct source of the bug: `kern` is referenced in `hit = kern in s` before assignment when the input lacks spaces, reproducing the reported stack trace."
+    },
+    {
+      "path": "sympy/core/sympify.py:kernS._clear",
+      "confidence": 0.55,
+      "confidence_reason": "Operates on the temporary symbol via `rep = {Symbol(kern): 1}`; needs to remain consistent with any changes to how `kern` is defined/guarded inside `kernS`."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.66,
+      "confidence_reason": "Testing hook for the helper; must add a scenario that includes strings without spaces to lock in the fix and catch regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:603-706 shows `kernS` using `hit = kern in s` before `kern` exists when the string never enters the `' ' in s` branch."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ]
+}

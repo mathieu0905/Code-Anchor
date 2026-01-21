@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/messages/storage/cookie.py",
+    "django/contrib/messages/storage/base.py",
+    "django/contrib/messages/storage/session.py"
+  ],
+  "found_modules": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/base.py:BaseStorage",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/base.py:BaseStorage.add"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+      "confidence": 0.85,
+      "confidence_reason": "Uses `if obj.extra_tags` before appending, directly causing extra_tags='' to be dropped during serialization."
+    },
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+      "confidence": 0.55,
+      "confidence_reason": "Consumes serialized data and builds Message(*obj[2:]); needs to cooperate with encoder adjustments to keep empty extra_tags intact."
+    },
+    {
+      "path": "django/contrib/messages/storage/base.py:BaseStorage.add",
+      "confidence": 0.43,
+      "confidence_reason": "Creates Message(level, message, extra_tags=''); since this default value is being lost, verifying how add() populates Message is part of the fix context."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/base.py:BaseStorage.add",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/base.py:BaseStorage"
+  ]
+}

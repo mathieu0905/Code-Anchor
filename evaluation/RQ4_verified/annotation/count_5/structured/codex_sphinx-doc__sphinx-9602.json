@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/typing.py",
+    "sphinx/ext/autodoc/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:PyObject",
+    "sphinx/ext/autodoc/__init__.py:FunctionDocumenter",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/util/typing.py:restify"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.84,
+      "confidence_reason": "This function (≈lines 230‑330) walks the AST for annotations and calls `type_to_xref` on every `nodes.Text`. Its special-case for `Literal` is meant to emit literal numbers/strings/bools as `desc_sig_*` nodes; if some case (e.g. `typing.Literal[...]` inside string annotations) skips that wrapping, `True` winds up as a cross-reference."
+    },
+    {
+      "path": "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+      "confidence": 0.7,
+      "confidence_reason": "The mixin’s tokenizer (≈lines 875‑905) decides which fragments of type field text should become cross-references. Ensuring it suppresses `pending_xref` creation for literal arguments (and resumes normal behavior after the closing bracket) is key to stopping nitpick from seeing `py:class` references to literal values."
+    },
+    {
+      "path": "sphinx/util/typing.py:restify",
+      "confidence": 0.52,
+      "confidence_reason": "`restify` (≈lines 165‑270) converts actual typing objects to reST with roles. Its branch for `Literal` now appends `repr(arg)` text, but any regression here (e.g., falling through to the generic branch or quoting bools as classes) would cause literal members to be wrapped in `:py:class:`, exactly what nitpick complains about."
+    }
+  ],
+  "raw_output_loc": [
+    "See tests/test_domain_py.py::test_parse_annotation_Literal for the expected no-xref behavior that currently regresses under nitpicky builds."
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/util/typing.py:restify",
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:PyObject",
+    "sphinx/ext/autodoc/__init__.py:FunctionDocumenter"
+  ]
+}

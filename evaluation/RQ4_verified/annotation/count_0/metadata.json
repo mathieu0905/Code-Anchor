@@ -1,0 +1,316 @@
+{
+  "mode": "annotation",
+  "run_index": 0,
+  "annotation_mode": true,
+  "dataset": "swe-bench-verified",
+  "split": "test",
+  "prompt_mode": "locbench",
+  "sample_path": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/sample_batch_swebenchverified.json",
+  "instances": [
+    "django__django-14787",
+    "sphinx-doc__sphinx-9602",
+    "sphinx-doc__sphinx-7889",
+    "sympy__sympy-17139",
+    "django__django-16595",
+    "sphinx-doc__sphinx-9673",
+    "matplotlib__matplotlib-25960",
+    "django__django-11964",
+    "django__django-13112",
+    "pytest-dev__pytest-7521",
+    "scikit-learn__scikit-learn-14983",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-10051",
+    "scikit-learn__scikit-learn-26323",
+    "sphinx-doc__sphinx-7590",
+    "django__django-11149",
+    "astropy__astropy-7336",
+    "django__django-10097",
+    "django__django-16032",
+    "sympy__sympy-19346",
+    "django__django-15695",
+    "django__django-15731",
+    "sphinx-doc__sphinx-8593",
+    "django__django-14089",
+    "matplotlib__matplotlib-26342",
+    "sympy__sympy-15345",
+    "django__django-14122",
+    "astropy__astropy-8872",
+    "django__django-14170",
+    "django__django-11532",
+    "django__django-16256",
+    "matplotlib__matplotlib-24026",
+    "pydata__xarray-3993",
+    "django__django-11555",
+    "sympy__sympy-19637",
+    "django__django-16429",
+    "django__django-14011",
+    "sympy__sympy-12419",
+    "django__django-15957",
+    "sympy__sympy-24661",
+    "django__django-12663",
+    "sympy__sympy-24066",
+    "django__django-16263",
+    "django__django-13212",
+    "sphinx-doc__sphinx-8621",
+    "django__django-14855",
+    "sympy__sympy-17318",
+    "pydata__xarray-7229",
+    "sphinx-doc__sphinx-8548",
+    "matplotlib__matplotlib-24177"
+  ],
+  "max_workers": 64,
+  "extra_run_args": "",
+  "timestamp": "2025-12-05T03:15:12.887664Z",
+  "artifacts": {
+    "django__django-14787": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14787.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14787.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14787.jsonl"
+    },
+    "sphinx-doc__sphinx-9602": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-9602.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-9602.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-9602.jsonl"
+    },
+    "sphinx-doc__sphinx-7889": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-7889.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-7889.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-7889.jsonl"
+    },
+    "sympy__sympy-17139": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-17139.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-17139.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-17139.jsonl"
+    },
+    "django__django-16595": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-16595.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-16595.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-16595.jsonl"
+    },
+    "sphinx-doc__sphinx-9673": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-9673.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-9673.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-9673.jsonl"
+    },
+    "matplotlib__matplotlib-25960": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_matplotlib__matplotlib-25960.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_matplotlib__matplotlib-25960.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-matplotlib__matplotlib-25960.jsonl"
+    },
+    "django__django-11964": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-11964.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-11964.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-11964.jsonl"
+    },
+    "django__django-13112": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-13112.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-13112.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-13112.jsonl"
+    },
+    "pytest-dev__pytest-7521": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_pytest-dev__pytest-7521.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_pytest-dev__pytest-7521.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-pytest-dev__pytest-7521.jsonl"
+    },
+    "scikit-learn__scikit-learn-14983": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_scikit-learn__scikit-learn-14983.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_scikit-learn__scikit-learn-14983.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-scikit-learn__scikit-learn-14983.jsonl"
+    },
+    "pytest-dev__pytest-6197": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_pytest-dev__pytest-6197.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_pytest-dev__pytest-6197.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-pytest-dev__pytest-6197.jsonl"
+    },
+    "pytest-dev__pytest-10051": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_pytest-dev__pytest-10051.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_pytest-dev__pytest-10051.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-pytest-dev__pytest-10051.jsonl"
+    },
+    "scikit-learn__scikit-learn-26323": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_scikit-learn__scikit-learn-26323.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_scikit-learn__scikit-learn-26323.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-scikit-learn__scikit-learn-26323.jsonl"
+    },
+    "sphinx-doc__sphinx-7590": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-7590.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-7590.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-7590.jsonl"
+    },
+    "django__django-11149": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-11149.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-11149.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-11149.jsonl"
+    },
+    "astropy__astropy-7336": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_astropy__astropy-7336.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_astropy__astropy-7336.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-astropy__astropy-7336.jsonl"
+    },
+    "django__django-10097": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-10097.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-10097.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-10097.jsonl"
+    },
+    "django__django-16032": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-16032.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-16032.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-16032.jsonl"
+    },
+    "sympy__sympy-19346": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-19346.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-19346.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-19346.jsonl"
+    },
+    "django__django-15695": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-15695.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-15695.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-15695.jsonl"
+    },
+    "django__django-15731": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-15731.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-15731.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-15731.jsonl"
+    },
+    "sphinx-doc__sphinx-8593": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-8593.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-8593.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-8593.jsonl"
+    },
+    "django__django-14089": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14089.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14089.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14089.jsonl"
+    },
+    "matplotlib__matplotlib-26342": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_matplotlib__matplotlib-26342.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_matplotlib__matplotlib-26342.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-matplotlib__matplotlib-26342.jsonl"
+    },
+    "sympy__sympy-15345": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-15345.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-15345.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-15345.jsonl"
+    },
+    "django__django-14122": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14122.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14122.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14122.jsonl"
+    },
+    "astropy__astropy-8872": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_astropy__astropy-8872.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_astropy__astropy-8872.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-astropy__astropy-8872.jsonl"
+    },
+    "django__django-14170": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14170.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14170.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14170.jsonl"
+    },
+    "django__django-11532": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-11532.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-11532.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-11532.jsonl"
+    },
+    "django__django-16256": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-16256.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-16256.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-16256.jsonl"
+    },
+    "matplotlib__matplotlib-24026": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_matplotlib__matplotlib-24026.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_matplotlib__matplotlib-24026.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-matplotlib__matplotlib-24026.jsonl"
+    },
+    "pydata__xarray-3993": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_pydata__xarray-3993.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_pydata__xarray-3993.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-pydata__xarray-3993.jsonl"
+    },
+    "django__django-11555": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-11555.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-11555.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-11555.jsonl"
+    },
+    "sympy__sympy-19637": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-19637.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-19637.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-19637.jsonl"
+    },
+    "django__django-16429": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-16429.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-16429.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-16429.jsonl"
+    },
+    "django__django-14011": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14011.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14011.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14011.jsonl"
+    },
+    "sympy__sympy-12419": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-12419.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-12419.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-12419.jsonl"
+    },
+    "django__django-15957": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-15957.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-15957.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-15957.jsonl"
+    },
+    "sympy__sympy-24661": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-24661.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-24661.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-24661.jsonl"
+    },
+    "django__django-12663": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-12663.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-12663.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-12663.jsonl"
+    },
+    "sympy__sympy-24066": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-24066.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-24066.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-24066.jsonl"
+    },
+    "django__django-16263": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-16263.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-16263.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-16263.jsonl"
+    },
+    "django__django-13212": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-13212.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-13212.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-13212.jsonl"
+    },
+    "sphinx-doc__sphinx-8621": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-8621.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-8621.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-8621.jsonl"
+    },
+    "django__django-14855": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_django__django-14855.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_django__django-14855.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-django__django-14855.jsonl"
+    },
+    "sympy__sympy-17318": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sympy__sympy-17318.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sympy__sympy-17318.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sympy__sympy-17318.jsonl"
+    },
+    "pydata__xarray-7229": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_pydata__xarray-7229.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_pydata__xarray-7229.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-pydata__xarray-7229.jsonl"
+    },
+    "sphinx-doc__sphinx-8548": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_sphinx-doc__sphinx-8548.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_sphinx-doc__sphinx-8548.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-sphinx-doc__sphinx-8548.jsonl"
+    },
+    "matplotlib__matplotlib-24177": {
+      "structured": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/structured/codex_matplotlib__matplotlib-24177.json",
+      "trace": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/trace/trace_matplotlib__matplotlib-24177.jsonl",
+      "prediction": "/home/zhihao/hdd/pa4agent/LocAgent/RQ4_verified/annotation/count_0/predictions/codex-matplotlib__matplotlib-24177.jsonl"
+    }
+  }
+}

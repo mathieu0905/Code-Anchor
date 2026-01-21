@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/mock.py\",\"confidence\":0.82,\"confidence_reason\":\"TypeError in the issue occurs when _make_subclass builds __display_name__ by concatenating module/name; the logic lives around sphinx/ext/autodoc/mock.py:152-160, so this file clearly contains the faulty code.\"},{\"path\":\"tests/test_ext_autodoc_mock.py\",\"confidence\":0.54,\"confidence_reason\":\"Existing coverage already exercises generic mock usage (see lines 70-112); extending this test to replicate the failing TypeVar case is the obvious place to guard against regressions.\"},{\"path\":\"CHANGES\",\"confidence\":0.31,\"confidence_reason\":\"Sphinx typically records bug fixes in CHANGES, so any patch for this regression should be mentioned there.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject\",\"confidence\":0.76,\"confidence_reason\":\"Generic typing support flows through _MockObject (methods like __getitem__/__getattr__ create nested placeholders); TypeVar arguments originate here before reaching _make_subclass, so this class must ensure names are sanitized.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_make_subclass\",\"confidence\":0.71,\"confidence_reason\":\"The TypeError is emitted directly inside _make_subclass while building __display_name__; safeguarding this helper against non-str names (e.g., TypeVar instances) is essential.\"},{\"path\":\"tests/test_ext_autodoc_mock.py:test_MockObject\",\"confidence\":0.46,\"confidence_reason\":\"This test already covers generic subclassing; augmenting it with the failing scenario (TypeVar-based bases coming from mocked modules) will confirm the fix.\"}],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/mock.py:_make_subclass\",\"confidence\":0.74,\"confidence_reason\":\"Needs to coerce name/module to strings before concatenation so TypeVar inputs supplied by generics don’t trigger TypeError.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject.__getitem__\",\"confidence\":0.58,\"confidence_reason\":\"This is where parameterized generics pass TypeVar keys onward; ensuring the key is normalized (and perhaps forwarding a safe module string) prevents bad values from entering _make_subclass.\"},{\"path\":\"sphinx/ext/autodoc/mock.py:_MockObject.__getattr__\",\"confidence\":0.52,\"confidence_reason\":\"Attribute access constructs the proxies whose names feed _make_subclass; tightening the string handling here (e.g., when attrs originate from typing constructs) avoids similar crashes.\"}],\"raw_output_loc\":[\"sphinx/ext/autodoc/mock.py:120-190\",\"tests/test_ext_autodoc_mock.py:70-112\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py",
+    "tests/test_ext_autodoc_mock.py",
+    "CHANGES"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "tests/test_ext_autodoc_mock.py:test_MockObject"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:__getitem__",
+    "sphinx/ext/autodoc/mock.py:__getattr__"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py"
+  ],
+  "found_modules": [
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "django/utils/http.py:parse_http_date",
+    "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+    "tests/utils_tests/test_http.py:test_parsing_rfc850"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/http.py:parse_http_date",
+      "confidence": 0.93,
+      "confidence_reason": "Function currently adds 1900 or 2000 based solely on two-digit thresholds (lines ~185-195); must be changed to compute the proper year relative to the current date per RFC 7231."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+      "confidence": 0.6,
+      "confidence_reason": "Existing test asserts fixed 2037 result for a '37' year, which will change once the new 50-year-maximum rule is implemented; needs revision or replacement to assert the new logic."
+    },
+    {
+      "path": "tests/utils_tests/test_http.py:test_parsing_rfc850",
+      "confidence": 0.47,
+      "confidence_reason": "Uses an RFC 850 styled date with two-digit year; once logic changes, this test (and potentially new ones) must ensure RFC 850 parsing still works with dynamic year handling."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "tests/utils_tests/test_http.py:test_parsing_year_less_than_70",
+    "tests/utils_tests/test_http.py:test_parsing_rfc850",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests"
+  ]
+}

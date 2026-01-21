@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:module",
+    "sympy/ntheory/tests/test_residue.py:module",
+    "doc/src/modules/ntheory.rst:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+      "confidence": 0.88,
+      "confidence_reason": "Top-level routine responsible for solving x**n = a (mod p); currently no early return when a % p == 0, causing the omission of the root x ≡ 0."
+    },
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+      "confidence": 0.45,
+      "confidence_reason": "Helper that enumerates roots when n | p-1; when invoked with s ≡ 0 it needs to ensure the zero root is included in the list (especially when all_roots=True)."
+    },
+    {
+      "path": "sympy/ntheory/tests/test_residue.py:test_residue",
+      "confidence": 0.4,
+      "confidence_reason": "Aggregates assertions for nthroot_mod; needs an explicit test such as nthroot_mod(17*17, 5, 17, True) to confirm 0 is returned."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: nthroot_mod(17*17, 5, 17) should include 0 modulo 17 but currently omits it when a % p == 0."
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/tests/test_residue.py:test_residue",
+    "sympy/ntheory/residue_ntheory.py:module",
+    "sympy/ntheory/tests/test_residue.py:module",
+    "doc/src/modules/ntheory.rst:nthroot_mod"
+  ]
+}

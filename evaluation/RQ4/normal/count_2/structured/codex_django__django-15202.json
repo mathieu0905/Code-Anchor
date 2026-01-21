@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:Field.run_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.86,
+      "confidence_reason": "This method catches ValidationError but lets ValueError from urlsplit() bubble; wrapping those calls will prevent the reported crash."
+    },
+    {
+      "path": "django/forms/fields.py:Field.run_validators",
+      "confidence": 0.57,
+      "confidence_reason": "Function orchestrates validator execution during URLField.clean(); depending on fix, it might need to guard against unexpected ValueError or document expectations."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+      "confidence": 0.41,
+      "confidence_reason": "Adding the failing input (e.g. '////]@N.AN') to this test ensures clean() emits ValidationError, reproducing the reported bug."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: forms.URLField().clean('////]@N.AN') -> ValueError from urllib.parse.urlsplit via django/core/validators.py."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/forms/fields.py:Field.run_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:URLField",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ]
+}

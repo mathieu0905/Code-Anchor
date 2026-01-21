@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/validators.py\",\"confidence\":0.82,\"confidence_reason\":\"URLValidator.__call__ performs multiple urlsplit() calls after regex validation (lines ~117, 130, 142). The IPv6 and hostname checks aren’t wrapped in try/except, so urllib.parse.ValueError propagates during URLField.clean — exactly the stack in the report.\"},{\"path\":\"django/forms/fields.py\",\"confidence\":0.51,\"confidence_reason\":\"Field.clean()/run_validators() execute the validators for URLField. Since run_validators only traps ValidationError, any ValueError raised deeper bubbles out. A defensive fix here (or in URLField-specific code) could also enforce the contract that forms only raise ValidationError.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py\",\"confidence\":0.44,\"confidence_reason\":\"Regression coverage for malformed inputs like '////]@N.AN' belongs with existing URLField tests, ensuring future clean() calls keep raising ValidationError instead of ValueError.\"],\"found_modules\":[{\"path\":\"django/core/validators.py:URLValidator\",\"confidence\":0.82,\"confidence_reason\":\"This class handles URLField’s default validation. Its __call__ method currently lets ValueError escape when parsing hostnames/IPs post-regex check, so adjustments must happen here.\"},{\"path\":\"django/forms/fields.py:Field\",\"confidence\":0.5,\"confidence_reason\":\"Field.run_validators is the gateway through which ValueError leaks to end users; reinforcing this method (or a URLField override) is another plausible fix location if caller-level wrapping is preferred.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest\",\"confidence\":0.44,\"confidence_reason\":\"URLFieldTest already exercises valid/invalid inputs; adding a case for '////]@N.AN' would reproduce the bug and guard the fix.\"}],\"found_functions\":[{\"path\":\"django/core/validators.py:URLValidator.__call__\",\"confidence\":0.83,\"confidence_reason\":\"After regex validation succeeds it directly calls urlsplit() for IPv6/hostname checks without guarding ValueError, causing the crash; wrapping these calls to raise ValidationError preserves expected behavior.\"},{\"path\":\"django/forms/fields.py:Field.run_validators\",\"confidence\":0.51,\"confidence_reason\":\"This method assumes validators only raise ValidationError; if URLValidator continues to leak ValueError, defensive wrapping here would prevent the observed traceback. Worth evaluating while fixing the validator.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid\",\"confidence\":0.44,\"confidence_reason\":\"Extending this test to cover '////]@N.AN' ensures URLField.clean raises ValidationError for the problematic input and documents the regression.\"}],\"raw_output_loc\":[\"forms.URLField().clean('////]@N.AN') currently raises urllib.parse.ValueError from URLValidator, see django/core/validators.py urlsplit() usage.\"]}"
+  ],
+  "found_files": [
+    "django/core/validators.py",
+    "django/forms/fields.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "django/forms/fields.py:Field",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ],
+  "found_entities": [
+    "django/core/validators.py:__call__",
+    "django/forms/fields.py:run_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:test_urlfield_clean_invalid"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "docs/cli.rst",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "src/flask/cli.py:module",
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.88,
+      "confidence_reason": "This function currently builds the rows and column widths for `flask routes`; it must be extended to compute and print the domain/subdomain for each `Rule`."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.expect_order",
+      "confidence": 0.57,
+      "confidence_reason": "The helper slices each output row starting at column 0 to compare endpoint names; with a new leading Domain column this logic will fail and must change to skip or assert the domain column."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_simple",
+      "confidence": 0.5,
+      "confidence_reason": "This primary test verifies the `flask routes` table; it should be expanded to assert the displayed domains/subdomains once the CLI prints them."
+    }
+  ],
+  "raw_output_loc": [
+    "Routes command implementation: src/flask/cli.py lines 988-1036 currently prints only Endpoint/Methods/Rule.",
+    "CLI test coverage: tests/test_cli.py lines 432-500 validate the two-line header plus row ordering assumptions.",
+    "Docs entry point: docs/cli.rst describes CLI commands and needs to mention the enhanced `flask routes` output."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "src/flask/cli.py:module",
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface"
+  ]
+}

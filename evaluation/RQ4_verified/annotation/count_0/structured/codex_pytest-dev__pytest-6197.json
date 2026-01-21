@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/python.py\",\"confidence\":0.74,\"confidence_reason\":\"Python collection plugin lives here; its `pytest_collect_file` function now appends `\\\"__init__.py\\\"` to the glob list, which directly matches the regression where every package `__init__` gets collected.\"},{\"path\":\"src/_pytest/main.py\",\"confidence\":0.48,\"confidence_reason\":\"Session-level collection (`Session._collectfile`, `_recurse`) is what walks the tree and invokes the python plugin on each file; any change to when `__init__.py` should be considered will likely need an adjustment or at least careful coordination here.\"},{\"path\":\"testing/test_collection.py\",\"confidence\":0.41,\"confidence_reason\":\"Contains the existing regression tests around package discovery (e.g. `test_collect_init_tests`, `test_collect_pyargs_with_testpaths`); adding/adjusting tests to cover the unwanted `__init__.py` imports should happen in this suite.\"],\"found_modules\":[{\"path\":\"src/_pytest/python.py:<module>\",\"confidence\":0.74,\"confidence_reason\":\"The module itself defines the hooks that decide whether `.py` files—including `__init__.py`—turn into collectors; the regression stems from logic added here.\"},{\"path\":\"src/_pytest/python.py:Package\",\"confidence\":0.55,\"confidence_reason\":\"`Package.collect` is responsible for yielding the `__init__.py` module only when it matches `python_files`; verifying/fixing that interaction (and ensuring packages without matching tests are skipped) centers on this class.\"},{\"path\":\"src/_pytest/main.py:Session\",\"confidence\":0.48,\"confidence_reason\":\"`Session` orchestrates file traversal and caches package roots; its `_collectfile` and related helpers may need to enforce the intended filtering or cooperate with the python plugin fix.\"],\"found_functions\":[{\"path\":\"src/_pytest/python.py:pytest_collect_file\",\"confidence\":0.82,\"confidence_reason\":\"This hook now unconditionally allows `__init__.py` by tacking the literal onto the pattern list; reversing or refining that change is the obvious lever to stop collecting random package initializers.\"},{\"path\":\"src/_pytest/python.py:Package.collect\",\"confidence\":0.56,\"confidence_reason\":\"Ensures that a package’s `__init__.py` only turns into a `Module` when it matches `python_files`; reviewing why this safeguard was bypassed (and possibly reinforcing it) goes through this method.\"},{\"path\":\"src/_pytest/main.py:Session._collectfile\",\"confidence\":0.47,\"confidence_reason\":\"Every filesystem entry flows through `_collectfile`, which calls `pytest_collect_file`; if `__init__.py` should be skipped earlier or needs a special-case around `_initialpaths`, this is where the change would be wired in.\"}],\"raw_output_loc\":[\"Relevant tests already exist in testing/test_collection.py (`test_collect_init_tests`, `test_collect_pyargs_with_testpaths`) and likely need updates to lock in the expected behavior.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:<module>",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:collect",
+    "src/_pytest/main.py:_collectfile"
+  ]
+}

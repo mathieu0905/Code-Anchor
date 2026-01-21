@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "src/_pytest/assertion/rewrite.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:_pytest.python",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/assertion/rewrite.py:AssertionRewritingHook",
+    "src/_pytest/python.py:python",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collect"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.86,
+      "confidence_reason": "Adds `\"__init__.py\"` to the `python_files` patterns for non-explicit paths, which makes pytest import every package initializer under the root."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.63,
+      "confidence_reason": "Calls `_mount_obj_if_needed()` (importing the package) before checking whether `__init__.py` should yield tests; adjusting this logic could avoid executing arbitrary packages."
+    },
+    {
+      "path": "src/_pytest/main.py:Session._collect",
+      "confidence": 0.52,
+      "confidence_reason": "Responsible for locating and dispatching each file to `pytest_collect_file`; adding conditions here can prevent random `__init__.py` files from being sent to the importer."
+    }
+  ],
+  "raw_output_loc": [
+    "Key regression site: src/_pytest/python.py:181 expands patterns to include \"__init__.py\" even for auto-discovered files."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collect",
+    "src/_pytest/python.py:python",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/assertion/rewrite.py:AssertionRewritingHook"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "django/contrib/postgres/validators.py",
+    "tests/forms_tests/tests/test_validators.py",
+    "tests/postgres_tests/test_hstore.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:BaseValidator",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/contrib/postgres/validators.py:KeysValidator",
+    "django/core/validators.py:BaseValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:BaseValidator.__call__",
+      "confidence": 0.74,
+      "confidence_reason": "This method assembles the params dict used whenever comparison-based validators fail; verifying that 'value' is present here solves most of the issue."
+    },
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.68,
+      "confidence_reason": "RegexValidator raises ValidationError for many helper functions (validate_email, validate_slug, etc.); its raise statement must include the input value so %(value)s works across those helpers."
+    },
+    {
+      "path": "django/contrib/postgres/validators.py:KeysValidator.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "This function raises ValidationError for missing/extra keys but currently omits 'value' from params, preventing custom %(value)s messages for HStore validators."
+    }
+  ],
+  "raw_output_loc": [
+    "Docs reference of %(value)s placeholder: docs/ref/validators/#writing-validators"
+  ],
+  "found_entities": [
+    "django/core/validators.py:BaseValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__",
+    "django/core/validators.py:BaseValidator",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/contrib/postgres/validators.py:KeysValidator"
+  ]
+}

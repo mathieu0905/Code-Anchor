@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py",
+    "doc/src/modules/solvers/solvers.rst"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic._is_univariate"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+      "confidence": 0.9,
+      "confidence_reason": "The bug stems from allowing a single univariate Groebner element even when multiple generators are requested, returning partial tuples like (1,) instead of rejecting infinite solution requests; the len(univariate) and len(gens) guard belongs here."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._is_univariate",
+      "confidence": 0.58,
+      "confidence_reason": "This helper filters Groebner basis elements; ensuring it is only used when the final generator set matches the polynomial’s variables is key to distinguishing legit zero-dimensional cases from underdetermined ones."
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.63,
+      "confidence_reason": "Adding regression tests for solve_poly_system((x-1,), x, y) and ((y-1,), x, y) ensures NotImplemented is raised, directly covering the reported failure."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic._is_univariate",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system"
+  ]
+}

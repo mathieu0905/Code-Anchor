@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.82,\"confidence_reason\":\"Documenter.filter_members (sphinx/ext/autodoc/__init__.py:992-1065) determines whether data members are documented by checking attr_docs with the current class namespace only; inherited attributes never match, so this file clearly needs the fix.\"},{\"path\":\"sphinx/ext/autodoc/importer.py\",\"confidence\":0.58,\"confidence_reason\":\"get_class_members (sphinx/ext/autodoc/importer.py:285-378) builds ObjectMember entries and attaches docstrings/class_ info for inherited attributes; if autodoc ignores that namespace data, changes here or coordination with it may be required.\"},{\"path\":\"sphinx/pycode/__init__.py\",\"confidence\":0.46,\"confidence_reason\":\"ModuleAnalyzer stores attr_docs keyed by (qualname, attr) (sphinx/pycode/__init__.py:174-206); understanding or extending how the cache is queried may be part of the fix so inherited namespaces can be resolved.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter\",\"confidence\":0.8,\"confidence_reason\":\"Documenter orchestrates autodoc’s filtering; its filter_members implementation (lines 992-1082) only queries attr_docs by the derived class namespace, which is exactly the faulty behavior described.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter\",\"confidence\":0.55,\"confidence_reason\":\"ClassDocumenter.get_object_members (around lines 2232-2290) populates ObjectMember.class_; leveraging that information to look up base-class namespaces is likely necessary to honor :inherited-members: for data attributes.\"},{\"path\":\"sphinx/pycode/__init__.py:ModuleAnalyzer\",\"confidence\":0.44,\"confidence_reason\":\"ModuleAnalyzer.analyze/find_attr_docs (lines 174-205) defines how docstring comments are cached by namespace; any solution must account for or possibly adjust this mapping to let derived classes locate base-class comments.\"],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.filter_members\",\"confidence\":0.82,\"confidence_reason\":\"This method (sphinx/ext/autodoc/__init__.py:992-1082) computes `isattr` and whether to keep a member solely via `(namespace, membername)` lookups, so it is the direct source of inherited attributes being skipped.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members\",\"confidence\":0.56,\"confidence_reason\":\"Located near lines 2239-2290, it retrieves ObjectMember entries with class_ metadata; modifications here may be needed to pass base-class namespace information down so filter_members can consult the correct attr_docs key.\"},{\"path\":\"sphinx/pycode/__init__.py:ModuleAnalyzer.find_attr_docs\",\"confidence\":0.45,\"confidence_reason\":\"This method (sphinx/pycode/__init__.py:196-203) provides the `(qualname, attr)` cache mentioned in the issue; ensuring inherited lookups use or augment this cache is essential for the bug fix.\"}],\"raw_output_loc\":[\"sphinx/ext/autodoc/__init__.py:992-1082 explains the namespace-only attr_docs lookup that drops inherited data attributes.\",\"sphinx/ext/autodoc/importer.py:285-378 shows how ObjectMember.class_ and docstrings are set for attributes from base classes.\",\"sphinx/pycode/__init__.py:174-205 documents how ModuleAnalyzer caches attr_docs by (namespace, attrname).\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:filter_members",
+    "sphinx/ext/autodoc/__init__.py:get_object_members",
+    "sphinx/pycode/__init__.py:find_attr_docs"
+  ]
+}

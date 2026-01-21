@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/mathematica.py\",\"confidence\":0.86,\"confidence_reason\":\"MathematicaParser defines `_literal = r\\\"[A-Za-z][A-Za-z0-9]*\\\"` (line 684) and builds the tokenizer from it; this ASCII-only regex is the root cause of Greek identifiers failing.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py\",\"confidence\":0.56,\"confidence_reason\":\"Existing Mathematica parser regression tests live here; adding a test for `parse_mathematica('λ')` is the natural way to capture the bug and verify the fix.\"},{\"path\":\"doc/src/modules/parsing.rst\",\"confidence\":0.32,\"confidence_reason\":\"Documentation for `parse_mathematica` may need to mention updated identifier support or examples using Greek letters once the parser is fixed.\"],\"found_modules\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser\",\"confidence\":0.83,\"confidence_reason\":\"This class encapsulates tokenization/AST conversion; updating its identifier handling fixes the reported SyntaxError.\"},{\"path\":\"sympy/parsing/mathematica.py:parse_mathematica\",\"confidence\":0.62,\"confidence_reason\":\"The public entry point instantiates `MathematicaParser`; any adjustments (e.g., passing options) to support Unicode need to start here.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py:test_mathematica\",\"confidence\":0.4,\"confidence_reason\":\"Test helper verifies translator behavior and is the right place to assert Unicode identifiers now parse successfully.\"],\"found_functions\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer\",\"confidence\":0.82,\"confidence_reason\":\"Compiles the regex combining `_literal` with operators; widening `_literal` or injecting Unicode-aware character classes here is essential so Greek letters tokenize.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens\",\"confidence\":0.71,\"confidence_reason\":\"Consumes the tokenizer output and raises syntax errors when nothing matches; may require logic to treat unmatched Unicode glyphs as identifiers once `_literal` is updated.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._is_op\",\"confidence\":0.63,\"confidence_reason\":\"Uses `_literal` to decide whether a token is an operator; must stay consistent with the updated identifier regex so Greek tokens aren’t misclassified as operators.\"],\"raw_output_loc\":[\"sympy/parsing/mathematica.py:684 `_literal = r\\\"[A-Za-z][A-Za-z0-9]*\\\"` excludes Greek letters.\",\"sympy/parsing/mathematica.py:715-729 `_get_tokenizer` builds the regex strictly from `_literal`, so Unicode identifiers never become tokens.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/mathematica.py:parse_mathematica",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica"
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:_get_tokenizer",
+    "sympy/parsing/mathematica.py:_from_mathematica_to_tokens",
+    "sympy/parsing/mathematica.py:_is_op"
+  ]
+}

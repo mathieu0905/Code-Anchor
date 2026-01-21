@@ -1,0 +1,52 @@
+diff --git a/django/utils/datastructures.py b/django/utils/datastructures.py
+index 871b016..b72e4d0 100644
+--- a/django/utils/datastructures.py
++++ b/django/utils/datastructures.py
+@@ -25,6 +25,9 @@ class OrderedSet:
+     def __iter__(self):
+         return iter(self.dict)
+ 
++    def __reversed__(self):
++        return reversed(list(self.dict.keys()))
++
+     def __contains__(self, item):
+         return item in self.dict
+ 
+diff --git a/docs/ref/utils.txt b/docs/ref/utils.txt
+index 485009b..9375815 100644
+--- a/docs/ref/utils.txt
++++ b/docs/ref/utils.txt
+@@ -98,6 +98,18 @@ need to distinguish caches by the ``Accept-language`` header.
+     cache, this means that we have to build the response once to get at the
+     Vary header and so at the list of headers to use for the cache key.
+ 
++``django.utils.datastructures``
++===============================
++
++.. module:: django.utils.datastructures
++   :synopsis: Useful data structures.
++
++.. class:: OrderedSet(iterable=None)
++
++    A set which keeps the ordering of the inserted items. It supports the
++    :func:`reversed` built-in to iterate over its items in reverse insertion
++    order.
++
+ ``django.utils.dateparse``
+ ==========================
+ 
+diff --git a/tests/utils_tests/test_datastructures.py b/tests/utils_tests/test_datastructures.py
+index 45d172f..a22e015 100644
+--- a/tests/utils_tests/test_datastructures.py
++++ b/tests/utils_tests/test_datastructures.py
+@@ -55,6 +55,10 @@ class OrderedSetTests(SimpleTestCase):
+         s.add(2)
+         self.assertEqual(len(s), 2)
+ 
++    def test_reversed(self):
++        s = OrderedSet([1, 2, 3])
++        self.assertEqual(list(reversed(s)), [3, 2, 1])
++
+ 
+ class MultiValueDictTests(SimpleTestCase):
+ 

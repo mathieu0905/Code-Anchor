@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_units.py",
+    "xarray/tests/test_dataset.py",
+    "doc/whats-new.rst",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.93,
+      "confidence_reason": "The method definition at ~line 3993 currently takes dim as its public keyword; this is the root of the inconsistency and the logic that forwards to Dataset.integrate."
+    },
+    {
+      "path": "xarray/tests/test_units.py:TestDataArray.test_computation",
+      "confidence": 0.73,
+      "confidence_reason": "Parameterization around line 4226 calls method(\"integrate\", dim=\"x\"), so the test suite must be updated to use coord and possibly check deprecation behavior."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.64,
+      "confidence_reason": "This regression test (~line 7760) exercises DataArray.integrate only positionally; it should be extended/adjusted to cover the coord keyword or any new fallback behavior."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_trapz_datetime",
+      "confidence": 0.56,
+      "confidence_reason": "Datetime-specific integration tests (~line 7848) likewise need to ensure the coord keyword works (and catch any warning semantics) for datetime axes."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue context: inconsistent keyword name for DataArray.integrate vs Dataset.integrate (see problem statement)."
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray"
+  ]
+}

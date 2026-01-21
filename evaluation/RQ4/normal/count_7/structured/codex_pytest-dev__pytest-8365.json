@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/tmpdir.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:TempdirFactory",
+    "testing/test_tmpdir.py:TestConfigTmpdir",
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+      "confidence": 0.88,
+      "confidence_reason": "This method constructs the numbered base directory using the raw username (line 114) and creates it with Path.mkdir(exist_ok=True), leading to failures when the username embeds path separators; sanitization or `parents=True` logic must be added here."
+    },
+    {
+      "path": "src/_pytest/tmpdir.py:get_user",
+      "confidence": 0.83,
+      "confidence_reason": "get_user() (lines 151-160) is the sole helper returning usernames from getpass; adjusting it to normalize/remove characters that are invalid in directory names prevents bad input from propagating into TempPathFactory."
+    },
+    {
+      "path": "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env",
+      "confidence": 0.57,
+      "confidence_reason": "This test (lines 188-207) already manipulates environment variables to exercise tmpdir’s getpass fallbacks; extending or adding a nearby test to set LOGNAME/USERNAME to a value like 'contoso\\john_doe' will reproduce the reported crash and guard the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Key failure site: src/_pytest/tmpdir.py:114-122 builds rootdir = temproot.joinpath(f\"pytest-of-{user}\") without sanitizing `user`.",
+    "Related regression tests live near testing/test_tmpdir.py:188-250, covering get_user fallbacks and tmpdir factory behaviours."
+  ],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env",
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:TempdirFactory",
+    "testing/test_tmpdir.py:TestConfigTmpdir"
+  ]
+}

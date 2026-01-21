@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/mail/utils.py\",\"confidence\":0.92,\"confidence_reason\":\"Contains CachedDnsName (lines 7-20) which returns the raw hostname for DNS_NAME; converting this cached value to IDNA punycode would prevent non-ASCII domains from reaching Message-ID generation.\"},{\"path\":\"django/core/mail/message.py\",\"confidence\":0.88,\"confidence_reason\":\"EmailMessage.message() (around lines 236-266) creates the Message-ID header with make_msgid(domain=DNS_NAME); this is where the failing header is assembled and where the domain could be normalized before encoding.\"},{\"path\":\"tests/mail/tests.py\",\"confidence\":0.74,\"confidence_reason\":\"MailTests already exercise header encoding behavior; adding a regression test that patches DNS_NAME and asserts the punycode Message-ID (per issue reproduction) belongs here.\"},{\"path\":\"django/core/mail/backends/smtp.py\",\"confidence\":0.6,\"confidence_reason\":\"EmailBackend.open() (lines 45-76) reuses DNS_NAME.get_fqdn() for the SMTP HELO hostname; if DNS_NAME now emits punycode, this module may need adjustment or verification alongside the fix.\"],\"found_modules\":[{\"path\":\"django/core/mail/utils.py:CachedDnsName\",\"confidence\":0.92,\"confidence_reason\":\"This helper encapsulates the cached hostname used across mail; ensuring its __str__/get_fqdn output is punycoded would solve the reported Message-ID failure at the source.\"},{\"path\":\"django/core/mail/message.py:EmailMessage\",\"confidence\":0.88,\"confidence_reason\":\"EmailMessage.message() handles Date/Message-ID headers and currently passes DNS_NAME through unchanged, so it is a prime location to enforce ASCII-safe IDs if utils aren’t updated.\"},{\"path\":\"tests/mail/tests.py:MailTests\",\"confidence\":0.74,\"confidence_reason\":\"Regression coverage for unicode DNS handling fits naturally into MailTests where other encoding cases (e.g., test_encoding, test_unicode_headers) are defined.\"},{\"path\":\"django/core/mail/backends/smtp.py:EmailBackend\",\"confidence\":0.6,\"confidence_reason\":\"EmailBackend uses DNS_NAME for HELO; if CachedDnsName changes behavior this class might require tweaks or at least validation to keep SMTP handshakes ASCII-compliant.\"],\"found_functions\":[{\"path\":\"django/core/mail/utils.py:CachedDnsName.get_fqdn\",\"confidence\":0.92,\"confidence_reason\":\"Currently returns socket.getfqdn() verbatim; adjusting this method to encode the hostname via IDNA before caching directly addresses the crash described in the issue.\"},{\"path\":\"django/core/mail/message.py:EmailMessage.message\",\"confidence\":0.88,\"confidence_reason\":\"Sets msg['Message-ID'] = make_msgid(domain=DNS_NAME); converting DNS_NAME to punycode or ensuring a safe domain string here would prevent forbid_multi_line_headers from raising during iso-8859-1 encoding.\"},{\"path\":\"tests/mail/tests.py:MailTests.test_unicode_dns\",\"confidence\":0.74,\"confidence_reason\":\"Needs to be introduced per the issue’s suggested test (patch DNS_NAME to '漢字', build a message with iso-8859-1 encoding, and assert the punycode domain in Message-ID).\"},{\"path\":\"django/core/mail/backends/smtp.py:EmailBackend.open\",\"confidence\":0.6,\"confidence_reason\":\"Passes DNS_NAME.get_fqdn() to smtplib.SMTP; once DNS_NAME is punycoded this method may need verification or adjustments, so it is a secondary candidate for modification.\"],\"raw_output_loc\":[\"Traceback references django/core/mail/message.py lines 157 and 260 showing Message-ID encoding failure when DNS_NAME contains non-ASCII.\",\"Issue description suggests new regression similar to proposed test snippet for MailTests to assert 'xn--p8s937b' in Message-ID.\"]}"
+  ],
+  "found_files": [
+    "django/core/mail/utils.py",
+    "django/core/mail/message.py",
+    "tests/mail/tests.py",
+    "django/core/mail/backends/smtp.py"
+  ],
+  "found_modules": [
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/backends/smtp.py:EmailBackend"
+  ],
+  "found_entities": [
+    "django/core/mail/utils.py:get_fqdn",
+    "django/core/mail/message.py:message"
+  ]
+}

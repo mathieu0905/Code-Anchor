@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/colorbar.py\",\"confidence\":0.8,\"confidence_reason\":\"Colorbar shares the ScalarMappable’s norm and _process_values (lines 1065–1115) writes vmin/vmax=0/1 whenever the norm is temporarily unscaled, which corrupts LogNorm when autoscale fires while the colorbar is linked.\"},{\"path\":\"lib/matplotlib/cm.py\",\"confidence\":0.62,\"confidence_reason\":\"ScalarMappable.autoscale/autoscale_None (lines 638–658) invoke norm.autoscale with callbacks active, so a colorbar sees the transient None bounds and mutates the shared norm; coordinating here is essential.\"},{\"path\":\"lib/matplotlib/colors.py\",\"confidence\":0.45,\"confidence_reason\":\"LogNorm.__call__ (around lines 1684–1705) is where the observable ValueError is raised once vmin is forced to zero, so edge handling or validation changes may be required after upstream fixes.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/colorbar.py:Colorbar\",\"confidence\":0.8,\"confidence_reason\":\"Colorbar.update_normal/_process_values mutate the shared norm (lines 493–519 and 1065–1115) while reacting to mappable changes, making this class central to preserving positive log limits when the norm is retargeted.\"},{\"path\":\"lib/matplotlib/cm.py:ScalarMappable\",\"confidence\":0.63,\"confidence_reason\":\"ScalarMappable orchestrates norm assignment, callbacks, and autoscaling; its current behavior allows the colorbar to react while limits are cleared, so adjustments are likely needed here.\"},{\"path\":\"lib/matplotlib/colors.py:LogNorm\",\"confidence\":0.45,\"confidence_reason\":\"The LogNorm class enforces finiteness of t_vmin/t_vmax; ensuring it tolerates or masks transient invalid bounds is part of the fix surface.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/colorbar.py:Colorbar._process_values\",\"confidence\":0.82,\"confidence_reason\":\"Sets self.norm.vmin/vmax to 0/1 at lines 1103–1111 when the norm is unscaled; because the Norm object is shared, this permanently injects invalid values into LogNorm during autoscale with a colorbar attached.\"},{\"path\":\"lib/matplotlib/colorbar.py:Colorbar.update_normal\",\"confidence\":0.7,\"confidence_reason\":\"Lines 493–519 resync the colorbar every time the mappable announces a change; when ScalarMappable.autoscale clears vmin/vmax, this method currently triggers _process_values and overwrites the norm, so guarding or copying likely belongs here.\"},{\"path\":\"lib/matplotlib/cm.py:ScalarMappable.autoscale\",\"confidence\":0.6,\"confidence_reason\":\"Lines 638–648 call norm.autoscale without blocking callbacks, so colorbar updates run mid-autoscale and see None limits; wrapping this in a callback block or staging notifications would prevent the race.\"},{\"path\":\"lib/matplotlib/colors.py:LogNorm.__call__\",\"confidence\":0.42,\"confidence_reason\":\"Lines 1684–1705 raise the reported 'Invalid vmin or vmax' once t_vmin/t_vmax become nonfinite, so understanding or adjusting this guard is necessary after upstream behavior changes.\"}],\"raw_output_loc\":[\"Repro trace reaches lib/matplotlib/colors.py:1694 after Colorbar.update_normal (colorbar.py:493–519) and _process_values (lines 1065–1115) mutate the shared norm while ScalarMappable.autoscale (cm.py:638–658) is clearing limits.\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colors.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:LogNorm"
+  ],
+  "found_entities": [
+    "lib/matplotlib/colorbar.py:_process_values",
+    "lib/matplotlib/colorbar.py:update_normal",
+    "lib/matplotlib/cm.py:autoscale",
+    "lib/matplotlib/colors.py:__call__"
+  ]
+}

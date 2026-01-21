@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict",
+    "sklearn/isotonic.py:IsotonicRegression.transform"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+      "confidence": 0.9,
+      "confidence_reason": "Line 763 performs `proba[:, class_idx] = calibrator.predict(this_pred)` and assumes the calibrator returns a flat numpy array; when `IsotonicRegression.predict` produces a pandas Series/DataFrame, broadcasting fails, so this method must coerce the output."
+    },
+    {
+      "path": "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+      "confidence": 0.52,
+      "confidence_reason": "Lines 455-481 compute `mean_proba` by summing the `_CalibratedClassifier` outputs; if those outputs remain pandas objects the accumulation/division logic misbehaves, so this function is part of the area needing adjustment."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.predict",
+      "confidence": 0.73,
+      "confidence_reason": "Lines 400-413 simply return `self.transform(T)`, so when `transform` obeys the pandas output setting the `predict` result ceases to be a 1-D ndarray, violating the expectations of calibration and other consumers."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.transform",
+      "confidence": 0.58,
+      "confidence_reason": "Lines 363-398 produce the raw `res` array before `_SetOutputMixin` auto-wraps it; to keep calibration working we may need to alter how this method interacts with `set_output` (e.g., bypass auto wrapping or provide metadata so `predict` still returns ndarrays)."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace in the issue hits sklearn/calibration.py:764 (`proba[:, class_idx] = calibrator.predict(this_pred)`) when isotonic regression outputs a pandas column under `set_config(transform_output=\"pandas\")`."
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:CalibratedClassifierCV.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.predict",
+    "sklearn/isotonic.py:IsotonicRegression.transform",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ]
+}

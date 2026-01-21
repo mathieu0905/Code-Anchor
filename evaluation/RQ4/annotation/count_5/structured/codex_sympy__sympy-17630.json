@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/dense.py",
+    "sympy/matrices/expressions/blockmatrix.py",
+    "sympy/matrices/immutable.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/dense.py:DenseMatrix",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/immutable.py:ImmutableDenseMatrix",
+    "sympy/matrices/dense.py:DenseMatrix._eval_matrix_mul",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+    "sympy/matrices/expressions/blockmatrix.py:bc_matmul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/dense.py:DenseMatrix._eval_matrix_mul",
+      "confidence": 0.78,
+      "confidence_reason": "The entry-wise accumulation uses `Add(*vec)` (lines ~300–330), and we can see from `python - <<'PY' ... B.blocks*B.blocks` that it returns scalar `Zero` objects for off-diagonal blocks. This function should detect MatrixExpr operands and fall back to the matrix-safe reducer already used in the TypeError branch."
+    },
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+      "confidence": 0.65,
+      "confidence_reason": "This method simply wraps `self.blocks*other.blocks` back into a BlockMatrix. Because the underlying product now contains plain zeros, the constructor or this method must convert them back into appropriately sized ZeroMatrix blocks (or ensure the product never collapses), otherwise repeated block multiplication fails."
+    },
+    {
+      "path": "sympy/matrices/expressions/blockmatrix.py:bc_matmul",
+      "confidence": 0.45,
+      "confidence_reason": "`block_collapse` relies on `bc_matmul` to chain `_blockmul` results. Once any intermediate block becomes a scalar zero, `bc_matmul` feeds it into `_blockmul`, immediately triggering the AttributeError reported in the issue. Guarding here (e.g. normalizing zero blocks before the next multiply) would also solve the symptom."
+    }
+  ],
+  "raw_output_loc": [
+    "python - <<'PY' snippet: computing `prod = BlockMatrix(...).blocks * ...` showed off-diagonal entries of type `<class 'sympy.core.numbers.Zero'>`, confirming DenseMatrix._eval_matrix_mul collapses ZeroMatrix blocks to scalars and causes the later AttributeError."
+  ],
+  "found_entities": [
+    "sympy/matrices/dense.py:DenseMatrix._eval_matrix_mul",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix._blockmul",
+    "sympy/matrices/expressions/blockmatrix.py:bc_matmul",
+    "sympy/matrices/dense.py:DenseMatrix",
+    "sympy/matrices/expressions/blockmatrix.py:BlockMatrix",
+    "sympy/matrices/immutable.py:ImmutableDenseMatrix"
+  ]
+}

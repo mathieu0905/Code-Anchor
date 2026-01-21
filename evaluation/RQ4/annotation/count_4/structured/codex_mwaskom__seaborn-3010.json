@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_stats/regression.py\",\"confidence\":0.86,\"confidence_reason\":\"Defines the `PolyFit` stat; `_fit_predict` (lines 45-55) feeds raw `x`/`y` vectors to `np.polyfit` without dropping nulls, matching the stack trace location.\"},{\"path\":\"tests/_stats/test_regression.py\",\"confidence\":0.61,\"confidence_reason\":\"Hosts `TestPolyFit` (lines 25-79); needs a new regression test showing that PolyFit should ignore missing observations before fitting.\"},{\"path\":\"seaborn/_core/groupby.py\",\"confidence\":0.33,\"confidence_reason\":\"`GroupBy.apply` (lines 144-171) is the machinery delivering grouped dataframes to stats; if missing-value filtering is centralized, it must happen here before `PolyFit` runs.\"],\"found_modules\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit\",\"confidence\":0.86,\"confidence_reason\":\"Class implements polynomial smoothing for the objects API; its data-prep logic is currently not NA-robust.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit\",\"confidence\":0.61,\"confidence_reason\":\"This test class verifies PolyFit behavior and is the obvious place to capture the missing-data regression.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy\",\"confidence\":0.33,\"confidence_reason\":\"Provides the `apply` interface that PolyFit relies on; could optionally handle row filtering before delegating to `_fit_predict`.\"],\"found_functions\":[{\"path\":\"seaborn/_stats/regression.py:PolyFit._fit_predict\",\"confidence\":0.9,\"confidence_reason\":\"Key routine invoking `np.polyfit`; must drop NA rows or coerce numeric arrays to prevent `LinAlgError` when `None` appears in user data.\"},{\"path\":\"tests/_stats/test_regression.py:TestPolyFit.test_no_grouper\",\"confidence\":0.55,\"confidence_reason\":\"Baseline PolyFit test (lines 47-58); extending/duplicating it with missing values will reproduce the reported failure and guard the fix.\"},{\"path\":\"seaborn/_core/groupby.py:GroupBy.apply\",\"confidence\":0.33,\"confidence_reason\":\"Controls how grouped DataFrames are passed to stats; if the fix should be generalized, this method would be modified to drop NA rows before calling the stat.\"],\"raw_output_loc\":[\"Repro: `so.Plot([1, 2, 3, None, 4], [1, 2, 3, 4, 5]).add(so.Line(), so.PolyFit())` raises `LinAlgError` because PolyFit passes NaNs directly into `np.polyfit`.\"]}"
+  ],
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/groupby.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/groupby.py:GroupBy"
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:_fit_predict",
+    "tests/_stats/test_regression.py:test_no_grouper",
+    "seaborn/_core/groupby.py:apply"
+  ]
+}

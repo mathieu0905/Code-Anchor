@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.83,
+      "confidence_reason": "The problematic functools.partial is instantiated directly inside _multi_decorate(), so modifying this function (e.g., replacing the partial with a real function that copies __name__/__module__) addresses the AttributeError."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.74,
+      "confidence_reason": "If multiple decorators or class-level use is involved, method_decorator() may need to propagate wrapper assignments differently after calling _multi_decorate(), so inspecting this function is necessary."
+    },
+    {
+      "path": "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+      "confidence": 0.53,
+      "confidence_reason": "This existing test ensures decorator metadata is preserved; enhancing or complementing it with a test that mimics the logger/@wraps pattern will verify the new behavior."
+    }
+  ],
+  "raw_output_loc": [
+    "django/utils/decorators.py: _multi_decorate() creates functools.partial(method.__get__(...)) before applying decorators, which explains why decorators like the sample logger see a partial lacking __name__."
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes",
+    "tests/decorators/tests.py:MethodDecoratorTests"
+  ]
+}

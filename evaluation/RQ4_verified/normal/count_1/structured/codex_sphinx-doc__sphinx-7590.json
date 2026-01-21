@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/domains/cpp.py\",\"confidence\":0.78,\"confidence_reason\":\"All of the C++ domain parsing logic (AST nodes, literal parsing, and description rendering) lives here, and the parser currently errors when it encounters a literal suffixed with a user-defined literal identifier.\"},{\"path\":\"sphinx/util/cfamily.py\",\"confidence\":0.44,\"confidence_reason\":\"DefinitionParser inherits from BaseParser (in this file) and relies on its token helpers (match/skip), so any new regex utility for UDL suffixes may need to be declared or reused here.\"},{\"path\":\"doc/usage/domains/cpp.rst\",\"confidence\":0.31,\"confidence_reason\":\"Documentation/examples for the C++ domain should be updated when new language features such as UDLs are supported, so tests/examples likely reside here.\"],\"found_modules\":[{\"path\":\"sphinx/domains/cpp.py:DefinitionParser\",\"confidence\":0.71,\"confidence_reason\":\"This class owns `_parse_literal`, the routine that fails to accept `6.62607015e-34q_J`, so adding UDL support requires extending this parser.\"},{\"path\":\"sphinx/domains/cpp.py:ASTIdentifier\",\"confidence\":0.6,\"confidence_reason\":\"To properly emit cross references and names for literal suffixes, the identifier node needs awareness of an `udl` context so it can hyperlink to `operator\\\"\\\"suffix`.\"},{\"path\":\"sphinx/domains/cpp.py:ASTUserDefinedLiteral\",\"confidence\":0.55,\"confidence_reason\":\"A dedicated AST node is needed to wrap the base literal and suffix identifier; without it the syntax tree cannot represent `q_J`/`q_s` type literals.\"],\"found_functions\":[{\"path\":\"sphinx/domains/cpp.py:DefinitionParser._parse_literal\",\"confidence\":0.74,\"confidence_reason\":\"This method currently only detects built-in literal suffixes and raises when a user-defined suffix follows; it must be changed to consume an identifier and wrap the literal in a user-defined literal node.\"},{\"path\":\"sphinx/domains/cpp.py:ASTIdentifier.describe_signature\",\"confidence\":0.58,\"confidence_reason\":\"When showing literals in signatures, the suffix identifier should link to the corresponding literal operator; adding an `udl` mode here is necessary for correct rendering.\"},{\"path\":\"sphinx/domains/cpp.py:ASTUserDefinedLiteral.describe_signature\",\"confidence\":0.52,\"confidence_reason\":\"The signature-rendering logic must output both the underlying literal token and the suffix identifier, so this method (new or updated) should be responsible for injecting the suffix into the doc nodes.\"],\"raw_output_loc\":[\"Issue references https://github.com/sphinx-doc/sphinx/blob/3.x/sphinx/domains/cpp.py#L4770 describing the missing UDL support.\"]}"
+  ],
+  "found_files": [
+    "sphinx/domains/cpp.py",
+    "sphinx/util/cfamily.py",
+    "doc/usage/domains/cpp.rst"
+  ],
+  "found_modules": [
+    "sphinx/domains/cpp.py:DefinitionParser",
+    "sphinx/domains/cpp.py:ASTIdentifier",
+    "sphinx/domains/cpp.py:ASTUserDefinedLiteral"
+  ],
+  "found_entities": [
+    "sphinx/domains/cpp.py:_parse_literal",
+    "sphinx/domains/cpp.py:describe_signature"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"astropy/units/core.py\", \"confidence\":0.72, \"confidence_reason\":\"`UnitBase.__rmul__` (1214) and related helpers in this file mediate expressions like `np.float16(...) * u.km`, so any dtype preservation fix has to start here.\"},{\"path\":\"astropy/units/quantity.py\", \"confidence\":0.66, \"confidence_reason\":\"`Quantity.__new__` (592) is the constructor invoked by `UnitBase.__rmul__`; it currently promotes scalar inputs based on dtype inspection, so ensuring float16 survives requires changes here too.\"},{\"path\":\"astropy/units/tests/test_quantity.py\", \"confidence\":0.37, \"confidence_reason\":\"Existing dtype preservation tests (e.g., lines 241–286) need to be extended to cover the float16 regression, so this test file must be updated.\"],\"found_modules\":[{\"path\":\"astropy/units/core.py:UnitBase\", \"confidence\":0.7, \"confidence_reason\":\"The `UnitBase` class implements the arithmetic hooks (`__mul__`, `__rmul__`) that create Quantities from bare numpy scalars; fixing the float16 upcast requires adjusting this module.\"},{\"path\":\"astropy/units/quantity.py:Quantity\", \"confidence\":0.64, \"confidence_reason\":\"`Quantity` encapsulates dtype policy in its constructor and view helpers, so changes to recognize float16 scalars or to honor dtype hints will likely live here.\"},{\"path\":\"astropy/units/tests/test_quantity.py:TestQuantityCreation\", \"confidence\":0.36, \"confidence_reason\":\"This test class already checks dtype preservation; adding a regression for `np.float16 * unit` fits naturally here.\"],\"found_functions\":[{\"path\":\"astropy/units/core.py:UnitBase.__rmul__\", \"confidence\":0.78, \"confidence_reason\":\"This method is the entry point for `scalar * unit` and currently just calls `Quantity(m, unit=self)` without guarding dtype, causing float16 to become float64.\"},{\"path\":\"astropy/units/core.py:UnitBase.__mul__\", \"confidence\":0.52, \"confidence_reason\":\"The mirrored `unit * scalar` path uses similar logic and may need the same dtype-handling adjustments for symmetry.\"},{\"path\":\"astropy/units/quantity.py:Quantity.__new__\", \"confidence\":0.73, \"confidence_reason\":\"The constructor promotes ints/bools to float and inspects numpy dtypes; to keep float16 scalars intact it likely needs new handling or `dtype` inference tweaks.\"}],\"raw_output_loc\":[\"Issue reproduction: `(np.float16(1) * u.km).dtype` currently yields `float64` while other numpy float types preserve their dtype.\"]}"
+  ],
+  "found_files": [
+    "astropy/units/core.py",
+    "astropy/units/quantity.py",
+    "astropy/units/tests/test_quantity.py"
+  ],
+  "found_modules": [
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation"
+  ],
+  "found_entities": [
+    "astropy/units/core.py:__rmul__",
+    "astropy/units/core.py:__mul__",
+    "astropy/units/quantity.py:__new__"
+  ]
+}

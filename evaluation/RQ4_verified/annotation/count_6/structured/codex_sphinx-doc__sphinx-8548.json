@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.79,\"confidence_reason\":\"This file hosts Documenter, ClassDocumenter, and AttributeDocumenter; their logic looks up analyzer.attr_docs strictly by (namespace, attrname), so inherited data members defined on base classes are filtered out or lose their cached docstrings.\"},{\"path\":\"sphinx/ext/autodoc/importer.py\",\"confidence\":0.55,\"confidence_reason\":\"get_class_members() and related helpers construct ObjectMember records and pull attr_docs for each class in the MRO; without tagging inherited members with their original class namespace the caller cannot query the correct cache entry, so adjustments are likely here.\"},{\"path\":\"sphinx/pycode/__init__.py\",\"confidence\":0.33,\"confidence_reason\":\"ModuleAnalyzer.find_attr_docs() is where the (namespace, attrname) cache is built; ensuring that base-class namespaces are available or exposed for lookup may be part of the fix.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter\",\"confidence\":0.78,\"confidence_reason\":\"Documenter.filter_members() and add_content() use self.objpath’s namespace when consulting analyzer.attr_docs and never walk base classes, directly matching the reported inherited data-member issue.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter\",\"confidence\":0.58,\"confidence_reason\":\"ClassDocumenter.get_object_members() controls which members (and their associated metadata) are returned when :inherited-members: is enabled, so it must cooperate with importer/get_class_members to provide correct namespaces for data attributes.\"},{\"path\":\"sphinx/pycode/__init__.py:ModuleAnalyzer\",\"confidence\":0.34,\"confidence_reason\":\"ModuleAnalyzer stores attr_docs keyed by (qualname, member); if inherited attributes need their base-class namespaces exposed or normalized, this class is where such metadata originates.\"],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.filter_members\",\"confidence\":0.82,\"confidence_reason\":\"Lines ~995‑1060 compute isattr and determine whether to keep members by checking if (namespace, membername) exists in attr_docs; because namespace only reflects the derived class, inherited attributes are skipped and this function has to be amended to search base-class namespaces.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.add_content\",\"confidence\":0.53,\"confidence_reason\":\"Lines ~885‑910 pull attribute docstrings from analyzer.attr_docs using key ('.'.join(self.objpath[:-1]), self.objpath[-1]); for inherited members this namespace corresponds to the subclass, so the docstring cache lookup fails and this method must be taught to iterate parent namespaces.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members\",\"confidence\":0.47,\"confidence_reason\":\"Lines ~2264‑2285 return the ObjectMember list used when :inherited-members: is requested; it currently forwards the raw metadata from get_class_members without recording the base class that supplied each attribute, so enhancing this method (or how it interprets get_class_members’ output) is necessary for inherited data members.\"],\"raw_output_loc\":[\"sphinx/ext/autodoc/__init__.py:885-1060\",\"sphinx/ext/autodoc/__init__.py:2264-2285\",\"sphinx/ext/autodoc/importer.py:200-320\",\"sphinx/pycode/__init__.py:170-220\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:filter_members",
+    "sphinx/ext/autodoc/__init__.py:add_content"
+  ]
+}

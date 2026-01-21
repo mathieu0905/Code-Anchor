@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"xarray/core/variable.py\",\"confidence\":0.91,\"confidence_reason\":\"Tuple values supplied to Dataset.update/__init__ are turned into Variables here; Variable.__init__ delegates to as_compatible_data (lines ~205‑250) which calls getattr(data,'values') and np.asarray on DataArray inputs, forcing dask arrays to compute and lose chunking.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.74,\"confidence_reason\":\"Dataset.update and the constructor both go through merge_core/collect_variables_and_indexes (lines ~480‑560). That normalization step calls as_variable on user values, so it is the entry point where tuple DataArray inputs are converted and currently lose lazy data.\"},{\"path\":\"xarray/core/dataset.py\",\"confidence\":0.61,\"confidence_reason\":\"The public Dataset.update method (around line 3883) forwards to dataset_update_method, so any fix must ensure this method hands chunked DataArray tuples through merge_core without triggering eager evaluation.\"],\"found_modules\":[{\"path\":\"xarray/core/variable.py\",\"confidence\":0.88,\"confidence_reason\":\"This module defines Variable plus helpers like as_variable/as_compatible_data that own the logic for converting user-provided tuples into Variables; tweaking it is required to preserve dask-backed arrays.\"},{\"path\":\"xarray/core/merge.py\",\"confidence\":0.72,\"confidence_reason\":\"The merge machinery normalizes incoming mappings for Dataset constructors and update(); it may need to detect tuple values wrapping DataArrays before coercing them, so that chunked arrays remain lazy.\"},{\"path\":\"xarray/core/dataset.py:Dataset\",\"confidence\":0.6,\"confidence_reason\":\"Dataset.update (and Dataset.__init__) live on this class and currently pipe tuple inputs into merge_core; adjustments here may be needed to keep chunk metadata intact during updates.\"],\"found_functions\":[{\"path\":\"xarray/core/variable.py:as_compatible_data\",\"confidence\":0.9,\"confidence_reason\":\"In lines ~205‑250 it converts any array-like by calling getattr(data,'values') then np.asarray, so when a tuple contains a dask-backed DataArray this function eagerly loads it; guarding against DataArray objects here would keep chunking intact.\"},{\"path\":\"xarray/core/variable.py:as_variable\",\"confidence\":0.78,\"confidence_reason\":\"When a mapping supplies (dims, data) tuples, as_variable immediately builds Variable(*obj); if the second element is a DataArray slice (as in the repro) it isn't unwrapped to .variable first, leading to eager evaluation—this conversion logic likely needs to special-case DataArray inputs.\"},{\"path\":\"xarray/core/merge.py:collect_variables_and_indexes\",\"confidence\":0.67,\"confidence_reason\":\"This routine (lines ~500‑550) walks user mappings during Dataset.update/__init__, calling as_variable on every value; it is the funnel through which tuple-wrapped DataArrays pass, so changes here may be required to keep the underlying dask array lazy.\"},{\"path\":\"xarray/core/dataset.py:Dataset.update\",\"confidence\":0.6,\"confidence_reason\":\"The method at line ~3883 exposes the buggy behavior and forwards to dataset_update_method; ensuring this method or its call chain preserves chunk metadata will directly fix the reported issue.\"}],\"raw_output_loc\":[\"xarray/core/variable.py lines 205-250 show as_compatible_data calling getattr(data,'values')/np.asarray, which computes dask-backed DataArrays.\",\"xarray/core/merge.py lines 480-560 detail collect_variables_and_indexes funneling mapping entries (including tuples) into as_variable.\",\"xarray/core/dataset.py lines 3883-3915 define Dataset.update delegating to dataset_update_method -> merge_core.\"]}"
+  ],
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core.py:variable",
+    "xarray/core.py:merge",
+    "xarray/core/dataset.py:Dataset"
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/dataset.py:update"
+  ]
+}

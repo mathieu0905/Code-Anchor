@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.87,\"confidence_reason\":\"Main nth-root modular arithmetic logic lives here; the current implementation of `nthroot_mod` (around lines 746-807) decides which roots to return and is where an explicit `a % p == 0` check would need to be added.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.58,\"confidence_reason\":\"Existing regression tests for `nthroot_mod` (see tests near lines 165‑185) should be extended with a case like `nthroot_mod(17*17, 5, 17)` to ensure the zero root is returned.\"},{\"path\":\"doc/src/modules/ntheory.rst\",\"confidence\":0.4,\"confidence_reason\":\"The user-facing documentation for `nthroot_mod` (section referencing the function) should be updated to mention that zero roots are produced when `a` is divisible by `p`, matching the code fix.\"],\"found_modules\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:sympy.ntheory.residue_ntheory\",\"confidence\":0.83,\"confidence_reason\":\"This module hosts both `nthroot_mod` and supporting residue tests, so any logic change to capture the zero root scenario must happen inside here.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:sympy.ntheory.tests.test_residue\",\"confidence\":0.55,\"confidence_reason\":\"Regression tests for residue-related helpers live in this module; augmenting `test_nthroot_mod` here will validate the new behavior.\"}],\"found_functions\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:nthroot_mod\",\"confidence\":0.9,\"confidence_reason\":\"This is the exact function reported in the issue; adding an early return when `a % p == 0` (handling both scalar and `all_roots=True` cases) ensures the missing root is included.\"},{\"path\":\"sympy/ntheory/residue_ntheory.py:is_nthpow_residue\",\"confidence\":0.56,\"confidence_reason\":\"`nthroot_mod` relies on `is_nthpow_residue` to gate the computation; verifying or tightening its treatment of `a % m == 0` may be necessary to prevent false negatives in the zero-root case.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:test_nthroot_mod\",\"confidence\":0.52,\"confidence_reason\":\"Adding an assertion such as `assert nthroot_mod(17*17, 5, 17) == 0` (and with `all_roots=True`) inside this test function will lock in the expected behavior and reproduce the previously missing root.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:residue_ntheory",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:is_nthpow_residue",
+    "sympy/ntheory/tests/test_residue.py:test_nthroot_mod"
+  ]
+}

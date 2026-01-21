@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/integers.py",
+    "sympy/parsing/sympy_parser.py",
+    "sympy/core/sympify.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/functions/elementary/integers.py:ceiling",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.84,
+      "confidence_reason": "This method performs the ipart/npart/spart split that currently moves −3/4 outside the ceiling when Pow(4,−1) survives parsing, leading directly to the inconsistent simplify result."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.76,
+      "confidence_reason": "evaluateFalse constructs the AST for evaluate=False sympify calls; it presently only wraps binary operators and leaves function calls untouched, which is why ceiling still evaluates and triggers the bug."
+    },
+    {
+      "path": "sympy/core/sympify.py:sympify",
+      "confidence": 0.64,
+      "confidence_reason": "sympify controls the evaluate argument seen by users, so coordinating parser changes or adding guard logic/tests for the ceiling case must happen via this function."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: parse_expr('ceiling(x/4 - 3/4)', evaluate=False) currently returns ceiling(x/4) - 3/4, so simplify multiplies it to 4*ceiling(x/4) - 3 rather than the original 4*ceiling(x/4 - 3/4)."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/functions/elementary/integers.py:ceiling",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer"
+  ]
+}

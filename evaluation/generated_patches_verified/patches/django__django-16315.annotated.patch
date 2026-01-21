@@ -1,0 +1,158 @@
+diff --git a/django/db/backends/mysql/operations.py b/django/db/backends/mysql/operations.py
+index 76ca815..ae55a2c 100644
+--- a/django/db/backends/mysql/operations.py
++++ b/django/db/backends/mysql/operations.py
+@@ -449,10 +449,23 @@ class DatabaseOperations(BaseDatabaseOperations):
+             else:
+                 field_sql = "%(field)s = VALUE(%(field)s)"
+ 
++            # Map field names passed in update_fields to actual database column
++            # names so that db_column is honored.
++            model = next((f.model for f in fields if f is not None), None)
++            if model is not None:
++                opts = model._meta
++                db_columns = {f.name: f.column for f in opts.concrete_fields}
++            else:
++                db_columns = {}
++
++            def column_sql(name):
++                # Fall back to the provided name if it cannot be resolved.
++                return self.quote_name(db_columns.get(name, name))
++
+             fields = ", ".join(
+                 [
+                     field_sql % {"field": field}
+-                    for field in map(self.quote_name, update_fields)
++                    for field in (column_sql(name) for name in update_fields)
+                 ]
+             )
+             return conflict_suffix_sql % {"fields": fields}
+diff --git a/django/db/backends/postgresql/operations.py b/django/db/backends/postgresql/operations.py
+index 62273fc..334a0cb 100644
+--- a/django/db/backends/postgresql/operations.py
++++ b/django/db/backends/postgresql/operations.py
+@@ -353,12 +353,25 @@ class DatabaseOperations(BaseDatabaseOperations):
+         if on_conflict == OnConflict.IGNORE:
+             return "ON CONFLICT DO NOTHING"
+         if on_conflict == OnConflict.UPDATE:
++            # Map field names passed in update_fields/unique_fields to actual
++            # database column names so that db_column is honored.
++            model = next((f.model for f in fields if f is not None), None)
++            if model is not None:
++                opts = model._meta
++                db_columns = {f.name: f.column for f in opts.concrete_fields}
++            else:
++                db_columns = {}
++
++            def column_sql(name):
++                # Fall back to the provided name if it cannot be resolved.
++                return self.quote_name(db_columns.get(name, name))
++
+             return "ON CONFLICT(%s) DO UPDATE SET %s" % (
+-                ", ".join(map(self.quote_name, unique_fields)),
++                ", ".join(column_sql(name) for name in unique_fields),
+                 ", ".join(
+                     [
+-                        f"{field} = EXCLUDED.{field}"
+-                        for field in map(self.quote_name, update_fields)
++                        f"{col} = EXCLUDED.{col}"
++                        for col in (column_sql(name) for name in update_fields)
+                     ]
+                 ),
+             )
+diff --git a/django/db/backends/sqlite3/operations.py b/django/db/backends/sqlite3/operations.py
+index bb84d52..df40fcd 100644
+--- a/django/db/backends/sqlite3/operations.py
++++ b/django/db/backends/sqlite3/operations.py
+@@ -417,12 +417,25 @@ class DatabaseOperations(BaseDatabaseOperations):
+             on_conflict == OnConflict.UPDATE
+             and self.connection.features.supports_update_conflicts_with_target
+         ):
++            # Map field names passed in update_fields/unique_fields to actual
++            # database column names so that db_column is honored.
++            model = next((f.model for f in fields if f is not None), None)
++            if model is not None:
++                opts = model._meta
++                db_columns = {f.name: f.column for f in opts.concrete_fields}
++            else:
++                db_columns = {}
++
++            def column_sql(name):
++                # Fall back to the provided name if it cannot be resolved.
++                return self.quote_name(db_columns.get(name, name))
++
+             return "ON CONFLICT(%s) DO UPDATE SET %s" % (
+-                ", ".join(map(self.quote_name, unique_fields)),
++                ", ".join(column_sql(name) for name in unique_fields),
+                 ", ".join(
+                     [
+-                        f"{field} = EXCLUDED.{field}"
+-                        for field in map(self.quote_name, update_fields)
++                        f"{col} = EXCLUDED.{col}"
++                        for col in (column_sql(name) for name in update_fields)
+                     ]
+                 ),
+             )
+diff --git a/tests/bulk_create/models.py b/tests/bulk_create/models.py
+index 27abc41..db969da 100644
+--- a/tests/bulk_create/models.py
++++ b/tests/bulk_create/models.py
+@@ -75,6 +75,19 @@ class UpsertConflict(models.Model):
+     name = models.CharField(max_length=15)
+ 
+ 
++class ActivityBlackListed(models.Model):
++    """
++    Model used to verify that bulk_create(update_conflicts=...) respects
++    db_column values when generating conflict targets and update clauses.
++    """
++
++    class Meta:
++        db_table = "Activity_BlackListed"
++
++    blacklistid = models.IntegerField(primary_key=True, db_column="BlacklistID")
++    sectorid = models.IntegerField(null=True, db_column="SectorID")
++
++
+ class NoFields(models.Model):
+     pass
+ 
+diff --git a/tests/bulk_create/tests.py b/tests/bulk_create/tests.py
+index 6c490d1..e3beec5 100644
+--- a/tests/bulk_create/tests.py
++++ b/tests/bulk_create/tests.py
+@@ -19,6 +19,7 @@ from django.test import (
+ )
+ 
+ from .models import (
++    ActivityBlackListed,
+     BigAutoFieldModel,
+     Country,
+     NoFields,
+@@ -772,3 +773,26 @@ class BulkCreateTests(TestCase):
+     @skipIfDBFeature("supports_update_conflicts_with_target")
+     def test_update_conflicts_no_unique_fields(self):
+         self._test_update_conflicts([])
++
++    @skipUnlessDBFeature(
++        "supports_update_conflicts",
++        "supports_update_conflicts_with_target",
++    )
++    def test_update_conflicts_respects_db_column(self):
++        """
++        bulk_create(update_conflicts=...) should generate ON CONFLICT clauses
++        using actual database column names, not Django field names.
++        """
++        # Initial row.
++        ActivityBlackListed.objects.bulk_create(
++            [ActivityBlackListed(blacklistid=1, sectorid=1)]
++        )
++        # Conflicting row with updated sectorid.
++        ActivityBlackListed.objects.bulk_create(
++            [ActivityBlackListed(blacklistid=1, sectorid=2)],
++            update_conflicts=True,
++            update_fields=["sectorid"],
++            unique_fields=["blacklistid"],
++        )
++        obj = ActivityBlackListed.objects.get(pk=1)
++        self.assertEqual(obj.sectorid, 2)

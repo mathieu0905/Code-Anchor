@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/serializer.py\",\"confidence\":0.78,\"confidence_reason\":\"TypeSerializer currently returns \\\"models.Model\\\" without adding the matching import, so migrations using models.Model only in bases lack the necessary \\\"from django.db import models\\\" line.\"},{\"path\":\"django/db/migrations/writer.py\",\"confidence\":0.53,\"confidence_reason\":\"MigrationWriter.as_string is responsible for collating imports; once TypeSerializer supplies the right import it must merge it with the migrations import, so this logic may need inspection to ensure it keeps the models import.\"},{\"path\":\"tests/migrations/test_writer.py\",\"confidence\":0.44,\"confidence_reason\":\"A regression test should cover migrations whose bases include models.Model so that makemigrations output is validated; existing writer tests are the right location.\"],\"found_modules\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer\",\"confidence\":0.78,\"confidence_reason\":\"Special-cased type handling emits \\\"models.Model\\\" but no import set, which directly causes the NameError described.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter\",\"confidence\":0.52,\"confidence_reason\":\"This class assembles the import list in generated migrations, so any adjustment ensuring models imports are retained would live here.\"},{\"path\":\"tests/migrations/test_writer.py:MigrationWriterTests\",\"confidence\":0.43,\"confidence_reason\":\"The failing scenario should be reproduced in the writer tests to prevent regressions, likely by extending one of these test cases.\"],\"found_functions\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer.serialize\",\"confidence\":0.78,\"confidence_reason\":\"Its special-case branch for models.Model omits the \\\"from django.db import models\\\" import, leading to missing imports in generated migrations.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter.as_string\",\"confidence\":0.52,\"confidence_reason\":\"This method merges imports and currently only adds models when imports already contain it; verifying it reacts properly once TypeSerializer supplies the import is part of the fix.\"},{\"path\":\"tests/migrations/test_writer.py:MigrationWriterTests.test_simple_migration\",\"confidence\":0.41,\"confidence_reason\":\"Extending this test (or another in the same class) with a model whose bases include models.Model but no fields referencing models will confirm the fix.\"}],\"raw_output_loc\":[\"Issue reproduced when CreateModel.bases serializes (app.models.MyMixin, models.Model) but no models import is emitted, causing NameError on migration execution.\"]}"
+  ],
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:MigrationWriterTests"
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:serialize",
+    "django/db/migrations/writer.py:as_string",
+    "tests/migrations/test_writer.py:test_simple_migration"
+  ]
+}

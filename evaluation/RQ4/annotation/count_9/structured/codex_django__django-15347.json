@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/messages/storage/cookie.py",
+    "django/contrib/messages/storage/session.py",
+    "django/contrib/messages/storage/base.py"
+  ],
+  "found_modules": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/session.py:SessionStorage",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+      "confidence": 0.92,
+      "confidence_reason": "The default() method appends extra_tags only when truthy, converting '' to None after decoding; adjusting this guard addresses the regression."
+    },
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+      "confidence": 0.65,
+      "confidence_reason": "Process_messages rebuilds Message instances from the encoded list; once encoder preserves empty strings, this logic must still accept the new data shape or explicitly handle absent tags."
+    },
+    {
+      "path": "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+      "confidence": 0.36,
+      "confidence_reason": "This method feeds message lists into MessageEncoder; verifying this integration ensures both session and cookie storage round-trip empty extra_tags correctly after encoder changes."
+    }
+  ],
+  "raw_output_loc": [
+    "Reviewed django/contrib/messages/storage/cookie.py lines 1-160 and django/contrib/messages/storage/session.py lines 1-120."
+  ],
+  "found_entities": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/session.py:SessionStorage.serialize_messages",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/session.py:SessionStorage"
+  ]
+}

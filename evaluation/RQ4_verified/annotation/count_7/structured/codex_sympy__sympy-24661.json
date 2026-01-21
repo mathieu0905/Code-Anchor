@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:parse_expr",
+      "confidence": 0.83,
+      "confidence_reason": "Controls the `evaluate=False` flow; to fix the issue we must ensure relational strings enter the transformer/compile branch here."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.81,
+      "confidence_reason": "This helper returns transformed AST used when `evaluate=False`; it must ensure comparisons are converted to SymPy Relationals with `evaluate=False`."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.78,
+      "confidence_reason": "Currently the only visitor overriding nodes for `evaluate=False` and lacks support for `ast.Compare`; extending or adding a visitor here would keep `<` unevaluated."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/parsing/sympy_parser.py:1030-1250"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer"
+  ]
+}

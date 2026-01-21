@@ -1,0 +1,9 @@
+{
+  "unscoped_search_spam": 1575,
+  "command_repetition": 1638,
+  "large_output_bloat": 1854,
+  "search_heavy": 161,
+  "error_accumulation": 131,
+  "read_heavy": 1,
+  "excessive_navigation": 18
+}

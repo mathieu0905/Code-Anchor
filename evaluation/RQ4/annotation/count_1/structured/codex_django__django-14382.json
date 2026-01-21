@@ -1,0 +1,52 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py",
+    "tests/admin_scripts/tests.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.9,
+      "confidence_reason": "Around line 111, handle() calls self.validate_name(os.path.basename(target), 'directory'); when target ends with '/', basename returns '' and causes the reported error, so this logic must strip trailing separators before validation."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.65,
+      "confidence_reason": "validate_name() raises the CommandError seen in the report; it may need to handle empty strings more gracefully or rely on sanitized input from handle()."
+    },
+    {
+      "path": "django/core/management/commands/startapp.py:Command.handle",
+      "confidence": 0.48,
+      "confidence_reason": "Command.handle() simply forwards the user-provided directory to TemplateCommand; confirming/adjusting this handoff (e.g., normalizing the directory argument) is essential to resolving the bug."
+    },
+    {
+      "path": "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+      "confidence": 0.38,
+      "confidence_reason": "Existing test asserting CommandError for invalid directories is the logical spot to add a variant verifying that 'valid_dir/' succeeds, preventing future regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "Reviewed django/core/management/templates.py:98-150 showing the os.path.basename(target) validation call that drops names with trailing slashes.",
+    "Reviewed tests/admin_scripts/tests.py:3448-3520 where StartApp tests cover directory validation; extend here for trailing slash cases."
+  ],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp"
+  ]
+}

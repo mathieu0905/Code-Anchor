@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "doc/en/assert.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "doc/en/assert.rst:Assertionrewriting",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+      "confidence": 0.86,
+      "confidence_reason": "visit_Call_35 (src/_pytest/assertion/rewrite.py:1200-1228) currently handles every call expression uniformly; detecting builtin all()/any() and expanding them into loops belongs inside this visitor."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+      "confidence": 0.74,
+      "confidence_reason": "Python 3.4 and older use visit_Call_legacy (src/_pytest/assertion/rewrite.py:1242-1268); similar handling for all()/any() iterables must be implemented here to keep behaviour consistent across runtimes."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+      "confidence": 0.71,
+      "confidence_reason": "visit_Assert (src/_pytest/assertion/rewrite.py:1017-1107) assembles the rewritten statement and could need adjustments to integrate any additional loop statements emitted for all()/any() failures."
+    }
+  ],
+  "raw_output_loc": [
+    "src/_pytest/assertion/rewrite.py:1017-1332 — current AST rewriting of asserts, including visit_Assert and visit_Call_*.",
+    "testing/test_assertrewrite.py:689-765 — existing call-introspection tests showing how failure explanations are asserted.",
+    "doc/en/assert.rst:300-360 — documentation covering what assertion rewriting reports today."
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "doc/en/assert.rst:Assertionrewriting"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/sqrtdenest.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/simplify/tests/test_sqrtdenest.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+    "sympy/simplify/radsimp.py:split_surds",
+    "sympy/simplify/radsimp.py:_split_gcd",
+    "sympy/simplify/sqrtdenest.py:sqrtdenest",
+    "sympy/simplify/tests/test_sqrtdenest.py:test_regression_issue_12420"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/radsimp.py:_split_gcd",
+      "confidence": 0.65,
+      "confidence_reason": "Direct source of the IndexError (accessing a[0] when no surds); must be hardened against empty input so higher-level denesting falls back cleanly."
+    },
+    {
+      "path": "sympy/simplify/sqrtdenest.py:sqrtdenest",
+      "confidence": 0.61,
+      "confidence_reason": "Public API expected to return the original expression when denesting fails; may need tweaks to ensure exceptions in helper routines don’t bubble out."
+    },
+    {
+      "path": "sympy/simplify/tests/test_sqrtdenest.py:test_regression_issue_12420",
+      "confidence": 0.4,
+      "confidence_reason": "New regression test should call sqrtdenest with the problematic expression to assert it now returns the original value instead of crashing."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/simplify/radsimp.py:_split_gcd",
+    "sympy/simplify/sqrtdenest.py:sqrtdenest",
+    "sympy/simplify/tests/test_sqrtdenest.py:test_regression_issue_12420",
+    "sympy/simplify/sqrtdenest.py:_sqrt_match",
+    "sympy/simplify/sqrtdenest.py:_sqrtdenest1",
+    "sympy/simplify/radsimp.py:split_surds"
+  ]
+}

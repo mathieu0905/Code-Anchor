@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.9,\"confidence_reason\":\"nthroot_mod (903-965) never special-cases a ≡ 0 (mod p) before routing to _nthroot_mod1, so calls like nthroot_mod(7*7,3,7) hit the discrete log path and raise; this file contains the failing logic and must change.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.72,\"confidence_reason\":\"test_residue already exercises nthroot_mod but lacks coverage for the a % p == 0 branch that currently explodes, so regression tests confirming the zero root (and the all_roots list behavior) need to be added here.\"},{\"path\":\"doc/src/modules/ntheory.rst\",\"confidence\":0.34,\"confidence_reason\":\"The autodoc entry for nthroot_mod should reflect that zero is returned when a is divisible by p; updating this documentation clarifies the corrected behavior for users relying on the reference guide.\"],\"found_modules\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.9,\"confidence_reason\":\"This module implements nthroot_mod and its helpers; the module-level algorithm must be updated to detect a ≡ 0 (mod p) before invoking the primitive-root based solver.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.72,\"confidence_reason\":\"The test module governing residue number-theory utilities needs additional assertions for nthroot_mod when a % p == 0 so that the regression is enforced.\"},{\"path\":\"doc/src/modules/ntheory.rst\",\"confidence\":0.34,\"confidence_reason\":\"Documentation module for ntheory exports the nthroot_mod API; once behavior changes it should explicitly state that zero roots are returned when a ≡ 0 (mod p).\"}],\"found_functions\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:nthroot_mod\",\"confidence\":0.9,\"confidence_reason\":\"Core function handling x**n ≡ a (mod p); when (p-1) % n == 0 and a % p == 0 it routes into _nthroot_mod1 and crashes, so nthroot_mod must intercept and return 0 (or [0]) directly.\"},{\"path\":\"sympy/ntheory/residue_ntheory.py:_nthroot_mod1\",\"confidence\":0.74,\"confidence_reason\":\"Helper assumes s is invertible modulo p; adding a guard for s % p == 0 (or ensuring callers never pass zero) prevents discrete_log from being asked for log(0), so it is an alternative/adjacent location involved in the fix.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:test_residue\",\"confidence\":0.63,\"confidence_reason\":\"This is the umbrella test that exercises nthroot_mod; inserting checks like nthroot_mod(p*p, n, p) and the all_roots=True version ensures the zero-root path remains covered.\"],\"raw_output_loc\":[\"nthroot_mod(7*7, 3, 7) currently raises ValueError(\\\"Log does not exist\\\") inside sympy/ntheory/residue_ntheory.py:_nthroot_mod1, demonstrating the missing zero-root handling.\"]}"
+  ],
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory.py:residue_ntheory",
+    "sympy/ntheory/tests.py:test_residue",
+    "doc/src/modules.py:rst"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/mathematica.py\",\"confidence\":0.93,\"confidence_reason\":\"`parse_mathematica` and the `MathematicaParser` class live here; the `_literal` pattern at line 684 is limited to `[A-Za-z][A-Za-z0-9]*`, so Greek identifiers like `λ` are never tokenized and the call stack (lines 715–820) throws the SyntaxError cited in the issue.\"},{\"path\":\"sympy/parsing/tests/test_mathematica.py\",\"confidence\":0.65,\"confidence_reason\":\"This file exercises both `parse_mathematica` and the low-level tokenizer (`test_parser_mathematica_tokenizer` around line 107). It currently only checks ASCII symbol names, so a regression test proving that Unicode identifiers such as `λ` now round-trip should be added here.\"},{\"path\":\"doc/src/modules/parsing.rst\",\"confidence\":0.28,\"confidence_reason\":\"This reference page documents `parse_mathematica`; adding an example or note about Mathematica symbol names/Unicode support would document the bug fix and keep the user-facing promise in sync with the restored behavior.\"],\"found_modules\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser\",\"confidence\":0.92,\"confidence_reason\":\"The class defines `_literal` and the tokenizer methods that only accept ASCII identifiers, which is the underlying reason `parse_mathematica('λ')` cannot produce an AST.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer\",\"confidence\":0.88,\"confidence_reason\":\"Compiles the regex from `_literal` and `_number` (lines 715–727); since `_literal` only matches `[A-Za-z]…`, this method discards tokens like `λ` and needs to be updated to allow the Mathematica character set.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens\",\"confidence\":0.8,\"confidence_reason\":\"Relies on the tokenizer output (lines 738–777); when `λ` isn’t matched the loop yields an empty token stream, leading to the SyntaxError, so logic here should be verified once `_literal` is broadened.\"},{\"path\":\"sympy/parsing/mathematica.py:MathematicaParser._is_op\",\"confidence\":0.74,\"confidence_reason\":\"Determines whether a token is an operator by matching `_literal` (lines 786–798); after expanding the literal regex this method must stay consistent so that Unicode identifiers are seen as symbols rather than operators.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/parsing/mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:_get_tokenizer"
+  ]
+}

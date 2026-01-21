@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "django/template/defaultfilters.py"
+  ],
+  "found_modules": [
+    "django/utils/timesince.py:<module>",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "django/template/defaultfilters.py:<module>",
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.9,
+      "confidence_reason": "Directly performs the datetime arithmetic that currently mixes naive and aware datetimes, triggering the TypeError."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.68,
+      "confidence_reason": "Wrapper around timesince with reversed flag; must mirror any fix so future intervals also handle aware datetimes safely."
+    },
+    {
+      "path": "django/template/defaultfilters.py:timesince_filter",
+      "confidence": 0.55,
+      "confidence_reason": "Template-facing wrapper over timesince; needs to continue passing timezone-aware values correctly after the fix and is a natural inspection point."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter",
+    "django/utils/timesince.py:<module>",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "django/template/defaultfilters.py:<module>"
+  ]
+}

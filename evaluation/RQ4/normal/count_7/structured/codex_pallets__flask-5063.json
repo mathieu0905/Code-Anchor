@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "docs/cli.rst",
+    "CHANGES.rst"
+  ],
+  "found_modules": [
+    "src/flask/cli.py:module",
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.94,
+      "confidence_reason": "Currently formats only Endpoint/Methods/Rule columns; it needs to derive the effective host via `rule.host`/`rule.subdomain` plus `SERVER_NAME` and include it in the printed rows."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.expect_order",
+      "confidence": 0.7,
+      "confidence_reason": "This helper assumes each row begins with the endpoint name, which breaks once a Domain column is inserted, so the parsing/assertion logic must be revised."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_simple",
+      "confidence": 0.66,
+      "confidence_reason": "The test presently verifies endpoint ordering without domains; it will fail until its expected strings (and potentially additional domain-aware cases) are updated to reflect the new output format."
+    }
+  ],
+  "raw_output_loc": [
+    "src/flask/cli.py lines 988-1032 show the current routes_command implementation.",
+    "tests/test_cli.py lines 432-500 contain TestRoutes and its helper/expectations.",
+    "CHANGES.rst line 635 already references a prior `flask routes` change, showing where a new entry should go."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.expect_order",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "src/flask/cli.py:module",
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface"
+  ]
+}

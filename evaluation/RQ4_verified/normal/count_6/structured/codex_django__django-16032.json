@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py",
+    "django/db/models/query.py",
+    "django/db/models/fields/related_lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/sql/query.py:has_select_fields",
+    "django/db/models/query.py:alias",
+    "django/db/models/lookups.py:get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:get_prep_lookup"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:has_select_fields",
+      "confidence": 0.88,
+      "confidence_reason": "This property currently returns true as soon as alias() sets annotation_select_mask, even when the query still selects default columns; adjusting its conditions would allow __in to clear the RHS."
+    },
+    {
+      "path": "django/db/models/query.py:alias",
+      "confidence": 0.74,
+      "confidence_reason": "alias() invokes _annotate(select=False) and forces a mask update that marks the Query as having select fields, causing the downstream lookup to misbehave; its masking behavior likely needs refinement."
+    },
+    {
+      "path": "django/db/models/lookups.py:get_prep_lookup",
+      "confidence": 0.8,
+      "confidence_reason": "In.get_prep_lookup is where RHS queries are trimmed to a single column; modifying the condition or the select-clearing here is critical to prevent the multi-column subquery error."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:get_prep_lookup",
+      "confidence": 0.63,
+      "confidence_reason": "RelatedIn.get_prep_lookup mirrors In.get_prep_lookup for multi-column relations, so the same select-clearing tweak probably belongs here too to keep related lookups working."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/annotations/tests.py (new regression test described in the issue)"
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:has_select_fields",
+    "django/db/models/query.py:alias",
+    "django/db/models/lookups.py:get_prep_lookup",
+    "django/db/models/fields/related_lookups.py:get_prep_lookup",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/lookups.py:In",
+    "django/db/models/fields/related_lookups.py:RelatedIn"
+  ]
+}

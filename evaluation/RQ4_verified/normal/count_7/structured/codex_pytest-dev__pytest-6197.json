@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/python.py\",\"confidence\":0.9,\"confidence_reason\":\"Contains the discovery logic for Python files; lines 176‑190 explicitly add \\\"__init__.py\\\" to python_files patterns, which explains why 5.2.3 now imports every package initializer.\"},{\"path\":\"src/_pytest/main.py\",\"confidence\":0.58,\"confidence_reason\":\"Session tracking of initial paths (lines 380‑470) interacts with pytest_collect_file to decide which files are always collected; tweaking this may be needed if __init__.py should only be auto-collected for explicit package roots.\"},{\"path\":\"testing/test_collection.py\",\"confidence\":0.44,\"confidence_reason\":\"Holds regression tests for collection behavior; new coverage should assert that arbitrary package initializers are not collected, ensuring the fix stays intact.\"],\"found_modules\":[{\"path\":\"src/_pytest/python.py:pytest_collect_file\",\"confidence\":0.9,\"confidence_reason\":\"Top-level hook responsible for filtering files prior to collection; currently appends \\\"__init__.py\\\" to python_files causing the regression.\"},{\"path\":\"src/_pytest/python.py:Package\",\"confidence\":0.63,\"confidence_reason\":\"This collector handles package discovery and decides when an __init__.py should yield tests; adjustments here can confine __init__ handling to actual package contexts instead of all directories.\"},{\"path\":\"src/_pytest/main.py:Session\",\"confidence\":0.5,\"confidence_reason\":\"Session keeps `_initialpaths` and orchestrates recursive collection; logic here may need coordination with pytest_collect_file to ensure only requested packages have their __init__ collected.\"],\"found_functions\":[{\"path\":\"src/_pytest/python.py:pytest_collect_file\",\"confidence\":0.9,\"confidence_reason\":\"Function at ~line 176 appends \\\"__init__.py\\\" to python_files before matching, directly leading to collection of every __init__.py file.\"},{\"path\":\"src/_pytest/python.py:Package.collect\",\"confidence\":0.65,\"confidence_reason\":\"Method around line 600 governs how package __init__ modules are converted into test collectors; refining its conditions can prevent random __init__ from executing.\"},{\"path\":\"src/_pytest/main.py:Session.isinitpath\",\"confidence\":0.48,\"confidence_reason\":\"Used by pytest_collect_file and Package._collectfile to decide if a path should bypass pattern filters; adjusting this or its callers could restrict auto-collection to explicitly requested paths.\"],\"raw_output_loc\":[\"src/_pytest/python.py lines 171-190\",\"src/_pytest/python.py lines 559-640\",\"src/_pytest/main.py lines 380-470\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:collect",
+    "src/_pytest/main.py:isinitpath"
+  ]
+}

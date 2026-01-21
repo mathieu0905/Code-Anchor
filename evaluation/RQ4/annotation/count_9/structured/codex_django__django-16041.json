@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "tests/forms_tests/tests/test_formsets.py",
+    "tests/model_formsets/tests.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "tests/model_formsets/tests.py:ModelFormsetTest",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.79,
+      "confidence_reason": "Currently calls `self.form(..., empty_permitted=True, **self.get_form_kwargs(None))`. If `form_kwargs` supplies `empty_permitted`, this method throws. It needs to drop/override that kwarg before instantiating the empty form."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.51,
+      "confidence_reason": "Returns a simple copy of `form_kwargs`. Adjusting this helper to filter `empty_permitted` (or otherwise flag empty-form construction) would prevent the crash at its source."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+      "confidence": 0.45,
+      "confidence_reason": "This test ensures `empty_form` receives custom kwargs. Extending it or adding a nearby test to assert that supplying `empty_permitted` doesn't break rendering will verify the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "tests/model_formsets/tests.py:ModelFormsetTest"
+  ]
+}

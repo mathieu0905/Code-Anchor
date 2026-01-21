@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/messages/storage/cookie.py",
+    "django/contrib/messages/storage/base.py",
+    "django/contrib/messages/storage/session.py"
+  ],
+  "found_modules": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/base.py:Message",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/base.py:Message._prepare"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+      "confidence": 0.92,
+      "confidence_reason": "The method only appends extra_tags when truthy, so extra_tags='' is lost during serialization, directly reproducing the reported issue."
+    },
+    {
+      "path": "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+      "confidence": 0.69,
+      "confidence_reason": "Responsible for rebuilding Message objects from the encoded payload; it must understand whatever representation preserves empty extra_tags."
+    },
+    {
+      "path": "django/contrib/messages/storage/base.py:Message._prepare",
+      "confidence": 0.47,
+      "confidence_reason": "Forces extra_tags to str unless None before messages are serialized; ensuring empty strings are preserved may require verifying or adjusting this normalization logic."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/messages/storage/cookie.py:MessageEncoder.default",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder.process_messages",
+    "django/contrib/messages/storage/base.py:Message._prepare",
+    "django/contrib/messages/storage/cookie.py:MessageEncoder",
+    "django/contrib/messages/storage/cookie.py:MessageDecoder",
+    "django/contrib/messages/storage/base.py:Message"
+  ]
+}

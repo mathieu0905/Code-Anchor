@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/concrete/summations.py",
+    "sympy/concrete/delta.py",
+    "sympy/functions/elementary/piecewise.py"
+  ],
+  "found_modules": [
+    "sympy/concrete/summations.py:Sum",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/functions/elementary/piecewise.py:Piecewise",
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/concrete/summations.py:Sum.doit"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/concrete/summations.py:eval_sum",
+      "confidence": 0.9,
+      "confidence_reason": "This function handles each summation step; right now it aborts when it sees `Piecewise` whose condition references the dummy variable. Extending it to intersect the condition with the summation bounds (and collapse to `n`) directly targets the bug."
+    },
+    {
+      "path": "sympy/concrete/summations.py:Sum.doit",
+      "confidence": 0.79,
+      "confidence_reason": "`Sum.doit` orchestrates successive calls to `eval_sum` and returns early once `eval_sum` yields `None`, leaving the wrong result. Making it smarter about piecewise results (e.g., intersecting bounds) would prevent the zero output."
+    },
+    {
+      "path": "sympy/concrete/delta.py:deltasummation",
+      "confidence": 0.63,
+      "confidence_reason": "This routine generates the interval-based Piecewise that blocks the second summation; enhancing its `no_piecewise` logic or returning a form better suited for another sum is another direct avenue for fixing the defect."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro run in workspace: `python - <<'PY' ...` yielded `Sum(Piecewise((1, (j >= 0) & (j <= n - 1)), (0, True)), (j, 0, n - 1))` for the double sum, showing evaluation stops after the first limit."
+  ],
+  "found_entities": [
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/concrete/summations.py:Sum.doit",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:Sum",
+    "sympy/functions/elementary/piecewise.py:Piecewise"
+  ]
+}

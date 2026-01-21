@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/decorators.py\",\"confidence\":0.87,\"confidence_reason\":\"The bug stems from `_multi_decorate()` (lines 35-49) where the bound method is wrapped in `functools.partial` without copying the wrapped function’s `__name__`/metadata, so decorators that read `func.__name__` blow up. Fixing the partial construction here is required.\"},{\"path\":\"tests/decorators/tests.py\",\"confidence\":0.63,\"confidence_reason\":\"`MethodDecoratorTests` (around lines 200-360) already validates attribute preservation for method_decorator; extending this suite with a regression that exercises a decorator accessing `func.__name__` will confirm the fix.\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.32,\"confidence_reason\":\"The reference section on `method_decorator` can document the clarified behavior (that function decorators now receive callables with preserved metadata), so developers understand the guarantee and updated usage expectations.\"],\"found_modules\":[{\"path\":\"django/utils/decorators.py:<module>\",\"confidence\":0.84,\"confidence_reason\":\"This module defines `method_decorator()` and `_multi_decorate()`; adjusting how it builds `bound_method` ensures wrappers preserve `__name__`, `__module__`, etc., preventing the reported AttributeError.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests\",\"confidence\":0.62,\"confidence_reason\":\"This class groups the regression tests for method_decorator; adding a case that logs `func.__name__` or similar metadata will guard against future regressions.\"},{\"path\":\"docs/ref/utils.txt:method_decorator\",\"confidence\":0.29,\"confidence_reason\":\"The documentation entry for method_decorator should reflect the refined behavior so readers know decorators that inspect the wrapped function’s metadata are supported.\"],\"found_functions\":[{\"path\":\"django/utils/decorators.py:_multi_decorate\",\"confidence\":0.88,\"confidence_reason\":\"Lines 26-50 construct the `partial(method.__get__(...))` object passed into each decorator; this is where copying `method`’s wrapper assignments onto the partial is required so `func.__name__` exists for user decorators.\"},{\"path\":\"django/utils/decorators.py:method_decorator\",\"confidence\":0.69,\"confidence_reason\":\"Lines 53-86 orchestrate `_multi_decorate()` and expose the API; if new helper logic is needed (e.g., to support iterables of decorators or to tweak `_update_method_wrapper` usage) it must be wired through here.\"},{\"path\":\"tests/decorators/tests.py:MethodDecoratorTests.test_preserve_attributes\",\"confidence\":0.47,\"confidence_reason\":\"This existing test already inspects metadata preservation; extending or adding a sibling test near this method is the natural place to assert that a decorator reading `func.__name__` works when applied via method_decorator.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:<module>",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator"
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:method_decorator",
+    "tests/decorators/tests.py:test_preserve_attributes"
+  ]
+}

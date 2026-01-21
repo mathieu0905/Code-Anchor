@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_dataset.py",
+    "doc/computation.rst"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/tests/test_dataset.py:module",
+    "doc/computation.rst:compute.using_coordinates",
+    "doc/computation.rst:using_coordinates",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.9,
+      "confidence_reason": "This method exposes the inconsistent `dim` keyword (see around line 3222); renaming it to `coord` and updating its docstring is the core fix."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_integrate",
+      "confidence": 0.63,
+      "confidence_reason": "Exercises `DataArray.integrate` with different axes; should be updated to invoke the method via `coord=` and possibly assert the deprecation of the old `dim` name."
+    },
+    {
+      "path": "xarray/tests/test_dataset.py:test_trapz_datetime",
+      "confidence": 0.6,
+      "confidence_reason": "Covers datetime integration; likewise needs to call `coord=` and verify behavior so the coordinate-based API remains tested."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/tests/test_dataset.py:test_integrate",
+    "xarray/tests/test_dataset.py:test_trapz_datetime",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/tests/test_dataset.py:module",
+    "doc/computation.rst:using_coordinates"
+  ]
+}

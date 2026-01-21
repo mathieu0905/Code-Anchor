@@ -1,0 +1,22 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/simplify/fu.py\",\"confidence\":0.92,\"confidence_reason\":\"Stack trace stops in this file at _TR56 where the exponent comparisons (<0, >max, %, //) assume ordinary integers and fail for complex exponents like I.\"},{\"path\":\"sympy/simplify/trigsimp.py\",\"confidence\":0.55,\"confidence_reason\":\"_futrig orchestrates the Fu rules and unconditionally feeds cos(x)**I into TR6/TR5; guarding or ordering logic here may be needed if _TR56 only works for integer exponents.\"},{\"path\":\"sympy/simplify/tests/test_fu.py\",\"confidence\":0.41,\"confidence_reason\":\"Regression tests for TR5/TR6 currently cover only integer powers; new tests for complex/non-integer exponents (cos(x)**I, sin(x)**I) are needed to prevent reintroducing the crash.\"],\"found_modules\":[{\"path\":\"sympy/simplify/fu.py:_TR56\",\"confidence\":0.9,\"confidence_reason\":\"Helper invoked by TR5/TR6 that rewrites f**n; it contains the problematic exponent handling responsible for the TypeError.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.74,\"confidence_reason\":\"This public rule calls _TR56 for cos powers and should probably refuse to rewrite when the exponent is not a nonnegative integer, so its logic may need adjustment.\"},{\"path\":\"sympy/simplify/fu.py:TR5\",\"confidence\":0.64,\"confidence_reason\":\"TR5 mirrors TR6 for sin powers and would suffer from the same complex-exponent crash; ensuring both routes guard against unsupported exponents makes the fix complete.\"},{\"path\":\"sympy/simplify/trigsimp.py:_futrig\",\"confidence\":0.45,\"confidence_reason\":\"_futrig sequences TR5/TR6 applications; if the helper cannot safely manipulate non-integer powers, this driver may need to skip those rules for incompatible exponents.\"],\"found_functions\":[{\"path\":\"sympy/simplify/fu.py:_TR56._f\",\"confidence\":0.9,\"confidence_reason\":\"Nested function performs `(rv.exp < 0)` and other integer-only operations; changing these checks to use `.is_integer`, `.is_nonnegative`, etc. would stop the complex comparison failure.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.72,\"confidence_reason\":\"Before delegating to _TR56 it may need to recognise exponents like I and leave them untouched, preventing the rewrite from triggering integer-only logic.\"},{\"path\":\"sympy/simplify/fu.py:TR5\",\"confidence\":0.64,\"confidence_reason\":\"Although the reported crash involved cos**, the sin** counterpart uses the same helper and therefore should adopt the same guarding logic.\"},{\"path\":\"sympy/simplify/trigsimp.py:_futrig\",\"confidence\":0.45,\"confidence_reason\":\"Ensuring this dispatcher avoids TR5/TR6 when encountering Pow nodes with exponents that are not comparable (complex/unknown) may be another way to prevent failures upstream of _TR56.\"}],\"raw_output_loc\":[\"sympy/simplify/fu.py:674 (rv.exp < 0) raised TypeError for cos(x)**I during simplify(cos(x)**I)\"]}"
+  ],
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/tests/test_fu.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_f",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

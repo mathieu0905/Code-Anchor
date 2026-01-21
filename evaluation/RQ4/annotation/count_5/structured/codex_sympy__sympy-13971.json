@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqAdd"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+      "confidence": 0.92,
+      "confidence_reason": "The method explicitly returns `r\"\\left\\[...\\right\\]\"`, which produces the unwanted escaped brackets; changing these delimiters fixes SeqFormula output."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+      "confidence": 0.74,
+      "confidence_reason": "Alias of `_print_SeqFormula`, so periodic sequences inherit the same malformed latex delimiters and will be corrected via the same code path."
+    },
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_SeqAdd",
+      "confidence": 0.65,
+      "confidence_reason": "Also aliased to `_print_SeqFormula`; combined sequences display `\\left\\[` in latex, so this function is implicitly affected and verified by the same fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduced when calling `SeqFormula` under latex printing; root cause traced to `sympy/printing/latex.py` around `_print_SeqFormula` returning `r\"\\left\\[` strings."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_SeqFormula",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqPer",
+    "sympy/printing/latex.py:LatexPrinter._print_SeqAdd",
+    "sympy/printing/latex.py:LatexPrinter"
+  ]
+}

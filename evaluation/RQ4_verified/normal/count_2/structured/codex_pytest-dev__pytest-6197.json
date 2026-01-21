@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:<module>",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collect"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.92,
+      "confidence_reason": "This hook (src/_pytest/python.py:176-188) directly adds '__init__.py' to python_files when deciding which .py files to collect, which is why pytest 5.2.3 imports every package __init__; removing or gating this logic fixes the regression."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.6,
+      "confidence_reason": "Package.collect (src/_pytest/python.py:633-705) controls when a package’s own __init__.py is yielded; any fix must ensure this method remains the single place that enables __init__ collection when explicitly requested."
+    },
+    {
+      "path": "src/_pytest/main.py:Session._collect",
+      "confidence": 0.57,
+      "confidence_reason": "Session._collect (src/_pytest/main.py:508-575) special-cases arguments pointing to __init__.py and drives package discovery, so its handling needs to align with the restored filtering to keep `pytest pkg/__init__.py` functional without reintroducing the regression."
+    }
+  ],
+  "raw_output_loc": [
+    "Regression reproduced by issue’s tox example; refer to hook implementation in src/_pytest/python.py:176-188 and Session traversal in src/_pytest/main.py:480-575 for precise entry points."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/main.py:Session._collect",
+    "src/_pytest/python.py:<module>",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ]
+}

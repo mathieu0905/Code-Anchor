@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/validators.py\",\"confidence\":0.91,\"confidence_reason\":\"Contains URLValidator.__call__, which invokes urllib.parse.urlsplit() when falling back to IDN handling and when checking IPv6 hosts/hostname length; these calls currently let ValueError propagate, exactly matching the stack trace.\"},{\"path\":\"tests/forms_tests/tests/test_validators.py\",\"confidence\":0.58,\"confidence_reason\":\"Holds the ValidatorCustomMessageTests suite that already enumerates invalid URLValidator inputs (see lines 126-170); extending it will prove the validator now raises ValidationError instead of bubbling ValueError.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py\",\"confidence\":0.52,\"confidence_reason\":\"URLFieldTest exercises URLField.clean invalid cases (lines 113-144); adding the crashing input ensures the form-level API no longer leaks ValueError to callers.\"],\"found_modules\":[{\"path\":\"django/core/validators.py:URLValidator\",\"confidence\":0.91,\"confidence_reason\":\"Class implements the validator whose __call__ logic (around lines 197-240) calls urlsplit() without guarding ValueError during IPv6 and hostname-length checks, causing the reported crash.\"},{\"path\":\"tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests\",\"confidence\":0.55,\"confidence_reason\":\"This test class already targets validators.URLValidator with multiple invalid inputs; it's the logical module to extend with a regression case covering the ValueError scenario.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest\",\"confidence\":0.5,\"confidence_reason\":\"Exercises the behavior of forms.URLField.clean, so updating it with the problematic value ensures the field now raises ValidationError instead of a ValueError leak.\"],\"found_functions\":[{\"path\":\"django/core/validators.py:URLValidator.__call__\",\"confidence\":0.92,\"confidence_reason\":\"Method’s post-regex branches (especially the IPv6 verification and hostname length sections around lines 205-235) call urlsplit() without a try/except, so ValueError: 'Invalid IPv6 URL' surfaces instead of a ValidationError; this is where the fix belongs.\"},{\"path\":\"tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests.test_value_placeholder_with_char_field\",\"confidence\":0.54,\"confidence_reason\":\"Already parameterizes invalid URLValidator inputs; adding '////]@N.AN' (or similar) here will confirm URLValidator now returns a ValidationError message instead of crashing.\"},{\"path\":\"tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid\",\"confidence\":0.5,\"confidence_reason\":\"This test asserts URLField.clean raises ValidationError for bad inputs; inserting the reported value ensures the public API reproduces the fix and guards against regressions.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/core/validators.py",
+    "tests/forms_tests/tests/test_validators.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/forms_tests/tests/test_validators.py:ValidatorCustomMessageTests",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ],
+  "found_entities": [
+    "django/core/validators.py:__call__",
+    "tests/forms_tests/tests/test_validators.py:test_value_placeholder_with_char_field"
+  ]
+}

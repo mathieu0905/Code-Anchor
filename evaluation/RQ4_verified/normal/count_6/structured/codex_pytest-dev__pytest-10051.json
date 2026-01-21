@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/how-to/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LoggingPlugin",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.86,
+      "confidence_reason": "Calling clear() currently resets the handler without updating the per-phase records dict, which directly causes get_records to diverge."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.58,
+      "confidence_reason": "Returns stash entries keyed by phase; may require logic to relink to the handler’s current records after clear() or similar operations."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.53,
+      "confidence_reason": "Replaces self.records with a new list, severing references that get_records relies on; coordinating this reset behavior is central to the bug."
+    },
+    {
+      "path": "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+      "confidence": 0.45,
+      "confidence_reason": "This hook records the handler.records list into item.stash per phase; changes here could ensure the stash stays synced when the handler is reset mid-phase."
+    }
+  ],
+  "raw_output_loc": [
+    "Reviewed src/_pytest/logging.py lines 300-700 via sed to inspect LogCaptureFixture, LogCaptureHandler, and LoggingPlugin internals.",
+    "Inspected testing/logging/test_fixture.py to see existing caplog.clear coverage.",
+    "Checked doc/en/how-to/logging.rst for user-facing notes on caplog.clear and get_records."
+  ],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ]
+}

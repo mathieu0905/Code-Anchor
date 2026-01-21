@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/model_selection/_split.py\",\"confidence\":0.9,\"confidence_reason\":\"RepeatedKFold and RepeatedStratifiedKFold are defined here and currently inherit from _RepeatedSplits, which lacks the BaseCrossValidator-style __repr__ implementation and n_splits attribute storage that the expected repr output relies on.\"},{\"path\":\"sklearn/model_selection/tests/test_split.py\",\"confidence\":0.58,\"confidence_reason\":\"Existing tests for RepeatedKFold/RepeatedStratifiedKFold live here; new regression tests asserting their repr output would naturally belong alongside the other CV splitter tests.\"},{\"path\":\"doc/modules/cross_validation.rst\",\"confidence\":0.32,\"confidence_reason\":\"This user guide section documents RepeatedKFold/RepeatedStratifiedKFold usage; if repr behavior changes, examples or narrative mentioning these splitters may need updating to reflect the corrected string form.\"],\"found_modules\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits\",\"confidence\":0.86,\"confidence_reason\":\"_RepeatedSplits currently doesn’t inherit BaseCrossValidator nor define __repr__, so all subclasses fall back to default object repr; adding a __repr__ and exposing cvargs (e.g., n_splits) here would fix both classes at once.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedKFold\",\"confidence\":0.74,\"confidence_reason\":\"This class’ __init__ only forwards parameters to _RepeatedSplits and never stores n_splits itself, so even if __repr__ exists the parameter cannot be displayed; it must be updated to expose constructor arguments as attributes.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedStratifiedKFold\",\"confidence\":0.73,\"confidence_reason\":\"Same pattern as RepeatedKFold: inherits _RepeatedSplits without BaseCrossValidator features, so its constructor needs to ensure attributes like n_splits are available for repr and any helper method must read them.\"],\"found_functions\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits.__init__\",\"confidence\":0.83,\"confidence_reason\":\"This initializer stores cvargs only in a dictionary; to support repr it likely needs to assign entries such as n_splits to attributes and possibly implement __repr__ using _build_repr.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedKFold.__init__\",\"confidence\":0.71,\"confidence_reason\":\"Currently just forwards parameters to _RepeatedSplits, so n_splits isn’t saved on the instance; modifying this function (or ensuring the call to super does so) is essential for the repr to show concrete parameter values.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__\",\"confidence\":0.71,\"confidence_reason\":\"Mirrors RepeatedKFold and therefore suffers the same issue; its constructor must be part of the fix so repr displays n_splits, n_repeats, and random_state correctly.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py",
+    "doc/modules/cross_validation.rst"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:__init__"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/sqlite3/creation.py",
+    "django/test/utils.py",
+    "tests/test_sqlite.py"
+  ],
+  "found_modules": [
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/test_sqlite.py:DATABASES",
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+    "tests/test_sqlite.py:<module>-levelregressionsetup"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+      "confidence": 0.83,
+      "confidence_reason": "Must be updated to include TEST['NAME'] (while still handling in-memory aliases) so `get_unique_databases_and_mirrors()` doesn’t collapse distinct SQLite aliases into a single database."
+    },
+    {
+      "path": "django/test/utils.py:get_unique_databases_and_mirrors",
+      "confidence": 0.55,
+      "confidence_reason": "Relies on the database signature to decide when to mirror aliases; after fixing the SQLite signature, ensure this function treats SQLite databases with distinct TEST NAMEs as independent."
+    },
+    {
+      "path": "tests/test_sqlite.py:<module>-level regression setup",
+      "confidence": 0.41,
+      "confidence_reason": "A new regression test (likely a helper function/class using the DATABASES definition) should be added to enforce that multiple SQLite aliases with explicit TEST NAMEs can run without locking under `--keepdb`. "
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation.test_db_signature",
+    "django/test/utils.py:get_unique_databases_and_mirrors",
+    "tests/test_sqlite.py:<module>-levelregressionsetup",
+    "django/db/backends/sqlite3/creation.py:DatabaseCreation",
+    "tests/test_sqlite.py:DATABASES"
+  ]
+}

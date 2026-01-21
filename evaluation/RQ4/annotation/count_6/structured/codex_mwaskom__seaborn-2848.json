@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/axisgrid.py",
+    "seaborn/_oldcore.py"
+  ],
+  "found_modules": [
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/axisgrid.py:PairGrid.map_diag",
+    "seaborn/_oldcore.py:HueMapping._lookup_single"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+      "confidence": 0.8,
+      "confidence_reason": "When the supplied plotting function accepts `hue`, this method now forwards the entire DataFrame (including rows whose hue is not in hue_order) to scatterplot/kdeplot, so HueMapping sees unknown labels and crashes; filtering by `self._hue_order` here would restore the old behavior of skipping unwanted hue levels."
+    },
+    {
+      "path": "seaborn/axisgrid.py:PairGrid.map_diag",
+      "confidence": 0.72,
+      "confidence_reason": "The diagonal branch uses kdeplot/histplot when hue is set, again passing the full `vector` and `hue` Series into axes-level functions; rows whose hue is not in hue_order must be masked out here to avoid propagating unsupported hue labels downstream."
+    },
+    {
+      "path": "seaborn/_oldcore.py:HueMapping._lookup_single",
+      "confidence": 0.5,
+      "confidence_reason": "This is the stack-trace origin: when an unknown categorical hue value reaches `_lookup_single`, it catches the KeyError and calls `np.isnan(key)` to see if it should produce a transparent color, but strings trigger the TypeError noted in the report, so the function either needs to treat non-numeric keys as “missing” or rely on upstream filtering."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "seaborn/axisgrid.py:PairGrid._plot_bivariate",
+    "seaborn/axisgrid.py:PairGrid.map_diag",
+    "seaborn/_oldcore.py:HueMapping._lookup_single",
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_oldcore.py:HueMapping"
+  ]
+}

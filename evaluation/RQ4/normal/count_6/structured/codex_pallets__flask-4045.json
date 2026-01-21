@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/blueprints.py",
+    "tests/test_blueprints.py",
+    "CHANGES.rst",
+    "src/flask/app.py"
+  ],
+  "found_modules": [
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask",
+    "tests/test_blueprints.py:<module>",
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/app.py:Flask.register_blueprint"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/blueprints.py:Blueprint.__init__",
+      "confidence": 0.8,
+      "confidence_reason": "The constructor currently does `self.name = name` with no validation even though dots are later treated as namespace separators; adding an early `ValueError` here mirrors the endpoint check already present in `add_url_rule`."
+    },
+    {
+      "path": "src/flask/blueprints.py:Blueprint.register",
+      "confidence": 0.55,
+      "confidence_reason": "This method prefixes nested error handlers, view functions, and CLI groups with `self.name + '.'`; enforcing or double-checking the no-dot constraint here prevents corrupted namespace chains when registering (including nested blueprints)."
+    },
+    {
+      "path": "src/flask/app.py:Flask.register_blueprint",
+      "confidence": 0.42,
+      "confidence_reason": "The application-level registration hook should defensively reject blueprints whose `name` contains a dot before they reach routing, ensuring the new error also applies if a blueprint's name was mutated after instantiation or supplied by custom subclasses."
+    }
+  ],
+  "raw_output_loc": [
+    "Docs describing nested blueprint name semantics live in docs/blueprints.rst and should reflect the new constraint once implemented."
+  ],
+  "found_entities": [
+    "src/flask/blueprints.py:Blueprint.__init__",
+    "src/flask/blueprints.py:Blueprint.register",
+    "src/flask/app.py:Flask.register_blueprint",
+    "src/flask/blueprints.py:Blueprint",
+    "src/flask/app.py:Flask",
+    "tests/test_blueprints.py:<module>"
+  ]
+}

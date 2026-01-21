@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/py3_test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+    "astropy/units/tests/test_quantity_decorator.py:test_args_None",
+    "astropy/units/decorators.py:QuantityInput.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.83,
+      "confidence_reason": "After calling the wrapped function, it immediately executes return_.to(...) whenever a return annotation exists; it must detect a None return type/ value before invoking Quantity conversion."
+    },
+    {
+      "path": "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+      "confidence": 0.64,
+      "confidence_reason": "Needs to be updated (or complemented) to assert that annotating -> None under quantity_input does not try to call .to on None."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity_decorator.py:test_args_None",
+      "confidence": 0.52,
+      "confidence_reason": "Expanding this None-focused test to include a function returning None under quantity_input will validate the fix in a non-annotation context too."
+    }
+  ],
+  "raw_output_loc": [
+    "astropy/units/decorators.py lines 205-235: wrapper converts any annotated return via return_.to(...) even when return_ is None.",
+    "astropy/units/tests/py3_test_quantity_annotations.py lines 278-287: only return-annotation test converts quantities, so None case currently untested.",
+    "astropy/units/tests/test_quantity_decorator.py lines 288-330: existing None argument tests indicate where a new regression test for None returns could live."
+  ],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/tests/py3_test_quantity_annotations.py:test_return_annotation",
+    "astropy/units/tests/test_quantity_decorator.py:test_args_None",
+    "astropy/units/decorators.py:QuantityInput"
+  ]
+}

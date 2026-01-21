@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "tests/model_inheritance/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:<module>",
+    "tests/model_inheritance/tests.py:ModelInheritanceTests",
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/query.py:get_order_dir"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:get_order_by",
+      "confidence": 0.77,
+      "confidence_reason": "`SQLCompiler.get_order_by()` in `django/db/models/sql/compiler.py:254` iterates over the resolved ordering tokens and passes each through `get_order_dir()`; it needs to recognize when defaults coming from a parent model are already `OrderBy` expressions before recursing."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:find_ordering_name",
+      "confidence": 0.74,
+      "confidence_reason": "`SQLCompiler.find_ordering_name()` in `django/db/models/sql/compiler.py:715` recurses into `opts.ordering` any time a relation is ordered; when that `opts.ordering` contains expressions (as allowed since Django 2.0) it blindly calls `get_order_dir()` and crashes, so this method must be updated to short-circuit expression items."
+    },
+    {
+      "path": "django/db/models/sql/query.py:get_order_dir",
+      "confidence": 0.69,
+      "confidence_reason": "`get_order_dir()` in `django/db/models/sql/query.py:2212` currently indexes into `field[0]`, which fails when `field` is an `OrderBy` object propagated from a parent’s `Meta.ordering`; teaching this helper to accept expressions (or bypassing it when expressions are seen) is essential for the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "`django/db/models/sql/compiler.py:254` – loop over `ordering` entries and call `get_order_dir()`; assumes each entry is a string.",
+    "`django/db/models/sql/compiler.py:715` – when ordering by a relation, `find_ordering_name()` pulls in every item from the related model’s `Meta.ordering` and passes it to `get_order_dir()` without checking for expressions.",
+    "`django/db/models/sql/query.py:2212` – `get_order_dir()` expects string input and accesses `field[0]`, which is exactly where an `OrderBy` object from `Meta.ordering` causes the traceback."
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:<module>",
+    "tests/model_inheritance/tests.py:ModelInheritanceTests"
+  ]
+}

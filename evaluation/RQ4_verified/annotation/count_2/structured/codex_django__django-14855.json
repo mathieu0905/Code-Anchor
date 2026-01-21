@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/helpers.py",
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/models.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/helpers.py:AdminReadonlyField",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/models.py:LogEntry",
+    "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+    "django/contrib/admin/options.py:ModelAdmin._changeform_view",
+    "django/contrib/admin/models.py:LogEntry.get_admin_url"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+      "confidence": 0.66,
+      "confidence_reason": "contents() formats readonly fields, including relational values, into HTML. This is where a reverse() call (or helper) would be updated to pass current_app=self.model_admin.admin_site.name so the link respects the custom admin site."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin._changeform_view",
+      "confidence": 0.46,
+      "confidence_reason": "This method builds the AdminForm/Fieldline chain and injects model_admin. Any extra context needed for current_app-aware URLs in readonly_fields must be ensured here."
+    },
+    {
+      "path": "django/contrib/admin/models.py:LogEntry.get_admin_url",
+      "confidence": 0.41,
+      "confidence_reason": "The method constructs '/admin/.../change/' links via reverse(url_name, args=(quote(...),)) without current_app, so it needs the same fix to honor custom admin site namespaces."
+    }
+  ],
+  "raw_output_loc": [
+    "AdminReadonlyField and ModelAdmin entries inspected in django/contrib/admin/helpers.py (lines ~260-380) and django/contrib/admin/options.py (lines ~2076+). LogEntry.get_admin_url in django/contrib/admin/models.py (lines ~223-240)."
+  ],
+  "found_entities": [
+    "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+    "django/contrib/admin/options.py:ModelAdmin._changeform_view",
+    "django/contrib/admin/models.py:LogEntry.get_admin_url",
+    "django/contrib/admin/helpers.py:AdminReadonlyField",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/models.py:LogEntry"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.87,
+      "confidence_reason": "The bug arises inside the branch where target is provided for apps; os.path.basename(target) should use a sanitized path (e.g., target.rstrip(os.sep)) before calling validate_name."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.53,
+      "confidence_reason": "validate_name enforces identifier rules and currently receives an empty string when trailing slashes exist; either its contract or pre-processing may need to adapt to ignore trailing separators."
+    },
+    {
+      "path": "django/core/management/commands/startapp.py:Command.handle",
+      "confidence": 0.35,
+      "confidence_reason": "Handles CLI arguments and passes the target directory along; if additional normalization is preferred at the command level, this method would be involved."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "django/core/management/commands/startapp.py:Command.handle",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command"
+  ]
+}

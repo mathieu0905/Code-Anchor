@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.79,\"confidence_reason\":\"Expression-level sqf_list funnels through this module’s helper pipeline; reproducing the bug shows the factoring code here fails to merge factors that share the same multiplicity when the input is already written as a product.\"},{\"path\":\"sympy/polys/tests/test_polytools.py\",\"confidence\":0.56,\"confidence_reason\":\"Regression tests for sqf_list/sqf need to cover factored inputs to prevent this inconsistency; the public API is exercised in this test module.\"},{\"path\":\"sympy/polys/tests/test_polyclasses.py\",\"confidence\":0.33,\"confidence_reason\":\"Poly.sqf_list currently behaves correctly, but tests here ensure class-level behavior stays aligned with the public wrappers once the pipeline in polytools is fixed.\"],\"found_modules\":[{\"path\":\"sympy/polys/polytools.py:sympy.polys.polytools\",\"confidence\":0.78,\"confidence_reason\":\"The module contains sqf_list, sqf, _generic_factor_list, and _symbolic_factor_list, which orchestrate expression factorization and thus host the faulty logic.\"},{\"path\":\"sympy/polys/tests/test_polytools.py:sympy.polys.tests.test_polytools\",\"confidence\":0.55,\"confidence_reason\":\"Public-facing sqf_list/sqf behaviors are asserted here; new cases covering factored inputs belong in this module.\"},{\"path\":\"sympy/polys/tests/test_polyclasses.py:sympy.polys.tests.test_polyclasses\",\"confidence\":0.31,\"confidence_reason\":\"Class-level sqf_listInclude/sqf_list tests live here and should be extended to ensure Poly objects still produce aggregated factors after the fix.\"],\"found_functions\":[{\"path\":\"sympy/polys/polytools.py:_symbolic_factor_list\",\"confidence\":0.82,\"confidence_reason\":\"This helper iterates over Mul arguments and simply multiplies the supplied exponent into each factor, which is why factored expressions return separate entries instead of grouping factors per multiplicity; merging logic must be added here.\"},{\"path\":\"sympy/polys/polytools.py:_generic_factor_list\",\"confidence\":0.61,\"confidence_reason\":\"After _symbolic_factor_list builds the factor list, this function sorts and converts results; it is the best place to deduplicate or coalesce same-exponent entries before the user sees them.\"},{\"path\":\"sympy/polys/polytools.py:sqf_list\",\"confidence\":0.47,\"confidence_reason\":\"This public wrapper currently forwards directly to _generic_factor_list, so any interface adjustments (e.g., ensuring expression inputs trigger aggregation) must be coordinated here to keep sqf_list consistent with sqf and Poly.sqf_list.\"],\"raw_output_loc\":[\"python - <<'PY' … sqf_list((x**2 + 1)*(x - 1)**2*(x - 2)**3*(x - 3)**3)  → (1, [(x**2 + 1, 1), (x - 1, 2), (x - 3, 3), (x - 2, 3)])\",\"python - <<'PY' … sqf_list(expand((x**2 + 1)*(x - 1)**2*(x - 2)**3*(x - 3)**3)) → (1, [(x**2 + 1, 1), (x - 1, 2), (x**2 - 5*x + 6, 3)])\"]}"
+  ],
+  "found_files": [
+    "sympy/polys/polytools.py",
+    "sympy/polys/tests/test_polytools.py",
+    "sympy/polys/tests/test_polyclasses.py"
+  ],
+  "found_modules": [
+    "sympy/polys/polytools.py:polytools",
+    "sympy/polys/tests/test_polytools.py:test_polytools",
+    "sympy/polys/tests/test_polyclasses.py:test_polyclasses"
+  ],
+  "found_entities": [
+    "sympy/polys/polytools.py:_symbolic_factor_list",
+    "sympy/polys/polytools.py:_generic_factor_list",
+    "sympy/polys/polytools.py:sqf_list"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/core/servers/basehttp.py\",\"confidence\":0.79,\"confidence_reason\":\"Contains ThreadedWSGIServer (around line 130), the threaded HTTP server used by LiveServerTestCase; it currently inherits process_request_thread from ThreadingMixIn without ensuring Django DB connections are closed per request, matching the regression described.\"},{\"path\":\"django/test/testcases.py\",\"confidence\":0.71,\"confidence_reason\":\"Defines LiveServerThread and LiveServerTestCase (around lines 1950-2100) that spin up the threaded server and attempt to tear it down; coordinating shutdown/database cleanup logic here is essential to prevent leftover connections.\"},{\"path\":\"tests/servers/test_liveserverthread.py\",\"confidence\":0.57,\"confidence_reason\":\"Existing regression tests for LiveServerThread connection cleanup live here; they currently only cover the single-threaded case, so adding coverage for threaded request handlers would validate any fix.\"],\"found_modules\":[{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer\",\"confidence\":0.81,\"confidence_reason\":\"This class mixes in socketserver.ThreadingMixIn and is the component that should close DB connections when worker threads finish; adjusting it directly addresses the race condition.\"},{\"path\":\"django/test/testcases.py:LiveServerThread\",\"confidence\":0.72,\"confidence_reason\":\"LiveServerTestCase delegates server creation, startup, and shutdown to this thread class; ensuring it waits for threaded handlers and/or triggers connection cleanup will likely be necessary.\"},{\"path\":\"tests/servers/test_liveserverthread.py:LiveServerThreadTest\",\"confidence\":0.55,\"confidence_reason\":\"This test case already asserts that LiveServerThread closes DB connections and should be expanded to reproduce and guard against the issue with ThreadedWSGIServer.\"],\"found_functions\":[{\"path\":\"django/test/testcases.py:LiveServerThread._create_server\",\"confidence\":0.63,\"confidence_reason\":\"This factory currently instantiates ThreadedWSGIServer (line ~2068); modifying it to use a server variant that manages DB cleanup or to inject new behavior is a straightforward fix point.\"},{\"path\":\"django/test/testcases.py:LiveServerThread.terminate\",\"confidence\":0.61,\"confidence_reason\":\"The teardown routine (line ~2085) is where we ensure the threaded server stops cleanly; waiting for handler threads or invoking connections.close_all() here would prevent open connections lingering into destroy_test_db().\"},{\"path\":\"django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread\",\"confidence\":0.64,\"confidence_reason\":\"Although currently inherited, overriding this method to wrap finish_request/shutdown_request with django.db.connections.close_all() would directly close per-thread DB connections after each HTTP request.\"}],\"raw_output_loc\":[\"ThreadingMixIn doc: https://docs.python.org/3/library/socketserver.html#socketserver.ThreadingMixIn (explains daemon_threads behavior relevant to cleanup)\"]}"
+  ],
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ],
+  "found_entities": [
+    "django/test/testcases.py:_create_server",
+    "django/test/testcases.py:terminate",
+    "django/core/servers/basehttp.py:process_request_thread"
+  ]
+}

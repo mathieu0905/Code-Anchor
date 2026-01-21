@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/physics/units/quantities.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/quantities.py:Quantity",
+    "sympy/physics/units/dimensions.py:Dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:Dimension.is_dimensionless",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+      "confidence": 0.82,
+      "confidence_reason": "Function branch currently returns expr.func(dimensions) without checking if arguments are dimensionless, so exp(second/(ohm*farad)) ends up with exp(Dimension(...)) and later addition to 100 fails."
+    },
+    {
+      "path": "sympy/physics/units/dimensions.py:Dimension.is_dimensionless",
+      "confidence": 0.5,
+      "confidence_reason": "This property (approx. line 390) is what _collect_factor_and_dimension queries via exp_dim.is_dimensionless; ensuring it uses the proper dimension system is necessary for the bug fix."
+    },
+    {
+      "path": "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+      "confidence": 0.46,
+      "confidence_reason": "SI.get_dimension_system().is_dimensionless(dim) succeeds for second/(ohm*farad); wiring this check into _collect_factor_and_dimension will allow the exponent to be treated as Dimension(1)."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro (python - <<'PY'): Quantity._collect_factor_and_dimension(exp(second/(ohm*farad))) returns exp(Dimension(time/(capacitance*impedance))), and adding 100 raises due to mismatched dimension."
+  ],
+  "found_entities": [
+    "sympy/physics/units/quantities.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:Dimension.is_dimensionless",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+    "sympy/physics/units/quantities.py:Quantity",
+    "sympy/physics/units/dimensions.py:Dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem"
+  ]
+}

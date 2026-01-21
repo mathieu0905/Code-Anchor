@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "django/contrib/admin/templates/admin/edit_inline/tabular.html"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.85,
+      "confidence_reason": "Determines inline permissions when parent lacks change permission; currently just sets formset.extra/max_num after formset creation which leaves extra forms available."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+      "confidence": 0.8,
+      "confidence_reason": "Yields InlineAdminForm instances; extra forms receive self.readonly_fields even when has_change_permission is false, so view-only users can edit new rows."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+      "confidence": 0.74,
+      "confidence_reason": "Maps inline permissions for auto-created M2M through models; it currently requires permission on the non-parent side and doesn’t ensure parent change permission, letting view-only parent users still edit the relation."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue context from user description referencing https://code.djangoproject.com/ticket/8060#comment:34"
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet"
+  ]
+}

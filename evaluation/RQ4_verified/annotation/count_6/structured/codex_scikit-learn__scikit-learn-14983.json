@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/model_selection/_split.py\",\"confidence\":0.9,\"confidence_reason\":\"Holds the implementations of _RepeatedSplits, RepeatedKFold, and RepeatedStratifiedKFold; these classes currently bypass BaseCrossValidator.__repr__, causing the raw object repr that the bug reports.\"},{\"path\":\"sklearn/model_selection/tests/test_split.py\",\"confidence\":0.58,\"confidence_reason\":\"Existing repr-related regression tests for cross-validation splitters live here, so new checks for RepeatedKFold/RepeatedStratifiedKFold should be added once the repr is fixed.\"},{\"path\":\"doc/whats_new/v0.22.rst\",\"confidence\":0.31,\"confidence_reason\":\"Bug fixes to public APIs typically require an entry in the release notes, so the repr fix for repeated cross validators would be documented here.\"],\"found_modules\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits\",\"confidence\":0.83,\"confidence_reason\":\"Acts as the shared base for the repeated splitters but is not a BaseCrossValidator, so it lacks the repr implementation; modifying this class (e.g., inheritance or adding __repr__) would restore the expected string output.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedKFold\",\"confidence\":0.78,\"confidence_reason\":\"User-facing class exhibiting the incorrect repr; any changes in _RepeatedSplits or its own definition directly affect the behavior seen in the report.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedStratifiedKFold\",\"confidence\":0.77,\"confidence_reason\":\"Same symptom as RepeatedKFold, so its class definition must be updated alongside to expose the readable repr.\"},{\"path\":\"sklearn/model_selection/_split.py:BaseCrossValidator\",\"confidence\":0.62,\"confidence_reason\":\"Provides the standard __repr__ implementation via _build_repr; ensuring the repeated splitters inherit or hook into this base is key to fixing the bug.\"}],\"found_functions\":[{\"path\":\"sklearn/model_selection/_split.py:_RepeatedSplits.__init__\",\"confidence\":0.53,\"confidence_reason\":\"Constructor stores n_repeats, random_state, and cv settings; tying this class into BaseCrossValidator (or adding __repr__) hinges on how the initializer records parameters for _build_repr to inspect.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedKFold.__init__\",\"confidence\":0.48,\"confidence_reason\":\"This constructor currently just forwards to _RepeatedSplits; any change to inherit from BaseCrossValidator or expose repr-friendly attributes will need to be adjusted here.\"},{\"path\":\"sklearn/model_selection/_split.py:RepeatedStratifiedKFold.__init__\",\"confidence\":0.48,\"confidence_reason\":\"Mirrors RepeatedKFold’s initializer and will need the same modifications to participate in the shared repr logic.\"},{\"path\":\"sklearn/model_selection/_split.py:BaseCrossValidator.__repr__\",\"confidence\":0.42,\"confidence_reason\":\"Defines the pretty-printing used by other splitters; verifying that the repeated splitters can reuse this method ensures the fix aligns with existing conventions.\"}],\"raw_output_loc\":[\"repr(RepeatedKFold()) currently resolves to object.__repr__ because _RepeatedSplits does not inherit BaseCrossValidator; see sklearn/model_selection/_split.py around the class definitions.\"]}"
+  ],
+  "found_files": [
+    "sklearn/model_selection/_split.py",
+    "sklearn/model_selection/tests/test_split.py",
+    "doc/whats_new/v0.22.rst"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:BaseCrossValidator"
+  ],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:__init__",
+    "sklearn/model_selection/_split.py:__repr__"
+  ]
+}

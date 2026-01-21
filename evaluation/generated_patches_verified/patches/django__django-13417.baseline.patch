@@ -1,0 +1,36 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 85cd831..8d1d56a 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1224,7 +1224,14 @@ class QuerySet:
+             return True
+         if self.query.extra_order_by or self.query.order_by:
+             return True
+-        elif self.query.default_ordering and self.query.get_meta().ordering:
++        # Default model ordering is not applied to GROUP BY queries (see
++        # SQLCompiler.get_group_by()), so such querysets aren't effectively
++        # ordered even if the model has Meta.ordering.
++        elif (
++            self.query.default_ordering and
++            self.query.get_meta().ordering and
++            self.query.group_by is None
++        ):
+             return True
+         else:
+             return False
+diff --git a/tests/queries/tests.py b/tests/queries/tests.py
+index f9a57b0..a118040 100644
+--- a/tests/queries/tests.py
++++ b/tests/queries/tests.py
+@@ -2084,6 +2084,11 @@ class QuerysetOrderedTests(unittest.TestCase):
+         self.assertIs(qs.ordered, False)
+         self.assertIs(qs.order_by('num_notes').ordered, True)
+ 
++    def test_annotated_ordering_with_default_model_ordering(self):
++        qs = Tag.objects.annotate(num_tags=Count('id'))
++        self.assertIs(qs.ordered, False)
++        self.assertIs(qs.order_by('num_tags').ordered, True)
++
+ 
+ @skipUnlessDBFeature('allow_sliced_subqueries_with_in')
+ class SubqueryTests(TestCase):

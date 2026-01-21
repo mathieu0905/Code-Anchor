@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/stackplot.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains the stackplot implementation that currently calls axes.set_prop_cycle(color=colors), which both throws ValueError for 'C#' aliases and mutates the Axes color cycle; logic here must change to handle user-supplied colors locally.\"},{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.55,\"confidence_reason\":\"Defines Axes.stackplot as a wrapper around matplotlib.stackplot.stackplot and manages how color cycles advance for Axes objects, so any contract changes (e.g., not touching the cycler) must be reflected/verified here.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py\",\"confidence\":0.41,\"confidence_reason\":\"Holds the existing stackplot tests; needs new/updated coverage to ensure passing CN colors to Axes.stackplot works and the Axes color cycle remains unchanged.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/stackplot.py:module\",\"confidence\":0.9,\"confidence_reason\":\"This module owns the stackplot helper used by Axes and directly manipulates the axes prop cycle; updating the module-level logic fixes the regression.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.52,\"confidence_reason\":\"Axes.stackplot is defined on this class via mstack.stackplot; confirming that the class no longer alters its prop cycle when colors are passed is part of the fix.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:module\",\"confidence\":0.38,\"confidence_reason\":\"The stackplot-related tests in this module must be extended to catch regressions around color-cycle preservation and CN alias handling.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.94,\"confidence_reason\":\"Line ~60 explicitly calls axes.set_prop_cycle(color=colors) before drawing; removing/replacing this call to use a local color iterator addresses both the ValueError and unwanted cycler mutation.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.stackplot\",\"confidence\":0.53,\"confidence_reason\":\"At line ~8576 the Axes method delegates to mstack.stackplot and relies on _get_lines.get_next_color; behavior here must align with the updated stackplot logic so the Axes color cycle is preserved.\"},{\"path\":\"lib/matplotlib/tests/test_axes.py:test_stackplot\",\"confidence\":0.37,\"confidence_reason\":\"Around line ~3657 this test exercises stackplot; augmenting it (or adding a sibling test) to call ax.stackplot with colors=['C2', ...] will validate the fix and guard against future regressions.\"],\"raw_output_loc\":[\"User repro triggers ValueError in matplotlib/rcsetup.py validate_color_for_prop_cycle when stackplot sets the prop cycle to ['C2','C3','C4'].\"}"
+  ],
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/tests/test_axes.py:module"
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ]
+}

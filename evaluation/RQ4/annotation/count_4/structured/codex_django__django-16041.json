@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "tests/forms_tests/tests/test_formsets.py",
+    "tests/model_formsets/tests.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "tests/model_formsets/tests.py:ModelFormsetTest",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.9,
+      "confidence_reason": "Directly constructs the empty form by calling self.form(..., empty_permitted=True, **self.get_form_kwargs(None)); this conflicting assignment triggers the KeyError/TypeError when form_kwargs already includes empty_permitted."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.78,
+      "confidence_reason": "Returns self.form_kwargs unchanged; needs to filter or override empty_permitted when index is None (empty_form) so the empty form always gets empty_permitted=True."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+      "confidence": 0.55,
+      "confidence_reason": "Existing test ensures other custom kwargs reach empty_form; enhance it (or add a sibling) to assert that passing empty_permitted via form_kwargs no longer breaks rendering."
+    }
+  ],
+  "raw_output_loc": [
+    "See django/forms/formsets.py around lines 300-420 for BaseFormSet.get_form_kwargs and empty_form definitions controlling empty_form construction."
+  ],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "tests/model_formsets/tests.py:ModelFormsetTest"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py",
+    "sympy/matrices/expressions/tests/test_matexpr.py",
+    "sympy/concrete/tests/test_sums_products.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement",
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:Identity._entry",
+      "confidence": 0.84,
+      "confidence_reason": "Lines 874–878 return `S.One` or `S.Zero` depending solely on structural equality (`i == j`), so distinct dummy symbols give 0 regardless of summation; replacing this with `KroneckerDelta(i, j)` (or equivalent Piecewise) would restore the expected total `n`."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+      "confidence": 0.58,
+      "confidence_reason": "Because this method (lines 475–500) unconditionally evaluates `_entry` for symbolic indices, one alternative fix is to have it return a symbolic `MatrixElement` when the matrix is special (like Identity) so later summations can reason about the indices."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+      "confidence": 0.42,
+      "confidence_reason": "`MatrixElement.doit` (lines 650–657) currently indexes the parent and therefore inherits the flawed `_entry`; adjusting it (e.g., detect `Identity` parents and return `KroneckerDelta`) is another viable fix point."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/matrices/expressions/matexpr.py:874-878 – `_entry` checks `i == j` and returns numeric 1 or 0, so `Identity(n)[i,j]` with independent dummy symbols immediately becomes 0, explaining the zero total sum."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement"
+  ]
+}

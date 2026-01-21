@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "doc/src/modules/polys/internals.rst"
+  ],
+  "found_modules": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.95,
+      "confidence_reason": "This function computes the univariate Mignotte bound via sqrt(n+1)*2**n*max_norm*|LC|; it must be rewritten to implement the Knuth–Cohen bound formula instead."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.92,
+      "confidence_reason": "Multivariate version currently sums degrees and applies the same Mignotte estimate; the issue explicitly asks to replace it with the Knuth–Cohen bound for multivariate polynomials."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.66,
+      "confidence_reason": "Verifies the old bound equals 32 for 2*x**2+3*x+4; expected value will differ once Knuth–Cohen is used."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.64,
+      "confidence_reason": "Analogous multivariate test enforcing the current numeric bound; must be updated to reflect the new formula."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.79,\"confidence_reason\":\"`get_order_dir()` (around line 2929) unconditionally slices `field[0]`, so it blows up when `field` is an `OrderBy` produced by expression-based Meta.ordering; this is the exact crash described in the report.\"},{\"path\":\"django/db/models/sql/compiler.py\",\"confidence\":0.73,\"confidence_reason\":\"`SQLCompiler.get_order_by()` and `find_ordering_name()` drive how order specs are expanded for relations and call `get_order_dir()`, so they must ensure only plain strings reach it when multi-table ordering pulls in expressions.\"},{\"path\":\"tests/ordering/tests.py\",\"confidence\":0.46,\"confidence_reason\":\"Existing ordering regression tests (e.g., `test_order_by_ptr_field_with_default_ordering_by_expression`) live here; reproducing the crash when ordering by a parent link with expression-based Meta.ordering would require extending this suite.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.79,\"confidence_reason\":\"Module houses the global `get_order_dir()` helper that assumes string orderings; it needs to tolerate `OrderBy` instances originating from expression-based Meta.ordering.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler\",\"confidence\":0.73,\"confidence_reason\":\"`SQLCompiler` orchestrates ORDER BY resolution (both direct specs and relation fallbacks). Its methods must avoid passing `OrderBy` objects down paths that expect raw field names when a parent model supplies expression orderings.\"},{\"path\":\"tests/ordering/tests.py:OrderingTests\",\"confidence\":0.46,\"confidence_reason\":\"This test case already covers ordering edge cases for inherited models; adding a regression demonstrating the failing `order_by('parent')` with expression Meta.ordering would naturally live here.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/query.py:get_order_dir\",\"confidence\":0.79,\"confidence_reason\":\"Crash occurs because this helper assumes `field` is subscriptable; it must either handle `OrderBy`/expression inputs or stop being invoked for them when parent Meta.ordering yields expressions.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_order_by\",\"confidence\":0.73,\"confidence_reason\":\"This method determines the final ordering list and currently funnels every non-expression through `get_order_dir`; it likely needs to detect inherited `OrderBy` specs pulled from parent Meta.ordering so they bypass the string-only helper.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name\",\"confidence\":0.66,\"confidence_reason\":\"When ordering by a relation (like a parent link), this method pulls in the related model’s `Meta.ordering`. It must correctly propagate `OrderBy` expressions without recursively feeding them back into `get_order_dir`, which appears to be where multi-table inheritance triggers the crash.\"}],\"raw_output_loc\":[\"See existing regression coverage at tests/ordering/tests.py::OrderingTests.test_order_by_ptr_field_with_default_ordering_by_expression for inspiration on reproducing the failing parent-link order_by scenario.\"]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/query.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql.py:query",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/ordering/tests.py:OrderingTests"
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:get_order_dir",
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/compiler.py:find_ordering_name"
+  ]
+}

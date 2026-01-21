@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/mathematica.py",
+    "sympy/parsing/tests/test_mathematica.py",
+    "doc/src/modules/parsing.rst"
+  ],
+  "found_modules": [
+    "sympy/parsing/mathematica.py:MathematicaParser",
+    "sympy/parsing/mathematica.py:parse_mathematica",
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/mathematica.py:parse_mathematica",
+      "confidence": 0.55,
+      "confidence_reason": "The public API parse_mathematica (sympy/parsing/mathematica.py:31) instantiates MathematicaParser; ensuring it propagates any updated tokenizer behavior and handles Unicode literals depends on this entry point."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+      "confidence": 0.84,
+      "confidence_reason": "_get_tokenizer (sympy/parsing/mathematica.py:605) compiles the regex list that currently uses `_literal = \"[A-Za-z][A-Za-z0-9]*\"`, so widening that pattern or adding Unicode-aware alternatives would happen here."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+      "confidence": 0.78,
+      "confidence_reason": "_is_op (sympy/parsing/mathematica.py:669) uses the same `_literal` regex to distinguish identifiers from operators; once the literal definition changes, this helper must stay consistent to avoid misclassification."
+    },
+    {
+      "path": "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+      "confidence": 0.71,
+      "confidence_reason": "Tokenization pipeline (sympy/parsing/mathematica.py:622) depends on `_get_tokenizer` output, so any fixes for Unicode symbols need to ensure this method handles the broader character set without throwing SyntaxError."
+    },
+    {
+      "path": "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+      "confidence": 0.47,
+      "confidence_reason": "The main regression suite (sympy/parsing/tests/test_mathematica.py:8) is where new assertions like `parse_mathematica('λ') == Symbol('λ')` would go to guard against future tokenizer regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: parse_mathematica('λ') raises SyntaxError because token regex `_literal = [A-Za-z][A-Za-z0-9]*` (sympy/parsing/mathematica.py:589) excludes Unicode letters, so the parser never reduces the expression."
+  ],
+  "found_entities": [
+    "sympy/parsing/mathematica.py:parse_mathematica",
+    "sympy/parsing/mathematica.py:MathematicaParser._get_tokenizer",
+    "sympy/parsing/mathematica.py:MathematicaParser._is_op",
+    "sympy/parsing/mathematica.py:MathematicaParser._from_mathematica_to_tokens",
+    "sympy/parsing/tests/test_mathematica.py:test_mathematica",
+    "sympy/parsing/mathematica.py:MathematicaParser"
+  ]
+}

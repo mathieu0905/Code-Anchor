@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/decorators.py",
+    "astropy/units/tests/test_quantity_annotations.py",
+    "astropy/units/tests/test_quantity_decorator.py"
+  ],
+  "found_modules": [
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations",
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:_validate_arg_value"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+      "confidence": 0.86,
+      "confidence_reason": "Lines ~320‑395 bind arguments and check the return annotation; this function currently validates/normalizes the return Quantity and needs to skip or special-case `return_ is None` when the annotation is None."
+    },
+    {
+      "path": "astropy/units/decorators.py:QuantityInput.__call__",
+      "confidence": 0.74,
+      "confidence_reason": "Builds the wrapper and inspects `wrapped_signature.return_annotation`; any change to treat `None` (and constructors) as a sentinel so the wrapper doesn’t try unit conversion must happen in this method."
+    },
+    {
+      "path": "astropy/units/decorators.py:_validate_arg_value",
+      "confidence": 0.48,
+      "confidence_reason": "Called for both arguments and the return value; it currently assumes the value has a `.unit` attribute and is where the AttributeError is triggered when the return object is actually None, so either callers must avoid it or it must explicitly accept None."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+    "astropy/units/decorators.py:QuantityInput.__call__",
+    "astropy/units/decorators.py:_validate_arg_value",
+    "astropy/units/decorators.py:QuantityInput",
+    "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations"
+  ]
+}

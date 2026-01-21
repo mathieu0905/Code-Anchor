@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/lookups.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/fields/related_lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/lookups.py:In",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/related_lookups.py:RelatedIn",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/fields/related_lookups.py:RelatedIn.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.74,
+      "confidence_reason": "This method checks has_select_fields before clearing the RHS select list; alias() flips that flag so this function no longer reduces the RHS to a single PK column, causing the PostgreSQL error."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.66,
+      "confidence_reason": "alias() passes select=False here, which currently sets annotation_select_mask in a way that marks has_select_fields=True; adjusting how non-selected aliases manipulate the mask would keep __in functioning."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedIn.as_sql",
+      "confidence": 0.58,
+      "confidence_reason": "When filtering through relations (book__in), this method performs the same has_select_fields test before calling clear_select_clause()/add_fields; it will need to match whatever strategy solves the alias interaction."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduced by test suggested in tests/annotations/tests.py per problem statement."
+  ],
+  "found_entities": [
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/fields/related_lookups.py:RelatedIn.as_sql",
+    "django/db/models/lookups.py:In",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/related_lookups.py:RelatedIn"
+  ]
+}

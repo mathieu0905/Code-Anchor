@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/calibration.py\",\"confidence\":0.82,\"confidence_reason\":\"Stack trace in the report ends at `sklearn/calibration.py:764`, inside `_CalibratedClassifier.predict_proba`, where DataFrame outputs from isotonic calibrators are written into a NumPy array column; this file also holds `_fit_calibrator`, where we could neutralize pandas output when instantiating calibrators.\"},{\"path\":\"sklearn/isotonic.py\",\"confidence\":0.58,\"confidence_reason\":\"`IsotonicRegression` inherits `TransformerMixin`; with `set_config(transform_output=\\\"pandas\\\")` its `transform` (and therefore `predict`) returns a pandas DataFrame, which is the unexpected container causing the broadcast error, so adjustments to keep a 1-D NumPy array in this context probably belong here.\"},{\"path\":\"sklearn/tests/test_calibration.py\",\"confidence\":0.42,\"confidence_reason\":\"A regression test reproducing `CalibratedClassifierCV` under `set_config(transform_output=\\\"pandas\\\")` should live alongside other calibration tests to guard the fix, so this file will likely need additions.\"],\"found_modules\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier\",\"confidence\":0.82,\"confidence_reason\":\"This helper class implements `predict_proba` (lines ~742-781) where the pandas Series/DataFrame returned by calibrators is fed into a NumPy array; making this method robust to pandas outputs is central to the fix.\"},{\"path\":\"sklearn/calibration.py:CalibratedClassifierCV\",\"confidence\":0.66,\"confidence_reason\":\"`CalibratedClassifierCV.fit` builds the calibrators through `_fit_calibrator`; this class is the entry point for configuring isotonic calibrators and may need to force their output to 'default' when global config requests pandas.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression\",\"confidence\":0.56,\"confidence_reason\":\"`IsotonicRegression`’s `transform/predict` are auto-wrapped by `_SetOutputMixin`; constraining the estimator to return a flat NumPy array when used as a calibrator (even under pandas output config) would need to be handled in this class.\"],\"found_functions\":[{\"path\":\"sklearn/calibration.py:_CalibratedClassifier.predict_proba\",\"confidence\":0.83,\"confidence_reason\":\"Contains the failing assignment `proba[:, class_idx] = calibrator.predict(this_pred)`; needs to coerce pandas objects returned by isotonic calibrators to 1-D NumPy arrays before insertion.\"},{\"path\":\"sklearn/calibration.py:_fit_calibrator\",\"confidence\":0.63,\"confidence_reason\":\"Creates each `IsotonicRegression(out_of_bounds=\\\"clip\\\")` calibrator; this is the logical place to call `set_output(transform=\\\"default\\\")` or otherwise prevent pandas outputs from propagating into `_CalibratedClassifier`.\"},{\"path\":\"sklearn/isotonic.py:IsotonicRegression.transform\",\"confidence\":0.5,\"confidence_reason\":\"Because `predict` simply returns `transform`, the global pandas output configuration makes isotonic predictions DataFrames; ensuring `transform/predict` keep a NumPy vector when used in calibration would stop the broadcast error at its source.\"}],\"raw_output_loc\":[\"sklearn/calibration.py:742-781 shows the broadcasting assignment that fails when calibrators emit pandas data.\"]}"
+  ],
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/tests/test_calibration.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:CalibratedClassifierCV",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:predict_proba"
+  ]
+}

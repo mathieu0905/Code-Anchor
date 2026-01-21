@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/fields/__init__.py",
+    "django/db/models/fields/related_lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/__init__.py:IntegerField",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+    "django/db/models/fields/related_lookups.py:get_normalized_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_lookup_value",
+      "confidence": 0.66,
+      "confidence_reason": "This method recurses through RHS values (including lists/subqueries) before building lookups; unwrapping/evaluating SimpleLazyObject here would stop them from reaching AutoField.get_prep_value."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+      "confidence": 0.8,
+      "confidence_reason": "Stack trace shows the failure in this method. Adding logic to coerce lazy model wrappers (or model instances coming from subquery annotations) to their pk before int() is called would address the regression."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:get_normalized_value",
+      "confidence": 0.58,
+      "confidence_reason": "Normalization currently relies on isinstance(value, Model); SimpleLazyObject wrappers bypass that check, so enhancing this function to treat lazy objects as models would keep relational annotations usable in nested subqueries."
+    }
+  ],
+  "raw_output_loc": [
+    "Regression report references commit 35431298226165986ad07e91f9d3aca721ff38ec; focus on query resolution and lookup normalization paths feeding AutoField.get_prep_value."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/fields/__init__.py:IntegerField.get_prep_value",
+    "django/db/models/fields/related_lookups.py:get_normalized_value",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/__init__.py:IntegerField"
+  ]
+}

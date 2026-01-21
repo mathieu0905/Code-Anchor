@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/colorbar.py",
+    "lib/matplotlib/cm.py",
+    "lib/matplotlib/colors.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:Normalize",
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar._process_values",
+      "confidence": 0.86,
+      "confidence_reason": "When the colorbar rebuilds its solids it explicitly executes `self.norm.vmin = 0`/`self.norm.vmax = 1` whenever the shared norm reports `scaled() == False`. Those assignments happen while the mappable’s `LogNorm` is in the middle of `autoscale`, leaving it with zero or unity bounds that immediately fail in log space."
+    },
+    {
+      "path": "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+      "confidence": 0.69,
+      "confidence_reason": "This callback reacts to every `ScalarMappable.changed` signal (triggered while `autoscale` is running), calls `_reset_locator_formatter_scale`, and thereby invokes `_process_values` while the norm is uninitialized; adjustments (e.g., ignoring interim `None` limits or working on a copy) need to start here."
+    },
+    {
+      "path": "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+      "confidence": 0.63,
+      "confidence_reason": "The reproducer calls `plot.autoscale()`, which sets `norm.vmin = norm.vmax = None` and immediately fires callbacks; without blocking those callbacks the colorbar sees the transient unscaled state and overwrites the log limits, so this method likely needs to suppress notifications until valid bounds are ready."
+    },
+    {
+      "path": "lib/matplotlib/colors.py:Normalize.autoscale",
+      "confidence": 0.55,
+      "confidence_reason": "This method resets `vmin` and `vmax` sequentially (each setter calling `_changed()`), so observers like the colorbar are notified between the ‘unset’ and ‘rescaled’ stages. Batching or deferring those `_changed()` calls here would stop downstream code from reacting to the temporary `None` state and forcing invalid log bounds."
+    }
+  ],
+  "raw_output_loc": [
+    "Changing a mappable’s norm with an attached colorbar triggers: ScalarMappable.set_norm → Colorbar.update_normal → Colorbar._process_values. Later, ScalarMappable.autoscale sets norm.vmin/vmax to None, which notifies Colorbar again; in `_process_values` the colorbar writes 0/1 into the shared LogNorm, so the next draw hits LogNorm.__call__ with non-positive bounds and raises."
+  ],
+  "found_entities": [
+    "lib/matplotlib/colorbar.py:Colorbar._process_values",
+    "lib/matplotlib/colorbar.py:Colorbar.update_normal",
+    "lib/matplotlib/cm.py:ScalarMappable.autoscale",
+    "lib/matplotlib/colors.py:Normalize.autoscale",
+    "lib/matplotlib/colorbar.py:Colorbar",
+    "lib/matplotlib/cm.py:ScalarMappable",
+    "lib/matplotlib/colors.py:Normalize"
+  ]
+}

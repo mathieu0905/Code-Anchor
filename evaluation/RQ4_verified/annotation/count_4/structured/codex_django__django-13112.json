@@ -1,0 +1,64 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/apps/registry.py",
+    "django/db/models/utils.py",
+    "django/db/migrations/state.py",
+    "django/core/checks/model_checks.py"
+  ],
+  "found_modules": [
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps",
+    "django/core/checks/model_checks.py:_check_lazy_references",
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "django/db/models/utils.py:make_model_tuple",
+    "django/db/migrations/state.py:StateApps.__init__",
+    "django/db/migrations/state.py:AppConfigStub.__init__",
+    "django/core/checks/model_checks.py:app_model_error"
+  ],
+  "found_functions": [
+    {
+      "path": "django/apps/registry.py:Apps.lazy_model_operation",
+      "confidence": 0.74,
+      "confidence_reason": "This method inserts pending operations keyed by `(app_label, model_name)`; ensuring it preserves true labels (or remaps them) prevents stray lowercase entries."
+    },
+    {
+      "path": "django/apps/registry.py:Apps.do_pending_operations",
+      "confidence": 0.72,
+      "confidence_reason": "When a model registers, this method looks up pending callbacks using the model’s `_meta.app_label`; if stored keys are lowercased it won’t find them, so adjustments here are critical."
+    },
+    {
+      "path": "django/db/models/utils.py:make_model_tuple",
+      "confidence": 0.61,
+      "confidence_reason": "The helper invoked for every lazy reference controls the casing of `app_label` stored in `_pending_operations`; verifying or normalizing here is likely part of the fix."
+    },
+    {
+      "path": "django/db/migrations/state.py:StateApps.__init__",
+      "confidence": 0.58,
+      "confidence_reason": "Initializes the temporary registry and seeds it with `AppConfigStub` entries; it must propagate the exact app labels from `ModelState` so later lookups succeed."
+    },
+    {
+      "path": "django/db/migrations/state.py:AppConfigStub.__init__",
+      "confidence": 0.56,
+      "confidence_reason": "Creates stub configs using the provided label/name. If it mutates casing or sets mismatched identifiers, lazy reference resolution in `StateApps` will break."
+    },
+    {
+      "path": "django/core/checks/model_checks.py:app_model_error",
+      "confidence": 0.55,
+      "confidence_reason": "This helper calls `apps.get_app_config(model_key[0])` and raises the ValueError. Tweaking it to resolve labels in a case-insensitive manner (or remap to actual configs) would stop the false ‘isn’t installed’ failures."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/apps/registry.py:Apps.lazy_model_operation",
+    "django/apps/registry.py:Apps.do_pending_operations",
+    "django/db/models/utils.py:make_model_tuple",
+    "django/db/migrations/state.py:StateApps.__init__",
+    "django/db/migrations/state.py:AppConfigStub.__init__",
+    "django/core/checks/model_checks.py:app_model_error",
+    "django/apps/registry.py:Apps",
+    "django/db/migrations/state.py:StateApps",
+    "django/core/checks/model_checks.py:_check_lazy_references"
+  ]
+}

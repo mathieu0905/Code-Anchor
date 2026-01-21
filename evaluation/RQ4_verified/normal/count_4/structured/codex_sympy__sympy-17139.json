@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56",
+      "confidence": 0.94,
+      "confidence_reason": "Lines 504-521 compare `rv.exp` numerically; complex exponents like I cannot be ordered, producing the observed TypeError."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.77,
+      "confidence_reason": "Line 566 passes cos powers into _TR56 without checking exponent type; this is exactly where cos(x)**I is processed before failing."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR5",
+      "confidence": 0.65,
+      "confidence_reason": "Line 527 delegates sin powers to _TR56, so similar invalid comparisons would occur for sin(x)**I unless logic is shared."
+    },
+    {
+      "path": "sympy/simplify/trigsimp.py:_futrig",
+      "confidence": 0.38,
+      "confidence_reason": "Lines 1143-1159 orchestrate the Fu-style passes and always include TR5/TR6; to fully solve the bug, this function might need to skip those transforms when exponents aren’t comparable."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/simplify/fu.py:504-521 — `(rv.exp < 0)`/`(rv.exp > max)` comparisons assume orderable exponents and crash for `I`.",
+    "sympy/simplify/fu.py:548-566 — TR6 forwards every cosine power to _TR56, triggering the faulty comparisons for `cos(x)**I`.",
+    "sympy/simplify/trigsimp.py:1143-1159 — `_futrig` transformation tree repeatedly applies TR5/TR6, so any guard/fix must cooperate with this caller."
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

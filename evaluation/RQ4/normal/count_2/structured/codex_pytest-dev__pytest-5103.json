@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/assertion/rewrite.py",
+    "testing/test_assertrewrite.py",
+    "doc/en/assert.rst",
+    "testing/test_assertion.py"
+  ],
+  "found_modules": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestBinReprIntegration",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+      "confidence": 0.84,
+      "confidence_reason": "On Python 3.5+ this method rewrites every `ast.Call` inside asserts (lines 967‑989). It currently treats `all`/`any` as opaque booleans; to unroll iterables we must intercept those names here and emit the loop/assert pattern before returning the condition/explanation."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+      "confidence": 0.58,
+      "confidence_reason": "The Python ≤3.4 variant (lines 1000‑1025) mirrors `visit_Call_35`. Even if py2 support is fading, keeping both branches consistent is required so the new reporting works under every supported interpreter."
+    },
+    {
+      "path": "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+      "confidence": 0.65,
+      "confidence_reason": "`visit_Assert` (lines 814‑884) is where the rewritten statements are assembled. Once `all`/`any` calls are expanded into per-item asserts, this method must integrate the generated loop/temporary variables so the outer assertion still raises the correct `AssertionError` with the built explanation."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction snippets show `assert all(is_even(number) for number in even_stevens)` only yields `assert False`, while the manual for-loop yields `assert False\n+ where False = is_even(1)`; the goal is to make the rewritten `all`/`any` path emit the latter-style message."
+  ],
+  "found_entities": [
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_35",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Call_legacy",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter.visit_Assert",
+    "src/_pytest/assertion/rewrite.py:AssertionRewriter",
+    "testing/test_assertrewrite.py:TestAssertionRewrite",
+    "testing/test_assertion.py:TestBinReprIntegration"
+  ]
+}

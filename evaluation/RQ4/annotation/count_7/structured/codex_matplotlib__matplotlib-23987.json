@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.9,\"confidence_reason\":\"Figure construction and layout engine management live here; the *__init__* logic currently treats any non-None `constrained_layout` argument (even `False`) as a request to install the constrained layout engine, which directly causes the spurious warning before `plt.subplots_adjust` runs.\"},{\"path\":\"lib/matplotlib/layout_engine.py\",\"confidence\":0.45,\"confidence_reason\":\"Defines `ConstrainedLayoutEngine` plus the `PlaceHolderLayoutEngine` used when disabling layouts; if `constrained_layout=False` should truly remove the engine without leaving an incompatible placeholder, this module’s `adjust_compatible` handling may also need tweaks.\"},{\"path\":\"lib/matplotlib/pyplot.py\",\"confidence\":0.35,\"confidence_reason\":\"`plt.subplots` funnels keyword arguments (including `constrained_layout`) into `figure(**fig_kw)`; confirming how the kwarg is forwarded or filtered may be important once Figure’s constructor is updated.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.9,\"confidence_reason\":\"Class encapsulates layout selection via its constructor and `set_layout_engine`; the regression stems from this module instantiating a constrained layout engine even when the user passes `False`.\"},{\"path\":\"lib/matplotlib/figure.py:FigureBase\",\"confidence\":0.7,\"confidence_reason\":\"`FigureBase.subplots_adjust` issues the warning whenever the active layout engine reports `adjust_compatible=False`; logic here determines whether the warning fires, so any fix must keep this method in mind.\"},{\"path\":\"lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine\",\"confidence\":0.42,\"confidence_reason\":\"This placeholder mirrors the compatibility flags of the removed layout engine; if disabling constrained layout should permit `subplots_adjust`, we may need to adjust how this class reports `adjust_compatible` after a layout is turned off.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/figure.py:Figure.__init__\",\"confidence\":0.92,\"confidence_reason\":\"Lines 2720-2790 set `self._layout_engine` based on `tight_layout`/`constrained_layout`; the current `elif constrained_layout is not None:` branch calls `set_layout_engine('constrained')` even when the user explicitly passes `False`, so examining and correcting this routine is essential.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.set_layout_engine\",\"confidence\":0.74,\"confidence_reason\":\"Handles the `'none'`/`None` cases and creates the placeholder engine; ensuring that a `False` request actually clears the constrained layout (and doesn’t leave an incompatible placeholder) needs changes in this method.\"},{\"path\":\"lib/matplotlib/figure.py:FigureBase.subplots_adjust\",\"confidence\":0.65,\"confidence_reason\":\"At ~line 1547 this method checks `self.get_layout_engine()` and emits the layout incompatibility warning; once layout disabling is fixed, we may still need to ensure this guard correctly distinguishes a removed layout engine from an active constrained one.\"}],\"raw_output_loc\":[\"Warning originates at lib/matplotlib/figure.py:1547 inside FigureBase.subplots_adjust\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/layout_engine.py",
+    "lib/matplotlib/pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/figure.py:FigureBase",
+    "lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine"
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:__init__",
+    "lib/matplotlib/figure.py:set_layout_engine",
+    "lib/matplotlib/figure.py:subplots_adjust"
+  ]
+}

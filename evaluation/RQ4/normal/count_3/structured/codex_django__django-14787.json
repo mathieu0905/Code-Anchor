@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/decorators.py",
+    "tests/decorators/tests.py",
+    "docs/ref/utils.txt",
+    "django/utils.py"
+  ],
+  "found_modules": [
+    "django/utils/decorators.py:django.utils.decorators",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator",
+    "django/utils.py:decorators",
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_update_method_wrapper",
+    "django/utils/decorators.py:method_decorator"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/decorators.py:_multi_decorate",
+      "confidence": 0.86,
+      "confidence_reason": "Lines 35-50 create the functools.partial wrapper passed through external decorators; adding update_wrapper() or copying attributes here would give partial objects the __name__/__module__ attributes wraps() expects."
+    },
+    {
+      "path": "django/utils/decorators.py:_update_method_wrapper",
+      "confidence": 0.58,
+      "confidence_reason": "This helper mirrors decorator-added attributes onto the generated wrapper; it may need to be reused/extended so that metadata from either the bound method or decorator is applied before wraps() runs."
+    },
+    {
+      "path": "django/utils/decorators.py:method_decorator",
+      "confidence": 0.55,
+      "confidence_reason": "method_decorator() orchestrates _multi_decorate() for both methods and classes; ensuring it yields callables with proper metadata (when decorators are partials) may require adjustments here as well."
+    }
+  ],
+  "raw_output_loc": [
+    "django/utils/decorators.py:35-50 – bound method is wrapped in functools.partial but __name__/__module__ are never copied, so functools.wraps() in user decorators fails when accessing them.",
+    "tests/decorators/tests.py:198-310 – MethodDecoratorTests cover attribute preservation and should gain a regression test demonstrating a decorator that uses functools.wraps against a method decorated via method_decorator().",
+    "docs/ref/utils.txt:151-168 – Reference entry for method_decorator that may need to mention the strengthened guarantee about preserving wrapper assignments."
+  ],
+  "found_entities": [
+    "django/utils/decorators.py:_multi_decorate",
+    "django/utils/decorators.py:_update_method_wrapper",
+    "django/utils/decorators.py:method_decorator",
+    "django/utils.py:decorators",
+    "tests/decorators/tests.py:MethodDecoratorTests",
+    "docs/ref/utils.txt:method_decorator"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/offsetbox.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/artist.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:_AnnotationBase",
+    "lib/matplotlib/artist.py:Artist",
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.__init__",
+    "lib/matplotlib/text.py:_AnnotationBase.draggable",
+    "lib/matplotlib/artist.py:Artist.remove"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+      "confidence": 0.82,
+      "confidence_reason": "This method triggers when the reference artist has lost its figure; it currently calls `disconnect()`, which immediately touches `self.canvas` and raises when the figure is gone."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+      "confidence": 0.81,
+      "confidence_reason": "Calls `self.canvas.mpl_disconnect(...)` even after the `ref_artist.figure` is cleared, so guarding this method or caching the original canvas is key to avoiding the AttributeError."
+    },
+    {
+      "path": "lib/matplotlib/offsetbox.py:DraggableBase.__init__",
+      "confidence": 0.63,
+      "confidence_reason": "Initialization wires event handlers through `self.canvas`; storing the canvas (instead of recomputing via the property) would let later cleanup work even after the artist is removed."
+    },
+    {
+      "path": "lib/matplotlib/text.py:_AnnotationBase.draggable",
+      "confidence": 0.55,
+      "confidence_reason": "Creates and keeps the `DraggableAnnotation`; needs to ensure the helper is disconnected when annotations are deleted or toggled to avoid lingering callbacks that hit the faulty code path."
+    },
+    {
+      "path": "lib/matplotlib/artist.py:Artist.remove",
+      "confidence": 0.39,
+      "confidence_reason": "This is the point where annotations lose their figure/axes; extending it (or an override) to disable existing draggable helpers before `figure` becomes `None` would prevent `_check_still_parented` from stumbling into a dead canvas."
+    }
+  ],
+  "raw_output_loc": [
+    "Error reproduced by selecting scatter points with mplcursors; stack trace ends in lib/matplotlib/offsetbox.py around DraggableBase.on_release/._check_still_parented."
+  ],
+  "found_entities": [
+    "lib/matplotlib/offsetbox.py:DraggableBase._check_still_parented",
+    "lib/matplotlib/offsetbox.py:DraggableBase.disconnect",
+    "lib/matplotlib/offsetbox.py:DraggableBase.__init__",
+    "lib/matplotlib/text.py:_AnnotationBase.draggable",
+    "lib/matplotlib/artist.py:Artist.remove",
+    "lib/matplotlib/offsetbox.py:DraggableBase",
+    "lib/matplotlib/offsetbox.py:DraggableAnnotation",
+    "lib/matplotlib/text.py:_AnnotationBase",
+    "lib/matplotlib/artist.py:Artist"
+  ]
+}

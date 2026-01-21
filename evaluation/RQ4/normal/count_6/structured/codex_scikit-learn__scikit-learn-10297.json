@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/linear_model/ridge.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains the implementations of `_BaseRidgeCV`, `_RidgeGCV`, and `RidgeClassifierCV`; the latter’s constructor (lines ~1317-1337) lacks the `store_cv_values` argument even though the class docstring describes it.\"},{\"path\":\"sklearn/linear_model/tests/test_ridge.py\",\"confidence\":0.68,\"confidence_reason\":\"Houses regression/classification ridge tests (e.g., `test_ridgecv_store_cv_values` around lines 577-595); adding or extending tests here is the natural way to assert that `RidgeClassifierCV` now accepts `store_cv_values` and populates `cv_values_`.\"},{\"path\":\"doc/modules/classes.rst\",\"confidence\":0.41,\"confidence_reason\":\"This autosummary entry renders the `linear_model.RidgeClassifierCV` API docs from the class docstring; once the constructor grows the `store_cv_values` parameter, this documentation needs to stay consistent with the code.\"],\"found_modules\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV\",\"confidence\":0.94,\"confidence_reason\":\"The class advertises `cv_values_` (docstring lines ~1278-1306) but its signature omits `store_cv_values`; its initialization logic must forward the flag to `_BaseRidgeCV`.\"},{\"path\":\"sklearn/linear_model/ridge.py:_BaseRidgeCV\",\"confidence\":0.8,\"confidence_reason\":\"This parent class already accepts `store_cv_values` (lines ~1091-1101) and handles storing in `fit`; `RidgeClassifierCV` must supply the flag here and respect the `cv!=None` incompatibility check.\"},{\"path\":\"sklearn/linear_model/ridge.py:_RidgeGCV\",\"confidence\":0.62,\"confidence_reason\":\"The underlying solver (lines ~885-1080) actually creates `cv_values_` when `self.store_cv_values` is True; ensuring classifier instances reach this point with the flag set is key to the fix.\"],\"found_functions\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__\",\"confidence\":0.95,\"confidence_reason\":\"Constructor currently takes `alphas`, `fit_intercept`, `normalize`, `scoring`, `cv`, `class_weight` only (lines ~1317-1337); adding and forwarding `store_cv_values` here resolves the TypeError the user hits.\"},{\"path\":\"sklearn/linear_model/ridge.py:_BaseRidgeCV.fit\",\"confidence\":0.79,\"confidence_reason\":\"`fit` (lines ~1112-1148) decides whether to run `_RidgeGCV` and manages the `store_cv_values` attribute/ValueError; once the classifier constructor forwards the flag, this method ensures `cv_values_` is produced.\"},{\"path\":\"sklearn/linear_model/ridge.py:_RidgeGCV.fit\",\"confidence\":0.63,\"confidence_reason\":\"Within lines ~955-1079, `_RidgeGCV.fit` actually populates `self.cv_values_` when requested; confirming classifier runs reach this code path is essential for supporting `store_cv_values`.\"}],\"raw_output_loc\":[\"Issue reproduction: calling `sklearn.linear_model.RidgeClassifierCV(..., store_cv_values=True)` currently raises `TypeError` because the constructor signature in `sklearn/linear_model/ridge.py` omits that parameter even though the docstring advertises `cv_values_` availability.\"]}"
+  ],
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py",
+    "doc/modules/classes.rst"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:_RidgeGCV"
+  ],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:__init__",
+    "sklearn/linear_model/ridge.py:fit"
+  ]
+}

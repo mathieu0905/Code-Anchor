@@ -1,0 +1,88 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "django/db/models/query.py",
+    "tests/async/test_async_queryset.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+    "django/db/models/query.py:QuerySet.acreate",
+    "django/db/models/query.py:QuerySet.aget_or_create",
+    "django/db/models/query.py:QuerySet.aupdate_or_create"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+      "confidence": 0.8,
+      "confidence_reason": "This method injects the FK filter before delegating to the base manager; async acreate should call this logic via sync_to_async to preserve behavior."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+      "confidence": 0.79,
+      "confidence_reason": "Ensures FK values are set before calling the base manager; async counterpart must wrap this method to avoid bypassing FK enforcement."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+      "confidence": 0.77,
+      "confidence_reason": "Handles reverse FK relations during update/create; needs an async wrapper analogous to the sync method."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+      "confidence": 0.75,
+      "confidence_reason": "Adds newly created objects to the M2M relation; async support has to call through this function to maintain signal and through-model handling."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+      "confidence": 0.74,
+      "confidence_reason": "Wraps the relation-aware get_or_create logic (including calls to add()); async version should await sync execution of this method."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+      "confidence": 0.73,
+      "confidence_reason": "Combines update/create with relation bookkeeping; async helper must call this to avoid missing the add() when created."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.acreate",
+      "confidence": 0.48,
+      "confidence_reason": "Base async implementation showing the intended sync_to_async pattern; related manager wrappers will likely mimic this behavior."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.aget_or_create",
+      "confidence": 0.47,
+      "confidence_reason": "Existing async helper in QuerySet; understanding its semantics is important when adding relation-specific overrides."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.aupdate_or_create",
+      "confidence": 0.47,
+      "confidence_reason": "Another async helper whose behavior must be mirrored by related managers to keep the async API consistent."
+    }
+  ],
+  "raw_output_loc": [
+    "sed -n '780,860p' django/db/models/fields/related_descriptors.py",
+    "sed -n '1100,1290p' django/db/models/fields/related_descriptors.py",
+    "sed -n '620,760p' django/db/models/query.py"
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:RelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.update_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_or_create",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.update_or_create",
+    "django/db/models/query.py:QuerySet.acreate",
+    "django/db/models/query.py:QuerySet.aget_or_create",
+    "django/db/models/query.py:QuerySet.aupdate_or_create",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

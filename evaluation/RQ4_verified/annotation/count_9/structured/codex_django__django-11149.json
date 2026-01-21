@@ -1,0 +1,76 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_inlines/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "tests/admin_inlines/tests.py:TestReadOnlyChangeViewInlinePermissions",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/options.py:ModelAdmin._create_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "tests/admin_inlines/tests.py:test_inline_change_m2m_view_only_perm",
+    "tests/admin_inlines/tests.py:test_inlines_are_rendered_as_read_only"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+      "confidence": 0.7,
+      "confidence_reason": "For auto-created through models this currently checks the related model’s change perm; it likely needs to consider view-only contexts so these inlines aren’t editable."
+    },
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+      "confidence": 0.69,
+      "confidence_reason": "Determines whether existing inline rows should be editable; view-only users shouldn’t be allowed to change ManyToMany relations, so this check is central to the bug."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.62,
+      "confidence_reason": "This method zeros out extras and delete controls when the parent model isn’t editable, but the regression suggests that logic isn’t being hit for auto M2M inlines and needs adjustment."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin._create_formsets",
+      "confidence": 0.56,
+      "confidence_reason": "Even when the UI is disabled, this routine still processes formsets; it may need to short-circuit or sanitize formsets for view-only situations so POSTs can’t change ManyToMany links."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+      "confidence": 0.5,
+      "confidence_reason": "Controls whether inline forms render as editable inputs vs read-only text depending on the permission flags; ensuring auto M2M inlines become read-only for view-only users may require tweaks here."
+    },
+    {
+      "path": "tests/admin_inlines/tests.py:test_inline_change_m2m_view_only_perm",
+      "confidence": 0.45,
+      "confidence_reason": "Existing test for auto-created ManyToMany inlines should be expanded to cover parent-view-only scenarios to catch this regression."
+    },
+    {
+      "path": "tests/admin_inlines/tests.py:test_inlines_are_rendered_as_read_only",
+      "confidence": 0.4,
+      "confidence_reason": "Current read-only tests target FK inlines; adapting them to the auto ManyToMany inline setup will prove the bug and the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Relevant reproduction/fixtures already live under tests/admin_inlines/; extend those to cover auto-created through models with only view permissions."
+  ],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+    "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/options.py:ModelAdmin._create_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "tests/admin_inlines/tests.py:test_inline_change_m2m_view_only_perm",
+    "tests/admin_inlines/tests.py:test_inlines_are_rendered_as_read_only",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "tests/admin_inlines/tests.py:TestReadOnlyChangeViewInlinePermissions"
+  ]
+}

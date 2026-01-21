@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/ensemble/iforest.py",
+    "sklearn/ensemble/tests/test_iforest.py",
+    "doc/modules/outlier_detection.rst",
+    "examples/ensemble/plot_isolation_forest.py"
+  ],
+  "found_modules": [
+    "sklearn/ensemble/iforest.py:IsolationForest",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest_warm_start",
+    "doc/modules/outlier_detection.rst:isolation_forest",
+    "sklearn/ensemble/iforest.py:IsolationForest.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/ensemble/iforest.py:IsolationForest.__init__",
+      "confidence": 0.9,
+      "confidence_reason": "Constructor lines 200-217 need a warm_start parameter added and forwarded to BaseBagging, plus the docstring entry describing its behavior."
+    },
+    {
+      "path": "sklearn/ensemble/tests/test_iforest.py:test_iforest",
+      "confidence": 0.58,
+      "confidence_reason": "Existing regression test at line 86 can either be expanded or serve as a template to ensure a warm_start-enabled estimator behaves correctly after multiple fits."
+    },
+    {
+      "path": "sklearn/ensemble/tests/test_iforest.py:test_iforest_warm_start",
+      "confidence": 0.57,
+      "confidence_reason": "A new pytest function in this file should explicitly `fit`, bump `n_estimators`, refit, and assert `len(est.estimators_)` grows—proving warm_start works."
+    }
+  ],
+  "raw_output_loc": [
+    "BaseBagging already exposes warm_start (sklearn/ensemble/bagging.py:1075-1100), confirming the underlying support the IsolationForest wrapper needs to expose."
+  ],
+  "found_entities": [
+    "sklearn/ensemble/iforest.py:IsolationForest.__init__",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest",
+    "sklearn/ensemble/tests/test_iforest.py:test_iforest_warm_start",
+    "sklearn/ensemble/iforest.py:IsolationForest",
+    "doc/modules/outlier_detection.rst:isolation_forest"
+  ]
+}

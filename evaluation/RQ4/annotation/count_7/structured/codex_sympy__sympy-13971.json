@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/interactive/tests/test_ipythonprinting.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/latex.py:_print_SeqFormula",
+    "sympy/printing/latex.py:_print_SeqPer",
+    "sympy/printing/latex.py:_print_SeqMul"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_SeqFormula",
+      "confidence": 0.88,
+      "confidence_reason": "This method constructs the string with \"\\left\\[\"/\"\\right\\]\" that MathJax treats as escaped brackets, so updating it to emit plain square brackets directly addresses the bug."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_SeqPer",
+      "confidence": 0.63,
+      "confidence_reason": "_print_SeqPer is an alias of _print_SeqFormula, meaning periodic sequences share the same incorrect bracket escaping and will be fixed through the same code path."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_SeqMul",
+      "confidence": 0.61,
+      "confidence_reason": "SeqMul also delegates to _print_SeqFormula, so confirming its output after the bracket change prevents regressions for multiplied sequences displayed in notebooks."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: `sp.init_printing(); sp.SeqFormula(n**2, (n,0,sp.oo))` currently yields `\\left\\[0, 1, 4, 9, \\ldots\\right\\]` in Jupyter."
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_SeqFormula",
+    "sympy/printing/latex.py:_print_SeqPer",
+    "sympy/printing/latex.py:_print_SeqMul",
+    "sympy/printing/latex.py:LatexPrinter"
+  ]
+}

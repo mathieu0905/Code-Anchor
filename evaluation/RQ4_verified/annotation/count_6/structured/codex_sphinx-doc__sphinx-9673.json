@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_napoleon_docstring.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.71,
+      "confidence_reason": "Function merges recorded annotations into the docstring nodes based on autodoc_typehints_description_target, so correcting how it searches for Napoleon-created :returns: fields should address the missing return type."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.68,
+      "confidence_reason": "This helper marks which params/returns already have descriptions and types, and inserts rtype nodes when appropriate; enhancing its detection logic for Napoleon’s field naming or nesting is key to making \"documented\" honour Returns sections."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.49,
+      "confidence_reason": "Method builds the :returns: output that autodoc later inspects; ensuring it always generates a proper field even if the section only has text (or harmonising the field name casing) is necessary for \"documented\" return injection to work."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:626"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring"
+  ]
+}

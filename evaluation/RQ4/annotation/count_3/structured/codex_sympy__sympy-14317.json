@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.88,\"confidence_reason\":\"Latex printing of Poly objects is implemented here; `_print_Poly` currently converts the poly to an Expr via `as_expr()`, which reorders monomials and directly causes the reported mismatch.\"},{\"path\":\"sympy/printing/str.py\",\"confidence\":0.59,\"confidence_reason\":\"The str printer’s `_print_Poly` already emits terms in descending degree order; this file provides the reference logic that latex printing needs to mirror.\"},{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.47,\"confidence_reason\":\"`Poly.terms()` and related helpers live here and return the correctly ordered monomials that the latex printer should consume instead of rebuilding the expression via `as_expr()`.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.88,\"confidence_reason\":\"`LatexPrinter` defines `_print_Poly` and `_print_PolyElement`; the Poly override is where ordering must be fixed so latex output matches other printers.\"},{\"path\":\"sympy/printing/str.py:StrPrinter\",\"confidence\":0.59,\"confidence_reason\":\"This class shows the desired behavior for Poly serialization; reviewing it clarifies how latex should iterate over `Poly.terms()`.\"},{\"path\":\"sympy/polys/polytools.py:Poly\",\"confidence\":0.47,\"confidence_reason\":\"The Poly class provides `terms()` and generator data consumed by the printers; ensuring these helpers are used is key to preserving the monomial order.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_Poly\",\"confidence\":0.88,\"confidence_reason\":\"Uses `poly.as_expr()` (lines ~2806-2821), which expands to an Add and loses the original ordering; this method must be reworked to iterate over `poly.terms()` similar to the str printer.\"},{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_PolyElement\",\"confidence\":0.57,\"confidence_reason\":\"This method already defers to `poly.str(...)` for ordering; confirming its behavior or sharing helpers with `_print_Poly` would keep both Poly and PolyElement consistent.\"},{\"path\":\"sympy/printing/str.py:StrPrinter._print_Poly\",\"confidence\":0.59,\"confidence_reason\":\"Located around lines 802-860, it loops over `expr.terms()` to preserve lexicographic order; latex should adopt analogous logic.\"},{\"path\":\"sympy/polys/polytools.py:Poly.terms\",\"confidence\":0.47,\"confidence_reason\":\"Returns the ordered list of monomial/coeff pairs; `_print_Poly` should call this instead of `as_expr()` to keep highest-degree-first output.\"}],\"raw_output_loc\":[\"sympy/printing/latex.py:2806-2821 shows `_print_Poly` building the latex string from `poly.as_expr()`, which reorders terms.\",\"sympy/printing/str.py:802-860 demonstrates using `expr.terms()` to emit terms in descending degree order.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/str.py",
+    "sympy/polys/polytools.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/printing/latex.py:_print_PolyElement",
+    "sympy/printing/str.py:_print_Poly",
+    "sympy/polys/polytools.py:terms"
+  ]
+}

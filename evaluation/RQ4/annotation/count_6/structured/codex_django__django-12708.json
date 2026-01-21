@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/backends/base/schema.py",
+    "django/db/migrations/autodetector.py",
+    "django/db/models/indexes.py"
+  ],
+  "found_modules": [
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "django/db/models/indexes.py:Index",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._delete_composed_index",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.alter_index_together",
+    "django/db/migrations/autodetector.py:MigrationAutodetector.generate_altered_index_together",
+    "django/db/migrations/autodetector.py:MigrationAutodetector.create_altered_indexes",
+    "django/db/models/indexes.py:Index.set_name_with_model"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._delete_composed_index",
+      "confidence": 0.93,
+      "confidence_reason": "The reported ValueError is thrown here because _constraint_names() returns both the unique_together and index_together constraints; the fix must tighten the filtering (e.g., ignore unique constraints when deleting a plain index) and/or broaden the exclusion set."
+    },
+    {
+      "path": "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.alter_index_together",
+      "confidence": 0.9,
+      "confidence_reason": "This method invokes _delete_composed_index for each removed tuple using constraint_kwargs={'index': True}; it needs to ensure unique constraints aren't picked up and to cooperate with Meta.indexes so deleting index_together doesn't drop an index that is still declared elsewhere."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:MigrationAutodetector.generate_altered_index_together",
+      "confidence": 0.72,
+      "confidence_reason": "generate_altered_index_together() currently emits AlterIndexTogether whenever the option changes, even when the indexes are simply moved to Meta.indexes; it must detect and short-circuit that scenario or convert it into a state-only change."
+    },
+    {
+      "path": "django/db/migrations/autodetector.py:MigrationAutodetector.create_altered_indexes",
+      "confidence": 0.7,
+      "confidence_reason": "create_altered_indexes() builds the added/removed Index lists but has no awareness that an index previously existed via index_together, so it schedules AddIndex operations that re-create existing indexes; it needs to treat those legacy tuples as already provisioned."
+    },
+    {
+      "path": "django/db/models/indexes.py:Index.set_name_with_model",
+      "confidence": 0.58,
+      "confidence_reason": "Default index naming here differs from schema_editor._create_index_name used for index_together, so migrating to Meta.indexes renames indexes and forces a drop/create; harmonizing this method would avoid the unwanted recreation noted in the issue."
+    }
+  ],
+  "raw_output_loc": [
+    "Reported stack trace points to django/db/backends/base/schema.py line 378 inside BaseDatabaseSchemaEditor._delete_composed_index."
+  ],
+  "found_entities": [
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor._delete_composed_index",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.alter_index_together",
+    "django/db/migrations/autodetector.py:MigrationAutodetector.generate_altered_index_together",
+    "django/db/migrations/autodetector.py:MigrationAutodetector.create_altered_indexes",
+    "django/db/models/indexes.py:Index.set_name_with_model",
+    "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor",
+    "django/db/migrations/autodetector.py:MigrationAutodetector",
+    "django/db/models/indexes.py:Index"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.83,\"confidence_reason\":\"Filter values are routed through Query.resolve_lookup_value before lookups are built; SimpleLazyObject values pass through unchanged here, so unwrapping in this file would prevent the later int(SimpleLazyObject) failure.\"},{\"path\":\"django/db/models/lookups.py\",\"confidence\":0.75,\"confidence_reason\":\"The stack trace shows Lookup.get_prep_lookup calling lhs.output_field.get_prep_value(self.rhs); adding lazy-object handling in this module would stop SimpleLazyObject from reaching IntegerField.get_prep_value.\"},{\"path\":\"django/db/models/fields/__init__.py\",\"confidence\":0.70,\"confidence_reason\":\"Field.get_prep_value is the final hook before conversion to ints and currently only special-cases Promise; extending it to coerce SimpleLazyObject would fix the observed TypeError for every field type.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/query.py:Query\",\"confidence\":0.83,\"confidence_reason\":\"Query controls how kwargs for filter() are normalized via resolve_lookup_value; evaluating SimpleLazyObject instances at the class level keeps downstream lookups from seeing lazy wrappers.\"},{\"path\":\"django/db/models/lookups.py:Lookup\",\"confidence\":0.75,\"confidence_reason\":\"Lookup instances prepare RHS values in get_prep_lookup, the exact frame referenced in the traceback; this class should unwrap lazy RHS objects before delegating to fields.\"},{\"path\":\"django/db/models/fields/__init__.py:Field\",\"confidence\":0.70,\"confidence_reason\":\"All model fields inherit Field.get_prep_value, which currently only unwraps Promise; enhancing this base class to also unwrap SimpleLazyObject prevents int() from being called on the lazy wrapper.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/query.py:Query.resolve_lookup_value\",\"confidence\":0.83,\"confidence_reason\":\"Called for every filter value (see build_filter); it presently handles expressions and iterables but not SimpleLazyObject, so adding a branch to force evaluation here would keep lazy wrappers out of later prep stages.\"},{\"path\":\"django/db/models/lookups.py:Lookup.get_prep_lookup\",\"confidence\":0.75,\"confidence_reason\":\"This method (line 70 in the stack trace) directly forwarded the SimpleLazyObject to lhs.output_field.get_prep_value; introducing an unwrap step here would resolve the regression for annotated comparisons.\"},{\"path\":\"django/db/models/fields/__init__.py:Field.get_prep_value\",\"confidence\":0.70,\"confidence_reason\":\"The TypeError originates inside IntegerField.get_prep_value called from this base method; extending Field.get_prep_value to recognize and evaluate SimpleLazyObject would ensure all downstream integer conversions receive real pks.\"],\"raw_output_loc\":[\"Regression repro: filtering an annotated Subquery with a SimpleLazyObject user now raises TypeError at IntegerField.get_prep_value via Lookup.get_prep_lookup (see problem statement stack trace).\"]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:Lookup",
+    "django/db/models/fields/__init__.py:Field"
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:resolve_lookup_value",
+    "django/db/models/lookups.py:get_prep_lookup",
+    "django/db/models/fields/__init__.py:get_prep_value"
+  ]
+}

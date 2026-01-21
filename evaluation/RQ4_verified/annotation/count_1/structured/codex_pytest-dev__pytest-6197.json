@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/python.py\",\"confidence\":0.82,\"confidence_reason\":\"Package discovery and module collection live here; the regression stems from new logic around lines 903-932 that now yields the package’s own __init__.py as a Module, so any fix must change this file’s handling of __init__.py entries.\"},{\"path\":\"src/_pytest/main.py\",\"confidence\":0.55,\"confidence_reason\":\"Session._collect/_collectfile (around lines 620-740) drive filesystem traversal and decide when package __init__.py files are even considered; constraining that logic is part of preventing random packages from being imported.\"},{\"path\":\"testing/test_collection.py\",\"confidence\":0.42,\"confidence_reason\":\"Contains the existing tests (e.g., test_collect_pkg_init_only/test_collect_init_tests near lines 1274-1580) that describe the intended behavior for package __init__.py collection and will need updates/new cases to cover this regression.\"],\"found_modules\":[{\"path\":\"src/_pytest/python.py:Package\",\"confidence\":0.82,\"confidence_reason\":\"Package inherits Module and owns the new __init__.py collection branch; changes to when/how it yields Module(init_module) are the crux of the regression.\"},{\"path\":\"src/_pytest/main.py:Session\",\"confidence\":0.56,\"confidence_reason\":\"Session orchestrates argument parsing and package stack building; its methods determine when Package collectors are instantiated for __init__.py files and may require guarding against collecting non-test packages.\"},{\"path\":\"testing/test_collection.py:<module>\",\"confidence\":0.4,\"confidence_reason\":\"Module-level tests define the documented behavior for package collection; adding a regression test for unwanted __init__.py imports belongs here.\"],\"found_functions\":[{\"path\":\"src/_pytest/python.py:Package.collect\",\"confidence\":0.83,\"confidence_reason\":\"The method (lines 903-932) now unconditionally inspects the package’s own __init__.py and yields a Module when python_files matches; adjusting this conditional is the likely fix to stop importing stray __init__.py files.\"},{\"path\":\"src/_pytest/python.py:Package._collectfile\",\"confidence\":0.55,\"confidence_reason\":\"This helper (lines 861-889) special-cases __init__.py by returning the Package itself; verifying that it doesn’t trigger module collection when the file shouldn’t be treated as a test is part of the solution.\"},{\"path\":\"src/_pytest/main.py:Session._collect\",\"confidence\":0.5,\"confidence_reason\":\"Session._collect (around lines 654-735) proactively collects __init__.py for each directory argument and feeds them into Package collectors; constraining that workflow ensures __init__.py files are only imported when explicitly targeted or matching python_files.\"}],\"raw_output_loc\":[\"CHANGELOG.rst:33-45 (mentions #5830 change that likely introduced the regression)\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "testing/test_collection.py:<module>"
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:collect",
+    "src/_pytest/python.py:_collectfile",
+    "src/_pytest/main.py:_collect"
+  ]
+}

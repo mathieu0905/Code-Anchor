@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/sympy_parser.py\", \"confidence\": 0.83, \"confidence_reason\":\"The evaluate=False infrastructure lives here; reproducing the bug showed the AST rewrite for subtraction inserts nested Muls without flattening, which leads directly to the malformed ceiling expression.\"},{\"path\":\"sympy/functions/elementary/integers.py\", \"confidence\": 0.44, \"confidence_reason\":\"RoundFunction.eval in this file processes ceiling/floor arguments and splits off terms flagged as integers; it is the code path that moves the constant outside of ceiling once the parser mislabels the term.\"},{\"path\":\"sympy/core/mul.py\", \"confidence\": 0.37, \"confidence_reason\":\"Mul._eval_is_integer is what classifies the nested (-1)*Mul(3, 4**-1) term as an integer when evaluate=False keeps the factors unflattened; tightening this logic would prevent the incorrect extraction.\"],\"found_modules\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer\", \"confidence\": 0.83, \"confidence_reason\":\"This transformer rewrites binary ops when evaluate=False. Its visit_BinOp currently only flattens the outer Add, leaving the Mul introduced for subtraction nested, which produces the pathological Mul structure observed in the bug.\"},{\"path\":\"sympy/functions/elementary/integers.py:RoundFunction\", \"confidence\": 0.44, \"confidence_reason\":\"RoundFunction.eval underlies both floor and ceiling; it inspects Add terms via t.is_integer to extract ipart. Because of the malformed Mul it is the routine that ultimately pushes –3/4 outside the ceiling.\"},{\"path\":\"sympy/core/mul.py:Mul\", \"confidence\": 0.37, \"confidence_reason\":\"The Mul class provides the is_integer/is_rational logic that treats (-1)*Mul(3, 4**-1) as an integer, enabling the RoundFunction logic to strip the rational part. Adjusting this evaluation would mitigate the issue even if parser output stays the same.\"],\"found_functions\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp\", \"confidence\": 0.83, \"confidence_reason\":\"Subtractions are converted to Add(lhs, Mul(-1, rhs)) here without flattening the newly created Mul. That nested Mul structure is exactly what makes the parser-built ceiling different from the evaluated one.\"},{\"path\":\"sympy/functions/elementary/integers.py:RoundFunction.eval\", \"confidence\": 0.44, \"confidence_reason\":\"This method loops over Add terms, using t.is_integer to accumulate ipart. Because the parser’s nested Mul makes t.is_integer spuriously True, this is where the rational offset is stripped.\"},{\"path\":\"sympy/core/mul.py:Mul._eval_is_integer\", \"confidence\": 0.37, \"confidence_reason\":\"Its fraction-based test concludes ((-1)*Mul(3, 4**-1)) is an integer when the inner Mul is not flattened, so improving this predicate would prevent incorrect extraction regardless of parser output.\"}],\"raw_output_loc\":[\"The reproduce script showing debug ceiling call and the nested Mul structure lives in the discussion above; see sympy/parsing/sympy_parser.py:EvaluateFalseTransformer and sympy/core/mul.py around _eval_is_integer for the implicated logic.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/functions/elementary/integers.py",
+    "sympy/core/mul.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/core/mul.py:Mul"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:visit_BinOp",
+    "sympy/functions/elementary/integers.py:eval",
+    "sympy/core/mul.py:_eval_is_integer"
+  ]
+}

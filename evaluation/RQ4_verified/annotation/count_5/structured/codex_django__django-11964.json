@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/query_utils.py",
+    "django/db/models/base.py",
+    "django/db/models/enums.py"
+  ],
+  "found_modules": [
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/enums.py:Choices.__str__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query_utils.py:DeferredAttribute.__get__",
+      "confidence": 0.72,
+      "confidence_reason": "DeferredAttribute currently only defines __get__; enhancing this descriptor (e.g., by adding a complementary __set__) is the natural way to normalize TextChoices assignments and align new instances with data fetched from the DB."
+    },
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.51,
+      "confidence_reason": "The loops in Model.__init__ assign initial field values via setattr, so this is the point where Enum-based choices need to be converted to their primitive values to avoid the fresh-instance vs retrieved-instance mismatch."
+    },
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.36,
+      "confidence_reason": "The issue explicitly states that calling str() on a TextChoices member yields 'MyChoice.FIRST_CHOICE'; verifying and, if necessary, adjusting Choices.__str__ (and the TextChoices subclasses) is required to ensure __str__ returns the stored value."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro steps and failing assertions are given in the issue description (EnumTest in testing/tests.py)."
+  ],
+  "found_entities": [
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/base.py:Model",
+    "django/db/models/enums.py:Choices"
+  ]
+}

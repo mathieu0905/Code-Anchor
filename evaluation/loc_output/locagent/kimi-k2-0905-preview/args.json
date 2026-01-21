@@ -1,0 +1,22 @@
+{
+    "localize": true,
+    "merge": true,
+    "use_example": false,
+    "ranking_method": "mrr",
+    "dataset": "czlll/Loc-Bench_V1",
+    "split": "test",
+    "eval_n_limit": 60,
+    "used_list": "selected_ids",
+    "output_folder": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/loc_output/locagent/kimi-k2-0905-preview",
+    "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/loc_output/locagent/kimi-k2-0905-preview/loc_outputs.jsonl",
+    "merge_file": "merged_loc_outputs.jsonl",
+    "model": "openai/kimi-k2-0905-preview",
+    "use_function_calling": true,
+    "simple_desc": false,
+    "max_attempt_num": 3,
+    "num_samples": 1,
+    "num_processes": 20,
+    "log_level": "INFO",
+    "timeout": 900,
+    "rerun_empty_location": false
+}

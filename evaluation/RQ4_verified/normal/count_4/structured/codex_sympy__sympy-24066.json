@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/tests/test_quantities.py:<module>",
+    "sympy/physics/units/unitsystem.py:UnitSystem._collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+    "sympy/physics/units/dimensions.py:DimensionSystem.equivalent_dims"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/physics/units/unitsystem.py:UnitSystem._collect_factor_and_dimension",
+      "confidence": 0.88,
+      "confidence_reason": "The Function handling (lines ~183–190) returns the argument’s dimension and the Add branch (lines ~163–177) compares dimensions via raw equality, causing Dimension(1) vs. Dimension(time/(capacitance*impedance)) mismatch in 100 + exp(expr)."
+    },
+    {
+      "path": "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+      "confidence": 0.52,
+      "confidence_reason": "Used by UnitSystem to detect dimensionless exponents; its result likely needs to trigger normalization of dimension objects to Dimension(1) to avoid mismatches when combining terms."
+    },
+    {
+      "path": "sympy/physics/units/dimensions.py:DimensionSystem.equivalent_dims",
+      "confidence": 0.48,
+      "confidence_reason": "Provides the canonical way to compare dimensions; UnitSystem.Add could use this to accept exp(expr) alongside scalars when the dimensions are equivalent even if their symbolic forms differ."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproduction: SI._collect_factor_and_dimension(100 + exp(second/(ohm*farad))) currently raises ValueError because exp(second/(ohm*farad)) is tagged with Dimension(time/(capacitance*impedance)) instead of Dimension(1)."
+  ],
+  "found_entities": [
+    "sympy/physics/units/unitsystem.py:UnitSystem._collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+    "sympy/physics/units/dimensions.py:DimensionSystem.equivalent_dims",
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/tests/test_quantities.py:<module>"
+  ]
+}

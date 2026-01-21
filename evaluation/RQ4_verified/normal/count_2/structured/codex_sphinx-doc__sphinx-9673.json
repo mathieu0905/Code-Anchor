@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_autodoc_configs.py",
+    "sphinx/ext/autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:sphinx.ext.autodoc.typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:tests.test_ext_autodoc_configs",
+    "sphinx/ext/autodoc.py:typehints",
+    "tests/test_ext_autodoc_configs.py:test_ext_autodoc_configs",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.83,
+      "confidence_reason": "Lines 130-174 detect existing descriptions/types by field name but only recognize \"return\", so it never marks Napoleon’s \":returns:\" entries as documented and therefore skips adding the return type."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.52,
+      "confidence_reason": "Lines 769-795 emit \":returns:\" and optional \":rtype:\"; coordinating its output (e.g., emitting the singular field or metadata) is the other side of the bug."
+    },
+    {
+      "path": "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc",
+      "confidence": 0.32,
+      "confidence_reason": "This test (≈lines 863-904) already asserts documented-only behavior for standard docstrings; extending it or adding a sibling that enables Napoleon will capture the regression described in the issue."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:614 documents autodoc_typehints_description_target and can guide any behavior notes."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "tests/test_ext_autodoc_configs.py:test_autodoc_typehints_description_no_undoc",
+    "sphinx/ext/autodoc.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:test_ext_autodoc_configs"
+  ]
+}

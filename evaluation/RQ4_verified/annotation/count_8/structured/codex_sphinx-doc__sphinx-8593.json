@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/ext/autodoc/__init__.py\",\"confidence\":0.7,\"confidence_reason\":\"Documenter.filter_members is what decides whether module attributes whose names start with '_' get emitted; it currently only looks at inline doc metadata and is where :meta public: must be interpreted for data objects.\"},{\"path\":\"sphinx/ext/autodoc/importer.py\",\"confidence\":0.36,\"confidence_reason\":\"ModuleDocumenter builds ObjectMember entries using get_module_members() from importer helpers, so if attr doc metadata is not being propagated this layer is the first place to adjust how ObjectMembers are populated.\"},{\"path\":\"sphinx/pycode/__init__.py\",\"confidence\":0.28,\"confidence_reason\":\"ModuleAnalyzer provides attr_docs used for metadata like :meta public:, so ensuring parser/analyzer keeps those markers intact is essential for any fix.\"],\"found_modules\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter\",\"confidence\":0.69,\"confidence_reason\":\"Documenter performs the filtering (privacy vs visibility) for every member; failures to honor :meta public: for variables stem from this class not reading metadata from attr docs when determining private/public.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ModuleDocumenter\",\"confidence\":0.38,\"confidence_reason\":\"ModuleDocumenter collects module-level data members and attaches their analyzer docstrings; if that docstring is not being handed to Documenter.filter_members correctly, :meta directives on variables will never be seen.\"},{\"path\":\"sphinx/pycode/__init__.py:ModuleAnalyzer\",\"confidence\":0.27,\"confidence_reason\":\"ModuleAnalyzer.analyze/find_attr_docs is responsible for capturing '#: :meta public:' comments; ensuring those comments arrive intact is necessary for autodoc’s metadata check to work.\"],\"found_functions\":[{\"path\":\"sphinx/ext/autodoc/__init__.py:Documenter.filter_members\",\"confidence\":0.71,\"confidence_reason\":\"This is where docstrings are parsed with separate_metadata() and private/public decisions are made; extending it to read metadata coming from attr_docs will make :meta public: affect data members.\"},{\"path\":\"sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_module_members\",\"confidence\":0.35,\"confidence_reason\":\"Builds ObjectMember wrappers with docstring text from analyzer.attr_docs; verifying that this function passes the raw comment (so filter_members can parse :meta public:) is part of the fix.\"},{\"path\":\"sphinx/pycode/__init__.py:ModuleAnalyzer.analyze\",\"confidence\":0.26,\"confidence_reason\":\"Populates analyzer.attr_docs with comment lines such as ':meta public:'; if the parsing strips or misformats these markers variables stay private, so this routine is another likely adjustment point.\"}],\"raw_output_loc\":[\"tests/roots/test-ext-autodoc/target/private.py demonstrates the failing pattern with '#: :meta public:' on module-level data.\"]}"
+  ],
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/pycode/__init__.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/pycode/__init__.py:ModuleAnalyzer"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:filter_members",
+    "sphinx/ext/autodoc/__init__.py:get_module_members",
+    "sphinx/pycode/__init__.py:analyze"
+  ]
+}

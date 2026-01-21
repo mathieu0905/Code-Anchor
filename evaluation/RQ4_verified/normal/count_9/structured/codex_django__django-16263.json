@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/query.py",
+    "django/db/models/query.py",
+    "django/db/models/sql/compiler.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_select"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/query.py:Query.get_count",
+      "confidence": 0.85,
+      "confidence_reason": "This method clones the original query, adds Count('*'), and forwards to get_aggregation without clearing annotations, which directly causes the unwanted SELECT of unused annotations."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.get_aggregation",
+      "confidence": 0.78,
+      "confidence_reason": "get_aggregation() decides whether existing annotations force a subquery and currently lacks logic to discard annotations that aren't referenced by filters/orderings, making it central to the fix."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet.count",
+      "confidence": 0.56,
+      "confidence_reason": "count() is the API reachable from user code; it clones the Query and could trigger a pruning step or pass context so downstream logic knows unused annotations should be ignored."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_select",
+      "confidence": 0.44,
+      "confidence_reason": "This function assembles the SELECT clause by iterating over annotation_select and is where the unnecessary annotated column actually gets emitted in SQL for count queries."
+    }
+  ],
+  "raw_output_loc": [
+    "django/db/models/sql/query.py: The comment in Query.get_aggregation() notes Django “aren’t smart enough to remove the existing annotations,” highlighting the current limitation affecting count()."
+  ],
+  "found_entities": [
+    "django/db/models/sql/query.py:Query.get_count",
+    "django/db/models/sql/query.py:Query.get_aggregation",
+    "django/db/models/query.py:QuerySet.count",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_select",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/compiler.py:SQLCompiler"
+  ]
+}

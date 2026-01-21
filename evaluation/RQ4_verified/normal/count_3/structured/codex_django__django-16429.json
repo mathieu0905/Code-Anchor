@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "tests/template_tests/filter_tests/test_timesince.py",
+    "django/template/defaultfilters.py"
+  ],
+  "found_modules": [
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:FunctionTests",
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.93,
+      "confidence_reason": "The pivot creation at lines 87-103 ignores `d.tzinfo`, making the subtraction `now - pivot` mix aware/naive datetimes when USE_TZ=True; updating this function resolves the crash."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.45,
+      "confidence_reason": "Thin wrapper around `timesince` that will also receive aware datetimes; once `timesince` handles tz-aware pivots correctly this function shares the fix and may need regression coverage."
+    },
+    {
+      "path": "django/template/defaultfilters.py:timesince_filter",
+      "confidence": 0.37,
+      "confidence_reason": "Template filter directly exposes `timesince`; adding/adjusting validation here (or ensuring it propagates tz-aware datetimes) confirms the filter no longer causes the TypeError in templates."
+    }
+  ],
+  "raw_output_loc": [
+    "django/utils/timesince.py lines 66-103 show naive pivot creation despite timezone-aware inputs."
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "django/template/defaultfilters.py:timesince_filter",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:TimesinceTests",
+    "tests/template_tests/filter_tests/test_timesince.py:FunctionTests"
+  ]
+}

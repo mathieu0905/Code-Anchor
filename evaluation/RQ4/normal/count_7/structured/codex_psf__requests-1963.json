@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"requests/sessions.py\",\"confidence\":0.86,\"confidence_reason\":\"Contains SessionRedirectMixin.resolve_redirects where each redirect iteration starts from the original request via req.copy(), directly causing POST to reappear after 303+307 chains.\"},{\"path\":\"requests/models.py\",\"confidence\":0.47,\"confidence_reason\":\"Provides PreparedRequest and its copy() implementation, which is what resolve_redirects clones; any change to how copies preserve method/headers may be needed when switching to copy the latest request.\"},{\"path\":\"test_requests.py\",\"confidence\":0.42,\"confidence_reason\":\"Holds existing redirect tests (e.g., around lines 100-200) and is the natural place to add regression coverage for preserving the converted GET across mixed 303/307 redirect chains.\"],\"found_modules\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin\",\"confidence\":0.86,\"confidence_reason\":\"This mixin implements redirect handling; its resolve_redirects logic currently reuses the initial PreparedRequest each loop, which leads to the wrong HTTP method.\"},{\"path\":\"requests/sessions.py:Session\",\"confidence\":0.52,\"confidence_reason\":\"Session.send drives resolve_redirects and passes the initial PreparedRequest; adjustments may be necessary to pass updated requests or otherwise coordinate redirect handling.\"},{\"path\":\"requests/models.py:PreparedRequest\",\"confidence\":0.44,\"confidence_reason\":\"Redirect handling depends on copying PreparedRequest instances; ensuring PreparedRequest.copy (and the class state) reflects the latest request is key to preventing method regression.\"],\"found_functions\":[{\"path\":\"requests/sessions.py:SessionRedirectMixin.resolve_redirects\",\"confidence\":0.9,\"confidence_reason\":\"Lines ~84-141 show req.copy() and method initialization from req.method, so subsequent redirects ignore the method set by prior responses; the core bug stems from this function.\"},{\"path\":\"requests/sessions.py:Session.send\",\"confidence\":0.54,\"confidence_reason\":\"Responsible for invoking resolve_redirects with the PreparedRequest; if resolve_redirects needs the most recent request instead of the original, send() may need to update what it passes along.\"},{\"path\":\"requests/models.py:PreparedRequest.copy\",\"confidence\":0.41,\"confidence_reason\":\"Used inside resolve_redirects to duplicate requests; ensuring this helper can clone the latest response.request (or adjusting its use) is part of fixing the incorrect method propagation.\"}],\"raw_output_loc\":[\"requests/sessions.py#L84-L141 shows resolve_redirects copying the original request each loop, triggering the reported POST-after-307 issue.\"]}"
+  ],
+  "found_files": [
+    "requests/sessions.py",
+    "requests/models.py",
+    "test_requests/py.py"
+  ],
+  "found_modules": [
+    "requests/sessions.py:SessionRedirectMixin",
+    "requests/sessions.py:Session",
+    "requests/models.py:PreparedRequest"
+  ],
+  "found_entities": [
+    "requests/sessions.py:resolve_redirects",
+    "requests/sessions.py:send",
+    "requests/models.py:copy"
+  ]
+}

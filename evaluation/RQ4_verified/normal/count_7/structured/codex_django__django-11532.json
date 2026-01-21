@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/utils.py",
+    "django/core/mail/message.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/utils.py:CachedDnsName.__str__",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_unicode_dns"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.77,
+      "confidence_reason": "Currently returns socket.getfqdn() verbatim; adjusting this method (or storing a punycoded version) would ensure downstream consumers get ASCII-safe hostnames."
+    },
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.__str__",
+      "confidence": 0.65,
+      "confidence_reason": "make_msgid(domain=DNS_NAME) calls str() on the object; ensuring __str__ yields the punycoded hostname avoids Message-ID encoding failures."
+    },
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.71,
+      "confidence_reason": "Sets msg['Message-ID'] with DNS_NAME; either this method must explicitly encode the domain or rely on a fixed DNS_NAME, so it is central to the bug."
+    },
+    {
+      "path": "tests/mail/tests.py:MailTests.test_unicode_dns",
+      "confidence": 0.55,
+      "confidence_reason": "New regression test (as described in the issue) should patch DNS_NAME to a Unicode hostname and assert the Message-ID contains the punycoded label."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/utils.py:CachedDnsName.__str__",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_unicode_dns",
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests"
+  ]
+}

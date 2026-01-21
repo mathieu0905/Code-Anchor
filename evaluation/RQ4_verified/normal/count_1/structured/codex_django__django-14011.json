@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+    "django/test/testcases.py:LiveServerThread.run",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+      "confidence": 0.74,
+      "confidence_reason": "Overriding ThreadingMixIn.process_request_thread (or equivalent) to wrap finish_request/shutdown_request with connections.close_all() is the most direct place to ensure each worker thread closes its DB connection when it completes."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerThread.run",
+      "confidence": 0.62,
+      "confidence_reason": "This run() method currently only closes database connections for the server thread in its finally block; coordinating new worker-cleanup logic or passing hooks into the server likely requires adjustments here."
+    },
+    {
+      "path": "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+      "confidence": 0.49,
+      "confidence_reason": "The existing test only checks the main thread connection; adapting it (or adding a sibling test) to issue an actual threaded HTTP request is necessary to reproduce the race condition and protect the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "django/test/testcases.py:1476-1550: LiveServerThread/LiveServerTestCase definitions",
+    "django/core/servers/basehttp.py:80-120: ThreadedWSGIServer definition and mixin usage",
+    "tests/servers/test_liveserverthread.py:1-80: LiveServerThreadTest helpers and assertions"
+  ],
+  "found_entities": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer.process_request_thread",
+    "django/test/testcases.py:LiveServerThread.run",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/serializer.py\",\"confidence\":0.82,\"confidence_reason\":\"TypeSerializer is responsible for serializing class objects in migrations; its special case for `models.Model` currently emits `models.Model` without adding `from django.db import models`, which directly causes the NameError seen in the generated migration.\"},{\"path\":\"django/db/migrations/writer.py\",\"confidence\":0.55,\"confidence_reason\":\"MigrationWriter.collects the imports reported by serializers/operations and renders the final header. If the serializer never records `from django.db import models`, this file has to ensure the alias exists before outputting bases that reference `models.Model`.\"},{\"path\":\"tests/migrations/test_writer.py\",\"confidence\":0.41,\"confidence_reason\":\"The regression should be captured by extending the writer tests that assert the generated import block; adding a case where only the bases use `models.Model` will verify the fix and prevent future regressions.\"],\"found_modules\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer\",\"confidence\":0.82,\"confidence_reason\":\"The module encodes how type objects are serialized; its handling of `models.Model` omits the necessary import, so this class needs to be adjusted.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter\",\"confidence\":0.55,\"confidence_reason\":\"This class renders the migration text, merging imports reported by serializers; ensuring it inserts `models` when needed may be part of the fix.\"},{\"path\":\"tests/migrations/test_writer.py:WriterTests\",\"confidence\":0.41,\"confidence_reason\":\"This test class already checks import output (e.g., `test_sorted_imports`); it's the natural place for a regression test covering the missing `models` import scenario.\"}],\"found_functions\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer.serialize\",\"confidence\":0.82,\"confidence_reason\":\"Returns `models.Model` without any entry in the import set, so models references introduced through bases don't trigger `from django.db import models` in migrations.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter.as_string\",\"confidence\":0.55,\"confidence_reason\":\"Consolidates and emits imports; if serializers fail to record the models import, this method either needs to notice `models.Model` in rendered output or rely on the serializer fix.\"},{\"path\":\"tests/migrations/test_writer.py:WriterTests.test_sorted_imports\",\"confidence\":0.41,\"confidence_reason\":\"Current test asserting import ordering can be extended/replicated with a model whose bases reference `models.Model` only, ensuring the writer emits `from django.db import migrations, models` after the fix.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:serialize",
+    "django/db/migrations/writer.py:as_string",
+    "tests/migrations/test_writer.py:test_sorted_imports"
+  ]
+}

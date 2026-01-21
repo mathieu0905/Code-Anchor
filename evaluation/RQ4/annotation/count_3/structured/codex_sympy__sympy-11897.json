@@ -1,0 +1,52 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/simplify/radsimp.py",
+    "sympy/printing/tests/test_latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/core/power.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/core/power.py:Pow",
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_print_Pow",
+    "sympy/printing/latex.py:_needs_mul_brackets"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:_print_Mul",
+      "confidence": 0.8,
+      "confidence_reason": "This method (lines 477‑567) converts every product into either a plain product or a fraction, applies `long_frac_ratio`, and ultimately produced the reported `\\frac{1}{e^{x}}\\log(x)` and `\\frac{1}{2 x + 2 y}` forms."
+    },
+    {
+      "path": "sympy/printing/latex.py:_print_Pow",
+      "confidence": 0.58,
+      "confidence_reason": "Negative powers are routed through `_print_Mul` or rendered directly depending on the exponent; ensuring `exp(-x)` stays as `e^{-x}` even with assumptions likely requires tweaks here."
+    },
+    {
+      "path": "sympy/printing/latex.py:_needs_mul_brackets",
+      "confidence": 0.41,
+      "confidence_reason": "Parenthesis decisions for additive factors in products/denominators happen here (lines 301‑320); the missing `(x + y)` grouping in the LaTeX output suggests this check or the associated `convert` helper must be reviewed."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/printing/latex.py:301-320",
+    "sympy/printing/latex.py:477-567",
+    "sympy/printing/latex.py:578-622",
+    "sympy/printing/latex.py:1185-1194",
+    "sympy/printing/pretty/pretty.py:1475-1498",
+    "sympy/simplify/radsimp.py:1020-1085",
+    "sympy/printing/tests/test_latex.py (sections covering Mul/frac cases)"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_print_Pow",
+    "sympy/printing/latex.py:_needs_mul_brackets",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/core/power.py:Pow"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/tmpdir.py\",\"confidence\":0.9,\"confidence_reason\":\"Contains TempPathFactory.getbasetemp and get_user, which directly derive the base tmpdir path as `pytest-of-{user}` without sanitizing characters like `\\\\` that Windows interprets as separators.\"},{\"path\":\"testing/test_tmpdir.py\",\"confidence\":0.62,\"confidence_reason\":\"Houses the regression tests for tmpdir/tmp_path and the existing get_user coverage; it’s the natural place to simulate a username containing forbidden characters and assert the factory still works.\"},{\"path\":\"doc/en/tmpdir.rst\",\"confidence\":0.31,\"confidence_reason\":\"Documentation describes how pytest names tmp directories (`pytest-of-USER`); it may need clarification that usernames are sanitized, matching the code change.\"],\"found_modules\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory\",\"confidence\":0.88,\"confidence_reason\":\"The class’ getbasetemp method is where the per-user root directory is computed; ensuring it cleans illegal characters (or uses parents=True) fixes tmpdir/tmp_path.\"},{\"path\":\"src/_pytest/tmpdir.py:module\",\"confidence\":0.7,\"confidence_reason\":\"The module-level get_user helper feeds TempPathFactory; updating it to strip or replace filesystem-forbidden characters prevents invalid directory names upstream.\"},{\"path\":\"testing/test_tmpdir.py:module\",\"confidence\":0.55,\"confidence_reason\":\"Module already validates tmpdir/get_user behavior; adding a new test here to mock getpass returning `contoso\\\\john_doe` will guard against the reported regression.\"],\"found_functions\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory.getbasetemp\",\"confidence\":0.9,\"confidence_reason\":\"Builds `rootdir = temproot.joinpath(f\\\"pytest-of-{user}\\\")` and invokes mkdir; with a username containing `\\\\` or `:`, this path is invalid, so this method must sanitize before mkdir.\"},{\"path\":\"src/_pytest/tmpdir.py:get_user\",\"confidence\":0.82,\"confidence_reason\":\"Wraps getpass.getuser and is the choke point to normalize usernames; replacing forbidden characters here prevents every consumer (tmpdir, tmp_path_factory) from creating illegal paths.\"},{\"path\":\"testing/test_tmpdir.py:test_get_user\",\"confidence\":0.46,\"confidence_reason\":\"Existing test already manipulates the Windows-specific environment for get_user; extending or adding a nearby test to mimic `LOGNAME=contoso\\\\john_doe` will verify the new sanitization logic.\"],\"raw_output_loc\":[\"Issue reproduces when getpass.getuser() returns `contoso\\\\john_doe`, leading TempPathFactory.getbasetemp to call `rootdir = temproot.joinpath(f\\\"pytest-of-{user}\\\")` and mkdir without parents, causing Windows FileNotFoundError.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/tmpdir.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:module",
+    "testing/test_tmpdir.py:module"
+  ],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user"
+  ]
+}

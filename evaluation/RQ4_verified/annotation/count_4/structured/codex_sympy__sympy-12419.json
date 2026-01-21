@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/concrete/summations.py\",\"confidence\":0.84,\"confidence_reason\":\"The outer Sum is evaluated here via eval_sum/Sum.doit, and this logic currently bails out when the summand is a Piecewise whose condition still contains the dummy variable, which is exactly what happens after summing the KroneckerDelta row of the identity matrix.\"},{\"path\":\"sympy/concrete/delta.py\",\"confidence\":0.78,\"confidence_reason\":\"The inner KroneckerDelta sum is rewritten by deltasummation in this module and always converted into a Piecewise with Interval-based guards; that indicator is what blocks the next summation from seeing a plain 1 and leads to a zero total.\"},{\"path\":\"sympy/concrete/tests/test_sums_products.py\",\"confidence\":0.42,\"confidence_reason\":\"This suite already exercises KroneckerDelta sums for numeric limits (e.g. lines ~771–776) but lacks a symbolic test like Sum(Sum(Identity(n)[i,j]))==n, so the regression described in the issue goes unnoticed here.\"],\"found_modules\":[{\"path\":\"sympy/concrete/summations.py:<module>\",\"confidence\":0.82,\"confidence_reason\":\"Module-level helpers such as eval_sum and related utilities need to be taught how to interpret indicator-like Piecewise results coming from KroneckerDelta sums so that nested finite sums collapse correctly.\"},{\"path\":\"sympy/concrete/summations.py:Sum\",\"confidence\":0.74,\"confidence_reason\":\"The Sum class’ doit loop (around lines 270–330) currently stops once eval_sum returns a Piecewise, so enhancing this class (e.g. by recognizing interval conditions equivalent to the limits) is key to making the double sum evaluate to n.\"},{\"path\":\"sympy/concrete/delta.py:<module>\",\"confidence\":0.70,\"confidence_reason\":\"This module houses the KroneckerDelta-specific summation machinery; adjusting how it encodes range information (possibly avoiding over-cautious Piecewise wrappers) is an alternative avenue for fixing the reported behaviour.\"],\"found_functions\":[{\"path\":\"sympy/concrete/summations.py:eval_sum\",\"confidence\":0.83,\"confidence_reason\":\"eval_sum explicitly returns None whenever a Piecewise condition depends on the dummy variable; improving this branch to intersect the condition with the summation limits would let the outer sum turn the indicator into n.\"},{\"path\":\"sympy/concrete/delta.py:deltasummation\",\"confidence\":0.78,\"confidence_reason\":\"This helper solves KroneckerDelta equations and returns Piecewise((expr.subs(...), Interval(...).as_relational(value)), (0, True)); tweaking it to emit something the second summation can fold (or to set no_piecewise when allowed) would prevent the total sum from collapsing to zero.\"},{\"path\":\"sympy/concrete/summations.py:Sum.doit\",\"confidence\":0.74,\"confidence_reason\":\"The doit implementation iterates over limits and trusts eval_sum; once a Piecewise is produced it stops recursing, so enhancing this method (e.g. by re-running evaluation when the Piecewise guard matches the current bounds) is required for this matrix example.\"],\"raw_output_loc\":[\"Repro script from issue: Sum(Sum(e[i, j], (i, 0, n-1)), (j, 0, n-1)).doit() where e = refine((M.T*M).doit()) under Q.orthogonal(M) currently gives 0 instead of n.\"]}"
+  ],
+  "found_files": [
+    "sympy/concrete/summations.py",
+    "sympy/concrete/delta.py",
+    "sympy/concrete/tests/test_sums_products.py"
+  ],
+  "found_modules": [
+    "sympy/concrete/summations.py:<module>",
+    "sympy/concrete/summations.py:Sum",
+    "sympy/concrete/delta.py:<module>"
+  ],
+  "found_entities": [
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:doit"
+  ]
+}

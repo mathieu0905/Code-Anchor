@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/_oldcore.py\",\"confidence\":0.83,\"confidence_reason\":\"The stack trace in the report points into this file, and its hue-mapping machinery is what fails when `hue_order` omits some data levels.\"},{\"path\":\"seaborn/relational.py\",\"confidence\":0.56,\"confidence_reason\":\"Pairplot delegates to the axes-level `scatterplot`/`kdeplot` helpers defined here, so any filtering of hue levels or guarding against missing palette entries has to happen in this file.\"},{\"path\":\"seaborn/axisgrid.py\",\"confidence\":0.41,\"confidence_reason\":\"`pairplot` constructs its `PairGrid` here; this is where the hue metadata is stored before being passed to the relational plots, so adjustments to drop levels not listed in `hue_order` could be made here.\"],\"found_modules\":[{\"path\":\"seaborn/_oldcore.py:HueMapping\",\"confidence\":0.83,\"confidence_reason\":\"This class builds the lookup table for categorical hues; when `hue_order` omits a level, its `_lookup_single` path hits `np.isnan` on a string and throws the reported TypeError, so the fix needs to adjust this class.\"},{\"path\":\"seaborn/relational.py:_ScatterPlotter\",\"confidence\":0.56,\"confidence_reason\":\"Pairplot’s scatter panels eventually call `_ScatterPlotter.plot`, which blindly hands every hue value to `_hue_map`; to replicate the legacy behavior it may need to filter rows whose hue isn’t in `hue_order` before mapping.\"},{\"path\":\"seaborn/axisgrid.py:PairGrid\",\"confidence\":0.41,\"confidence_reason\":\"`PairGrid` stores `self.data`, `self.hue_vals`, and `self._hue_order` that are later fed into the relational plotters; trimming `self.data`/`self.hue_vals` to the requested hue subset could also resolve the regression here.\"}],\"found_functions\":[{\"path\":\"seaborn/_oldcore.py:HueMapping._lookup_single\",\"confidence\":0.83,\"confidence_reason\":\"When a hue value isn’t in the lookup table (because it wasn’t listed in `hue_order`), this method catches `KeyError` and immediately calls `np.isnan(key)` even for strings, triggering the exact TypeError reported; it must guard against non-numeric keys or shortcut for categorical mappings.\"},{\"path\":\"seaborn/_oldcore.py:HueMapping.categorical_mapping\",\"confidence\":0.62,\"confidence_reason\":\"This routine derives the categorical hue levels from `categorical_order(data, order)` but never flags observations whose hue isn’t in the provided `order`; inserting a mask here (or populating `lookup_table` differently) would prevent later lookups from failing and drop the unwanted points.\"},{\"path\":\"seaborn/relational.py:_ScatterPlotter.plot\",\"confidence\":0.56,\"confidence_reason\":\"This method takes `self.plot_data`, calls `dropna()`, and then feeds `data['hue']` through `_hue_map`; because no filtering occurs, values outside `self._hue_map.levels` reach `_lookup_single` and crash, so adding filtering or default-color handling here would restore the old behavior.\"},{\"path\":\"seaborn/axisgrid.py:PairGrid._plot_bivariate\",\"confidence\":0.41,\"confidence_reason\":\"`PairGrid` funnels every dataframe row (including hue levels excluded via `hue_order`) into the axes-level function; this is another natural place to mask `data`/`hue` so that downstream `scatterplot`/`kdeplot` calls only see allowed levels, matching seaborn<0.11 behavior.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "seaborn/_oldcore.py",
+    "seaborn/relational.py",
+    "seaborn/axisgrid.py"
+  ],
+  "found_modules": [
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/relational.py:_ScatterPlotter",
+    "seaborn/axisgrid.py:PairGrid"
+  ],
+  "found_entities": [
+    "seaborn/_oldcore.py:_lookup_single",
+    "seaborn/_oldcore.py:categorical_mapping",
+    "seaborn/relational.py:plot"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.82,
+      "confidence_reason": "At lines 595‑607 it tries a single `key = ('.'.join(self.objpath[:-1]), self.objpath[-1])`, so AttributeDocumenter invoked for an inherited member looks only in the derived class namespace and never checks the base class that actually owns the cached comment."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.78,
+      "confidence_reason": "Lines 685‑757 build `namespace = '.'.join(self.objpath)` and gate attribute detection on `(namespace, membername) in attr_docs`; inherited attributes therefore remain undocumented/skipped because the cache key uses the base class name."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members",
+      "confidence": 0.66,
+      "confidence_reason": "Lines 310‑316 append analyzer attr docs only when `namespace == '.'.join(objpath)`; extending this to walk the MRO/base namespaces is necessary so inherited attributes carry their docstrings into the ObjectMember pipeline."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/__init__.py:595",
+    "sphinx/ext/autodoc/__init__.py:749",
+    "sphinx/ext/autodoc/importer.py:310"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter"
+  ]
+}

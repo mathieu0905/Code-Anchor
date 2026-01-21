@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "testing/code/test_excinfo.py",
+    "src/_pytest/python_api.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation",
+    "src/_pytest/python_api.py:raises",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.9,
+      "confidence_reason": "Returns str(ReprFileLocation(...)) which strips multi-line messages; changing this method to use str(self.value) (optionally with the location) would directly resolve the issue."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+      "confidence": 0.75,
+      "confidence_reason": "Slices the message at the first newline (msg = msg[:i]); removing or making this truncation optional would allow str(excinfo) to show the full multi-line exception text."
+    },
+    {
+      "path": "src/_pytest/python_api.py:raises",
+      "confidence": 0.4,
+      "confidence_reason": "This function exposes the context variable whose representation is under discussion; any behavioral change (e.g., returning the bare exception or overriding __enter__) would take place here."
+    }
+  ],
+  "raw_output_loc": [
+    "Relevant code: src/_pytest/_code/code.py lines ~510-960 (ExceptionInfo.__str__, TerminalRepr, ReprFileLocation); tests: testing/code/test_excinfo.py around test_excinfo_str verifying __str__ output; pytest.raises API defined in src/_pytest/python_api.py around line 540."
+  ],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "src/_pytest/_code/code.py:ReprFileLocation.toterminal",
+    "src/_pytest/python_api.py:raises",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/_code/code.py:ReprFileLocation"
+  ]
+}

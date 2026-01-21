@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.83,
+      "confidence_reason": "Returns the literal `models.Model` string but currently contributes an empty import set; adding `from django.db import models` here resolves the NameError."
+    },
+    {
+      "path": "django/db/migrations/writer.py:MigrationWriter.as_string",
+      "confidence": 0.51,
+      "confidence_reason": "Consumes the import set returned by serializers and merges the `django.db` imports; verifying this method after changing TypeSerializer ensures migrations now include `models` when present."
+    },
+    {
+      "path": "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+      "confidence": 0.42,
+      "confidence_reason": "This nearby test asserts import behavior; adding a complementary test (next to this method) for mixin bases will prevent regressions of the reported issue."
+    }
+  ],
+  "raw_output_loc": [
+    "Problem occurs when migration bases include `models.Model` (e.g., mixin + abstract base): MigrationWriter renders `bases=(..., models.Model)` but Serializer failed to add `from django.db import models`, leading to NameError."
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ]
+}

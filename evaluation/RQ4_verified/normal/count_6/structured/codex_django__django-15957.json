@@ -1,0 +1,72 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "django/contrib/contenttypes/fields.py",
+    "django/db/models/query.py",
+    "tests/prefetch_related/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_prefetch_queryset",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager.get_prefetch_queryset",
+    "django/db/models/query.py:QuerySet._filter_or_exclude"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+      "confidence": 0.72,
+      "confidence_reason": "Adds `__in` filters to the custom queryset at lines 124‑163; sliced Prefetch querysets hit the reported exception right here."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+      "confidence": 0.69,
+      "confidence_reason": "Filters the queryset with `queryset.filter(**query)` on line 407, so it must either rewrite or bypass `QuerySet._filter_or_exclude()` for sliced inputs."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:RelatedManager.get_prefetch_queryset",
+      "confidence": 0.66,
+      "confidence_reason": "The reverse FK manager’s implementation (lines 711‑732) filters the provided queryset and is the concrete code path invoked by the failing `Prefetch('post_set', queryset=sliced_qs)` scenario."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_prefetch_queryset",
+      "confidence": 0.61,
+      "confidence_reason": "Lines 1047‑1089 show the many-to-many manager applying `.filter()` before adding annotations; this will also raise when Prefetch receives a sliced queryset, so similar handling is required."
+    },
+    {
+      "path": "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager.get_prefetch_queryset",
+      "confidence": 0.52,
+      "confidence_reason": "Lines 623‑657 build a big ORed `Q` object and call `.filter(query)` on the supplied queryset, so sliced Prefetch querysets for GenericRelations fail here too."
+    },
+    {
+      "path": "django/db/models/query.py:QuerySet._filter_or_exclude",
+      "confidence": 0.45,
+      "confidence_reason": "Lines 1424‑1449 throw `TypeError` whenever `.filter()` is invoked on a sliced queryset; any fix must either temporarily reset slice limits around this call or special-case Prefetch usage."
+    }
+  ],
+  "raw_output_loc": [
+    "Error guard referenced in django/db/models/query.py:1440-1449 ('Cannot filter a query once a slice has been taken.')"
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:RelatedManager.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager.get_prefetch_queryset",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager.get_prefetch_queryset",
+    "django/db/models/query.py:QuerySet._filter_or_exclude",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager",
+    "django/db/models/query.py:QuerySet"
+  ]
+}

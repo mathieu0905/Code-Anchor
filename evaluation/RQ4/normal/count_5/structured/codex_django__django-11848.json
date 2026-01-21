@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/http.py\",\"confidence\":0.88,\"confidence_reason\":\"Contains the RFC 1123/850/asctime parsing implementation; the two-digit year handling at lines ~186-207 is hard-coded to 1900/2000 buckets and must be updated to follow the RFC 7231 50-year sliding window rule.\"},{\"path\":\"tests/utils_tests/test_http.py\",\"confidence\":0.55,\"confidence_reason\":\"`HttpDateProcessingTests` around lines ~300-340 exercise `parse_http_date`; new/updated tests are needed to assert the revised two-digit year interpretation (e.g., RFC 850 inputs far in the future).\"},{\"path\":\"django/utils/cache.py\",\"confidence\":0.32,\"confidence_reason\":\"Middleware utilities parse `If-Modified-Since`/`If-Unmodified-Since` headers via `parse_http_date_safe`; reviewing this file ensures downstream consumers handle two-digit years consistently once the parser changes.\"],\"found_modules\":[{\"path\":\"django/utils/http.py:parse_http_date\",\"confidence\":0.88,\"confidence_reason\":\"This module-level function performs two-digit year normalization; it must be changed to compute the correct century relative to the current year per RFC 7231.\"},{\"path\":\"django/utils/http.py:parse_http_date_safe\",\"confidence\":0.47,\"confidence_reason\":\"Safe wrapper around `parse_http_date`; error handling may need to stay aligned or adjusted after changing the core parsing logic.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests\",\"confidence\":0.45,\"confidence_reason\":\"Unit tests for HTTP date parsing live in this class; adding scenarios covering the 50-year window ensures the fix is exercised.\"}],\"found_functions\":[{\"path\":\"django/utils/http.py:parse_http_date\",\"confidence\":0.88,\"confidence_reason\":\"The offending logic is inside this function where `year < 100` is currently mapped to 1900/2000 ranges; implementing the RFC-compliant 50-year sliding window belongs here.\"},{\"path\":\"django/utils/http.py:parse_http_date_safe\",\"confidence\":0.47,\"confidence_reason\":\"Any changes to the underlying parser propagate through this wrapper; verify it still behaves correctly (e.g., returns `None` for invalid/future-distant dates).\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850\",\"confidence\":0.44,\"confidence_reason\":\"Existing test covers RFC 850 parsing but assumes the obsolete century split; it should be updated or complemented with new cases demonstrating the new 50-year interpretation.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "django/utils/cache.py"
+  ],
+  "found_modules": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests"
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:test_parsing_rfc850"
+  ]
+}

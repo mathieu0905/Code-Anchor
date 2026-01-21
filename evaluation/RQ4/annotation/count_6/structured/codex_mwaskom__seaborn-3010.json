@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "seaborn/_core/plot.py",
+    "tests/_stats/test_regression.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "seaborn/_core/plot.py:Plotter._compute_stats"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit._fit_predict",
+      "confidence": 0.95,
+      "confidence_reason": "This method extracts x/y and immediately calls numpy.polyfit; inserting a dropna on those Series (or guarding against insufficient points after dropping) would make PolyFit robust to None values."
+    },
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit.__call__",
+      "confidence": 0.53,
+      "confidence_reason": "PolyFit.__call__ is the entry point used by Plotter; it could be updated to strip rows with missing coordinates before delegating to GroupBy.apply, ensuring every group uses clean data."
+    },
+    {
+      "path": "seaborn/_core/plot.py:Plotter._compute_stats",
+      "confidence": 0.47,
+      "confidence_reason": "As the orchestrator for stat execution, this function is another candidate for inserting a generic dropna on coordinate variables so that stats like PolyFit never see invalid rows."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue repro: `so.Plot([1, 2, 3, None, 4], [1, 2, 3, 4, 5]).add(so.Line(), so.PolyFit())` raises LinAlgError because PolyFit passes NaNs to `np.polyfit` (stack trace in problem statement)."
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "seaborn/_core/plot.py:Plotter._compute_stats",
+    "seaborn/_stats/regression.py:PolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "tests/_stats/test_regression.py:TestPolyFit"
+  ]
+}

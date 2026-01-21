@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "docs/cli.rst"
+  ],
+  "found_modules": [
+    "src/flask/cli.py:flask.cli",
+    "tests/test_cli.py:CLITestCase",
+    "docs/cli.rst:CommandLineInterface",
+    "src/flask/cli.py:cli",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:CLITestCase.expect_order",
+    "tests/test_cli.py:CLITestCase.test_sort"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.93,
+      "confidence_reason": "The command currently gathers `current_app.url_map.iter_rules()` and prints endpoint/method/rule columns; extending it to compute `rule.host`/`rule.subdomain` and display full domains must happen here."
+    },
+    {
+      "path": "tests/test_cli.py:CLITestCase.expect_order",
+      "confidence": 0.63,
+      "confidence_reason": "This helper strips the header and matches line prefixes (lines 468-475); it assumes the first column starts with an endpoint name, so it must change once a domain column precedes it."
+    },
+    {
+      "path": "tests/test_cli.py:CLITestCase.test_sort",
+      "confidence": 0.58,
+      "confidence_reason": "Lines 476-489 compare the ordering and textual content of the `flask routes` output; the expected strings and sorting behavior will shift when a domain column is introduced."
+    }
+  ],
+  "raw_output_loc": [
+    "src/flask/cli.py:988-1025 shows the current `flask routes` implementation with only Endpoint/Methods/Rule columns.",
+    "tests/test_cli.py:454-499 validates the `flask routes` output format, so any new domain column must be reflected there."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:CLITestCase.expect_order",
+    "tests/test_cli.py:CLITestCase.test_sort",
+    "src/flask/cli.py:cli",
+    "tests/test_cli.py:CLITestCase",
+    "docs/cli.rst:CommandLineInterface"
+  ]
+}

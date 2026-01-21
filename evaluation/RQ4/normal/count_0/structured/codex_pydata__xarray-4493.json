@@ -1,0 +1,67 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py",
+    "xarray/core.py"
+  ],
+  "found_modules": [
+    "xarray/core/variable.py:Variable",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/core/merge.py:xarray.core.merge",
+    "xarray/core.py:merge",
+    "xarray/core/variable.py:Variable.__init__",
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/merge.py:dataset_update_method",
+    "xarray/core/dataset.py:Dataset.update",
+    "xarray/core/dataset.py:Dataset.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/variable.py:Variable.__init__",
+      "confidence": 0.73,
+      "confidence_reason": "When `Variable(*tuple)` is invoked (as happens for `{'foo': (('x','y'), ds.foo[1:, :])}`), the DataArray object reaches this initializer, which immediately calls `as_compatible_data` and triggers `.values`, eagerly computing any dask array."
+    },
+    {
+      "path": "xarray/core/variable.py:as_compatible_data",
+      "confidence": 0.68,
+      "confidence_reason": "Line 220’s unconditional `getattr(data, 'values', data)` converts DataArray inputs (and thus dask-backed arrays) into NumPy arrays, so this helper needs to special-case xarray objects to preserve laziness."
+    },
+    {
+      "path": "xarray/core/merge.py:collect_variables_and_indexes",
+      "confidence": 0.54,
+      "confidence_reason": "During Dataset.update/constructor, this function iterates over the user mapping and calls `as_variable` on tuple values; intercepting DataArray entries here (before they reach `Variable`) would prevent eager evaluation."
+    },
+    {
+      "path": "xarray/core/merge.py:dataset_update_method",
+      "confidence": 0.44,
+      "confidence_reason": "The update-specific merge path drops conflicting coords then forwards the mapping to `merge_core`; modifying the normalization here (e.g., keeping DataArray payloads intact rather than tuples) would keep updates lazy."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.update",
+      "confidence": 0.43,
+      "confidence_reason": "This is the public API that triggers the regression; once the merge/variable code is adjusted it must call `_replace` with lazily evaluated variables so that update no longer collapses chunking."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.__init__",
+      "confidence": 0.41,
+      "confidence_reason": "The issue’s second example (`xr.Dataset(dict(a=(('x','y'), ds.a)))`) follows this constructor, so verifying that it no longer forces `.values` after the Variable/merge adjustments is necessary."
+    }
+  ],
+  "raw_output_loc": [
+    "Key eager-conversion point: xarray/core/variable.py lines 189-222 (`data = getattr(data, 'values', data)`); call stack reaches it via `collect_variables_and_indexes` → `as_variable` → `Variable(*tuple)` when Dataset.update or Dataset.__init__ ingest tuples of (dims, DataArray)."
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:Variable.__init__",
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/merge.py:collect_variables_and_indexes",
+    "xarray/core/merge.py:dataset_update_method",
+    "xarray/core/dataset.py:Dataset.update",
+    "xarray/core/dataset.py:Dataset.__init__",
+    "xarray/core/variable.py:Variable",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/core.py:merge"
+  ]
+}

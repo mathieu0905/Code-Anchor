@@ -1,0 +1,16 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.84,\"confidence_reason\":\"Issue concerns LaTeX rendering; SeqFormula printer lives here and already emits the problematic \\\\left\\\\[ ... \\\\right\\\\] string.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.63,\"confidence_reason\":\"Contains `test_latex_sequences`, which encodes current expectations with escaped brackets; updating behavior requires adjusting/adding tests here.\"},{\"path\":\"sympy/series/sequences.py\",\"confidence\":0.38,\"confidence_reason\":\"Defines `SeqFormula`/SeqPer objects feeding the printer, so any contextual adjustments (e.g., metadata for display) would originate from this module if needed.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.84,\"confidence_reason\":\"`LatexPrinter` provides `_print_SeqFormula` and related methods that output the escaped brackets seen in the bug.\"},{\"path\":\"sympy/printing/tests/test_latex.py:<module>\",\"confidence\":0.63,\"confidence_reason\":\"Module holds the regression tests for LaTeX output, including sequences, and must reflect the corrected bracket syntax.\"},{\"path\":\"sympy/series/sequences.py:SeqFormula\",\"confidence\":0.38,\"confidence_reason\":\"Sequence objects originate here; ensuring they supply the correct elements to the printer may be necessary when validating the fix.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:_print_SeqFormula\",\"confidence\":0.85,\"confidence_reason\":\"Directly constructs the LaTeX string using `\\\\left\\\\[`/`\\\\right\\\\]`; removing the escapes or choosing different delimiters should happen in this method.\"},{\"path\":\"sympy/printing/latex.py:_print_SeqPer\",\"confidence\":0.58,\"confidence_reason\":\"Alias to `_print_SeqFormula`; any change to brackets must cascade to periodic sequences as well, so confirm this method picks up the fix.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_sequences\",\"confidence\":0.55,\"confidence_reason\":\"Test currently asserts the escaped-bracket output; it needs updating (or an additional check) to prevent regression and encode the desired `\\\\left[`/`\\\\right]` format.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/tests/test_latex.py:<module>",
+    "sympy/series/sequences.py:SeqFormula"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_SeqFormula"
+  ]
+}

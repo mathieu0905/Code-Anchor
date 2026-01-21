@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/query.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In",
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/lookups.py:In.process_rhs"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/query.py:QuerySet.alias",
+      "confidence": 0.74,
+      "confidence_reason": "Calls _annotate(..., select=False) which ends up setting annotation_select_mask; understanding or tweaking this method is necessary to avoid alias() altering has_select_fields in unintended ways."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.add_annotation",
+      "confidence": 0.92,
+      "confidence_reason": "Handles select vs non-select annotations; for alias() it currently sets the annotation mask in a way that makes has_select_fields True, preventing __in from trimming columns."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.has_select_fields",
+      "confidence": 0.88,
+      "confidence_reason": "Used by In.process_rhs() to decide whether to clear the select clause; it likely needs to distinguish between true custom selects and alias-induced masks so RHS subqueries collapse to one column again."
+    },
+    {
+      "path": "django/db/models/lookups.py:In.process_rhs",
+      "confidence": 0.72,
+      "confidence_reason": "This method holds the logic that should clear select columns on RHS querysets; it currently skips that when has_select_fields is truthy, so adapting it (or how it reads the Query state) is part of the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/annotations/tests.py – add the provided regression test for annotate()+alias()+__in"
+  ],
+  "found_entities": [
+    "django/db/models/query.py:QuerySet.alias",
+    "django/db/models/sql/query.py:Query.add_annotation",
+    "django/db/models/sql/query.py:Query.has_select_fields",
+    "django/db/models/lookups.py:In.process_rhs",
+    "django/db/models/query.py:QuerySet",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/lookups.py:In"
+  ]
+}

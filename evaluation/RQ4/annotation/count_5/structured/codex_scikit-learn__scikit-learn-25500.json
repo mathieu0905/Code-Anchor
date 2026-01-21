@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/calibration.py",
+    "sklearn/isotonic.py",
+    "sklearn/utils/_set_output.py"
+  ],
+  "found_modules": [
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/calibration.py:_fit_calibrator",
+    "sklearn/isotonic.py:IsotonicRegression",
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/isotonic.py:IsotonicRegression.transform"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+      "confidence": 0.73,
+      "confidence_reason": "Line 864-889 builds the probability matrix and currently assigns calibrator.predict outputs directly. When those outputs are pandas objects the assignment fails, so this function must coerce them to 1-D numpy arrays before filling proba."
+    },
+    {
+      "path": "sklearn/calibration.py:_fit_calibrator",
+      "confidence": 0.61,
+      "confidence_reason": "Lines 754-799 construct the calibrator list. Injecting a _safe_set_output(..., transform='default') call here would prevent isotonic calibrators from honoring the global pandas config and avoid the downstream broadcast error."
+    },
+    {
+      "path": "sklearn/isotonic.py:IsotonicRegression.transform",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 430-462 implement the actual transform used by predict. With the new set_output machinery this method wraps results into pandas containers, so modifying it (or providing an option to bypass wrapping) is another direct way to stop predict from returning DataFrames in this context."
+    }
+  ],
+  "raw_output_loc": [
+    "ValueError triggered at sklearn/calibration.py:872 when assigning calibrator.predict output shaped (n,1) DataFrame into numpy slice due to set_config(transform_output='pandas')."
+  ],
+  "found_entities": [
+    "sklearn/calibration.py:_CalibratedClassifier.predict_proba",
+    "sklearn/calibration.py:_fit_calibrator",
+    "sklearn/isotonic.py:IsotonicRegression.transform",
+    "sklearn/calibration.py:_CalibratedClassifier",
+    "sklearn/isotonic.py:IsotonicRegression"
+  ]
+}

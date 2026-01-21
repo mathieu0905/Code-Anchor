@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/models/fields/__init__.py",
+    "django/db/migrations/writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/models/fields/__init__.py:Field.deconstruct",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+      "confidence": 0.82,
+      "confidence_reason": "This function turns the deconstructed `path` into an import+call string; it assumes the last dot separates module and class, so nested class paths are broken and need special handling."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:Field.deconstruct",
+      "confidence": 0.71,
+      "confidence_reason": "Returns the path string for fields used by migrations; it must preserve inner class qualification (likely by using `__qualname__`) so makemigrations writes `Outer.Inner`."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.66,
+      "confidence_reason": "Serializes classes referenced in field kwargs, such as Enum choices. It currently emits `module + __name__`, so enums defined on models appear as top-level classes in migrations."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/models/fields/__init__.py:Field.deconstruct",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/migrations/serializer.py:TypeSerializer"
+  ]
+}

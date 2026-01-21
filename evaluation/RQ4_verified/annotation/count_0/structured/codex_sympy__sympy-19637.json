@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:kernS._clear",
+    "sympy/core/tests/test_sympify.py:test_kernS",
+    "sympy/core/sympify.py:_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.93,
+      "confidence_reason": "The bug manifests because `kern` is referenced outside the `' ' in s'` branch, so ensuring `kern` is initialized (or guarding the later usage) must happen in this function."
+    },
+    {
+      "path": "sympy/core/sympify.py:_clear",
+      "confidence": 0.47,
+      "confidence_reason": "This helper closes over `kern` via the substitution dictionary `rep = {Symbol(kern): 1}`; once kern is conditionally created, _clear must tolerate the case where no placeholder exists."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.58,
+      "confidence_reason": "Adding an assertion such as `kernS('(2*x)/(x-1)') == (2*x)/(x-1)` will ensure the new handling of placeholder creation is exercised."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:632-676 shows the placeholder injection and the offending `hit = kern in s` line that can execute with kern undefined whenever the string lacks spaces.",
+    "sympy/core/tests/test_sympify.py:813-842 currently list the kernS regression tests; extend this block with a case for '(2*x)/(x-1)' to prevent future regressions."
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:_clear",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

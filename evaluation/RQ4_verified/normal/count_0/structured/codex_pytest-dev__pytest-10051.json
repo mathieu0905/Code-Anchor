@@ -1,0 +1,19 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/logging.py\",\"confidence\":0.89,\"confidence_reason\":\"Both the fixture API and the per-phase record storage live here; the inconsistency comes from how this module wires LogCaptureHandler.records into caplog.get_records and how caplog.clear resets things.\"},{\"path\":\"testing/logging/test_fixture.py\",\"confidence\":0.61,\"confidence_reason\":\"Existing regression tests for caplog (notably test_clear and tests that inspect caplog.get_records) live here, so reproducing/fixing the bug will require updating or extending this file.\"},{\"path\":\"doc/en/how-to/logging.rst\",\"confidence\":0.27,\"confidence_reason\":\"The how-to section documents caplog.clear and caplog.get_records usage, so any behavioral change or clarification about their interaction may need to be reflected in this doc.\"],\"found_modules\":[{\"path\":\"src/_pytest/logging.py:LogCaptureFixture\",\"confidence\":0.86,\"confidence_reason\":\"This fixture exposes caplog.get_records, caplog.records, and caplog.clear; the bug is within how this class manages handler state versus stored per-phase records.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureHandler\",\"confidence\":0.74,\"confidence_reason\":\"The handler’s reset method recreates the records list, breaking shared references with the stash list returned by get_records, so its behavior must be adjusted.\"},{\"path\":\"src/_pytest/logging.py:LoggingPlugin\",\"confidence\":0.63,\"confidence_reason\":\"The plugin’s _runtest_for hook stores caplog_handler.records into stash per phase; any fix must ensure this storage stays consistent after clear().\"}],\"found_functions\":[{\"path\":\"src/_pytest/logging.py:LogCaptureFixture.clear\",\"confidence\":0.88,\"confidence_reason\":\"Currently just calls handler.reset(), which replaces the list object and causes caplog.get_records to diverge from caplog.records.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureFixture.get_records\",\"confidence\":0.8,\"confidence_reason\":\"Reads item.stash[caplog_records_key]; because clear() breaks the shared list, this accessor returns stale data and needs to stay synchronized.\"},{\"path\":\"src/_pytest/logging.py:LogCaptureHandler.reset\",\"confidence\":0.77,\"confidence_reason\":\"Creates a new list for records, severing the reference inserted into the stash during setup/call/teardown; adjusting this method (e.g., clearing in place) would keep references consistent.\"},{\"path\":\"src/_pytest/logging.py:LoggingPlugin._runtest_for\",\"confidence\":0.65,\"confidence_reason\":\"Lines 688-705 assign caplog_handler.records into the stash for each phase; understanding or updating this linkage is necessary so that clear() affects both caplog.records and caplog.get_records.\"}],\"raw_output_loc\":[\"src/_pytest/logging.py:388-444 caplog.get_records and caplog.clear definitions showing divergence (get_records reads stash, clear resets handler).\",\"src/_pytest/logging.py:688-705 LoggingPlugin._runtest_for stores caplog_handler.records list into caplog_records_key.\",\"testing/logging/test_fixture.py:144-172 existing tests test_clear and test_caplog_captures_for_all_stages using caplog.records/get_records.\",\"doc/en/how-to/logging.rst:134-166 documentation describing caplog.clear and caplog.get_records interactions.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/how-to/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ],
+  "found_entities": [
+    "src/_pytest/logging.py:clear",
+    "src/_pytest/logging.py:get_records"
+  ]
+}

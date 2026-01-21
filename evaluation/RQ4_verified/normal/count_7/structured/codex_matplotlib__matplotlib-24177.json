@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/patches.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:_AxesBase.autoscale_view",
+    "lib/matplotlib/patches.py:StepPatch._update_path"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.93,
+      "confidence_reason": "Lines ≈6454-6915 compute densities and branch on histtype; the 'step' branch builds polygons and sets sticky edges, so any mis-normalization or limit setting must be corrected here."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.fill",
+      "confidence": 0.64,
+      "confidence_reason": "Histtype='step' ultimately calls Axes.fill (≈5134-5190) to add polygons; if fill doesn’t set autoscale or patch properties correctly (e.g., fill=False, edge color), the axis can fail to expand."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase.autoscale_view",
+      "confidence": 0.55,
+      "confidence_reason": "This method (≈2888-2965) inspects each artist’s sticky_edges to compute limits; step histograms append sticky y=0 only, so adjusting this function may be required to honor the polygon’s max."
+    },
+    {
+      "path": "lib/matplotlib/patches.py:StepPatch._update_path",
+      "confidence": 0.39,
+      "confidence_reason": "If the fix routes histtype='step' through StepPatch (≈988-1037), this helper must correctly build vertices for density-scaled data and supply the right baseline so autoscaling can see the peak."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/axes/_axes.py: step-specific histogram rendering around lines 6770-6905, including sticky edge handling and the call to self.fill."
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_axes.py:Axes.fill",
+    "lib/matplotlib/axes/_base.py:_AxesBase.autoscale_view",
+    "lib/matplotlib/patches.py:StepPatch._update_path",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/patches.py:StepPatch"
+  ]
+}

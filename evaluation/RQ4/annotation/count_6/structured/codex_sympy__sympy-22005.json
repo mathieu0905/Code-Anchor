@@ -1,0 +1,48 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py",
+    "doc/src/modules/solvers/solvers.rst"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic._is_univariate"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+      "confidence": 0.9,
+      "confidence_reason": "Lines ~230-300 gather Groebner basis elements, filter `univariate`, and immediately treat the system as solvable even when `len(gens)>1`, yielding `(1,)` for `(y-1,)`; the fix belongs in this helper."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic._is_univariate",
+      "confidence": 0.52,
+      "confidence_reason": "Used to detect univariate polynomials inside the basis; any change in `_solve_reduced_system`’s selection criteria depends on how `_is_univariate` classifies those polynomials."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_poly_system",
+      "confidence": 0.55,
+      "confidence_reason": "Top-level API that advertises only zero-dimensional support; confirming the additional NotImplemented check matches user-facing behavior happens here."
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.63,
+      "confidence_reason": "Should add regression tests ensuring `solve_poly_system` raises `NotImplementedError` for `(x-1,)` and `(y-1,)` inputs, preventing future regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/solvers/polysys.py:230-310 shows `_solve_reduced_system` picking a univariate Groebner basis element without ensuring only one generator remains, leading to the incorrect finite solution.",
+    "sympy/solvers/tests/test_polysys.py:48-60 currently lacks any assertion for the `(x-1,)` / `(y-1,)` cases noted in the issue statement."
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:solve_generic._solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic._is_univariate",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:solve_generic"
+  ]
+}

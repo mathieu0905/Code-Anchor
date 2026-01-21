@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/simplify.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:_TR56.<locals>"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/simplify/fu.py:_TR56.<locals>._f",
+      "confidence": 0.87,
+      "confidence_reason": "Inner visitor inside `_TR56` that performs the offending checks `(rv.exp < 0)` and `(rv.exp > max)`; this code must short-circuit whenever `rv.exp` is non-real/unknown to prevent calling Expr.__lt__ on `I`."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR6",
+      "confidence": 0.68,
+      "confidence_reason": "Exposes `_TR56` to `trigsimp`; adjusting this function (e.g., ensure `rv.exp.is_integer` before calling `_TR56`) would stop `cos(x)**I` from reaching the problematic comparisons."
+    },
+    {
+      "path": "sympy/simplify/fu.py:TR5",
+      "confidence": 0.63,
+      "confidence_reason": "Same structure as TR6 but for sine; reviewing this function alongside `_TR56` ensures both rewrite paths handle complex exponents uniformly and don't trigger the invalid comparison."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56.<locals>",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/fu.py:TR5",
+    "sympy/simplify/fu.py:_TR56"
+  ]
+}

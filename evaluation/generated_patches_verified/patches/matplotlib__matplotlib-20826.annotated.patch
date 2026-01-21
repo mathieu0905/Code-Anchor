@@ -1,0 +1,36 @@
+diff --git a/lib/matplotlib/axis.py b/lib/matplotlib/axis.py
+index 887cf97..bfea586 100644
+--- a/lib/matplotlib/axis.py
++++ b/lib/matplotlib/axis.py
+@@ -799,15 +799,28 @@ class Axis(martist.Artist):
+         - registered callbacks
+         """
+ 
++        # Reset the label text, but keep other visual properties (position,
++        # font, etc.) unchanged.
+         self.label.set_text('')  # self.set_label_text would change isDefault_
+ 
++        # Reset the scale.
+         self._set_scale('linear')
+ 
+-        # Clear the callback registry for this axis, or it may "leak"
++        # Clear the callback registry for this axis, or it may "leak".
+         self.callbacks = cbook.CallbackRegistry()
+ 
+-        self._reset_major_tick_kw()
+-        self._reset_minor_tick_kw()
++        # Preserve existing tick appearance (tick / label visibility, etc.)
++        # but reset the grid state to reflect current rcParams.  New Tick
++        # instances created by ``reset_ticks`` will inherit the current values
++        # from ``_major_tick_kw`` / ``_minor_tick_kw`` so shared axes still
++        # respect any tick parameter customisation (in particular from
++        # ``SubplotBase.label_outer``).
++        self._major_tick_kw['gridOn'] = (
++                mpl.rcParams['axes.grid'] and
++                mpl.rcParams['axes.grid.which'] in ('both', 'major'))
++        self._minor_tick_kw['gridOn'] = (
++                mpl.rcParams['axes.grid'] and
++                mpl.rcParams['axes.grid.which'] in ('both', 'minor'))
+         self.reset_ticks()
+ 
+         self.converter = None

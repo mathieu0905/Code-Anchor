@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/sql/compiler.py\",\"confidence\":0.78,\"confidence_reason\":\"ORDER BY construction lives here; SQLCompiler.get_order_by()/find_ordering_name merge explicit order_by() clauses with Meta.ordering and currently pass OrderBy expressions down as if they were strings, which matches the reported crash.\"},{\"path\":\"django/db/models/sql/query.py\",\"confidence\":0.64,\"confidence_reason\":\"Contains the helper get_order_dir() that parses ordering specs. It indexes into the first character and blows up when given the OrderBy objects produced by Meta.ordering expressions, so it likely needs to be updated together with the compiler logic.\"},{\"path\":\"tests/ordering/tests.py\",\"confidence\":0.46,\"confidence_reason\":\"The OrderingTests suite already covers Meta.ordering with expressions and child models; adding a regression for order_by() on the parent pointer (MTI) will prove the bug and future fix.\"],\"found_modules\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler\",\"confidence\":0.77,\"confidence_reason\":\"This compiler orchestrates ORDER BY resolution. Its get_order_by()/find_ordering_name methods are where Meta.ordering entries are expanded for multi-table inheritance joins, so correcting their handling of expressions is central to the fix.\"},{\"path\":\"django/db/models/sql/query.py:<module>\",\"confidence\":0.63,\"confidence_reason\":\"Module-level ordering helpers (get_order_dir, add_ordering) sit here. get_order_dir is directly implicated by the stack trace because it expects strings, so this module needs adjustments when ORDER BY expressions are present.\"},{\"path\":\"tests/ordering/tests.py:OrderingTests\",\"confidence\":0.45,\"confidence_reason\":\"This class already sets up models with Meta.ordering expressions (e.g., ChildArticle). Extending it with a regression that calls order_by() on the parent link will reproduce the issue and validate the changes.\"],\"found_functions\":[{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.get_order_by\",\"confidence\":0.78,\"confidence_reason\":\"Iterates through self.query.order_by / Meta.ordering, decides whether a token is an expression, and ultimately calls get_order_dir(); it needs to stop OrderBy objects from reaching the string-only parser during MTI expansion.\"},{\"path\":\"django/db/models/sql/compiler.py:SQLCompiler.find_ordering_name\",\"confidence\":0.72,\"confidence_reason\":\"When ordering spans relations it reuses get_order_dir() and walks the related model’s Meta.ordering. With MTI, this pulls in the parent’s expression-based ordering and currently forwards those objects to get_order_dir, triggering the crash.\"},{\"path\":\"django/db/models/sql/query.py:get_order_dir\",\"confidence\":0.63,\"confidence_reason\":\"Parses '-foo' style strings by indexing field[0]; when handed an OrderBy instance it raises, matching the report. It must either guard against non-strings or be skipped for expressions.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "tests/ordering/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:<module>",
+    "tests/ordering/tests.py:OrderingTests"
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:get_order_by",
+    "django/db/models/sql/compiler.py:find_ordering_name",
+    "django/db/models/sql/query.py:get_order_dir"
+  ]
+}

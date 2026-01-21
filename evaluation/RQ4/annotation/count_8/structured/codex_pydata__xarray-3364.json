@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/concat.py",
+    "xarray/tests/test_concat.py",
+    "doc/combining.rst"
+  ],
+  "found_modules": [
+    "xarray/tests/test_concat.py:TestConcatDataset",
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over",
+    "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/concat.py:concat",
+      "confidence": 0.8,
+      "confidence_reason": "Public entry point likely needs a new argument or different default (e.g., controlling whether to allow missing variables) and must pass that through to the dataset concatenation logic."
+    },
+    {
+      "path": "xarray/core/concat.py:_dataset_concat",
+      "confidence": 0.86,
+      "confidence_reason": "This function handles combining datasets and currently raises when a variable is absent (`absent_merge_vars` check and KeyError in `ensure_common_dims`); it must be reworked to synthesize fill-value variables for datasets that lack them."
+    },
+    {
+      "path": "xarray/core/concat.py:_calc_concat_over",
+      "confidence": 0.63,
+      "confidence_reason": "Determines which variables are concatenated vs merged; to support automatically including variables that appear only in some datasets, its selection logic (and the data it returns) may need tweaks."
+    },
+    {
+      "path": "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors",
+      "confidence": 0.59,
+      "confidence_reason": "This test currently asserts the ValueError that users are complaining about, so it will need to be rewritten to expect successful concatenation (and perhaps a new regression test for the fill-value behavior)."
+    }
+  ],
+  "raw_output_loc": [
+    "Existing failure case asserted in xarray/tests/test_concat.py:258-273 (ValueError for variables present in some datasets but not others)."
+  ],
+  "found_entities": [
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over",
+    "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors",
+    "xarray/tests/test_concat.py:TestConcatDataset"
+  ]
+}

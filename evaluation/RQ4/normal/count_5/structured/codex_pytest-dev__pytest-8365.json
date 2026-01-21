@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/tmpdir.py\",\"confidence\":0.9,\"confidence_reason\":\"TempPathFactory builds the per-user temporary root directory from the unsanitized string returned by get_user(), so any OS path separators or reserved characters in the username create nested segments and make mkdir() fail exactly as reported.\"},{\"path\":\"testing/test_tmpdir.py\",\"confidence\":0.66,\"confidence_reason\":\"This module already hosts the regression tests for tmpdir/tmp_path behavior and for get_user() fallbacks; adding a scenario that monkeypatches getpass.getuser() to return a username with Windows separators will verify the bugfix.\"},{\"path\":\"doc/en/tmpdir.rst\",\"confidence\":0.32,\"confidence_reason\":\"Documentation for tmpdir/tmp_path describes the directory layout and may need a short note about sanitizing usernames or the resulting folder names once the behavior changes.\"],\"found_modules\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory\",\"confidence\":0.86,\"confidence_reason\":\"The TempPathFactory class encapsulates basetemp creation and is where the per-user directory name is composed, so sanitization has to happen here to prevent invalid paths.\"},{\"path\":\"src/_pytest/tmpdir.py:<module>\",\"confidence\":0.62,\"confidence_reason\":\"Module-level helpers such as get_user() currently delegate directly to getpass.getuser() without filtering; adjusting this helper affects every caller relying on it.\"},{\"path\":\"testing/test_tmpdir.py:<module>\",\"confidence\":0.45,\"confidence_reason\":\"The test module contains fixtures and Windows-specific tests around tmpdir/get_user behavior, making it the natural place to add coverage for usernames containing illegal path characters.\"],\"found_functions\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory.getbasetemp\",\"confidence\":0.88,\"confidence_reason\":\"Line 102–125 builds `rootdir = temproot.joinpath(f\\\"pytest-of-{user}\\\")` using the raw username and then calls rootdir.mkdir(), which fails when the username embeds path separators; sanitizing the username or using a safe placeholder must occur in this method.\"},{\"path\":\"src/_pytest/tmpdir.py:get_user\",\"confidence\":0.7,\"confidence_reason\":\"Lines 151–159 simply return getpass.getuser(); inserting filtering logic (e.g., replacing path separators or forbidden characters) here ensures every consumer, including TempPathFactory, gets a usable string.\"},{\"path\":\"testing/test_tmpdir.py:test_get_user\",\"confidence\":0.43,\"confidence_reason\":\"Lines 238–246 already verify Windows-specific edge cases for get_user(); extending or adding a neighboring test that patches getpass.getuser() to return a string like 'contoso\\\\\\\\john_doe' would guard against regressions in handling illegal characters.\"],\"raw_output_loc\":[\"Reproduce by setting LOGNAME=contoso\\\\john_doe and running py.test test_tmp.py on Windows to trigger FileNotFoundError when tmpdir_factory tries to create its per-user directory.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/tmpdir.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:<module>",
+    "testing/test_tmpdir.py:<module>"
+  ],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user"
+  ]
+}

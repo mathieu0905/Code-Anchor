@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "src/_macosx.m"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "src/_macosx.m:FigureCanvas",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:FigureCanvas.updateDevicePixelRatio"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.82,
+      "confidence_reason": "Lines 1638‑1658 always reset figure._original_dpi to the current dpi when a canvas is constructed; after unpickling the figure already contains the scaled dpi (e.g., 200), so this assignment loses the original 100‑dpi baseline and produces the doubling when _set_device_pixel_ratio fires."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.63,
+      "confidence_reason": "Lines 2098‑2106 compute dpi = ratio * figure._original_dpi; if _original_dpi has just been overwritten with the scaled dpi during __init__, this function multiplies by 2 repeatedly, so it is another high-leverage spot for a fix."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.55,
+      "confidence_reason": "Lines 3035‑3059 rebuild the figure and immediately instantiate FigureCanvasBase, so any solution (e.g., preserving _original_dpi before calling the canvas or restoring it afterwards) needs to modify this method."
+    },
+    {
+      "path": "src/_macosx.m:FigureCanvas.updateDevicePixelRatio",
+      "confidence": 0.37,
+      "confidence_reason": "Around lines 1298‑1313, the native view calls canvas._set_device_pixel_ratio whenever the backingScaleFactor is detected; ensuring this callback does not double the DPI after unpickling may require verifying or guarding this layer as well."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/backend_bases.py:1638-1658 shows figure._original_dpi being rewritten during FigureCanvasBase construction.",
+    "lib/matplotlib/backend_bases.py:2098-2106 multiplies the device pixel ratio into figure._original_dpi during _set_device_pixel_ratio.",
+    "lib/matplotlib/figure.py:3035-3059 demonstrates that unpickling routes through FigureCanvasBase.__init__ via Figure.__setstate__.",
+    "src/_macosx.m:1298-1313 calls canvas._set_device_pixel_ratio from Objective-C when the Retina backing scale changes."
+  ],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "src/_macosx.m:FigureCanvas.updateDevicePixelRatio",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "src/_macosx.m:FigureCanvas"
+  ]
+}

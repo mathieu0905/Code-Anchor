@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.92,
+      "confidence_reason": "Currently replaces self.records with a new list, leaving the dictionaries returned by caplog.get_records pointing to the old list; changing this to clear in-place would keep references aligned."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.78,
+      "confidence_reason": "Simply forwards to handler.reset(); it is the entry point invoked by tests and must call a reset implementation that preserves shared references."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.74,
+      "confidence_reason": "Returns the phase list stored in item.stash; because reset replaces handler.records, the list returned here stops updating, so verifying this method’s interaction with the handler is crucial."
+    },
+    {
+      "path": "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+      "confidence": 0.67,
+      "confidence_reason": "Assigns item.stash[caplog_records_key][when] = caplog_handler.records, expecting stable list identities; understanding this setup clarifies why reassigning handler.records causes the freeze observed after caplog.clear()."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "src/_pytest/logging.py:LoggingPlugin._runtest_for",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "src/_pytest/logging.py:LoggingPlugin"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"seaborn/axisgrid.py\",\"confidence\":0.55,\"confidence_reason\":\"PairGrid drives pairplot; _plot_bivariate passes full hue Series (including values outside hue_order) into axes-level functions, so filtering here would restore the pre-0.11 behavior and avoid the HueMapping error.\"},{\"path\":\"seaborn/_oldcore.py\",\"confidence\":0.48,\"confidence_reason\":\"HueMapping (and categorical_order) live here; the traceback points to HueMapping._lookup_single when encountering hue values that are absent from hue_order, so adjustments in this file are required to handle missing levels gracefully.\"},{\"path\":\"seaborn/relational.py\",\"confidence\":0.4,\"confidence_reason\":\"Pairplot delegates to scatterplot/kdeplot implementations; _ScatterPlotter.plot directly maps the raw hue vector through HueMapping which crashes on unseen levels, so this file may need logic to drop or ignore hues outside hue_order.\"],\"found_modules\":[{\"path\":\"seaborn/axisgrid.py:PairGrid\",\"confidence\":0.53,\"confidence_reason\":\"PairGrid orchestrates hue handling for pairplot; its _plot_bivariate method currently forwards hue values that violate hue_order to seaborn’s semantic mapper, triggering the failure.\"},{\"path\":\"seaborn/_oldcore.py:HueMapping\",\"confidence\":0.5,\"confidence_reason\":\"HueMapping owns the hue_order logic and raises the TypeError when values are missing; updating this module can either filter plot_data or make the lookup tolerant of unknown categories.\"},{\"path\":\"seaborn/relational.py:_ScatterPlotter\",\"confidence\":0.38,\"confidence_reason\":\"The scatterplot implementation used inside pairplot applies self._hue_map to each row without checking hue_order, so this module also needs updates if filtering is done at the plotting layer.\"],\"found_functions\":[{\"path\":\"seaborn/axisgrid.py:PairGrid._plot_bivariate\",\"confidence\":0.55,\"confidence_reason\":\"This method sends Series for x, y, and hue directly to axes-level functions; inserting a mask here to keep only hue values present in self._hue_order would match the old behavior and prevent downstream HueMapping lookups from seeing unknown keys.\"},{\"path\":\"seaborn/_oldcore.py:HueMapping._lookup_single\",\"confidence\":0.47,\"confidence_reason\":\"The reported stack trace originates here: when a hue value isn’t in the lookup_table, the code tries self.norm(key) (even when norm is None) and then np.isnan(key), which crashes for strings. Guarding against norm being None or treating unknown levels as missing would resolve the error.\"},{\"path\":\"seaborn/relational.py:_ScatterPlotter.plot\",\"confidence\":0.38,\"confidence_reason\":\"Pairplot defaults to scatterplot off-diagonal; this method calls self._hue_map(data['hue']) on the unfiltered data frame. Dropping rows whose hue isn’t listed in hue_order (or mapping them to NaN colors) here would avoid triggering HueMapping._lookup_single with invalid keys.\"}],\"raw_output_loc\":[\"TypeError location reviewed in seaborn/_oldcore.py:144-220 and PairGrid hue handling checked around seaborn/axisgrid.py:1489-1550.\"]}"
+  ],
+  "found_files": [
+    "seaborn/axisgrid.py",
+    "seaborn/_oldcore.py",
+    "seaborn/relational.py"
+  ],
+  "found_modules": [
+    "seaborn/axisgrid.py:PairGrid",
+    "seaborn/_oldcore.py:HueMapping",
+    "seaborn/relational.py:_ScatterPlotter"
+  ],
+  "found_entities": [
+    "seaborn/axisgrid.py:_plot_bivariate",
+    "seaborn/_oldcore.py:_lookup_single",
+    "seaborn/relational.py:plot"
+  ]
+}

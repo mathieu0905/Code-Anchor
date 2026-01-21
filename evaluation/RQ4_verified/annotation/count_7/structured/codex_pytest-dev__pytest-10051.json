@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/logging.py",
+    "testing/logging/test_fixture.py",
+    "doc/en/logging.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "testing/logging/test_fixture.py:test_fixture",
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "testing/logging/test_fixture.py:test_clear"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/logging.py:LogCaptureHandler.reset",
+      "confidence": 0.86,
+      "confidence_reason": "Called by caplog.clear(); it sets self.records = [] (line 319) which breaks existing references returned by get_records(), so it must be changed to mutate the list instead."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.clear",
+      "confidence": 0.8,
+      "confidence_reason": "This wrapper (lines 446‑448) delegates to handler.reset; ensuring it keeps per-phase handlers in sync with get_records() is essential."
+    },
+    {
+      "path": "src/_pytest/logging.py:LogCaptureFixture.get_records",
+      "confidence": 0.74,
+      "confidence_reason": "Method (lines 369‑385) returns handler.records for a stage; verifying it still references the same list after clear() dictates how the fix should be structured."
+    },
+    {
+      "path": "testing/logging/test_fixture.py:test_clear",
+      "confidence": 0.59,
+      "confidence_reason": "Existing test around caplog.clear (lines 162‑169) is the natural spot to assert that get_records() and records stay synchronized after clearing."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/en/logging.rst lines 120-190 describe caplog.clear() and caplog.get_records() expectations."
+  ],
+  "found_entities": [
+    "src/_pytest/logging.py:LogCaptureHandler.reset",
+    "src/_pytest/logging.py:LogCaptureFixture.clear",
+    "src/_pytest/logging.py:LogCaptureFixture.get_records",
+    "testing/logging/test_fixture.py:test_clear",
+    "src/_pytest/logging.py:LogCaptureHandler",
+    "src/_pytest/logging.py:LogCaptureFixture",
+    "testing/logging/test_fixture.py:test_fixture"
+  ]
+}

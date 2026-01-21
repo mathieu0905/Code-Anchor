@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.93,\"confidence_reason\":\"Contains the core nthroot_mod implementation (around lines 903‑940) whose current logic assumes a invertible RHS and therefore drops the trivial x≡0 solution when a≡0 mod p.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.7,\"confidence_reason\":\"Holds all regression checks for nthroot_mod; adding a case like nthroot_mod(17**2,5,17) here is necessary to lock in the behaviour of returning 0 when a≡0 (mod p).\"},{\"path\":\"sympy/solvers/solveset.py\",\"confidence\":0.34,\"confidence_reason\":\"solveset’s modular branch (see uses of nthroot_mod near line 1447) depends on nthroot_mod returning every residue class; the missing 0 root propagates to equation solving so this file is affected once residue_ntheory is fixed.\"],\"found_modules\":[{\"path\":\"sympy/ntheory/residue_ntheory.py\",\"confidence\":0.93,\"confidence_reason\":\"Modulo‑root utilities live here; nthroot_mod and its helpers need the zero‑residue guard before delegating to multiplicative-group algorithms.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py\",\"confidence\":0.7,\"confidence_reason\":\"Module defines test_residue which already exercises nthroot_mod; augmenting it with the zero‑root regression ensures the fix is covered.\"},{\"path\":\"sympy/solvers/solveset.py\",\"confidence\":0.34,\"confidence_reason\":\"This module imports nthroot_mod to enumerate modular solutions; correcting nthroot_mod means reviewing this dependent code to confirm it now sees x≡0 cases.\"],\"found_functions\":[{\"path\":\"sympy/ntheory/residue_ntheory.py:nthroot_mod\",\"confidence\":0.95,\"confidence_reason\":\"Main entry point for solving x**n≡a (mod p); needs an explicit `if a % p == 0` branch returning 0 (or [0]) before calling helpers that require invertibility.\"},{\"path\":\"sympy/ntheory/residue_ntheory.py:_nthroot_mod1\",\"confidence\":0.58,\"confidence_reason\":\"Helper run when n | p−1; today it receives a=0 and attempts discrete logs in the multiplicative group, so it should either reject zero early or rely on nthroot_mod to do so.\"},{\"path\":\"sympy/ntheory/tests/test_residue.py:test_residue\",\"confidence\":0.7,\"confidence_reason\":\"Existing comprehensive test where an assertion for nthroot_mod(17**2,5,17) (with/without all_roots) can be added to capture the expected zero root.\"],\"raw_output_loc\":[\"nthroot_mod(17**2, 5, 17) currently omits x≡0 (mod 17) even though a≡0 (mod p); hook zero-residue handling before the multiplicative-group routines.\"]}"
+  ],
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "sympy/solvers/solveset.py"
+  ],
+  "found_modules": [
+    "sympy/ntheory.py:residue_ntheory",
+    "sympy/ntheory/tests.py:test_residue",
+    "sympy/solvers.py:solveset"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod"
+  ]
+}

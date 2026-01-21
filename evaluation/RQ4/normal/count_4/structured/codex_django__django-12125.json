@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/serializer.py\",\"confidence\":0.9,\"confidence_reason\":\"All values emitted into migrations funnel through this serializer; nested fields and enum classes are serialized here, so incorrect import paths originate in this module.\"},{\"path\":\"django/db/models/fields/__init__.py\",\"confidence\":0.58,\"confidence_reason\":\"Field.deconstruct builds the path string that serializer.py later emits; if makemigrations loses the outer class name, it must be fixed where that path is constructed.\"},{\"path\":\"django/utils/deconstruct.py\",\"confidence\":0.34,\"confidence_reason\":\"The @deconstructible helper enforces restrictions on serializable classes; if Django is to support inner deconstructible classes, the logic here (which currently rejects them) may need adjusting.\"],\"found_modules\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer\",\"confidence\":0.88,\"confidence_reason\":\"Enum classes passed as keyword arguments are handled by TypeSerializer, which currently uses __name__ instead of __qualname__, so inner classes are emitted as top-level symbols.\"},{\"path\":\"django/db/migrations/serializer.py:DeconstructableSerializer\",\"confidence\":0.73,\"confidence_reason\":\"Model fields and other deconstructible objects use this helper to emit import paths; its path-splitting logic assumes top-level classes, producing invalid imports for nested classes.\"},{\"path\":\"django/db/models/fields/__init__.py:Field\",\"confidence\":0.52,\"confidence_reason\":\"Field.deconstruct returns the path consumed by ModelFieldSerializer; ensuring it includes the full qualname is necessary for inner field subclasses to serialize correctly.\"],\"found_functions\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer.serialize\",\"confidence\":0.9,\"confidence_reason\":\"Responsible for converting class objects (e.g., enum parameters) into textual references; currently constructs path strings with __name__, which drops Outer.Inner qualification.\"},{\"path\":\"django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path\",\"confidence\":0.74,\"confidence_reason\":\"Creates the import statements and references used for fields; its simple module/name split breaks for nested classes and must be enhanced to import the underlying module while keeping the full qualname.\"},{\"path\":\"django/db/models/fields/__init__.py:Field.deconstruct\",\"confidence\":0.5,\"confidence_reason\":\"Returns the (name, path, args, kwargs) tuple for model fields; ensuring the path uses the full qualname is the first step to keep inner field subclasses addressable in migrations.\"],\"raw_output_loc\":[\"Nested class serialization bugs surface when makemigrations writes type references; TypeSerializer and DeconstructableSerializer govern those references, while Field.deconstruct supplies the path for model fields.\"]}"
+  ],
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/models/fields/__init__.py",
+    "django/utils/deconstruct.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/models/fields/__init__.py:Field"
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:serialize",
+    "django/db/migrations/serializer.py:_serialize_path",
+    "django/db/models/fields/__init__.py:deconstruct"
+  ]
+}

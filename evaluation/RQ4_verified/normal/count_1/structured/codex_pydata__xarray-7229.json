@@ -1,0 +1,35 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/computation.py",
+    "xarray/core/merge.py"
+  ],
+  "found_modules": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/merge.py:merge_collected"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/computation.py:where",
+      "confidence": 0.93,
+      "confidence_reason": "When `keep_attrs` is True this function swaps it for `lambda attrs, context: getattr(x,'attrs',{})`; that callable is later reused for coordinate merges, so adjusting this function (e.g., copying `x.attrs` post-ufunc) is key to stop it from overwriting coordinate metadata."
+    },
+    {
+      "path": "xarray/core/computation.py:build_output_coords_and_indexes",
+      "confidence": 0.82,
+      "confidence_reason": "This helper currently calls `merge_coordinates_without_align(..., combine_attrs=keep_attrs)`, so any callable intended for data-variable attrs ends up driving coordinate-attr merging; updating it to decouple coordinate handling from `keep_attrs` would preserve coordinate metadata."
+    },
+    {
+      "path": "xarray/core/merge.py:merge_collected",
+      "confidence": 0.65,
+      "confidence_reason": "`merge_collected` invokes `merge_attrs(..., combine_attrs=keep_attrs)` for each coordinate; with the callable supplied by `xr.where`, it assigns `x.attrs` to every coordinate. Guarding against this here (e.g., ignoring the callable for coords) is another plausible fix location."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/computation.py:where",
+    "xarray/core/computation.py:build_output_coords_and_indexes",
+    "xarray/core/merge.py:merge_collected"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py",
+    "lib/matplotlib/axes/_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.83,
+      "confidence_reason": "Directly sets the Axes color cycle when colors=… is passed; modifying this function to use a local color iterator will prevent CN alias errors."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:set_prop_cycle",
+      "confidence": 0.41,
+      "confidence_reason": "Throws the ValueError (“Cannot put cycle reference…”) when stackplot pushes 'C*' strings into the global prop cycle; needs awareness when adjusting stackplot."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.34,
+      "confidence_reason": "Closest existing test covering stackplot; extending or adding a sibling test here can confirm CN colors work without disturbing the global cycler."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:set_prop_cycle",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/stackplot.py:module",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:Axes"
+  ]
+}

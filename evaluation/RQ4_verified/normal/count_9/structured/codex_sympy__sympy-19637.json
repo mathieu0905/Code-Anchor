@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:_clear",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/sympify.py:kernS",
+      "confidence": 0.94,
+      "confidence_reason": "Main logic that rewrites the string and introduces the `kern` placeholder; bug arises because `hit = kern in s` executes even when no spaces existed, so `kern` was never bound."
+    },
+    {
+      "path": "sympy/core/sympify.py:_clear",
+      "confidence": 0.55,
+      "confidence_reason": "Relies on `kern` being a valid symbol to strip the placeholder, so any fix that changes when/if `kern` exists must ensure `_clear` still works or is skipped appropriately."
+    },
+    {
+      "path": "sympy/core/tests/test_sympify.py:test_kernS",
+      "confidence": 0.66,
+      "confidence_reason": "Needs an extra assertion covering inputs with no spaces (e.g. `(2*x)/(x-1)`) to catch the UnboundLocalError described in the issue."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/sympify.py:442-541",
+    "sympy/core/tests/test_sympify.py:486-515"
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:_clear",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

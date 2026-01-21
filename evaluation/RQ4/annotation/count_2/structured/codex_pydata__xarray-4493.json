@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/variable.py",
+    "xarray/core/merge.py",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/merge.py:collect_variables_and_indexes"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/variable.py:as_compatible_data",
+      "confidence": 0.84,
+      "confidence_reason": "Function converts arbitrary inputs into array data and currently calls getattr(data,\"values\", data); when the \"data\" argument is a DataArray this accesses DataArray.values, which loads a NumPy array and destroys dask chunking. Adjusting this routine to use .data or Variable objects would solve the eager computation."
+    },
+    {
+      "path": "xarray/core/variable.py:as_variable",
+      "confidence": 0.7,
+      "confidence_reason": "When update dicts supply tuples like ((\"x\",\"y\"), data_array_slice), as_variable simply instantiates Variable(*tuple); it never unwraps DataArray into its Variable/data attribute before calling Variable.__init__, so as_compatible_data runs and computes. This function is a natural place to intercept tuple payloads containing DataArray and preserve laziness."
+    },
+    {
+      "path": "xarray/core/merge.py:collect_variables_and_indexes",
+      "confidence": 0.63,
+      "confidence_reason": "Dataset.update passes mappings here; for non-Dataset mappings the code iterates over values, and any tuple-of-DataArray entry is forwarded unchanged into as_variable. Enhancing this collector to detect DataArray payloads inside tuples (and replace them with their .variable/.data) would prevent the later eager evaluation."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/variable.py:299-343 shows as_compatible_data retrieving getattr(data,\"values\",data), which triggers DataArray.values and computes dask arrays.",
+    "xarray/core/merge.py:318-378 (collect_variables_and_indexes) iterates mapping entries, sending tuple values straight into as_variable.",
+    "xarray/core/dataset.py:4569-4600 contains Dataset.update calling dataset_update_method, the entry point referenced in the issue."
+  ],
+  "found_entities": [
+    "xarray/core/variable.py:as_compatible_data",
+    "xarray/core/variable.py:as_variable",
+    "xarray/core/merge.py:collect_variables_and_indexes"
+  ]
+}

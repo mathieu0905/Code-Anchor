@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sklearn/linear_model/ridge.py\",\"confidence\":0.93,\"confidence_reason\":\"Defines both _BaseRidgeCV and RidgeClassifierCV; the latter’s signature (lines 1335-1340) lacks the documented store_cv_values keyword even though the Attributes section (lines 1306-1311) describes it, so this file must be updated to expose and document the flag.\"},{\"path\":\"sklearn/linear_model/tests/test_ridge.py\",\"confidence\":0.71,\"confidence_reason\":\"Holds the RidgeCV and RidgeClassifierCV regression/classification tests (see lines 561-599); needs new assertions ensuring RidgeClassifierCV accepts store_cv_values and populates cv_values_.\"},{\"path\":\"doc/modules/linear_model.rst\",\"confidence\":0.42,\"confidence_reason\":\"User guide section for ridge estimators lives here; once RidgeClassifierCV officially exposes store_cv_values, the narrative/API docs in this file should reference the flag to stay consistent with the code and docstrings.\"],\"found_modules\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV\",\"confidence\":0.94,\"confidence_reason\":\"Class definition at lines 1247-1375 currently documents cv_values_ relying on store_cv_values but its __init__ omits that parameter, causing the TypeError reported.\"},{\"path\":\"sklearn/linear_model/ridge.py:_BaseRidgeCV\",\"confidence\":0.78,\"confidence_reason\":\"This mixin’s __init__ accepts store_cv_values and fit() (lines 1087-1169) handles the book-keeping; RidgeClassifierCV must pass the flag through so tracing this module is essential.\"},{\"path\":\"doc/modules/classes.rst:linear_model.RidgeClassifierCV\",\"confidence\":0.37,\"confidence_reason\":\"Autosummary entry for the estimator (around line 697) pulls from the class docstring; once the constructor supports store_cv_values the documentation module needs to reflect it to avoid contradicting the API reference.\"],\"found_functions\":[{\"path\":\"sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__\",\"confidence\":0.95,\"confidence_reason\":\"Constructor at lines 1335-1340 drops the store_cv_values argument before calling _BaseRidgeCV.__init__, directly causing the unexpected keyword TypeError when users pass the flag.\"},{\"path\":\"sklearn/linear_model/ridge.py:_BaseRidgeCV.fit\",\"confidence\":0.72,\"confidence_reason\":\"Responsible for creating the _RidgeGCV estimator and assigning cv_values_ when store_cv_values is True (lines 1124-1141); verifying this logic ensures RidgeClassifierCV inherits the feature once the flag is exposed.\"},{\"path\":\"sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values\",\"confidence\":0.64,\"confidence_reason\":\"Existing test (lines 577-599) covers RidgeCV’s cv_values_ handling; extending or mirroring it for RidgeClassifierCV will guard against regressions once the classifier accepts store_cv_values.\"}],\"raw_output_loc\":[\"See sklearn/linear_model/ridge.py lines 1247-1375 for RidgeClassifierCV docstring/signature; sklearn/linear_model/tests/test_ridge.py lines 561-599 for related tests.\"]}"
+  ],
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py",
+    "doc/modules/linear_model.rst"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "doc/modules/classes.rst:RidgeClassifierCV"
+  ],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:__init__",
+    "sklearn/linear_model/ridge.py:fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values"
+  ]
+}

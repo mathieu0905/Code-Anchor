@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/utils.py",
+    "django/core/mail/message.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_unicode_dns"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.79,
+      "confidence_reason": "Currently caches socket.getfqdn() verbatim; enhancing it (or __str__) to return punycode is the central fix recommended in the issue description."
+    },
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.72,
+      "confidence_reason": "Lines ~250-265 create the Message-ID header via make_msgid(domain=DNS_NAME); this method must either sanitize DNS_NAME or call a new punycode helper to prevent Unicode from reaching forbid_multi_line_headers."
+    },
+    {
+      "path": "tests/mail/tests.py:MailTests.test_unicode_dns",
+      "confidence": 0.53,
+      "confidence_reason": "A new regression test similar to the reporter’s pseudo-code should be added to assert that the generated Message-ID contains the punycoded hostname (e.g., xn--… strings)."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction references Message-ID creation at django/core/mail/message.py:259-260 and CachedDnsName in django/core/mail/utils.py:20."
+  ],
+  "found_entities": [
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/message.py:EmailMessage.message",
+    "tests/mail/tests.py:MailTests.test_unicode_dns",
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage",
+    "tests/mail/tests.py:MailTests"
+  ]
+}

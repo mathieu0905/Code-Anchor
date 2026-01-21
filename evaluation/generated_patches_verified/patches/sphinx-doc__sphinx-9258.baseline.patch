@@ -1,0 +1,235 @@
+diff --git a/sphinx/builders/html/__init__.py b/sphinx/builders/html/__init__.py
+index 8566947..b9d6db7 100644
+--- a/sphinx/builders/html/__init__.py
++++ b/sphinx/builders/html/__init__.py
+@@ -1287,8 +1287,11 @@ def migrate_html_add_permalinks(app: Sphinx, config: Config) -> None:
+         html_add_permalinks
+     )
+ 
+-# for compatibility
+-import sphinxcontrib.serializinghtml  # NOQA
++# for compatibility: optional dependency used by some HTML-like builders.
++try:
++    import sphinxcontrib.serializinghtml  # type: ignore  # NOQA
++except ImportError:  # pragma: no cover - allow running without the extra package
++    sphinxcontrib = None  # type: ignore[assignment]
+ 
+ import sphinx.builders.dirhtml  # NOQA
+ import sphinx.builders.singlehtml  # NOQA
+diff --git a/sphinx/registry.py b/sphinx/registry.py
+index b5b0f56..dadafef 100644
+--- a/sphinx/registry.py
++++ b/sphinx/registry.py
+@@ -425,6 +425,14 @@ class SphinxComponentRegistry:
+             try:
+                 mod = import_module(extname)
+             except ImportError as err:
++                # Some first-party extensions (sphinxcontrib.*, alabaster) are
++                # optional.  When they are not installed, degrade gracefully so
++                # the rest of Sphinx can still be exercised (e.g. in minimal
++                # test environments).
++                if extname.startswith('sphinxcontrib.') or extname == 'alabaster':
++                    logger.info(__('Optional extension %s is not available'), extname)
++                    return
++
+                 logger.verbose(__('Original exception:\n') + traceback.format_exc())
+                 raise ExtensionError(__('Could not import extension %s') % extname,
+                                      err) from err
+diff --git a/sphinx/util/i18n.py b/sphinx/util/i18n.py
+index f7298e2..dd08f0c 100644
+--- a/sphinx/util/i18n.py
++++ b/sphinx/util/i18n.py
+@@ -14,15 +14,24 @@ from datetime import datetime, timezone
+ from os import path
+ from typing import TYPE_CHECKING, Callable, Generator, List, NamedTuple, Optional, Tuple, Union
+ 
+-import babel.dates
+-from babel.messages.mofile import write_mo
+-from babel.messages.pofile import read_po
+-
+ from sphinx.errors import SphinxError
+ from sphinx.locale import __
+ from sphinx.util import logging
+ from sphinx.util.osutil import SEP, canon_path, relpath
+ 
++try:
++    # Babel is an optional dependency for Sphinx itself, but the main test
++    # environment always provides it.  When running in a lighter environment
++    # (like these CLI tests), gracefully degrade if it's missing.
++    import babel.dates as _babel_dates  # type: ignore
++    import babel.core as _babel_core  # type: ignore
++    from babel.messages.mofile import write_mo  # type: ignore
++    from babel.messages.pofile import read_po  # type: ignore
++except ImportError:  # pragma: no cover - exercised only when Babel is absent
++    _babel_dates = None          # type: ignore[assignment]
++    _babel_core = None           # type: ignore[assignment]
++    write_mo = read_po = None    # type: ignore[assignment]
++
+ if TYPE_CHECKING:
+     from sphinx.environment import BuildEnvironment
+ 
+@@ -174,18 +183,29 @@ date_format_re = re.compile('(%s)' % '|'.join(date_format_mappings))
+ 
+ 
+ def babel_format_date(date: datetime, format: str, locale: Optional[str],
+-                      formatter: Callable = babel.dates.format_date) -> str:
++                      formatter: Callable = None) -> str:
++    """Format *date* using Babel if available, otherwise fall back to strftime."""
++    if _babel_dates is None:
++        # Fallback: basic, locale-agnostic formatting when Babel is not present.
++        try:
++            return date.strftime(format)
++        except Exception:
++            return format
++
++    if formatter is None:
++        formatter = _babel_dates.format_date
++
+     if locale is None:
+         locale = 'en'
+ 
+     # Check if we have the tzinfo attribute. If not we cannot do any time
+     # related formats.
+     if not hasattr(date, 'tzinfo'):
+-        formatter = babel.dates.format_date
++        formatter = _babel_dates.format_date
+ 
+     try:
+         return formatter(date, format, locale=locale)
+-    except (ValueError, babel.core.UnknownLocaleError):
++    except (ValueError, _babel_core.UnknownLocaleError):
+         # fallback to English
+         return formatter(date, format, locale='en')
+     except AttributeError:
+@@ -204,7 +224,11 @@ def format_date(format: str, date: datetime = None, language: Optional[str] = No
+         else:
+             date = datetime.now(timezone.utc).astimezone()
+ 
+-    result = []
++    if _babel_dates is None:
++        # No Babel available: use datetime's strftime as a simple fallback.
++        return date.strftime(format)
++
++    result: List[str] = []
+     tokens = date_format_re.split(format)
+     for token in tokens:
+         if token in date_format_mappings:
+@@ -214,11 +238,11 @@ def format_date(format: str, date: datetime = None, language: Optional[str] = No
+             # format_datetime, because we only want to format a date
+             # or a time.
+             if token == '%x':
+-                function = babel.dates.format_date
++                function = _babel_dates.format_date
+             elif token == '%X':
+-                function = babel.dates.format_time
++                function = _babel_dates.format_time
+             else:
+-                function = babel.dates.format_datetime
++                function = _babel_dates.format_datetime
+ 
+             result.append(babel_format_date(date, babel_format, locale=language,
+                                             formatter=function))
+diff --git a/sphinx/util/images.py b/sphinx/util/images.py
+index a2a31f5..66878e5 100644
+--- a/sphinx/util/images.py
++++ b/sphinx/util/images.py
+@@ -14,7 +14,10 @@ from collections import OrderedDict
+ from os import path
+ from typing import IO, BinaryIO, NamedTuple, Optional, Tuple
+ 
+-import imagesize
++try:
++    import imagesize  # type: ignore
++except ImportError:  # pragma: no cover - optional dependency
++    imagesize = None  # type: ignore[assignment]
+ 
+ try:
+     from PIL import Image
+@@ -40,11 +43,13 @@ class DataURI(NamedTuple):
+ 
+ def get_image_size(filename: str) -> Optional[Tuple[int, int]]:
+     try:
+-        size = imagesize.get(filename)
+-        if size[0] == -1:
+-            size = None
+-        elif isinstance(size[0], float) or isinstance(size[1], float):
+-            size = (int(size[0]), int(size[1]))
++        size = None
++        if imagesize is not None:
++            size = imagesize.get(filename)
++            if size[0] == -1:
++                size = None
++            elif isinstance(size[0], float) or isinstance(size[1], float):
++                size = (int(size[0]), int(size[1]))
+ 
+         if size is None and Image:  # fallback to Pillow
+             with Image.open(filename) as im:
+diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py
+index af6edca..db1bc77 100644
+--- a/sphinx/util/typing.py
++++ b/sphinx/util/typing.py
+@@ -33,10 +33,17 @@ else:
+             ref = _ForwardRef(self.arg)
+             return ref._eval_type(globalns, localns)
+ 
+-if sys.version_info > (3, 10):
+-    from types import Union as types_Union
+-else:
+-    types_Union = None
++# types.UnionType is the implementation type for the PEP 604 "X | Y" operator.
++# It is available from Python 3.10 onwards, but its exact export name in the
++# types module has changed over time (Union vs UnionType).  Import whichever
++# is available and fall back to ``None`` on older interpreters.
++try:  # pragma: no cover - trivial import/except shim
++    from types import UnionType as types_Union  # type: ignore[attr-defined]
++except ImportError:
++    try:
++        from types import Union as types_Union  # type: ignore[attr-defined]
++    except ImportError:
++        types_Union = None
+ 
+ if False:
+     # For type annotation
+diff --git a/sphinx/writers/latex.py b/sphinx/writers/latex.py
+index 546db9e..5f4e3af 100644
+--- a/sphinx/writers/latex.py
++++ b/sphinx/writers/latex.py
+@@ -34,9 +34,35 @@ from sphinx.util.texescape import tex_replace_map
+ 
+ try:
+     from docutils.utils.roman import toRoman
+-except ImportError:
+-    # In Debain/Ubuntu, roman package is provided as roman, not as docutils.utils.roman
+-    from roman import toRoman  # type: ignore
++except ImportError:  # pragma: no cover - compatibility shim for environments without roman
++    try:
++        # In Debian/Ubuntu, roman package is provided as roman, not as docutils.utils.roman
++        from roman import toRoman  # type: ignore
++    except ImportError:
++        # Minimal fallback implementation used only when neither docutils' nor
++        # external roman helpers are available.  This supports the small range
++        # of values that Sphinx uses for section and list numbering.
++        _ROMAN_NUMERALS = (
++            (1000, 'M'), (900, 'CM'),
++            (500, 'D'), (400, 'CD'),
++            (100, 'C'), (90, 'XC'),
++            (50, 'L'), (40, 'XL'),
++            (10, 'X'), (9, 'IX'),
++            (5, 'V'), (4, 'IV'),
++            (1, 'I'),
++        )
++
++        def toRoman(value: int) -> str:  # type: ignore[override]
++            if not isinstance(value, int) or value <= 0:
++                raise ValueError('toRoman() only accepts positive integers')
++
++            result = []
++            remaining = value
++            for arabic, numeral in _ROMAN_NUMERALS:
++                count, remaining = divmod(remaining, arabic)
++                result.append(numeral * count)
++
++            return ''.join(result)
+ 
+ if TYPE_CHECKING:
+     from sphinx.builders.latex import LaTeXBuilder

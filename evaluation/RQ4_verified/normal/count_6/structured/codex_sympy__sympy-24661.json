@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/sympy_parser.py\",\"confidence\":0.86,\"confidence_reason\":\"Contains both `parse_expr` (≈line 911) and the `EvaluateFalseTransformer` (≈line 1102) that rewrites the AST when `evaluate=False`; this transformer only handles arithmetic nodes so comparison nodes like `ast.Compare` fall through and evaluate to Python booleans.\"},{\"path\":\"sympy/parsing/tests/test_sympy_parser.py\",\"confidence\":0.55,\"confidence_reason\":\"Holds the existing `evaluate=False` regression tests (e.g. `test_recursive_evaluate_false_10560`, `test_function_evaluate_false` around lines 170-215); needs new coverage asserting `parse_expr('1 < 2', evaluate=False)` returns an unevaluated `Lt`.\"},{\"path\":\"sympy/core/relational.py\",\"confidence\":0.35,\"confidence_reason\":\"Defines `Lt`, `Le`, `Gt`, etc. (top of file) which the parser should emit; any parser change must align with how these constructors accept `evaluate=False` to ensure the final object matches expectations.\"],\"found_modules\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer\",\"confidence\":0.86,\"confidence_reason\":\"This transformer drives the `evaluate=False` handling. It currently maps only arithmetic `ast.BinOp` nodes (Add/Mul/Div/Sub) and certain function calls. Missing logic for `ast.Compare` is why inequalities become booleans.\"},{\"path\":\"sympy/parsing/sympy_parser.py:evaluateFalse\",\"confidence\":0.6,\"confidence_reason\":\"Wraps the parsed AST in `EvaluateFalseTransformer` before compilation; any extension for relationals must integrate here so that `parse_expr(..., evaluate=False)` uses the updated transformer.\"},{\"path\":\"sympy/parsing/sympy_parser.py:parse_expr\",\"confidence\":0.55,\"confidence_reason\":\"Controls the `evaluate` flag and compiles transformed code (lines ≈950-990). If transformer changes require additional handling (e.g., safe names for `Lt`/`Gt`), they must be wired into this function.\"},{\"path\":\"sympy/parsing/tests/test_sympy_parser.py:test_function_evaluate_false\",\"confidence\":0.42,\"confidence_reason\":\"Existing regression test verifying many operations respect `evaluate=False`; extending it (or nearby tests) with `Lt/Lt` cases will guard against this bug.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp\",\"confidence\":0.75,\"confidence_reason\":\"Implements the current operator rewriting but ignores `ast.Compare`. The fix likely involves extending this logic (or adding a sibling visitor) so `<, <=, >, >=` are converted to `Lt`, `Le`, etc. with `evaluate=False`.\"},{\"path\":\"sympy/parsing/sympy_parser.py:evaluateFalse\",\"confidence\":0.55,\"confidence_reason\":\"Ensures transformed AST is compiled; if relationals need special casing (e.g., ensuring `Lt` symbol is available or handling chained comparisons), adjustments belong here.\"},{\"path\":\"sympy/parsing/tests/test_sympy_parser.py:test_function_evaluate_false\",\"confidence\":0.42,\"confidence_reason\":\"Augmenting this test to assert `parse_expr('1 < 2', evaluate=False)` yields `Lt(1, 2, evaluate=False)` will capture the reported regression once the transformer is fixed.\"}],\"raw_output_loc\":[\"Issue repro: `parse_expr('1 < 2', evaluate=False)` currently returns `True` but should produce `Lt(1, 2, evaluate=False)` per `sympy/parsing/sympy_parser.py` evaluate=False flow.\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py",
+    "sympy/core/relational.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/tests/test_sympy_parser.py:test_function_evaluate_false"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/tests/test_sympy_parser.py:test_function_evaluate_false"
+  ]
+}

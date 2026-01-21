@@ -1,0 +1,18 @@
+diff --git a/sympy/simplify/fu.py b/sympy/simplify/fu.py
+index ad1130e..4970b7d 100644
+--- a/sympy/simplify/fu.py
++++ b/sympy/simplify/fu.py
+@@ -501,6 +501,13 @@ def _f(rv):
+         if not (rv.is_Pow and rv.base.func == f):
+             return rv
+ 
++        # only handle literal integer exponents; for other kinds of
++        # exponents (including symbolic or complex) this transformation
++        # is not valid and comparison like rv.exp < 0 can raise errors
++        # (e.g. for rv.exp == I)
++        if not rv.exp.is_Integer:
++            return rv
++
+         if (rv.exp < 0) == True:
+             return rv
+         if (rv.exp > max) == True:

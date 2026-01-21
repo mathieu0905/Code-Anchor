@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.82,\"confidence_reason\":\"`latex(Poly(...))` eventually goes through `LatexPrinter._print_Poly`, which currently converts the polynomial to `poly.as_expr()` before printing, so the Add terms end up in arbitrary (non degree) order. The fix most likely lives in this file.\"},{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.61,\"confidence_reason\":\"`Poly.as_expr` builds the expression handed to the LaTeX printer via `basic_from_dict`/`expr_from_dict`, and that routine loses any monomial ordering information. Ensuring `as_expr` (or the helper it uses) preserves the polynomial’s sorted terms would resolve the downstream ordering issue.\"},{\"path\":\"sympy/printing/tests/test_latex.py\",\"confidence\":0.44,\"confidence_reason\":\"Existing latex-printing tests don’t assert on the monomial order, so a regression slipped through. This test module should gain a case mirroring the issue example to lock the correct ordering in place.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.82,\"confidence_reason\":\"`LatexPrinter` owns `_print_Poly`, the method that formats `Poly` objects and currently ignores their monomial ordering when generating LaTeX.\"},{\"path\":\"sympy/polys/polytools.py:Poly\",\"confidence\":0.61,\"confidence_reason\":\"`Poly.as_expr` on the `Poly` class is the entry point that produces the expression fed to the LaTeX printer; it needs to respect the desired term order or expose an API to retrieve ordered terms.\"},{\"path\":\"sympy/printing/tests/test_latex.py:<module>\",\"confidence\":0.44,\"confidence_reason\":\"The latex test module defines `test_latex_Poly` and related checks; expanding it is the natural place to capture the desired monomial order for Poly printing.\"],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_Poly\",\"confidence\":0.82,\"confidence_reason\":\"This method simply prints `poly.as_expr()` and so inherits the unsorted Add order; altering it to iterate over `poly.terms()` (like `StrPrinter`) or reuse `PolyElement` formatting would directly fix the bug.\"},{\"path\":\"sympy/polys/polytools.py:Poly.as_expr\",\"confidence\":0.61,\"confidence_reason\":\"`LatexPrinter._print_Poly` calls `Poly.as_expr`, and this method uses `basic_from_dict` which iterates over a dict without enforcing any graded order. Making `as_expr` respect the polynomial’s ordering would fix the problem at its source.\"},{\"path\":\"sympy/printing/tests/test_latex.py:test_latex_Poly\",\"confidence\":0.44,\"confidence_reason\":\"Adding a regression assertion here for a polynomial whose coefficients are symbols (like the issue example) will ensure future changes to `_print_Poly` or `as_expr` keep the monomials ordered by degree.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/polys/polytools.py",
+    "sympy/printing/tests/test_latex.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/printing/tests/test_latex.py:<module>"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/polys/polytools.py:as_expr",
+    "sympy/printing/tests/test_latex.py:test_latex_Poly"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "tests/queries/tests.py",
+    "tests/queries/models.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/queries/tests.py:Queries1Tests",
+    "tests/queries/models.py:Note",
+    "django/db/models/sql/compiler.py:get_group_by",
+    "django/db/models/sql/compiler.py:pre_sql_setup",
+    "tests/queries/tests.py:new"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:get_group_by",
+      "confidence": 0.72,
+      "confidence_reason": "This method explicitly iterates over order_by expressions to extend GROUP BY; it needs logic to skip entries originating from Meta.ordering when _meta_ordering is set."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:pre_sql_setup",
+      "confidence": 0.58,
+      "confidence_reason": "pre_sql_setup wires together get_order_by() and get_group_by(); it likely needs to adjust the order_by list it passes (e.g., drop meta ordering columns) so GROUP BY isn’t polluted."
+    },
+    {
+      "path": "tests/queries/tests.py:Queries1Tests.test_meta_ordering_group_by (new)",
+      "confidence": 0.5,
+      "confidence_reason": "A new regression test here can call values('misc').annotate(Count('id')) on Note to prove that Meta.ordering fields no longer appear in GROUP BY and thus ensure the ORM change works."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:get_group_by",
+    "django/db/models/sql/compiler.py:pre_sql_setup",
+    "tests/queries/tests.py:new",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "tests/queries/tests.py:Queries1Tests",
+    "tests/queries/models.py:Note"
+  ]
+}

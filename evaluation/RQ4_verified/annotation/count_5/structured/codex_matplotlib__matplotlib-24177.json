@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/tests/test_axes.py:<module>",
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/tests/test_axes.py:test_hist_step"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.hist",
+      "confidence": 0.8,
+      "confidence_reason": "This method handles density scaling, bin widths, and the special-case branching for histtype='step'. The bug only appears there, so changes to the step branch of hist() are the most direct fix."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+      "confidence": 0.51,
+      "confidence_reason": "Step histograms add Polygon patches via Axes.fill; if those polygons are not influencing the y-limits when density=True, the logic in _update_patch_limits (and related autoscale helpers) is the place to inspect."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_hist_step",
+      "confidence": 0.37,
+      "confidence_reason": "Existing histogram tests already check geometry for step histograms; adding a density=True regression (ensuring ylim follows the data) would naturally extend test_hist_step or a nearby test to prevent this bug from recurring."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/axes/_axes.py:6726-7245",
+    "lib/matplotlib/axes/_base.py:2872-3010"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axes/_axes.py:Axes.hist",
+    "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+    "lib/matplotlib/tests/test_axes.py:test_hist_step",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/tests/test_axes.py:<module>"
+  ]
+}

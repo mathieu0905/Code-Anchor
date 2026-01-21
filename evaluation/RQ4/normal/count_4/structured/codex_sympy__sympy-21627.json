@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py\",\"confidence\":0.56,\"confidence_reason\":\"`cosh` is implemented here and its `_eval_is_zero` simply asks the argument whether it is zero. With an argument like `acos(-I + acosh(-g + I))` this bounces back into assumption logic repeatedly and triggers the reported recursion.\"},{\"path\":\"sympy/functions/elementary/trigonometric.py\",\"confidence\":0.45,\"confidence_reason\":\"The problematic argument is an `acos(...)` expression. Lacking a specialized `_eval_is_zero`, the `is_zero` query forces the assumptions engine to chase many related predicates and ends up in an infinite loop, so the `acos` class in this file needs to short-circuit the zero test.\"},{\"path\":\"sympy/core/assumptions.py\",\"confidence\":0.32,\"confidence_reason\":\"All `.is_zero` queries go through `_ask` in this module, which recursively inspects `extended_real`, `nonnegative`, etc. The recursion depth error indicates that this fact-propagation code is not handling the `acos`/`cosh` case correctly and needs to guard against re-entering the same chain.\"],\"found_modules\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh\",\"confidence\":0.56,\"confidence_reason\":\"`cosh` owns the `_eval_is_zero` hook that triggered the recursion when called on the user’s expression, so the class itself must be updated to avoid re-asking the same predicate on problematic arguments.\"},{\"path\":\"sympy/functions/elementary/trigonometric.py:acos\",\"confidence\":0.45,\"confidence_reason\":\"`acos` serves as the argument whose `is_zero` determination loops through the assumptions lattice; adding a dedicated zero-test (or tightening its real/imaginary predicates) at the class level will break the recursion.\"},{\"path\":\"sympy/core/assumptions.py:_ask\",\"confidence\":0.32,\"confidence_reason\":\"This helper in the assumptions subsystem orchestrates the recursive checks for facts such as `zero`, `extended_nonnegative`, etc. The recursion error happens inside this engine, so `_ask` (or the related fact handling) is another critical module.\"],\"found_functions\":[{\"path\":\"sympy/functions/elementary/hyperbolic.py:cosh._eval_is_zero\",\"confidence\":0.56,\"confidence_reason\":\"The current implementation only handles the trivial `arg.is_zero` case. When the argument is an `acos` expression whose zero-ness cannot be decided, `_eval_is_zero` keeps re-triggering assumption checks leading to recursion. It needs to recognize other cosh zeros or return False/None earlier.\"},{\"path\":\"sympy/functions/elementary/trigonometric.py:acos._eval_is_zero\",\"confidence\":0.45,\"confidence_reason\":\"`acos` lacks a zero-evaluation hook even though the principal value is zero iff the argument equals 1. Implementing `_eval_is_zero` (and possibly tightening `_eval_is_extended_real`) would let `cosh._eval_is_zero` quickly conclude instead of recursing through the assumptions graph.\"},{\"path\":\"sympy/core/assumptions.py:_ask\",\"confidence\":0.32,\"confidence_reason\":\"`_ask` drives the recursive propagation of facts for `.is_zero`. The reported RecursionError shows that `_ask` repeatedly re-enters the same chain when `acos` depends on `Abs`/extended-real facts. Adding guards or memoization here is necessary to prevent infinite recursion.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py",
+    "sympy/core/assumptions.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/functions/elementary/trigonometric.py:acos",
+    "sympy/core/assumptions.py:_ask"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:_eval_is_zero",
+    "sympy/functions/elementary/trigonometric.py:_eval_is_zero",
+    "sympy/core/assumptions.py:_ask"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py",
+    "doc/src/modules/ntheory.rst"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:module",
+    "sympy/ntheory/tests/test_residue.py:nthroot_modtests",
+    "doc/src/modules/ntheory.rst:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod2"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+      "confidence": 0.84,
+      "confidence_reason": "Main entry point for solving x**n ≡ a (mod p); needs an early return when a % p == 0 to include the zero root instead of continuing into algorithms that assume invertibility."
+    },
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+      "confidence": 0.51,
+      "confidence_reason": "Helper used when n | (p−1); assumes arguments lie in multiplicative group modulo p. Current bug manifests because nthroot_mod passes s=0 to this function, so guarding or documenting the zero case here may also be required."
+    },
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:_nthroot_mod2",
+      "confidence": 0.4,
+      "confidence_reason": "Composite-q helper eventually feeds into _nthroot_mod1; if zero residues ever reach here they would violate the algorithm’s assumptions, so ensuring callers short-circuit before invoking it is part of the fix analysis."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/ntheory/residue_ntheory.py:746-805 (nthroot_mod and helpers)",
+    "sympy/ntheory/tests/test_residue.py:150-200 (nthroot_mod regression tests)",
+    "doc/src/modules/ntheory.rst: nthroot_mod reference section"
+  ],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod1",
+    "sympy/ntheory/residue_ntheory.py:_nthroot_mod2",
+    "sympy/ntheory/residue_ntheory.py:module",
+    "sympy/ntheory/tests/test_residue.py:nthroot_modtests",
+    "doc/src/modules/ntheory.rst:nthroot_mod"
+  ]
+}

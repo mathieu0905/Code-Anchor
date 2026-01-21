@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:<module>",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "tests/test_ext_autodoc.py:<module>",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.84,
+      "confidence_reason": "Parses the directive option (line 295) and currently returns a single string, preventing multiple class names from ever being recognized."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.87,
+      "confidence_reason": "Its nested helper is_filtered_inherited_member (lines 1033‑1054) stops filtering once a single ancestor matches, so the filtering logic must be rewritten to handle per-class inclusion/exclusion for multiple bases."
+    },
+    {
+      "path": "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base",
+      "confidence": 0.45,
+      "confidence_reason": "This test (around line 1128) asserts the present single-class behavior; it needs to be extended or complemented to assert the new list-based filtering semantics."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:244-269 explains the current single-class :inherited-members: behavior."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base",
+    "sphinx/ext/autodoc/__init__.py:<module>",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "tests/test_ext_autodoc.py:<module>"
+  ]
+}

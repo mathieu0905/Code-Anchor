@@ -1,0 +1,91 @@
+diff --git a/sympy/combinatorics/homomorphisms.py b/sympy/combinatorics/homomorphisms.py
+index bb7bdf3..113aef8 100644
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -318,32 +318,45 @@ def _check_homomorphism(domain, codomain, images):
+     def _image(r):
+         if r.is_identity:
+             return identity
+-        else:
+-            w = identity
+-            r_arr = r.array_form
+-            i = 0
+-            j = 0
+-            # i is the index for r and j is for
+-            # r_arr. r_arr[j] is the tuple (sym, p)
+-            # where sym is the generator symbol
+-            # and p is the power to which it is
+-            # raised while r[i] is a generator
+-            # (not just its symbol) or the inverse of
+-            # a generator - hence the need for
+-            # both indices
+-            while i < len(r):
+-                power = r_arr[j][1]
+-                if isinstance(domain, PermutationGroup) and r[i] in gens:
+-                    s = domain.generators[gens.index(r[i])]
+-                else:
+-                    s = r[i]
+-                if s in images:
+-                    w = w*images[s]**power
+-                elif s**-1 in images:
+-                    w = w*images[s**-1]**power
+-                i += abs(power)
+-                j += 1
+-            return w
++        w = identity
++
++        # r.array_form is a sequence of (symbol, exponent) pairs where the
++        # symbol is the underlying generator symbol of the free group that
++        # defines the presentation. We need to translate that symbol to the
++        # actual group generator before applying the images.
++
++        def _gen_from_symbol(sym):
++            # PermutationGroup: relators come from an auxiliary presentation
++            # FpGroup, whose generators correspond to the permutation
++            # generators of ``domain``.
++            if isinstance(domain, PermutationGroup):
++                for idx, g in enumerate(gens):
++                    if g.array_form and g.array_form[0][0] == sym:
++                        return domain.generators[idx]
++                return None
++            # FpGroup / FreeGroup: relators are defined over the group's own
++            # free group, so we match by the underlying symbol.
++            if isinstance(domain, (FpGroup, FreeGroup)):
++                for g in domain.generators:
++                    if g.array_form and g.array_form[0][0] == sym:
++                        return g
++                return None
++            # Should not occur with the current callers, but keeps behaviour
++            # defined if new group types are ever supported.
++            return sym
++
++        for sym, power in r.array_form:
++            base = _gen_from_symbol(sym)
++            if base is None:
++                continue
++            img = images.get(base)
++            if img is None:
++                img = images.get(base**-1)
++                if img is None:
++                    continue
++            w = w*img**power
++
++        return w
+ 
+     for r in rels:
+         if isinstance(codomain, FpGroup):
+diff --git a/sympy/combinatorics/tests/test_homomorphisms.py b/sympy/combinatorics/tests/test_homomorphisms.py
+index 800dfee..0a4ea22 100644
+--- a/sympy/combinatorics/tests/test_homomorphisms.py
++++ b/sympy/combinatorics/tests/test_homomorphisms.py
+@@ -43,6 +43,10 @@ def test_homomorphism():
+     assert T.invert(a**-1*b**-1*a**2) == a*b**-1
+ 
+     # PermutationGroup -> PermutationGroup
++    D3 = DihedralGroup(3)
++    T = homomorphism(D3, D3, D3.generators, D3.generators)
++    assert T.is_isomorphism()
++
+     D = DihedralGroup(8)
+     p = Permutation(0, 1, 2, 3, 4, 5, 6, 7)
+     P = PermutationGroup(p)

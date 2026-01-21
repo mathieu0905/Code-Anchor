@@ -1,0 +1,39 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/linear_model/ridge.py",
+    "sklearn/linear_model/tests/test_ridge.py"
+  ],
+  "found_modules": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+      "confidence": 0.9,
+      "confidence_reason": "Needs a new store_cv_values argument and to pass it to the super constructor so users can enable cv value storage without TypeError."
+    },
+    {
+      "path": "sklearn/linear_model/ridge.py:RidgeClassifierCV.fit",
+      "confidence": 0.46,
+      "confidence_reason": "Fit delegates to _BaseRidgeCV.fit with the label-binarized targets; once store_cv_values is accepted, this method should be checked to ensure cv_values_ is created and shaped correctly for the classifier case."
+    },
+    {
+      "path": "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+      "confidence": 0.63,
+      "confidence_reason": "The test currently verifies store_cv_values only for RidgeCV; extending it (or adding an analogous test) will confirm RidgeClassifierCV now accepts the flag and exposes cv_values_ as documented."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.__init__",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV.fit",
+    "sklearn/linear_model/tests/test_ridge.py:test_ridgecv_store_cv_values",
+    "sklearn/linear_model/ridge.py:RidgeClassifierCV",
+    "sklearn/linear_model/ridge.py:_BaseRidgeCV"
+  ]
+}

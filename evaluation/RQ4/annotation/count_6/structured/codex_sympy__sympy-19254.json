@@ -1,0 +1,62 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "sympy/polys/compatibility.py",
+    "doc/src/modules/polys/internals.rst"
+  ],
+  "found_modules": [
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.94,
+      "confidence_reason": "Current implementation (sympy/polys/factortools.py:272-280) computes the Mignotte bound via `dup_max_norm`, `dup_LC`, and `dup_degree`; it must be replaced by the Knuth–Cohen formula for univariate polynomials."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Multivariate version (sympy/polys/factortools.py:285-293) mirrors the univariate Mignotte bound and likewise needs to adopt the Knuth–Cohen computation, probably adjusting how `n` is derived."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.78,
+      "confidence_reason": "This test (sympy/polys/tests/test_factortools.py:80-83) asserts the bound equals 32 for `2*x**2+3*x+4`; it must be updated to the Knuth–Cohen prediction to keep the suite meaningful."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.76,
+      "confidence_reason": "Multivariate counterpart at sympy/polys/tests/test_factortools.py:86-89 repeats the same expected value and will require adjustment alongside the implementation."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+      "confidence": 0.63,
+      "confidence_reason": "Wrapper defined at sympy/polys/compatibility.py:1833-1836 returns the bound via `dup_zz_mignotte_bound`; if arguments or naming change this method must be updated."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+      "confidence": 0.63,
+      "confidence_reason": "Similarly, sympy/polys/compatibility.py:1838-1841 exposes the multivariate bound; keeping its semantics aligned with the new Knuth–Cohen implementation is necessary."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue touches implementations at sympy/polys/factortools.py:272-293, wrappers at sympy/polys/compatibility.py:1833-1841, tests at sympy/polys/tests/test_factortools.py:80-90, and docs at doc/src/modules/polys/internals.rst:640-670."
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys"
+  ]
+}

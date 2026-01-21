@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "testing/code/test_excinfo.py",
+    "testing/python/raises.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "testing/code/test_excinfo.py:module",
+    "testing/python/raises.py:TestRaises",
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+      "confidence": 0.87,
+      "confidence_reason": "Returns a ReprFileLocation string, which causes str(excinfo) to differ from str(excinfo.value); changing it to delegate to the wrapped exception will resolve the bug."
+    },
+    {
+      "path": "testing/code/test_excinfo.py:test_excinfo_str",
+      "confidence": 0.58,
+      "confidence_reason": "Currently asserts the old location-based string formatting; it should be rewritten to verify the new message-centric behavior to prevent regressions."
+    },
+    {
+      "path": "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+      "confidence": 0.44,
+      "confidence_reason": "This test already exercises str(excinfo) inside pytest.raises; expanding it (or a nearby test) to assert the output ensures the change is validated through the public API."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/_code/code.py:ExceptionInfo.__str__",
+    "testing/code/test_excinfo.py:test_excinfo_str",
+    "testing/python/raises.py:TestRaises.test_raises_repr_inflight",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "testing/code/test_excinfo.py:module",
+    "testing/python/raises.py:TestRaises"
+  ]
+}

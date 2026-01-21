@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/forms_tests/field_tests/test_urlfield.py",
+    "tests/validators/tests.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "tests/validators/tests.py:TestValidators",
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "tests/validators/tests.py:TestValidators.test_validators"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.86,
+      "confidence_reason": "This method performs the urlsplit operations (both for IDN handling and IPv6 host validation) without consistently catching ValueError, which is why URLField.clean currently crashes."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+      "confidence": 0.57,
+      "confidence_reason": "This test enumerates invalid URL inputs for URLField; inserting the failing sample here verifies clean() raises ValidationError instead of propagating ValueError."
+    },
+    {
+      "path": "tests/validators/tests.py:TestValidators.test_validators",
+      "confidence": 0.45,
+      "confidence_reason": "This method iterates TEST_DATA; once INVALID_URLS includes the malformed URL it will fail unless URLValidator.__call__ handles the ValueError, so the test function implicitly enforces the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue: forms.URLField.clean('////]@N.AN') raises ValueError from urllib.parse.urlsplit inside django/core/validators.py:URLValidator.__call__."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_clean_invalid",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "django/core/validators.py:URLValidator",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "tests/validators/tests.py:TestValidators"
+  ]
+}

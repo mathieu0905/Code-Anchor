@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/mathematica.py:known_functions",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.82,
+      "confidence_reason": "This override is where Mathematica-specific bracket syntax is produced; it must detect `Max/Min` and avoid the default parenthesized form."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+      "confidence": 0.7,
+      "confidence_reason": "Binding `_print_MinMaxBase` to the Mathematica function printer (or adding it if missing) ensures `Max`/`Min` nodes use `[]` instead of inheriting StrPrinter’s parentheses."
+    },
+    {
+      "path": "sympy/printing/tests/test_mathematica.py:test_Function",
+      "confidence": 0.44,
+      "confidence_reason": "Adding a regression assertion for `mathematica_code(Max(x,2))` here will catch the issue and guide the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Mathematica output is produced by `MCodePrinter` (sympy/printing/mathematica.py); making sure `Max/Min` are registered in `known_functions` or handled via `_print_MinMaxBase` prevents fallback to StrPrinter’s `_print_LatticeOp` that emits `Max(2, x)`. Tests belong in sympy/printing/tests/test_mathematica.py."
+  ],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/mathematica.py:known_functions"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/migrations/serializer.py\",\"confidence\":0.87,\"confidence_reason\":\"`TypeSerializer` special-cases `models.Model` but currently returns no import for that reference (django/db/migrations/serializer.py:606-620), which directly causes the generated migrations missing `from django.db import models` when bases include `models.Model`.\"},{\"path\":\"django/db/migrations/writer.py\",\"confidence\":0.65,\"confidence_reason\":\"`MigrationWriter.as_string()` (django/db/migrations/writer.py:203-274) consumes the imports collected from serializers; it’s the point where `from django.db import models` would be emitted once the serializer reports it, so verifying/adjusting this logic is part of the fix.\"},{\"path\":\"tests/migrations/test_writer.py\",\"confidence\":0.53,\"confidence_reason\":\"`WriterTests` already cover import handling (test_models_import_omitted at tests/migrations/test_writer.py:1145-1163); this file is the natural place to add a regression test asserting the models import is written when a base class references `models.Model`.\"],\"found_modules\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer\",\"confidence\":0.87,\"confidence_reason\":\"`TypeSerializer` is the component that serializes class objects appearing in migration operations; its special-case for `models.Model` (django/db/migrations/serializer.py:606-620) currently omits the necessary import which leads to the NameError.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter\",\"confidence\":0.64,\"confidence_reason\":\"`MigrationWriter` aggregates the serialized operations and deduplicates imports (django/db/migrations/writer.py:203-274); any adjustment to ensure `from django.db import models` appears when referenced must be coordinated here.\"},{\"path\":\"tests/migrations/test_writer.py:WriterTests\",\"confidence\":0.52,\"confidence_reason\":\"This test class asserts correctness of generated migrations, including import handling (tests/migrations/test_writer.py:1120-1163); it needs new coverage for the models import scenario.\"],\"found_functions\":[{\"path\":\"django/db/migrations/serializer.py:TypeSerializer.serialize\",\"confidence\":0.87,\"confidence_reason\":\"This method returns the string and import set for class references (django/db/migrations/serializer.py:612-625); fixing it to include `from django.db import models` for the `models.Model` case will resolve the missing import.\"},{\"path\":\"django/db/migrations/writer.py:MigrationWriter.as_string\",\"confidence\":0.64,\"confidence_reason\":\"This method assembles the migration body and import list (django/db/migrations/writer.py:203-274); it must recognize and merge the models import once serializers supply it, ensuring the output is valid Python.\"},{\"path\":\"tests/migrations/test_writer.py:WriterTests.test_models_import_omitted\",\"confidence\":0.51,\"confidence_reason\":\"Located where import-related behavior is exercised (tests/migrations/test_writer.py:1145-1163); adding a complementary test next to it for the positive case (models import required) keeps coverage consistent.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:serialize",
+    "django/db/migrations/writer.py:as_string",
+    "tests/migrations/test_writer.py:test_models_import_omitted"
+  ]
+}

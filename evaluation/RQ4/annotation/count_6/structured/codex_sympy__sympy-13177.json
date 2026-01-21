@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/core/mod.py\",\"confidence\":0.93,\"confidence_reason\":\"This is where the symbolic Mod simplification is implemented; the buggy rule allowing p.is_Pow with base equal to the divisor lives here, so the guard for integer bases must be added here.\"},{\"path\":\"sympy/core/tests/test_arit.py\",\"confidence\":0.63,\"confidence_reason\":\"All regression tests for Mod (e.g., test_Mod, test_Mod_is_integer) reside here, so new coverage for Mod(x**2, x) with non-integer symbols should be added or updated in this file.\"},{\"path\":\"sympy/core/tests/test_assumptions.py\",\"confidence\":0.38,\"confidence_reason\":\"This module already exercises Mod’s assumption logic (e.g., test_issue_10024) and should be checked/extended to ensure the new integer-only simplification still respects assumption queries.\"],\"found_modules\":[{\"path\":\"sympy/core/mod.py:Mod\",\"confidence\":0.93,\"confidence_reason\":\"The Mod class encapsulates all evaluation logic for modulo expressions; its simplification rules are directly responsible for the incorrect result.\"},{\"path\":\"sympy/core/tests/test_arit.py:test_Mod\",\"confidence\":0.57,\"confidence_reason\":\"The Mod test block in this module is where behaviour such as Mod(x**2, x) is asserted, so this block (conceptually a module section) needs to cover the new semantics.\"},{\"path\":\"sympy/core/tests/test_assumptions.py:test_issue_10024\",\"confidence\":0.33,\"confidence_reason\":\"This assumption-focused test section already checks Mod against symbolic divisors and should be revisited after adjusting Mod’s evaluation rules.\"],\"found_functions\":[{\"path\":\"sympy/core/mod.py:Mod.eval\",\"confidence\":0.93,\"confidence_reason\":\"Contains the condition `(p.is_Pow ... and p.base == q)` that currently forces Mod(x**2, x) -> 0 without verifying q is integer; adding the integer guard here solves the issue.\"},{\"path\":\"sympy/core/mod.py:Mod.eval.doit\",\"confidence\":0.88,\"confidence_reason\":\"The nested helper implements the zero-return shortcut; this is where the integer requirement must be enforced so numeric evaluation stays correct.\"},{\"path\":\"sympy/core/tests/test_arit.py:test_Mod\",\"confidence\":0.6,\"confidence_reason\":\"Needs a regression asserting that Mod(x**2, x) stays unevaluated unless x is known integer, and that numeric substitution (e.g., 1.5) still yields 0.75.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_assumptions.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/tests/test_assumptions.py:test_issue_10024"
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:eval",
+    "sympy/core/mod.py:doit",
+    "sympy/core/tests/test_arit.py:test_Mod"
+  ]
+}

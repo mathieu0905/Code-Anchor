@@ -1,0 +1,21 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/backend_bases.py\",\"confidence\":0.75,\"confidence_reason\":\"FigureCanvasBase centralizes canvas initialization and HiDPI handling; it sets figure._original_dpi and rescales DPI whenever the device ratio changes, so any incorrect state restoration after pickling would originate here.\"},{\"path\":\"lib/matplotlib/figure.py\",\"confidence\":0.6,\"confidence_reason\":\"Figure.__setstate__ is responsible for rebuilding a figure after unpickling, including reattaching it to a canvas; if _original_dpi isn’t preserved when the new canvas is created, the Mac backend will keep doubling the DPI.\"},{\"path\":\"src/_macosx.m\",\"confidence\":0.35,\"confidence_reason\":\"The macOS Objective‑C bridge drives FigureCanvasMac and calls _set_device_pixel_ratio whenever the backing scale factor changes; this is where the retina-specific doubling manifests, so adjustments may be needed to avoid reapplying the scale.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase\",\"confidence\":0.74,\"confidence_reason\":\"This class stores figure._original_dpi in __init__ and multiplies it in _set_device_pixel_ratio; when a pickled figure is reattached, these hooks can overwrite the saved original DPI and cause cascading scaling.\"},{\"path\":\"lib/matplotlib/figure.py:Figure\",\"confidence\":0.6,\"confidence_reason\":\"Figure.__setstate__ reinstantiates FigureCanvasBase after loading; without explicitly restoring the old _original_dpi it will inherit the already scaled dpi and trigger the doubling sequence.\"},{\"path\":\"src/_macosx.m:View\",\"confidence\":0.35,\"confidence_reason\":\"The View Objective‑C class owns updateDevicePixelRatio which invokes canvas._set_device_pixel_ratio; if this always fires after unpickling, any latent state bug upstream propagates here, so guarding/reseting may be required.\"],\"found_functions\":[{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__\",\"confidence\":0.78,\"confidence_reason\":\"Lines 1645‑1657 set figure._original_dpi = figure.dpi every time a canvas is created; for an unpickled HiDPI figure this overwrites the saved unscaled DPI, so the next retina adjustment doubles the dpi.\"},{\"path\":\"lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio\",\"confidence\":0.68,\"confidence_reason\":\"Lines 2071‑2107 recompute dpi = ratio * figure._original_dpi; if _original_dpi was overwritten during __init__ this calculation doubles each load, so ensuring it references the true original value is critical.\"},{\"path\":\"lib/matplotlib/figure.py:Figure.__setstate__\",\"confidence\":0.6,\"confidence_reason\":\"Lines 3035‑3055 copy the stored state and immediately instantiate FigureCanvasBase; preserving/restoring _original_dpi around that call would prevent the Mac backend from multiplying dpi repeatedly.\"},{\"path\":\"src/_macosx.m:View.updateDevicePixelRatio\",\"confidence\":0.4,\"confidence_reason\":\"Lines 1302‑1316 fetch the window backing scale factor and call Python’s _set_device_pixel_ratio; if MacOS always reissues this after loading a figure, guarding against reusing a stale _original_dpi may need changes here.\"],\"raw_output_loc\":[\"lib/matplotlib/figure.py:3015-3055\",\"lib/matplotlib/backend_bases.py:1640-1658\",\"lib/matplotlib/backend_bases.py:2058-2107\",\"src/_macosx.m:1299-1334\"]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "src/_macosx.m"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "src/_macosx.m:View"
+  ],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:__init__",
+    "lib/matplotlib/backend_bases.py:_set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:__setstate__",
+    "src/_macosx.m:updateDevicePixelRatio"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/util/typing.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+      "confidence": 0.59,
+      "confidence_reason": "Responsible for breaking `Literal[...]` strings into targets and deciding whether each token becomes a cross-reference; currently the literal detection is fragile and doesn’t cover boolean/number cases, yielding nitpicky warnings."
+    },
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.47,
+      "confidence_reason": "Parses type annotations for signatures and return values; unless it explicitly emits literal nodes for `Literal` arguments, `type_to_xref` is invoked with `True`/`False` and produces missing `py:class` targets."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.38,
+      "confidence_reason": "This function places the string form of annotations into doc fields; without special-casing Literal arguments here, `PyTypedField.make_xrefs` later treats the bare `True`/`False` strings as type references and nitpick complains."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/domains/python.py:PyXrefMixin"
+  ]
+}

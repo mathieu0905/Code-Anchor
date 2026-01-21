@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/forms/formsets.py",
+    "django/forms/models.py",
+    "tests/forms_tests/tests/test_formsets.py"
+  ],
+  "found_modules": [
+    "django/forms/formsets.py:BaseFormSet",
+    "django/forms/models.py:BaseModelFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase",
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form"
+  ],
+  "found_functions": [
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.empty_form",
+      "confidence": 0.93,
+      "confidence_reason": "Directly constructs the empty_form using empty_permitted=True and **get_form_kwargs(None); when form_kwargs contains empty_permitted it causes an error, so this function needs to drop or override that key."
+    },
+    {
+      "path": "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+      "confidence": 0.52,
+      "confidence_reason": "Returns the dictionary fed into empty_form; tweaking it (e.g., filtering empty_permitted when index is None) is another viable hook for the fix and must be reviewed."
+    },
+    {
+      "path": "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+      "confidence": 0.47,
+      "confidence_reason": "Existing test asserting custom kwargs reach empty_form; extending it (or adding a sibling test) to cover empty_permitted reproduces the failure and validates the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/forms/formsets.py:BaseFormSet.empty_form",
+    "django/forms/formsets.py:BaseFormSet.get_form_kwargs",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase.test_form_kwargs_empty_form",
+    "django/forms/formsets.py:BaseFormSet",
+    "django/forms/models.py:BaseModelFormSet",
+    "tests/forms_tests/tests/test_formsets.py:FormsFormsetTestCase"
+  ]
+}

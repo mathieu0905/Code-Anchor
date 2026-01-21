@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.83,
+      "confidence_reason": "This constructor currently sets figure._original_dpi = figure.dpi unconditionally; after unpickling the stored figure.dpi is already scaled, so this line is what causes _original_dpi to double before _set_device_pixel_ratio runs."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.76,
+      "confidence_reason": "This method multiplies device_pixel_ratio by the stored _original_dpi to set the live dpi; without guarding against stale _original_dpi it keeps doubling on every reattachment, so adjustments here (or using a restored original value) are necessary."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.65,
+      "confidence_reason": "During unpickling this method reinstantiates FigureCanvasBase(self), which overwrites the saved _original_dpi; saving/restoring that field here would prevent the Mac backend from re-scaling the dpi."
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__",
+      "confidence": 0.42,
+      "confidence_reason": "When new Mac managers are created for an unpickled figure, this initializer (via the FigureCanvasAgg/FigureCanvasBase chain) triggers the problematic DPI scaling; ensuring it respects a preserved _original_dpi would avoid the Retina doubling."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/migrations/writer.py",
+    "tests/migrations/test_writer.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests",
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:TypeSerializer.serialize",
+      "confidence": 0.93,
+      "confidence_reason": "Lines ~612-620 special-case models.Model but return an empty import set, so migrations referencing models.Model lack the models import; this is the immediate cause of the NameError."
+    },
+    {
+      "path": "django/db/migrations/writer.py:MigrationWriter.as_string",
+      "confidence": 0.55,
+      "confidence_reason": "Lines ~200-260 combine imports and only include models when the serializers request it; verifying this ensures the fix actually surfaces in generated migrations."
+    },
+    {
+      "path": "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+      "confidence": 0.38,
+      "confidence_reason": "This existing test demonstrates where import-related assertions live; adding a complementary test nearby for the models.Model base case will prevent regressions."
+    }
+  ],
+  "raw_output_loc": [
+    "Migrations referencing models.Model bases rely on TypeSerializer.serialize in django/db/migrations/serializer.py:612-625; it returns 'models.Model' with no import, so MigrationWriter.as_string (django/db/migrations/writer.py:205-258) never emits from django.db import models, yielding migrations that crash with NameError. Tests covering MigrationWriter import behavior are in tests/migrations/test_writer.py around WriterTests.test_models_import_omitted, the right place for a regression test."
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:TypeSerializer.serialize",
+    "django/db/migrations/writer.py:MigrationWriter.as_string",
+    "tests/migrations/test_writer.py:WriterTests.test_models_import_omitted",
+    "django/db/migrations/serializer.py:TypeSerializer",
+    "django/db/migrations/writer.py:MigrationWriter",
+    "tests/migrations/test_writer.py:WriterTests"
+  ]
+}

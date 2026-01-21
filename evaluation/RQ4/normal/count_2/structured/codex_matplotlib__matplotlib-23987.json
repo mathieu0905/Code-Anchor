@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/layout_engine.py",
+    "lib/matplotlib/pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine",
+    "lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine",
+    "lib/matplotlib/figure.py:Figure.__init__",
+    "lib/matplotlib/figure.py:Figure.set_layout_engine",
+    "lib/matplotlib/figure.py:Figure.subplots_adjust"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__init__",
+      "confidence": 0.87,
+      "confidence_reason": "Lines 2418-2440 show that the constructor unconditionally calls self.set_layout_engine('constrained') whenever constrained_layout is not None, so even a False argument leaves a ConstrainedLayoutEngine attached and causes the warning."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.set_layout_engine",
+      "confidence": 0.63,
+      "confidence_reason": "Controls how layout names like 'constrained' or 'none' map to LayoutEngine instances; to honor constrained_layout=False it must clear or avoid instantiating the incompatible engine, possibly by selecting 'none'."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.subplots_adjust",
+      "confidence": 0.56,
+      "confidence_reason": "This method issues the warning when a LayoutEngine with adjust_compatible=False is present; verifying the guard or skipping the warning when the engine should have been disabled is part of the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/figure.py:2418-2444 shows constrained_layout kwarg always instantiates ConstrainedLayoutEngine even when False, explaining why the warning still appears.",
+    "lib/matplotlib/figure.py:1312-1320 is the warning emitted by Figure.subplots_adjust when the attached layout engine reports adjust_compatible=False."
+  ],
+  "found_entities": [
+    "lib/matplotlib/figure.py:Figure.__init__",
+    "lib/matplotlib/figure.py:Figure.set_layout_engine",
+    "lib/matplotlib/figure.py:Figure.subplots_adjust",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/layout_engine.py:ConstrainedLayoutEngine",
+    "lib/matplotlib/layout_engine.py:PlaceHolderLayoutEngine"
+  ]
+}

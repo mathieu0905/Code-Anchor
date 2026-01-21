@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/simplify/fu.py\",\"confidence\":0.92,\"confidence_reason\":\"Stack trace shows the failure in this file (lines 496-522) where _TR56 compares exponent objects numerically; guarding this logic will prevent TypeError for complex exponents.\"},{\"path\":\"sympy/simplify/trigsimp.py\",\"confidence\":0.53,\"confidence_reason\":\"_futrig (lines 1133-1169) always schedules TR5/TR6 transformations, so this orchestrator may also need to skip those rules when exponents are non-real.\"},{\"path\":\"sympy/simplify/tests/test_fu.py\",\"confidence\":0.38,\"confidence_reason\":\"Existing TR5/TR6 tests live here; adding a regression for cos(x)**I or sin(x)**I will confirm the fix stays in place.\"],\"found_modules\":[{\"path\":\"sympy/simplify/fu.py:sympy.simplify.fu\",\"confidence\":0.9,\"confidence_reason\":\"This module hosts the Fu power-rewrite rules and contains the offending _TR56 helper used by TR5/TR6.\"},{\"path\":\"sympy/simplify/trigsimp.py:sympy.simplify.trigsimp\",\"confidence\":0.5,\"confidence_reason\":\"The futrig/trigsimp module coordinates the Fu rules via _futrig and may need safeguards before calling TR6 on arbitrary powers.\"},{\"path\":\"sympy/simplify/tests/test_fu.py:fu_tests\",\"confidence\":0.35,\"confidence_reason\":\"Tests for TR5/TR6 live in this module, making it the right place to assert complex exponents are left untouched.\"],\"found_functions\":[{\"path\":\"sympy/simplify/fu.py:_TR56\",\"confidence\":0.94,\"confidence_reason\":\"Lines 496-522 compare rv.exp with integers; this direct comparison raises the reported TypeError for rv.exp==I, so _TR56 must detect non-real exponents before comparing.\"},{\"path\":\"sympy/simplify/fu.py:TR6\",\"confidence\":0.74,\"confidence_reason\":\"TR6 (lines 548-566) applies _TR56 to cos powers during trigsimp; it should reject expressions with non-integer or non-real exponents before delegating to _TR56.\"},{\"path\":\"sympy/simplify/trigsimp.py:_futrig\",\"confidence\":0.55,\"confidence_reason\":\"_futrig (lines 1121-1169) blindly chains TR6/TR5 in the greedy tree, so it may also need logic to bypass those rules for expressions like cos(x)**I to avoid hitting _TR56 with invalid exponents.\"}],\"raw_output_loc\":[\"sympy/simplify/fu.py:496-522\",\"sympy/simplify/fu.py:548-566\",\"sympy/simplify/trigsimp.py:1133-1169\"]}"
+  ],
+  "found_files": [
+    "sympy/simplify/fu.py",
+    "sympy/simplify/trigsimp.py",
+    "sympy/simplify/tests/test_fu.py"
+  ],
+  "found_modules": [
+    "sympy/simplify/fu.py:fu",
+    "sympy/simplify/trigsimp.py:trigsimp",
+    "sympy/simplify/tests/test_fu.py:fu_tests"
+  ],
+  "found_entities": [
+    "sympy/simplify/fu.py:_TR56",
+    "sympy/simplify/fu.py:TR6",
+    "sympy/simplify/trigsimp.py:_futrig"
+  ]
+}

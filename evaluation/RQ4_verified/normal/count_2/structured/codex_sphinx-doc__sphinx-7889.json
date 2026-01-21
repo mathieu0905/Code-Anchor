@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/mock.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/mock.py:_MockObject",
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_make_subclass",
+      "confidence": 0.92,
+      "confidence_reason": "This function builds the mocked subclass’ metadata and currently does `module + '.' + name`; when generics supply a TypeVar as `name`, concatenation fails, so handling non-str inputs here resolves the issue."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+      "confidence": 0.63,
+      "confidence_reason": "Generic access like `MockThing[T]` triggers __getattr__ to call _make_subclass with the TypeVar key, so ensuring it passes safe string representations (or that _make_subclass handles them) is essential."
+    },
+    {
+      "path": "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+      "confidence": 0.61,
+      "confidence_reason": "Indexing syntax for generics (`obj[...]`) hits __getitem__, which mirrors __getattr__ by forwarding the key/name into _make_subclass; this path also needs to tolerate TypeVars to avoid the observed TypeError."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/mock.py:_make_subclass",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getattr__",
+    "sphinx/ext/autodoc/mock.py:_MockObject.__getitem__",
+    "sphinx/ext/autodoc/mock.py:_MockObject"
+  ]
+}

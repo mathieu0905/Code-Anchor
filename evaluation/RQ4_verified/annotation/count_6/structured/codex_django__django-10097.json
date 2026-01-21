@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/tests.py",
+    "tests/forms_tests/field_tests/test_urlfield.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest",
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_1"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.78,
+      "confidence_reason": "__call__ applies the compiled regex and handles fallback parsing; tightening username/password handling (or adding explicit urlsplit checks for reserved characters) must be done in this method."
+    },
+    {
+      "path": "tests/validators/tests.py:TestValidators.test_validators",
+      "confidence": 0.45,
+      "confidence_reason": "This method loops over TEST_DATA and asserts whether ValidationError is raised. Adding the failing examples (foo/bar@example.com, invalid host + ?m=foo@example.com) here is required to reproduce and lock the fix."
+    },
+    {
+      "path": "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_1",
+      "confidence": 0.35,
+      "confidence_reason": "test_urlfield_1 already checks many invalid URLs for URLField; it’s the logical spot to add assertions that unencoded userinfo characters now raise ValidationError via URLField.clean()."
+    }
+  ],
+  "raw_output_loc": [
+    "Regex check reproduced by compiling URLValidator’s pattern shows http://invalid-.com?m=foo@example.com currently matches because '?m=foo' is treated as username before @example.com."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "tests/validators/tests.py:TestValidators.test_validators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest.test_urlfield_1",
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestValidators",
+    "tests/forms_tests/field_tests/test_urlfield.py:URLFieldTest"
+  ]
+}

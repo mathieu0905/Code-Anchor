@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/figure.py",
+    "lib/matplotlib/backends/backend_macosx.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+      "confidence": 0.8,
+      "confidence_reason": "Lines ~2228-2250 overwrite figure._original_dpi with the current figure.dpi every time a canvas is created, so when a pickled Retina figure (dpi already scaled) is restored, subsequent device-pixel ratio adjustments double the dpi."
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+      "confidence": 0.7,
+      "confidence_reason": "Lines ~2775-2805 compute figure dpi as ratio * _original_dpi; this routine will keep doubling unless _original_dpi is preserved correctly, so adjustments here (or just before calling it) are central to the fix."
+    },
+    {
+      "path": "lib/matplotlib/figure.py:Figure.__setstate__",
+      "confidence": 0.6,
+      "confidence_reason": "Lines ~3577-3605 rehydrate the figure, pop the stored mpl version, and immediately construct a FigureCanvasBase, which currently triggers the dpi reset; ensuring __setstate__ restores _original_dpi or skips the reset is likely necessary."
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__",
+      "confidence": 0.36,
+      "confidence_reason": "Lines ~19-40 call super().__init__(figure), which chains into FigureCanvasBase.__init__ before the macOS backend sets its device pixel ratio; this is where the repeated scaling manifests, so the backend init may need safeguards once the base logic is adjusted."
+    }
+  ],
+  "raw_output_loc": [
+    "lib/matplotlib/backend_bases.py:2228-2253 details FigureCanvasBase.__init__ assigning figure._original_dpi = figure.dpi.",
+    "lib/matplotlib/backend_bases.py:2775-2805 shows _set_device_pixel_ratio multiplying _original_dpi by the backend-provided ratio.",
+    "lib/matplotlib/figure.py:3577-3607 covers Figure.__setstate__ calling FigureCanvasBase(self) during unpickling.",
+    "lib/matplotlib/backends/backend_macosx.py:1-45 contains FigureCanvasMac.__init__ chaining into the base class before Retina scaling is applied."
+  ],
+  "found_entities": [
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase._set_device_pixel_ratio",
+    "lib/matplotlib/figure.py:Figure.__setstate__",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac.__init__",
+    "lib/matplotlib/backend_bases.py:FigureCanvasBase",
+    "lib/matplotlib/figure.py:Figure",
+    "lib/matplotlib/backends/backend_macosx.py:FigureCanvasMac"
+  ]
+}

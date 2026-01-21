@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "sympy/polys/compatibility.py",
+    "doc/src/modules/polys/internals.rst"
+  ],
+  "found_modules": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:dmp_zz_mignotte_bound"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Current univariate bound computation using max norm and degree is here; replacing it with the Knuth–Cohen bound is the core of the request."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.91,
+      "confidence_reason": "Multivariate analogue (lines 135-140) must be adapted to the Knuth–Cohen bound for several variables as requested."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:dup_zz_mignotte_bound",
+      "confidence": 0.55,
+      "confidence_reason": "Ring wrapper exposes the bound to Poly rings; if the function name/behavior changes it must forward accordingly to avoid API regressions."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:dmp_zz_mignotte_bound",
+      "confidence": 0.54,
+      "confidence_reason": "Multivariate wrapper mirrors the univariate one and must keep pace with any update to the underlying implementation."
+    }
+  ],
+  "raw_output_loc": [
+    "Doc reference for bound functions found in doc/src/modules/polys/internals.rst around the polynomial factorization section."
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:dmp_zz_mignotte_bound"
+  ]
+}

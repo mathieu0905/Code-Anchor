@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.74,\"confidence_reason\":\"Contains LatexPrinter and its Mul/Pow rendering logic that currently rewrites products into fractions, causing \\\\frac{1}{e^x} and expanded denominators.\"},{\"path\":\"sympy/printing/pretty/pretty.py\",\"confidence\":0.47,\"confidence_reason\":\"PrettyPrinter already produces the desired forms (e^{-x}, 1/(2·(x+y))) so it serves as the reference implementation that latex logic should mirror.\"},{\"path\":\"sympy/simplify/radsimp.py\",\"confidence\":0.36,\"confidence_reason\":\"fraction() helper used by LatexPrinter._print_Mul decides how factors are split between numerator/denominator, and it consults assumptions; tweaking it or how it is called may be necessary so printing ignores sign deductions.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.73,\"confidence_reason\":\"Class contains the LaTeX-specific printing rules whose Mul/Pow handling diverges from pretty output in the reported cases.\"},{\"path\":\"sympy/printing/pretty/pretty.py:PrettyPrinter\",\"confidence\":0.45,\"confidence_reason\":\"Acts as the canonical behaviour to match; examining its Mul/Pow rendering guides what LatexPrinter should implement.\"},{\"path\":\"sympy/simplify/radsimp.py\",\"confidence\":0.34,\"confidence_reason\":\"Provides the fraction() utility that LatexPrinter relies on; module-level behaviour currently propagates assumption-derived signs into printing.\"}],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_Mul\",\"confidence\":0.78,\"confidence_reason\":\"This method splits products into numerators/denominators via fraction(); it is directly responsible for producing \\\\frac{1}{e^{x}}⋅\\\\log(x) and \\\\frac{1}{2x+2y}, so constraining its decomposition logic is key.\"},{\"path\":\"sympy/printing/latex.py:LatexPrinter._print_Pow\",\"confidence\":0.55,\"confidence_reason\":\"Handles negative exponents and delegates to _print_Mul for reciprocals; when exp(-x) is seen as Pow(E,-x), this function determines whether a fraction or e^{-x} is emitted.\"},{\"path\":\"sympy/simplify/radsimp.py:fraction\",\"confidence\":0.41,\"confidence_reason\":\"LatexPrinter calls fraction(expr, exact=True); the function still moves factors to denominators based on assumptions, so adjusting its exact-mode behaviour (or the caller’s usage) would stop assumption-sensitive formatting.\"}],\"raw_output_loc\":[\"Repro in issue: latex(exp(-x)*log(x)) -> 1/e^{x} log(x) while pprint -> e^{-x} log(x); latex(1/(x+y)/2) -> 1/(2 x + 2 y) vs pprint -> 1/(2·(x + y)).\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/simplify/radsimp.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/pretty/pretty.py:PrettyPrinter",
+    "sympy/simplify.py:radsimp"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Mul",
+    "sympy/printing/latex.py:_print_Pow",
+    "sympy/simplify/radsimp.py:fraction"
+  ]
+}

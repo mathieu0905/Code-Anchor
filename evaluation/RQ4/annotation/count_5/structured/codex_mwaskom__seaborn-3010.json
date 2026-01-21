@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/plot.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter",
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit._fit_predict",
+      "confidence": 0.9,
+      "confidence_reason": "Directly calls `np.polyfit(x, y, self.order)` without filtering; must drop rows where either coordinate is missing before fitting/predicting."
+    },
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "This method supplies group data to `_fit_predict`; after filtering missing rows it may need to skip empty groups or adjust return structure."
+    },
+    {
+      "path": "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper",
+      "confidence": 0.52,
+      "confidence_reason": "Adding a variant of this test that introduces missing x/y values will reproduce the LinAlgError and verify the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Stacktrace: seaborn/_stats/regression.py line ~30 (`np.polyfit`) fails when `None` remains in x/y arrays."
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "tests/_stats/test_regression.py:TestPolyFit.test_no_grouper",
+    "seaborn/_stats/regression.py:PolyFit",
+    "tests/_stats/test_regression.py:TestPolyFit",
+    "seaborn/_core/plot.py:Plotter"
+  ]
+}

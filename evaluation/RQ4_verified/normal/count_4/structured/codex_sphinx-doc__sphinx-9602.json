@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/docfields.py",
+    "sphinx/ext/autodoc/typehints.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:PyTypedField",
+    "sphinx/util/docfields.py:TypedField",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:PyField.make_xref",
+    "sphinx/ext/autodoc/typehints.py:modify_field_list"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+      "confidence": 0.82,
+      "confidence_reason": "Uses a regex to split type text and converts every non-delimiter chunk into a pending_xref; Literal arguments like 'True' therefore become py:class lookups and need to be filtered or grouped."
+    },
+    {
+      "path": "sphinx/domains/python.py:PyField.make_xref",
+      "confidence": 0.6,
+      "confidence_reason": "Overrides class-role xrefs to fall back to obj when the token is 'None'; extending this logic to boolean/numeric literals would stop them from creating invalid py:class references."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:modify_field_list",
+      "confidence": 0.44,
+      "confidence_reason": "Populates :type fields with plain text from stringify(); wrapping literal arguments or emitting literal nodes here would prevent later xref logic from treating them as symbols."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:PyField.make_xref",
+    "sphinx/ext/autodoc/typehints.py:modify_field_list",
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:PyTypedField",
+    "sphinx/util/docfields.py:TypedField"
+  ]
+}

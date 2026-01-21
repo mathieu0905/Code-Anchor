@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/checks/model_checks.py",
+    "django/db/migrations/state.py",
+    "django/db/models/utils.py"
+  ],
+  "found_modules": [
+    "django/core/checks/model_checks.py:_check_lazy_references",
+    "django/db/migrations/state.py:StateApps",
+    "django/db/models/utils.py:make_model_tuple",
+    "django/core/checks/model_checks.py:app_model_error",
+    "django/db/migrations/state.py:StateApps.__init__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/checks/model_checks.py:app_model_error",
+      "confidence": 0.66,
+      "confidence_reason": "This helper inside _check_lazy_references invokes apps.get_app_config(app_label) and currently fails when the stored key uses different casing, directly creating the erroneous ValueError."
+    },
+    {
+      "path": "django/db/migrations/state.py:StateApps.__init__",
+      "confidence": 0.58,
+      "confidence_reason": "During migration state construction it collects app labels from ModelState instances and real apps; ensuring labels are de-duplicated or normalized would stop extra lower-case entries from being checked."
+    },
+    {
+      "path": "django/db/models/utils.py:make_model_tuple",
+      "confidence": 0.35,
+      "confidence_reason": "Adjusting this converter to retain the actual app label (instead of producing lower-case keys) would keep pending-operation keys aligned with the registered AppConfig labels."
+    }
+  ],
+  "raw_output_loc": [
+    "See django/core/checks/model_checks.py around _check_lazy_references() for the raised error.",
+    "StateApps construction in django/db/migrations/state.py controls how app labels are stored for migration states.",
+    "Model references are converted in django/db/models/utils.py:make_model_tuple(), feeding the pending operation keys."
+  ],
+  "found_entities": [
+    "django/core/checks/model_checks.py:app_model_error",
+    "django/db/migrations/state.py:StateApps.__init__",
+    "django/db/models/utils.py:make_model_tuple",
+    "django/core/checks/model_checks.py:_check_lazy_references",
+    "django/db/migrations/state.py:StateApps"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "src/_pytest/nodes.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/nodes.py:FSCollector",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:pytest_pycollect_makemodule",
+    "src/_pytest/python.py:Package._collectfile"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.86,
+      "confidence_reason": "Directly controls which Python files become test modules and currently extends python_files with '__init__.py', which matches the regression behavior."
+    },
+    {
+      "path": "src/_pytest/python.py:pytest_pycollect_makemodule",
+      "confidence": 0.58,
+      "confidence_reason": "Chooses between Module and Package when pytest_collect_file accepts an initializer; modifying its conditions or handling for '__init__.py' would prevent random collection."
+    },
+    {
+      "path": "src/_pytest/python.py:Package._collectfile",
+      "confidence": 0.52,
+      "confidence_reason": "Called for every file under a package, and currently returns the Package itself when fspath equals the initializer; changing how it treats non-initial CLI targets could stop unintended imports."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:pytest_pycollect_makemodule",
+    "src/_pytest/python.py:Package._collectfile",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/nodes.py:FSCollector"
+  ]
+}

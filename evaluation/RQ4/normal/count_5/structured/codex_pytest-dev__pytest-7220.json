@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/_code/code.py",
+    "src/_pytest/nodes.py",
+    "src/_pytest/reports.py"
+  ],
+  "found_modules": [
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/reports.py:TestReport",
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py",
+    "src/_pytest/reports.py:TestReport.from_item_and_call"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+      "confidence": 0.75,
+      "confidence_reason": "Uses py.path.local().bestrelpath(path) with no stable base, so after a test fixture changes directories the resulting ReprFileLocation path is relative to the new directory ('../test_path_error.py')."
+    },
+    {
+      "path": "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+      "confidence": 0.67,
+      "confidence_reason": "Builds FormattedExcinfo without passing any information about pytest’s invocation/root dir, so there is no way for _makepath to know the intended reference directory; extending this function is likely required for the fix."
+    },
+    {
+      "path": "src/_pytest/nodes.py:Node._repr_failure_py",
+      "confidence": 0.63,
+      "confidence_reason": "Checks os.getcwd() to decide abspath vs relative before calling excinfo.getrepr; when cwd has changed because of a fixture this makes pytest request relative paths based on the wrong directory."
+    },
+    {
+      "path": "src/_pytest/reports.py:TestReport.from_item_and_call",
+      "confidence": 0.42,
+      "confidence_reason": "Calls item.repr_failure(excinfo) for call-phase failures without ensuring cwd equals the original invocation dir, so a fix here (temporarily chdir or passing base path) could prevent the wrong '../test_path_error.py' paths."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/_code/code.py:FormattedExcinfo._makepath",
+    "src/_pytest/_code/code.py:ExceptionInfo.getrepr",
+    "src/_pytest/nodes.py:Node._repr_failure_py",
+    "src/_pytest/reports.py:TestReport.from_item_and_call",
+    "src/_pytest/_code/code.py:FormattedExcinfo",
+    "src/_pytest/_code/code.py:ExceptionInfo",
+    "src/_pytest/nodes.py:Node",
+    "src/_pytest/reports.py:TestReport"
+  ]
+}

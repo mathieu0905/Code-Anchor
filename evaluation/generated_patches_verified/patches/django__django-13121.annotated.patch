@@ -1,0 +1,68 @@
+diff --git a/django/db/backends/base/operations.py b/django/db/backends/base/operations.py
+index 2e283a3..f1021e4 100644
+--- a/django/db/backends/base/operations.py
++++ b/django/db/backends/base/operations.py
+@@ -8,6 +8,7 @@ from django.conf import settings
+ from django.db import NotSupportedError, transaction
+ from django.db.backends import utils
+ from django.utils import timezone
++from django.utils.dateparse import parse_duration
+ from django.utils.encoding import force_str
+ 
+ 
+@@ -579,8 +580,53 @@ class BaseDatabaseOperations:
+         return []
+ 
+     def convert_durationfield_value(self, value, expression, connection):
+-        if value is not None:
+-            return datetime.timedelta(0, 0, value)
++        """
++        Convert a value returned from the database for a DurationField.
++
++        Backends without native duration types usually store durations as an
++        integer number of microseconds, but some database functions used for
++        duration arithmetic (especially on SQLite and MySQL) return string
++        representations instead. Support both cases here.
++        """
++        if value is None:
++            return None
++
++        # If the backend already returned a timedelta, pass it through.
++        if isinstance(value, datetime.timedelta):
++            return value
++
++        # Strings may be either a plain integer value of microseconds or a
++        # human-readable duration (for example, the result of SQLite custom
++        # functions or MySQL interval arithmetic).
++        if isinstance(value, str):
++            value = value.strip()
++            if not value:
++                return None
++            # Try interpreting the string as an integer number of microseconds.
++            try:
++                microseconds = int(value)
++            except (TypeError, ValueError, OverflowError):
++                # Normalize Python/SQLite style "X day(s), HH:MM:SS[.uuuuuu]"
++                # to the "X days HH:MM:SS[.uuuuuu]" format understood by
++                # parse_duration().
++                normalized = (
++                    value.replace(' days, ', ' days ')
++                         .replace(' day, ', ' day ')
++                )
++                parsed = parse_duration(normalized)
++                if parsed is not None:
++                    return parsed
++                # If parsing fails, fall through and return the original value.
++            else:
++                return datetime.timedelta(microseconds=microseconds)
++
++        # For all other numeric-like types (ints, Decimals, etc.), interpret
++        # the value as a number of microseconds.
++        try:
++            microseconds = int(value)
++        except (TypeError, ValueError, OverflowError, decimal.InvalidOperation):
++            return value
++        return datetime.timedelta(microseconds=microseconds)
+ 
+     def check_expression_support(self, expression):
+         """

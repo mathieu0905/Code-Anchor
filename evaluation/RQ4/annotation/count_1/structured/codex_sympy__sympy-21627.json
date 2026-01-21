@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/core/mod.py",
+    "sympy/functions/elementary/complexes.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/functions/elementary/complexes.py:Abs.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+      "confidence": 0.64,
+      "confidence_reason": "Trace shows this method executing (`ymod = y % (2*pi)`), and guarding or simplifying its handling of symbolic `y` would prevent the Mod/Abs loop when `expr.is_zero` is queried."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.53,
+      "confidence_reason": "The modulo heuristic `doit` routine eagerly calls `abs(p)`/`abs(q)` even for non-numeric arguments, which directly launches the problematic `Abs.eval` recursion for this case."
+    },
+    {
+      "path": "sympy/functions/elementary/complexes.py:Abs.eval",
+      "confidence": 0.57,
+      "confidence_reason": "`Abs(im(acos(...)))` immediately recurses here, as the method rewrites into `sqrt(expand_mul(arg*conj))` and repeatedly re-enters itself; improving its handling of real-valued arguments or avoiding `signsimp` would break the cycle."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: python - <<'PY'; from sympy import sympify; expr = sympify('cosh(acos(-i + acosh(-g + i)))'); print(expr.is_zero); PY (fails with RecursionError due to the stack outlined)."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/functions/elementary/complexes.py:Abs.eval",
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/core/mod.py:Mod",
+    "sympy/functions/elementary/complexes.py:Abs"
+  ]
+}

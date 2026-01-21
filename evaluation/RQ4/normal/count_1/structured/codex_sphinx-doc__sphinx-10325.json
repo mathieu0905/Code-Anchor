@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.78,
+      "confidence_reason": "Option parser currently returns 'object' or a single string; it needs to accept comma-separated (or whitespace-delimited) lists and normalize them so downstream code can test membership easily."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.88,
+      "confidence_reason": "The nested is_filtered_inherited_member helper compares cls.__name__ to self.options.inherited_members assuming a string; it must be reworked to handle multiple ancestor names and only skip members from those specific bases."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+      "confidence": 0.64,
+      "confidence_reason": "This method decides whether to include inherited members at all when :inherited-members: is truthy; once the option can be an iterable, the truthiness checks and handling of sentinel values like 'None'/'object' must stay consistent."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter"
+  ]
+}

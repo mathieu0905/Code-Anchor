@@ -1,0 +1,18 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/domains/python.py\",\"confidence\":0.78,\"confidence_reason\":\"Python-domain signature parsing lives here; `_parse_annotation` (around 110) currently converts every token into a `py:class` reference, so literal values coming from `Literal[...]` end up as missing cross references when nitpicky is on.\"},{\"path\":\"tests/test_domain_py.py\",\"confidence\":0.55,\"confidence_reason\":\"This test module already covers `_parse_annotation`; adding an assertion that `Literal[True]` (and other literal values) are rendered as plain text would catch the regression described in the issue.\"},{\"path\":\"CHANGES\",\"confidence\":0.33,\"confidence_reason\":\"User-visible nitpicky warning change should be mentioned in the changelog per project practice for parser fixes.\"],\"found_modules\":[{\"path\":\"sphinx/domains/python.py:PyFunction\",\"confidence\":0.61,\"confidence_reason\":\"`PyFunction.handle_signature` feeds annotations through `_parse_annotation`; once literals stop becoming xrefs we need to ensure this class still emits the correct nodes for function parameters and return annotations.\"},{\"path\":\"sphinx/domains/python.py:PyVariable\",\"confidence\":0.44,\"confidence_reason\":\"Variable descriptions reuse `_parse_annotation` for the `:type:` part, so verifying this class after adjusting literal handling prevents the same nitpicky warning for data objects.\"},{\"path\":\"sphinx/domains/python.py:PyAttribute\",\"confidence\":0.42,\"confidence_reason\":\"Attribute directives also rely on `_parse_annotation` when formatting annotations, meaning the same literal-to-xref bug manifests here and should be validated after the parser change.\"],\"found_functions\":[{\"path\":\"sphinx/domains/python.py:type_to_xref\",\"confidence\":0.75,\"confidence_reason\":\"Determines what kind of `pending_xref` is emitted for tokens; either this function needs to recognize literal constants or it must cooperate with `_parse_annotation` to avoid creating references for `True`, numbers, and string literals.\"},{\"path\":\"sphinx/domains/python.py:_parse_annotation\",\"confidence\":0.88,\"confidence_reason\":\"Main parser that walks the AST of annotations—its `unparse` helper currently returns plain `nodes.Text` for literals and the post-processing loop blindly wraps them in cross references, which triggers the nitpicky failures.\"},{\"path\":\"tests/test_domain_py.py:test_parse_annotation\",\"confidence\":0.55,\"confidence_reason\":\"Existing regression tests already assert the structure of `_parse_annotation` output; adding cases for `Literal[True]`/`Literal['a']` will confirm that literal values remain literal text rather than `pending_xref` nodes.\"],\"raw_output_loc\":[\"Issue context: Nitpick flags Literal annotation values as missing `py:class` (GitHub sphinx-doc/sphinx#9602).\"]}"
+  ],
+  "found_files": [
+    "sphinx/domains/python.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:PyFunction",
+    "sphinx/domains/python.py:PyVariable",
+    "sphinx/domains/python.py:PyAttribute"
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/domains/python.py:_parse_annotation",
+    "tests/test_domain_py.py:test_parse_annotation"
+  ]
+}

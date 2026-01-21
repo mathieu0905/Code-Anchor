@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/core/dataset.py",
+    "xarray/tests/test_units.py"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.9,
+      "confidence_reason": "Current signature is `def integrate(..., dim, ...)` (see lines 3993–4042) which directly causes the mismatch; renaming the parameter and adjusting the call to the Dataset implementation is the core fix."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.integrate",
+      "confidence": 0.58,
+      "confidence_reason": "Although already using `coord`, this method (lines 6436–6495) is the target DataArray delegates to; verifying/possibly extending it to accept the new keyword wiring is necessary during the fix."
+    },
+    {
+      "path": "xarray/tests/test_units.py:TestDataArray.test_computation",
+      "confidence": 0.47,
+      "confidence_reason": "Parametrized test (around lines 4210–4245) invokes `method(\"integrate\", dim=\"x\")`, so the test suite must be updated to the new keyword to keep integration behavior covered."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/dataarray.py:3993-4044",
+    "xarray/core/dataset.py:6436-6495",
+    "xarray/tests/test_units.py:4212-4245"
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray"
+  ]
+}

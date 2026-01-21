@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/utils/timesince.py",
+    "tests/utils_tests/test_timesince.py",
+    "django/utils/timezone.py"
+  ],
+  "found_modules": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:TimesinceTests",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz"
+  ],
+  "found_functions": [
+    {
+      "path": "django/utils/timesince.py:timesince",
+      "confidence": 0.93,
+      "confidence_reason": "The bug manifests where date objects are converted without `tzinfo` and where `now` is generated with UTC regardless of the input’s timezone, leading to naive/aware subtraction when intervals exceed a month."
+    },
+    {
+      "path": "django/utils/timesince.py:timeuntil",
+      "confidence": 0.52,
+      "confidence_reason": "Delegates to `timesince()` and therefore inherits the same timezone issues; verifying it remains correct after the fix is necessary."
+    },
+    {
+      "path": "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz",
+      "confidence": 0.35,
+      "confidence_reason": "Although not yet implemented, the issue description’s regression check belongs here alongside other timezone-specific tests in the class."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue description: timesince() crashes with timezone-aware datetimes older than one month when USE_TZ=True."
+  ],
+  "found_entities": [
+    "django/utils/timesince.py:timesince",
+    "django/utils/timesince.py:timeuntil",
+    "tests/utils_tests/test_timesince.py:TimesinceTests.test_long_interval_with_tz",
+    "tests/utils_tests/test_timesince.py:TimesinceTests"
+  ]
+}

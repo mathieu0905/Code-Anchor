@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/latex.py\",\"confidence\":0.74,\"confidence_reason\":\"`latex(p)` dispatches to `LatexPrinter._print_Poly` (sympy/printing/latex.py:1855-1871), which currently calls `poly.as_expr()` and therefore inherits Add-ordering rather than Poly monomial ordering.\"},{\"path\":\"sympy/printing/str.py\",\"confidence\":0.41,\"confidence_reason\":\"`StrPrinter._print_Poly` (sympy/printing/str.py:435-486) already formats monomials by iterating through `expr.terms()`, so this file shows the expected ordering logic the LaTeX printer should mimic.\"},{\"path\":\"sympy/polys/polytools.py\",\"confidence\":0.33,\"confidence_reason\":\"The `Poly.terms` helper (sympy/polys/polytools.py:829-854) delivers coefficients/monomials sorted in lex order; the LaTeX printer needs to rely on this API to match the other printers.\"],\"found_modules\":[{\"path\":\"sympy/printing/latex.py:LatexPrinter\",\"confidence\":0.74,\"confidence_reason\":\"`LatexPrinter` defines `_print_Poly`, whose current implementation determines the term order seen in the incorrect LaTeX output.\"},{\"path\":\"sympy/printing/str.py:StrPrinter\",\"confidence\":0.41,\"confidence_reason\":\"`StrPrinter` shows how Poly instances should be serialized—by iterating over `expr.terms()`—and therefore serves as the reference logic for correcting the LaTeX printer.\"},{\"path\":\"sympy/polys/polytools.py:Poly\",\"confidence\":0.33,\"confidence_reason\":\"`Poly` supplies `terms()`/`coeffs()` methods that expose properly ordered data; `_print_Poly` should leverage these to keep LaTeX ordering consistent.\"}],\"found_functions\":[{\"path\":\"sympy/printing/latex.py:_print_Poly\",\"confidence\":0.74,\"confidence_reason\":\"This method builds the `Poly(...)` LaTeX string using `poly.as_expr()`, which reorders terms; replacing this with logic similar to the str printer will fix the bug.\"},{\"path\":\"sympy/printing/str.py:_print_Poly\",\"confidence\":0.42,\"confidence_reason\":\"The str printer’s `_print_Poly` already constructs the textual polynomial by iterating `expr.terms()`; the LaTeX printer should emulate this ordering.\"},{\"path\":\"sympy/polys/polytools.py:Poly.terms\",\"confidence\":0.33,\"confidence_reason\":\"Provides the lexicographically ordered (monomial, coefficient) pairs other printers use; `_print_Poly` must switch from `as_expr()` to `terms()` or similar to maintain order.\"}],\"raw_output_loc\":[\"Issue repro snippet: Poly(a*x**5 + x**4 + b*x**3 + 2*x**2 + c*x + 3, x, domain='ZZ[a,b,c]') prints with wrong order only in LaTeX, confirming `_print_Poly` is the problem.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/printing/str.py",
+    "sympy/polys/polytools.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/printing/str.py:StrPrinter",
+    "sympy/polys/polytools.py:Poly"
+  ],
+  "found_entities": [
+    "sympy/printing/latex.py:_print_Poly",
+    "sympy/printing/str.py:_print_Poly",
+    "sympy/polys/polytools.py:terms"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_descriptors.py",
+    "django/contrib/contenttypes/fields.py",
+    "tests/prefetch_related/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_prefetch_queryset",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager.get_prefetch_queryset"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+      "confidence": 0.79,
+      "confidence_reason": "Calls queryset.filter(**query) regardless of slicing, directly causing the AssertionError when a sliced Prefetch queryset is used."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+      "confidence": 0.75,
+      "confidence_reason": "Performs the same filter() call for reverse one-to-one prefetching and must mirror whatever logic is implemented to support slices."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_prefetch_queryset",
+      "confidence": 0.74,
+      "confidence_reason": "Filters the optional queryset argument that comes from Prefetch; needs to temporarily clear and later restore slicing bounds before filtering."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager._apply_rel_filters",
+      "confidence": 0.69,
+      "confidence_reason": "When assigning prefetched data back to each instance, this helper again filters the custom queryset; it must be updated to avoid tripping on slices."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_prefetch_queryset",
+      "confidence": 0.68,
+      "confidence_reason": "M2M prefetching filters the provided queryset; same sliced-queryset guard is required here."
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager._apply_rel_filters",
+      "confidence": 0.66,
+      "confidence_reason": "Used for per-instance assignment with custom Prefetch querysets; must respect slicing just like the reverse FK manager variant."
+    },
+    {
+      "path": "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager.get_prefetch_queryset",
+      "confidence": 0.57,
+      "confidence_reason": "Generic relations support Prefetch(queryset=...), and this method filters the queryset before joining results; slicing-safe filtering is needed."
+    },
+    {
+      "path": "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager._apply_rel_filters",
+      "confidence": 0.55,
+      "confidence_reason": "Runs during cache population with the original Prefetch queryset; has to mirror the slicing-friendly behavior implemented in other managers."
+    }
+  ],
+  "raw_output_loc": [
+    "Tests covering sliced Prefetch querysets should be added under tests/prefetch_related/, e.g., PrefetchRelatedTests."
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_reverse_many_to_one_manager.RelatedManager",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager.get_prefetch_queryset",
+    "django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager.ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager.get_prefetch_queryset",
+    "django/contrib/contenttypes/fields.py:create_generic_related_manager.GenericRelatedObjectManager",
+    "django/db/models/fields/related_descriptors.py:ForwardManyToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:ReverseOneToOneDescriptor",
+    "django/db/models/fields/related_descriptors.py:RelatedManager",
+    "django/db/models/fields/related_descriptors.py:ManyRelatedManager",
+    "django/contrib/contenttypes/fields.py:GenericRelatedObjectManager"
+  ]
+}

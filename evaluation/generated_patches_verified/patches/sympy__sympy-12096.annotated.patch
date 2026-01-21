@@ -1,0 +1,117 @@
+diff --git a/doc/ext/numpydoc.py b/doc/ext/numpydoc.py
+index a575060..b2f761c 100644
+--- a/doc/ext/numpydoc.py
++++ b/doc/ext/numpydoc.py
+@@ -24,6 +24,12 @@
+ import sphinx
+ import inspect
+ import collections
++try:
++    # Callable moved to collections.abc in Python 3.3 and was removed from
++    # collections in Python 3.10+.  Use a compatibility alias.
++    from collections.abc import Callable as _Callable
++except ImportError:  # pragma: no cover
++    from collections import Callable as _Callable
+ 
+ if sphinx.__version__ < '1.0.1':
+     raise RuntimeError("Sphinx 1.0.1 or newer is required")
+@@ -102,7 +108,7 @@ def mangle_signature(app, what, name, obj, options, sig, retann):
+             'initializes x; see ' in pydoc.getdoc(obj.__init__))):
+         return '', ''
+ 
+-    if not (isinstance(obj, collections.Callable) or
++    if not (isinstance(obj, _Callable) or
+             hasattr(obj, '__argspec_is_invalid_')):
+         return
+ 
+diff --git a/sympy/core/basic.py b/sympy/core/basic.py
+index 2135089..0490e20 100644
+--- a/sympy/core/basic.py
++++ b/sympy/core/basic.py
+@@ -1,6 +1,12 @@
+ """Base class for all the objects in SymPy"""
+ from __future__ import print_function, division
+-from collections import Mapping
++try:
++    # Mapping was moved to collections.abc in Python 3.3 and removed from
++    # collections in Python 3.10+.  This compatibility import keeps the code
++    # working across Python versions.
++    from collections.abc import Mapping
++except ImportError:  # pragma: no cover
++    from collections import Mapping
+ 
+ from .assumptions import BasicMeta, ManagedProperties
+ from .cache import cacheit
+diff --git a/sympy/matrices/matrices.py b/sympy/matrices/matrices.py
+index f7fdc18..6992baf 100644
+--- a/sympy/matrices/matrices.py
++++ b/sympy/matrices/matrices.py
+@@ -1,6 +1,13 @@
+ from __future__ import print_function, division
+ 
+ import collections
++try:
++    # Callable was moved to collections.abc in Python 3.3 and removed from
++    # collections in Python 3.10+.  Use a compatibility alias so type checks
++    # continue to work on all supported Python versions.
++    from collections.abc import Callable as _Callable
++except ImportError:  # pragma: no cover
++    from collections import Callable as _Callable
+ from sympy.core.add import Add
+ from sympy.core.basic import Basic, Atom
+ from sympy.core.expr import Expr
+@@ -1765,7 +1772,7 @@ def _handle_creation_inputs(cls, *args, **kwargs):
+             cols = as_int(args[1])
+ 
+             # Matrix(2, 2, lambda i, j: i+j)
+-            if len(args) == 3 and isinstance(args[2], collections.Callable):
++            if len(args) == 3 and isinstance(args[2], _Callable):
+                 op = args[2]
+                 flat_list = []
+                 for i in range(rows):
+diff --git a/sympy/matrices/sparse.py b/sympy/matrices/sparse.py
+index 77007ec..e1dc602 100644
+--- a/sympy/matrices/sparse.py
++++ b/sympy/matrices/sparse.py
+@@ -2,6 +2,13 @@
+ 
+ import copy
+ from collections import defaultdict
++try:
++    # Callable was moved to collections.abc in Python 3.3 and removed from
++    # collections in Python 3.10+.  Use an alias so this module works
++    # across Python versions.
++    from collections.abc import Callable as _Callable
++except ImportError:  # pragma: no cover
++    from collections import Callable as _Callable
+ 
+ from sympy.core.containers import Dict
+ from sympy.core.expr import Expr
+@@ -52,7 +59,7 @@ def __init__(self, *args):
+             self.rows = as_int(args[0])
+             self.cols = as_int(args[1])
+ 
+-            if isinstance(args[2], collections.Callable):
++            if isinstance(args[2], _Callable):
+                 op = args[2]
+                 for i in range(self.rows):
+                     for j in range(self.cols):
+diff --git a/sympy/plotting/plot.py b/sympy/plotting/plot.py
+index 664602d..aec1338 100644
+--- a/sympy/plotting/plot.py
++++ b/sympy/plotting/plot.py
+@@ -25,7 +25,13 @@
+ from __future__ import print_function, division
+ 
+ import inspect
+-from collections import Callable
++try:
++    # Callable was moved to collections.abc in Python 3.3 and removed from
++    # collections in Python 3.10+.  This keeps the import working on all
++    # supported Python versions.
++    from collections.abc import Callable
++except ImportError:  # pragma: no cover
++    from collections import Callable
+ import warnings
+ import sys
+ 

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "astropy/units/quantity.py",
+    "astropy/units/core.py",
+    "astropy/units/tests/test_quantity.py"
+  ],
+  "found_modules": [
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation",
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_float_dtype_promotion"
+  ],
+  "found_functions": [
+    {
+      "path": "astropy/units/quantity.py:Quantity.__new__",
+      "confidence": 0.9,
+      "confidence_reason": "Handles dtype inference (`float_default`, `value.astype(float)`), so adjusting this method is required to stop float16 inputs from being auto-promoted to float64."
+    },
+    {
+      "path": "astropy/units/core.py:UnitBase.__rmul__",
+      "confidence": 0.55,
+      "confidence_reason": "This method is called for expressions like `np.float16(1) * u.km`, so if dtype information is lost before reaching `Quantity.__new__`, the fix may involve how `__rmul__` forwards scalars."
+    },
+    {
+      "path": "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_float_dtype_promotion",
+      "confidence": 0.46,
+      "confidence_reason": "Existing test exercising dtype behavior; extending or adding a similar test ensures float16 quantities created via unit multiplication retain their dtype."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "astropy/units/quantity.py:Quantity.__new__",
+    "astropy/units/core.py:UnitBase.__rmul__",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation.test_float_dtype_promotion",
+    "astropy/units/quantity.py:Quantity",
+    "astropy/units/core.py:UnitBase",
+    "astropy/units/tests/test_quantity.py:TestQuantityCreation"
+  ]
+}

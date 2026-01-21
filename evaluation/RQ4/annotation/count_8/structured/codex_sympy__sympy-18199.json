@@ -1,0 +1,28 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/ntheory/residue_ntheory.py",
+    "sympy/ntheory/tests/test_residue.py"
+  ],
+  "found_modules": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+      "confidence": 0.83,
+      "confidence_reason": "Function currently calls is_nthpow_residue and then assumes a invertible residue; to return x≡0 when a≡0, the fix belongs directly here."
+    },
+    {
+      "path": "sympy/ntheory/tests/test_residue.py:test_residue",
+      "confidence": 0.58,
+      "confidence_reason": "The regression should add assertions like nthroot_mod(17*17,5,17)==0 within this test function to lock in the expected behavior."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/ntheory/residue_ntheory.py:nthroot_mod",
+    "sympy/ntheory/tests/test_residue.py:test_residue"
+  ]
+}

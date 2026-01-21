@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/parsing/sympy_parser.py\",\"confidence\":0.86,\"confidence_reason\":\"The evaluate=False AST transformer builds nested Mul nodes when rewriting subtraction, so the parser turns `ceiling(x/4 - 3/4)` into `ceiling(x/4) - 3/4`. Flattening there would keep the entire ceiling argument intact.\"},{\"path\":\"sympy/functions/elementary/integers.py\",\"confidence\":0.63,\"confidence_reason\":\"RoundFunction.eval is where additive terms are split into integer and non-integer parts; the unevaluated Mul produced by the parser is detected as integer here, so this code decides to pull `-3/4` out of ceiling and needs guarding logic.\"},{\"path\":\"sympy/core/mul.py\",\"confidence\":0.57,\"confidence_reason\":\"Mul._eval_is_integer delegates to fraction(), which returns denominator 1 for unevaluated nested Muls; this misclassifies `-3/4` as an integer and propagates the bug, so tightening this logic is another locus for a robust fix.\"],\"found_modules\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer\",\"confidence\":0.86,\"confidence_reason\":\"This transformer rewrites binary subtraction/division when evaluate=False and currently leaves nested Mul nodes in the AST, directly causing the wrong parse tree for the ceiling expression.\"},{\"path\":\"sympy/functions/elementary/integers.py:RoundFunction\",\"confidence\":0.63,\"confidence_reason\":\"RoundFunction.eval separates integer pieces from the argument, and with the malformed Mul it mistakenly treats the `-3/4` part as integral, so this class is part of the failing path.\"},{\"path\":\"sympy/core/mul.py:Mul\",\"confidence\":0.57,\"confidence_reason\":\"Mul’s assumption handler (_eval_is_integer) is what decides that the unevaluated product `(-1)*Mul(3,4**-1)` is an integer, so adjusting it would prevent RoundFunction from being misled.\"}],\"found_functions\":[{\"path\":\"sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp\",\"confidence\":0.86,\"confidence_reason\":\"The visit_BinOp logic rewrites subtraction as Mul(-1, right) without flattening; ensuring it flattens or canonicalizes the new Mul would stop the parser from emitting the spurious `-3/4` outside the ceiling.\"},{\"path\":\"sympy/functions/elementary/integers.py:RoundFunction.eval\",\"confidence\":0.63,\"confidence_reason\":\"This method inspects each Add term via t.is_integer and currently hoists the `-3/4` term out of the ceiling argument; adding a more conservative integer test here would keep the behavior consistent.\"},{\"path\":\"sympy/core/mul.py:Mul._eval_is_integer\",\"confidence\":0.57,\"confidence_reason\":\"Because this routine uses fraction(expr, exact=True) on unevaluated products, it incorrectly reports `(-1)*Mul(3,4**-1)` as integral, so improving it (e.g., flattening Muls or using as_numer_denom) would eliminate the false positive.\"}],\"raw_output_loc\":[\"Issue repro: sympy.sympify('4*ceiling(x/4 - 3/4)', evaluate=False).simplify() -> 4*ceiling(x/4) - 3 (SymPy 1.6.2).\"]}"
+  ],
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/functions/elementary/integers.py",
+    "sympy/core/mul.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/core/mul.py:Mul"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:visit_BinOp",
+    "sympy/functions/elementary/integers.py:eval",
+    "sympy/core/mul.py:_eval_is_integer"
+  ]
+}

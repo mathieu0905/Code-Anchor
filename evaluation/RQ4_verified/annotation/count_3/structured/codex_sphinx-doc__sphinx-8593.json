@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/pycode/parser.py",
+    "sphinx/util/docstrings.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/pycode/parser.py:VariableCommentPicker",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_module_members",
+    "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.78,
+      "confidence_reason": "This function currently decides privacy using metadata; ensuring metadata from attr comments is passed in and overrides membername.startswith('_') is key to showing `_foo`."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_module_members",
+      "confidence": 0.6,
+      "confidence_reason": "Responsible for turning analyzer attr_docs into ObjectMember.docstring; if metadata lines are dropped or not stored the filter stage cannot use them."
+    },
+    {
+      "path": "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign",
+      "confidence": 0.5,
+      "confidence_reason": "Handles inline '#:' comments when parsing assignments; needs review to confirm that a bare ':meta public:' line still results in attr_docs entries so autodoc can treat the variable as public."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.get_module_members",
+    "sphinx/pycode/parser.py:VariableCommentPicker.visit_Assign",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ModuleDocumenter",
+    "sphinx/pycode/parser.py:VariableCommentPicker"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "found_modules": [
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem",
+    "sympy/physics/units/tests/test_quantities.py:test_issue_20288",
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+      "confidence": 0.88,
+      "confidence_reason": "Function branch currently returns raw Dimension of the argument without consulting DimensionSystem.is_dimensionless, so exp(second/(ohm*farad)) keeps a non-1 Dimension and causes the ValueError in sums."
+    },
+    {
+      "path": "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+      "confidence": 0.46,
+      "confidence_reason": "Already reports that time/(capacitance*impedance) is dimensionless; the fix likely involves leveraging this at call sites (e.g., mapping such Dimensions to Dimension(1))."
+    },
+    {
+      "path": "sympy/physics/units/tests/test_quantities.py:test_issue_20288",
+      "confidence": 0.41,
+      "confidence_reason": "Extending this test (or adding a sibling) to assert SI._collect_factor_and_dimension(100 + exp(second/(ohm*farad))) succeeds will validate the adjustments in UnitSystem._collect_factor_and_dimension."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproduced failure via repo python: SI._collect_factor_and_dimension(second/(ohm*farad)) yields Dimension(time/(capacitance*impedance)) even though SI.get_dimension_system().is_dimensionless(...) returns True, and 100 + exp(expr) raises the reported ValueError."
+  ],
+  "found_entities": [
+    "sympy/physics/units/unitsystem.py:_collect_factor_and_dimension",
+    "sympy/physics/units/dimensions.py:DimensionSystem.is_dimensionless",
+    "sympy/physics/units/tests/test_quantities.py:test_issue_20288",
+    "sympy/physics/units/unitsystem.py:UnitSystem",
+    "sympy/physics/units/dimensions.py:DimensionSystem"
+  ]
+}

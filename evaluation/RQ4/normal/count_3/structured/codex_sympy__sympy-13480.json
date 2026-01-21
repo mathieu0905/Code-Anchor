@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/tests/test_hyperbolic.py",
+    "sympy/functions/elementary/trigonometric.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:_peeloff_ipi",
+    "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.94,
+      "confidence_reason": "The eval method assigns cothm but checks cotm, triggering the NameError when substitutions trigger the additive-IPI simplification."
+    },
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:_peeloff_ipi",
+      "confidence": 0.55,
+      "confidence_reason": "Ensures argument decomposition used by coth.eval; verifying its outputs is necessary when diagnosing the branch that executes the buggy cotm check."
+    },
+    {
+      "path": "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth",
+      "confidence": 0.48,
+      "confidence_reason": "Augmenting this test function with the provided failing cases will validate the fix for coth(log(tan(n))) substitutions."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:_peeloff_ipi",
+    "sympy/functions/elementary/tests/test_hyperbolic.py:test_coth",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

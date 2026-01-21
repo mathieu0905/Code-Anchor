@@ -1,0 +1,58 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/test/testcases.py",
+    "django/core/servers/basehttp.py",
+    "django/db/backends/base/creation.py"
+  ],
+  "found_modules": [
+    "django/test/testcases.py:LiveServerThread",
+    "django/test/testcases.py:LiveServerTestCase",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/db/backends/base/creation.py:BaseDatabaseCreation",
+    "django/test/testcases.py:LiveServerThread.run",
+    "django/test/testcases.py:LiveServerThread.terminate",
+    "django/test/testcases.py:LiveServerTestCase.setUpClass",
+    "django/test/testcases.py:LiveServerThread._create_server",
+    "django/db/backends/base/creation.py:BaseDatabaseCreation.destroy_test_db"
+  ],
+  "found_functions": [
+    {
+      "path": "django/test/testcases.py:LiveServerThread.run",
+      "confidence": 0.9,
+      "confidence_reason": "Sets up handler, calls serve_forever, and only closes connections in the server thread; needs to coordinate with worker threads so they close DB connections before teardown."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerThread.terminate",
+      "confidence": 0.86,
+      "confidence_reason": "Stops the WSGI server and joins the thread but doesn’t ensure worker threads finished or their DB connections closed, leading to the observed race."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerTestCase.setUpClass",
+      "confidence": 0.8,
+      "confidence_reason": "Creates the server thread and shares SQLite connections; tightening its teardown pairing or connection sharing logic could prevent lingering DB usage."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerThread._create_server",
+      "confidence": 0.78,
+      "confidence_reason": "Chooses ThreadedWSGIServer; alterations here (e.g., wrapping with cleanup-friendly server or restoring single-thread option) directly address the regression."
+    },
+    {
+      "path": "django/db/backends/base/creation.py:BaseDatabaseCreation.destroy_test_db",
+      "confidence": 0.55,
+      "confidence_reason": "This method drops the test DB and reports the 'database … is being accessed by other users' error; may need to wait for LiveServer threads or forcibly close stale connections."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/test/testcases.py:LiveServerThread.run",
+    "django/test/testcases.py:LiveServerThread.terminate",
+    "django/test/testcases.py:LiveServerTestCase.setUpClass",
+    "django/test/testcases.py:LiveServerThread._create_server",
+    "django/db/backends/base/creation.py:BaseDatabaseCreation.destroy_test_db",
+    "django/test/testcases.py:LiveServerThread",
+    "django/test/testcases.py:LiveServerTestCase",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/db/backends/base/creation.py:BaseDatabaseCreation"
+  ]
+}

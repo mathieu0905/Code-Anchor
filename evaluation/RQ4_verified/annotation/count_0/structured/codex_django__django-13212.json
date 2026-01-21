@@ -1,0 +1,62 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/auth/password_validation.py",
+    "django/contrib/postgres/validators.py"
+  ],
+  "found_modules": [
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator",
+    "django/contrib/postgres/validators.py:KeysValidator",
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+      "confidence": 0.85,
+      "confidence_reason": "This method raises ValidationError with params={'min_length': ...} but no 'value', blocking user-defined messages that reference the rejected password."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+      "confidence": 0.83,
+      "confidence_reason": "When similarity is too high, ValidationError includes verbose_name but omits params['value'], so %(value)s placeholders can’t render."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+      "confidence": 0.8,
+      "confidence_reason": "Raises ValidationError('This password is too common', code=...) without params, so the triggering password is not available to custom error text."
+    },
+    {
+      "path": "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+      "confidence": 0.78,
+      "confidence_reason": "Entirely numeric passwords trigger ValidationError without params['value'], so interpolating the supplied password isn’t possible."
+    },
+    {
+      "path": "django/contrib/postgres/validators.py:KeysValidator.__call__",
+      "confidence": 0.65,
+      "confidence_reason": "Both ValidationError branches (lines 93-104) supply only the missing/extra key names; they need to also pass the submitted mapping as params['value']."
+    }
+  ],
+  "raw_output_loc": [
+    "Used `rg -n 'class .*Validator' django` to identify validator classes outside django/core/validators.py.",
+    "Inspected django/contrib/auth/password_validation.py and django/contrib/postgres/validators.py with `nl -ba` to verify ValidationError params."
+  ],
+  "found_entities": [
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator.validate",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator.validate",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator.validate",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator.validate",
+    "django/contrib/postgres/validators.py:KeysValidator.__call__",
+    "django/contrib/auth/password_validation.py:MinimumLengthValidator",
+    "django/contrib/auth/password_validation.py:UserAttributeSimilarityValidator",
+    "django/contrib/auth/password_validation.py:CommonPasswordValidator",
+    "django/contrib/auth/password_validation.py:NumericPasswordValidator",
+    "django/contrib/postgres/validators.py:KeysValidator"
+  ]
+}

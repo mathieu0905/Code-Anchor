@@ -1,0 +1,54 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "django/db/models/fields/__init__.py",
+    "django/db/models/query_utils.py",
+    "django/db/models/enums.py"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/enums.py:Choices",
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/fields/__init__.py:Field.contribute_to_class",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/enums.py:Choices.__str__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:Model.__init__",
+      "confidence": 0.42,
+      "confidence_reason": "This method loops over fields and does `_setattr(self, field.attname, val)` with no normalization, which is why passing `MyChoice.FIRST_CHOICE` leaves the Enum object on the instance; adjusting this flow would coerce to the field’s native type immediately."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:Field.contribute_to_class",
+      "confidence": 0.35,
+      "confidence_reason": "Here the field installs `self.descriptor_class(self)` (currently DeferredAttribute). To make TextChoices/IntegerChoices behave like plain strings/ints right after assignment, the descriptor installed here must be updated or wrapped to coerce Enum instances to `.value`."
+    },
+    {
+      "path": "django/db/models/query_utils.py:DeferredAttribute.__get__",
+      "confidence": 0.3,
+      "confidence_reason": "This accessor simply returns the cached dict value; augmenting it (or adding a sibling __set__) to detect `enum.Enum` values and replace them with `value` would make getters always expose primitive types even for freshly created objects."
+    },
+    {
+      "path": "django/db/models/enums.py:Choices.__str__",
+      "confidence": 0.28,
+      "confidence_reason": "Because the reported failure shows `str(my_object.my_str_value)` returning `MyChoice.FIRST_CHOICE`, verifying and possibly tightening Choices.__str__ (and related TextChoices behavior) is necessary to ensure Enum members cast to their underlying values when exposed."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/model_fields/test_charfield.py:74 (existing regression test for assigning TextChoices to CharField)"
+  ],
+  "found_entities": [
+    "django/db/models/base.py:Model.__init__",
+    "django/db/models/fields/__init__.py:Field.contribute_to_class",
+    "django/db/models/query_utils.py:DeferredAttribute.__get__",
+    "django/db/models/enums.py:Choices.__str__",
+    "django/db/models/base.py:Model",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/query_utils.py:DeferredAttribute",
+    "django/db/models/enums.py:Choices"
+  ]
+}

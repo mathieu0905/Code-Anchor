@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:FDCaptureBinary.__init__",
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:capfd"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/capture.py:FDCaptureBinary.__init__",
+      "confidence": 0.74,
+      "confidence_reason": "Around lines 349‑404 this method instantiates EncodedFile(TemporaryFile(...)) without specifying newline='', so fixing the regression likely involves changing this constructor or switching to a binary read/explicit decode."
+    },
+    {
+      "path": "src/_pytest/capture.py:FDCapture.snap",
+      "confidence": 0.7,
+      "confidence_reason": "Around lines 469‑480 the snap() method reads text from the EncodedFile and thus triggers TextIOWrapper’s universal newline handling; adjusting this read path is necessary to keep \\r intact."
+    },
+    {
+      "path": "src/_pytest/capture.py:capfd",
+      "confidence": 0.45,
+      "confidence_reason": "This fixture (near lines 861‑879) wires user tests to the FDCapture class; any behavioral change to preserve carriage returns must continue to propagate through this fixture and may need doc/tests updates to assert the new semantics."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/capture.py:FDCaptureBinary.__init__",
+    "src/_pytest/capture.py:FDCapture.snap",
+    "src/_pytest/capture.py:capfd",
+    "src/_pytest/capture.py:EncodedFile",
+    "src/_pytest/capture.py:FDCaptureBinary",
+    "src/_pytest/capture.py:FDCapture"
+  ]
+}

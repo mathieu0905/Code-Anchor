@@ -1,0 +1,1262 @@
+{
+  "config": "annotated",
+  "total_tasks": 86,
+  "successful": 86,
+  "failed": 0,
+  "results": [
+    {
+      "instance_id": "sphinx-doc__sphinx-8721",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8721.annotated.patch",
+      "patch_size": 2136,
+      "localized_functions": [
+        "sphinx/ext/viewcode.py:is_supported_builder",
+        "sphinx/ext/viewcode.py:collect_pages",
+        "sphinx/builders/html/__init__.py:gen_pages_from_extensions"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8721.annotated.json"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-5262",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pytest-dev__pytest-5262.annotated.patch",
+      "patch_size": 556,
+      "localized_functions": [
+        "src/_pytest/capture.py:mode",
+        "src/_pytest/capture.py:write",
+        "src/_pytest/capture.py:safe_text_dupfile"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pytest-dev__pytest-5262.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13786",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13786.annotated.patch",
+      "patch_size": 3142,
+      "localized_functions": [
+        "django/db/migrations/operations/models.py:CreateModel.reduce",
+        "django/db/migrations/operations/models.py:AlterModelOptions.state_forwards",
+        "django/db/migrations/optimizer.py:MigrationOptimizer.optimize_inner",
+        "django/db/migrations/operations/models.py:CreateModel",
+        "django/db/migrations/operations/models.py:AlterModelOptions"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13786.annotated.json"
+    },
+    {
+      "instance_id": "django__django-16136",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-16136.annotated.patch",
+      "patch_size": 734,
+      "localized_functions": [
+        "django/views/generic/base.py:View.dispatch",
+        "django/views/generic/base.py:View.http_method_not_allowed",
+        "django/core/handlers/base.py:BaseHandler._get_response",
+        "django/views/decorators/http.py:require_http_methods.decorator.inner",
+        "django/views/generic/base.py:View"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-16136.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-12481",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-12481.annotated.patch",
+      "patch_size": 2657,
+      "localized_functions": [
+        "sympy/combinatorics/permutations.py:Permutation.__new__",
+        "sympy/combinatorics/permutations.py:Cycle.list",
+        "sympy/combinatorics/permutations.py:Cycle.__call__",
+        "sympy/combinatorics/permutations.py:Permutation",
+        "sympy/combinatorics/permutations.py:Cycle"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-12481.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8551",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8551.annotated.patch",
+      "patch_size": 55979,
+      "localized_functions": [
+        "sphinx/domains/python.py:PyXrefMixin.make_xref",
+        "sphinx/util/docfields.py:TypedField.make_field",
+        "sphinx/util/docfields.py:DocFieldTransformer.transform",
+        "sphinx/domains/python.py:PyXrefMixin",
+        "sphinx/util/docfields.py:TypedField"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8551.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-17318",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-17318.annotated.patch",
+      "patch_size": 1683,
+      "localized_functions": [
+        "sympy/simplify/sqrtdenest.py:_sqrt_match"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-17318.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11820",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11820.annotated.patch",
+      "patch_size": 1389,
+      "localized_functions": [
+        "django/db/models/base.py:Model._check_ordering",
+        "django/db/models/sql/query.py:Query.names_to_path",
+        "tests/invalid_models_tests/test_models.py:OtherModelTests.test_ordering_allows_registered_lookups",
+        "django/db/models/base.py:Model",
+        "django/db/models/sql/query.py:Query"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11820.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-13033",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-13033.annotated.patch",
+      "patch_size": 2455,
+      "localized_functions": [
+        "astropy/timeseries/core.py:BaseTimeSeries._check_required_columns",
+        "astropy/table/table.py:Table.remove_column",
+        "astropy/table/table.py:Table.remove_columns",
+        "astropy/timeseries/core.py:BaseTimeSeries",
+        "astropy/table/table.py:Table"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-13033.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-13615",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-13615.annotated.patch",
+      "patch_size": 2681,
+      "localized_functions": [
+        "sympy/sets/sets.py:Set._complement",
+        "sympy/sets/sets.py:Interval._complement",
+        "sympy/sets/sets.py:Complement.reduce",
+        "sympy/sets/sets.py:Set",
+        "sympy/sets/sets.py:Interval"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-13615.annotated.json"
+    },
+    {
+      "instance_id": "django__django-16100",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-16100.annotated.patch",
+      "patch_size": 2840,
+      "localized_functions": [
+        "django/contrib/admin/options.py:ModelAdmin.changelist_view",
+        "django/contrib/admin/options.py:ModelAdmin._get_list_editable_queryset",
+        "tests/admin_views/tests.py:AdminViewListEditable.test_post_submission",
+        "django/contrib/admin/options.py:ModelAdmin",
+        "tests/admin_views/tests.py:AdminViewListEditable"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-16100.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9591",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9591.annotated.patch",
+      "patch_size": 2183,
+      "localized_functions": [
+        "sphinx/ext/autodoc/__init__.py:PropertyDocumenter.add_directive_header",
+        "sphinx/domains/python.py:PyProperty.handle_signature",
+        "sphinx/domains/python.py:_parse_annotation",
+        "sphinx/util/typing.py:stringify_annotation",
+        "sphinx/ext/autodoc/__init__.py:PropertyDocumenter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9591.annotated.json"
+    },
+    {
+      "instance_id": "psf__requests-2317",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/psf__requests-2317.annotated.patch",
+      "patch_size": 4675,
+      "localized_functions": [
+        "requests/sessions.py:Session.request",
+        "requests/models.py:PreparedRequest.prepare_method",
+        "requests/models.py:Request.prepare",
+        "requests/sessions.py:Session",
+        "requests/models.py:PreparedRequest"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_psf__requests-2317.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-10449",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-10449.annotated.patch",
+      "patch_size": 2643,
+      "localized_functions": [
+        "sphinx/ext/autodoc/typehints.py:merge_typehints",
+        "sphinx/ext/autodoc/typehints.py:modify_field_list",
+        "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-10449.annotated.json"
+    },
+    {
+      "instance_id": "django__django-12193",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-12193.annotated.patch",
+      "patch_size": 1812,
+      "localized_functions": [
+        "django/contrib/postgres/forms/array.py:SplitArrayWidget.get_context",
+        "django/forms/widgets.py:CheckboxInput.get_context",
+        "tests/postgres_tests/test_array.py:TestSplitFormWidget.test_checkbox_get_context_attrs",
+        "django/contrib/postgres/forms/array.py:SplitArrayWidget",
+        "django/forms/widgets.py:CheckboxInput"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-12193.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-13236",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-13236.annotated.patch",
+      "patch_size": 1218,
+      "localized_functions": [
+        "astropy/table/table.py:Table._convert_data_to_col",
+        "astropy/table/table.py:Table._init_from_ndarray",
+        "astropy/table/table.py:Table.add_column",
+        "astropy/table/table.py:Table",
+        "astropy/table/ndarray_mixin.py:NdarrayMixin"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-13236.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14017",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14017.annotated.patch",
+      "patch_size": 3422,
+      "localized_functions": [
+        "django/db/models/query_utils.py:Q._combine",
+        "django/db/models/query_utils.py:Q.__and__",
+        "django/db/models/query_utils.py:Q.__or__",
+        "django/db/models/expressions.py:Combinable.__rand__",
+        "django/db/models/query_utils.py:Q"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14017.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11400",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11400.annotated.patch",
+      "patch_size": 2359,
+      "localized_functions": [
+        "django/contrib/admin/filters.py:field_admin_ordering",
+        "django/contrib/admin/filters.py:field_choices",
+        "tests/admin_filters/tests.py:test_relatedonlyfieldlistfilter_foreignkey_default_ordering"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11400.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13933",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13933.annotated.patch",
+      "patch_size": 7148,
+      "localized_functions": [
+        "django/forms/models.py:ModelChoiceField.to_python",
+        "tests/model_forms/test_modelchoicefield.py:ModelChoiceFieldTests.test_basics",
+        "tests/forms_tests/tests/test_error_messages.py:ModelChoiceFieldErrorMessagesTestCase.test_modelchoicefield",
+        "django/forms/models.py:ModelChoiceField",
+        "tests/model_forms/test_modelchoicefield.py:ModelChoiceFieldTests"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13933.annotated.json"
+    },
+    {
+      "instance_id": "django__django-16493",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-16493.annotated.patch",
+      "patch_size": 1569,
+      "localized_functions": [
+        "django/db/models/fields/files.py:FileField.deconstruct",
+        "django/db/models/fields/files.py:FileField.__init__",
+        "tests/field_deconstruction/tests.py:FieldDeconstructionTests.test_file_field",
+        "tests/file_storage/tests.py:FieldCallableFileStorageTests.test_callable_function_storage_file_field",
+        "django/db/models/fields/files.py:FileField"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-16493.annotated.json"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14087",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/scikit-learn__scikit-learn-14087.annotated.patch",
+      "patch_size": 1318,
+      "localized_functions": [
+        "sklearn/linear_model/logistic.py:LogisticRegressionCV.fit",
+        "sklearn/linear_model/logistic.py:LogisticRegressionCV"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_scikit-learn__scikit-learn-14087.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13417",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13417.annotated.patch",
+      "patch_size": 1687,
+      "localized_functions": [
+        "django/db/models/query.py:QuerySet.ordered",
+        "django/db/models/sql/compiler.py:SQLCompiler.as_sql",
+        "django/db/models/query.py:QuerySet._annotate",
+        "django/db/models/query.py:QuerySet",
+        "django/db/models/sql/compiler.py:SQLCompiler"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13417.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11964",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11964.annotated.patch",
+      "patch_size": 731,
+      "localized_functions": [
+        "django/db/models/enums.py:Choices.__str__",
+        "django/db/models/base.py:Model.__init__",
+        "django/db/models/query_utils.py:DeferredAttribute.__get__",
+        "django/db/models/enums.py:Choices",
+        "django/db/models/base.py:Model"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11964.annotated.json"
+    },
+    {
+      "instance_id": "django__django-16315",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-16315.annotated.patch",
+      "patch_size": 6689,
+      "localized_functions": [
+        "django/db/models/query.py:bulk_create",
+        "django/db/models/sql/compiler.py:SQLInsertCompiler.as_sql",
+        "django/db/backends/postgresql/operations.py:DatabaseOperations.ignore_conflicts_suffix_sql",
+        "django/db/models/query.py:QuerySet",
+        "django/db/models/sql/compiler.py:SQLInsertCompiler"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-16315.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14122",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14122.annotated.patch",
+      "patch_size": 7923,
+      "localized_functions": [
+        "django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+        "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+        "django/db/models/sql/compiler.py:SQLCompiler.pre_sql_setup",
+        "django/db/models/sql/compiler.py:SQLCompiler",
+        "tests/aggregation/tests.py:AggregationTests"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14122.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13121",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13121.annotated.patch",
+      "patch_size": 2917,
+      "localized_functions": [
+        "django/db/backends/base/operations.py:convert_durationfield_value",
+        "django/db/backends/sqlite3/base.py:_sqlite_format_dtdelta",
+        "django/db/backends/mysql/operations.py:format_for_duration_arithmetic",
+        "django/db/backends/base/operations.py:BaseDatabaseOperations",
+        "django/db/backends/mysql/operations.py:DatabaseOperations"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13121.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-15345",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-15345.annotated.patch",
+      "patch_size": 1587,
+      "localized_functions": [
+        "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+        "sympy/printing/mathematica.py:MCodePrinter._print_MinMaxBase",
+        "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+        "sympy/printing/tests/test_mathematica.py:test_Function",
+        "sympy/printing/mathematica.py:MCodePrinter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-15345.annotated.json"
+    },
+    {
+      "instance_id": "django__django-10097",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-10097.annotated.patch",
+      "patch_size": 3917,
+      "localized_functions": [
+        "django/core/validators.py:URLValidator.__call__",
+        "tests/validators/tests.py:TestValidators.test_validators",
+        "django/core/validators.py:URLValidator",
+        "tests/validators/tests.py:TestValidators"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-10097.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11551",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11551.annotated.patch",
+      "patch_size": 5084,
+      "localized_functions": [
+        "django/contrib/admin/checks.py:ModelAdminChecks._check_list_display_item",
+        "django/contrib/admin/checks.py:ModelAdminChecks._check_list_display",
+        "tests/modeladmin/test_checks.py:ListDisplayTests.test_valid_field_accessible_via_instance",
+        "django/contrib/admin/checks.py:ModelAdminChecks",
+        "tests/modeladmin/test_checks.py:ListDisplayTests"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11551.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11179",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11179.annotated.patch",
+      "patch_size": 2081,
+      "localized_functions": [
+        "django/db/models/deletion.py:Collector.delete",
+        "django/db/models/base.py:Model.delete",
+        "tests/delete/tests.py:FastDeleteTests.test_fast_delete_instance_set_pk_none",
+        "django/db/models/deletion.py:Collector",
+        "django/db/models/base.py:Model"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11179.annotated.json"
+    },
+    {
+      "instance_id": "mwaskom__seaborn-3069",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/mwaskom__seaborn-3069.annotated.patch",
+      "patch_size": 3898,
+      "localized_functions": [
+        "seaborn/_core/scales.py:Nominal._finalize",
+        "seaborn/_core/plot.py:Plotter._finalize_figure",
+        "seaborn/categorical.py:CategoricalPlotter._adjust_cat_axis",
+        "seaborn/_core/scales.py:Nominal",
+        "seaborn/_core/plot.py:Plotter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_mwaskom__seaborn-3069.annotated.json"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7490",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pytest-dev__pytest-7490.annotated.patch",
+      "patch_size": 902,
+      "localized_functions": [
+        "src/_pytest/skipping.py:pytest_runtest_setup",
+        "src/_pytest/skipping.py:pytest_runtest_makereport",
+        "src/_pytest/nodes.py:add_marker",
+        "src/_pytest/mark/evaluate.py:istrue"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pytest-dev__pytest-7490.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13401",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13401.annotated.patch",
+      "patch_size": 3565,
+      "localized_functions": [
+        "django/db/models/fields/__init__.py:Field.__eq__",
+        "django/db/models/fields/__init__.py:Field.__lt__",
+        "django/db/models/fields/__init__.py:Field.__hash__",
+        "django/db/models/fields/__init__.py:Field"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13401.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11087",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11087.annotated.patch",
+      "patch_size": 2536,
+      "localized_functions": [
+        "django/db/models/deletion.py:Collector.collect",
+        "django/db/models/deletion.py:Collector.related_objects",
+        "django/db/models/query.py:QuerySet.delete",
+        "tests/delete/tests.py:DeletionTests.test_only_referenced_fields_selected",
+        "django/db/models/deletion.py:Collector"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11087.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-19346",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-19346.annotated.patch",
+      "patch_size": 2187,
+      "localized_functions": [
+        "sympy/printing/repr.py:_print_set",
+        "sympy/printing/repr.py:_print_dict",
+        "sympy/printing/repr.py:_print_frozenset"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-19346.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-7336",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-7336.annotated.patch",
+      "patch_size": 9903,
+      "localized_functions": [
+        "astropy/units/decorators.py:QuantityInput.__call__",
+        "astropy/units/decorators.py:QuantityInput.__call__.wrapper",
+        "astropy/units/tests/test_quantity_annotations.py:test_return_annotation_none",
+        "astropy/units/decorators.py:QuantityInput",
+        "astropy/units/tests/test_quantity_annotations.py:TestQuantityUnitAnnotations"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-7336.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-19783",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-19783.annotated.patch",
+      "patch_size": 2144,
+      "localized_functions": [
+        "sympy/physics/quantum/operator.py:Operator.__mul__",
+        "sympy/physics/quantum/operator.py:IdentityOperator.__mul__",
+        "sympy/physics/quantum/qexpr.py:QExpr._eval_adjoint",
+        "sympy/physics/quantum/dagger.py:Dagger.__new__",
+        "sympy/physics/quantum/operator.py:Operator"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-19783.annotated.json"
+    },
+    {
+      "instance_id": "django__django-15278",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-15278.annotated.patch",
+      "patch_size": 2797,
+      "localized_functions": [
+        "django/db/backends/sqlite3/schema.py:DatabaseSchemaEditor.add_field",
+        "django/db/backends/sqlite3/schema.py:DatabaseSchemaEditor._remake_table",
+        "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.add_field",
+        "django/db/backends/base/schema.py:BaseDatabaseSchemaEditor.column_sql",
+        "tests/migrations/test_operations.py:OperationTests.test_add_field"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-15278.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8056",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8056.annotated.patch",
+      "patch_size": 3408,
+      "localized_functions": [
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_parameters_section",
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring._consume_fields",
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring._format_docutils_params",
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+        "sphinx/ext/napoleon/docstring.py:NumpyDocstring"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8056.annotated.json"
+    },
+    {
+      "instance_id": "django__django-17087",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-17087.annotated.patch",
+      "patch_size": 1882,
+      "localized_functions": [
+        "django/db/migrations/serializer.py:FunctionTypeSerializer.serialize",
+        "django/db/migrations/writer.py:MigrationWriter.serialize",
+        "tests/migrations/test_writer.py:WriterTests.test_serialize_nested_class",
+        "django/db/migrations/serializer.py:FunctionTypeSerializer",
+        "django/db/migrations/writer.py:MigrationWriter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-17087.annotated.json"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-25973",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/scikit-learn__scikit-learn-25973.annotated.patch",
+      "patch_size": 17813,
+      "localized_functions": [
+        "sklearn/feature_selection/_sequential.py:SequentialFeatureSelector.fit",
+        "sklearn/model_selection/_split.py:check_cv",
+        "sklearn/feature_selection/tests/test_feature_select.py:test_sequential_feature_selector_cv_iterable",
+        "sklearn/feature_selection/_sequential.py:SequentialFeatureSelector"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_scikit-learn__scikit-learn-25973.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8035",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8035.annotated.patch",
+      "patch_size": 6226,
+      "localized_functions": [
+        "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+        "sphinx/ext/autodoc/__init__.py:ModuleDocumenter.__init__",
+        "sphinx/ext/autodoc/__init__.py:ClassDocumenter.__init__",
+        "sphinx/ext/autodoc/directive.py:process_documenter_options",
+        "sphinx/ext/autodoc/__init__.py:Documenter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8035.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9367",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9367.annotated.patch",
+      "patch_size": 836,
+      "localized_functions": [
+        "sphinx/pycode/ast.py:_UnparseVisitor.visit_Tuple",
+        "sphinx/pycode/ast.py:unparse",
+        "sphinx/util/inspect.py:signature_from_ast",
+        "tests/test_pycode_ast.py:test_unparse",
+        "sphinx/pycode/ast.py:_UnparseVisitor"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9367.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14238",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14238.annotated.patch",
+      "patch_size": 2403,
+      "localized_functions": [
+        "django/db/models/fields/__init__.py:AutoFieldMeta.__subclasscheck__",
+        "django/db/models/fields/__init__.py:AutoFieldMeta._subclasses",
+        "django/db/models/options.py:Options._get_default_pk_class",
+        "tests/model_fields/test_autofield.py:AutoFieldInheritanceTests.test_issubclass_of_autofield",
+        "django/db/models/fields/__init__.py:AutoFieldMeta"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14238.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-17139",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-17139.annotated.patch",
+      "patch_size": 1151,
+      "localized_functions": [
+        "sympy/simplify/fu.py:_TR56._f",
+        "sympy/simplify/fu.py:TR6",
+        "sympy/simplify/fu.py:TR5",
+        "sympy/simplify/fu.py:_TR56"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-17139.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-12907",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-12907.annotated.patch",
+      "patch_size": 845,
+      "localized_functions": [
+        "astropy/modeling/separable.py:_coord_matrix",
+        "astropy/modeling/separable.py:_cstack"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-12907.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9673",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9673.annotated.patch",
+      "patch_size": 3525,
+      "localized_functions": [
+        "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+        "sphinx/ext/autodoc/typehints.py:merge_typehints",
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+        "sphinx/ext/autodoc/typehints.py:module",
+        "sphinx/ext/napoleon/docstring.py:GoogleDocstring"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9673.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8548",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8548.annotated.patch",
+      "patch_size": 1665,
+      "localized_functions": [
+        "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+        "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+        "sphinx/ext/autodoc/importer.py:get_class_members",
+        "sphinx/ext/autodoc/__init__.py:Documenter"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8548.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14787",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14787.annotated.patch",
+      "patch_size": 2423,
+      "localized_functions": [
+        "django/utils/decorators.py:_multi_decorate._wrapper",
+        "django/utils/decorators.py:_multi_decorate",
+        "django/utils/decorators.py:method_decorator._dec",
+        "django/utils/decorators.py:method_decorator",
+        "tests/decorators/tests.py:MethodDecoratorTests"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14787.annotated.json"
+    },
+    {
+      "instance_id": "pylint-dev__pylint-4604",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pylint-dev__pylint-4604.annotated.patch",
+      "patch_size": 1723,
+      "localized_functions": [
+        "pylint/checkers/variables.py:VariablesChecker._store_type_annotation_node",
+        "pylint/checkers/variables.py:VariablesChecker._store_type_annotation_names",
+        "pylint/checkers/variables.py:VariablesChecker._check_imports",
+        "pylint/checkers/variables.py:VariablesChecker"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pylint-dev__pylint-4604.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-13798",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-13798.annotated.patch",
+      "patch_size": 2720,
+      "localized_functions": [
+        "sympy/printing/latex.py:LatexPrinter.__init__",
+        "sympy/printing/latex.py:LatexPrinter._print_Mul",
+        "sympy/polys/rings.py:PolyElement.str",
+        "sympy/printing/latex.py:LatexPrinter",
+        "sympy/printing/latex.py:latex"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-13798.annotated.json"
+    },
+    {
+      "instance_id": "pytest-dev__pytest-10081",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pytest-dev__pytest-10081.annotated.patch",
+      "patch_size": 2396,
+      "localized_functions": [
+        "src/_pytest/unittest.py:TestCaseFunction.runtest",
+        "src/_pytest/unittest.py:TestCaseFunction._handle_skip",
+        "src/_pytest/unittest.py:UnitTestCase.collect",
+        "testing/test_pdb.py:TestPDB.test_pdb_unittest_skip",
+        "testing/test_unittest.py:test_unittest_skip_issue148"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pytest-dev__pytest-10081.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-7606",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-7606.annotated.patch",
+      "patch_size": 586,
+      "localized_functions": [
+        "astropy/units/core.py:UnrecognizedUnit.__eq__",
+        "astropy/units/core.py:_UnitMetaClass.__call__",
+        "astropy/units/core.py:UnitBase.__eq__",
+        "astropy/units/core.py:UnrecognizedUnit",
+        "astropy/units/core.py:_UnitMetaClass"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-7606.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-24443",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-24443.annotated.patch",
+      "patch_size": 3721,
+      "localized_functions": [
+        "sympy/combinatorics/homomorphisms.py:_check_homomorphism",
+        "sympy/combinatorics/homomorphisms.py:_check_homomorphism._image",
+        "sympy/combinatorics/homomorphisms.py:GroupHomomorphism._apply",
+        "sympy/combinatorics/tests/test_homomorphisms.py:test_homomorphism",
+        "sympy/combinatorics/homomorphisms.py:GroupHomomorphism"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-24443.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11790",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11790.annotated.patch",
+      "patch_size": 827,
+      "localized_functions": [
+        "django/contrib/auth/forms.py:AuthenticationForm.__init__",
+        "django/contrib/auth/forms.py:UsernameField.widget_attrs",
+        "tests/auth_tests/test_forms.py:AuthenticationFormTest.test_username_field_max_length_matches_user_model",
+        "django/contrib/auth/forms.py:AuthenticationForm",
+        "django/contrib/auth/forms.py:UsernameField"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11790.annotated.json"
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-14983",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/scikit-learn__scikit-learn-14983.annotated.patch",
+      "patch_size": 1070,
+      "localized_functions": [
+        "sklearn/model_selection/_split.py:_RepeatedSplits.__init__",
+        "sklearn/model_selection/_split.py:RepeatedKFold.__init__",
+        "sklearn/model_selection/_split.py:_build_repr",
+        "sklearn/model_selection/_split.py:_RepeatedSplits",
+        "sklearn/model_selection/_split.py:RepeatedKFold"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_scikit-learn__scikit-learn-14983.annotated.json"
+    },
+    {
+      "instance_id": "django__django-15375",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-15375.annotated.patch",
+      "patch_size": 2712,
+      "localized_functions": [
+        "django/db/models/sql/query.py:get_aggregation",
+        "django/db/models/aggregates.py:Aggregate.resolve_expression",
+        "django/db/models/query.py:QuerySet.aggregate",
+        "django/db/models/sql/query.py:Query",
+        "django/db/models/aggregates.py:Aggregate"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-15375.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-14182",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-14182.annotated.patch",
+      "patch_size": 2920,
+      "localized_functions": [
+        "astropy/io/ascii/rst.py:RST.__init__",
+        "astropy/io/ascii/rst.py:RST.write",
+        "astropy/io/ascii/rst.py:RST.read",
+        "astropy/io/ascii/fixedwidth.py:FixedWidth.__init__",
+        "astropy/io/ascii/fixedwidth.py:FixedWidthData.write"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-14182.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-13974",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-13974.annotated.patch",
+      "patch_size": 2603,
+      "localized_functions": [
+        "sympy/physics/quantum/tensorproduct.py:tensor_product_simp",
+        "sympy/physics/quantum/tensorproduct.py:tensor_product_simp_Mul",
+        "sympy/physics/quantum/tensorproduct.py:tensor_product_simp_Pow",
+        "sympy/physics/quantum/tensorproduct.py:_eval_expand_tensorproduct"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-13974.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14792",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14792.annotated.patch",
+      "patch_size": 1527,
+      "localized_functions": [
+        "django/db/backends/postgresql/operations.py:DatabaseOperations._prepare_tzname_delta",
+        "django/db/backends/postgresql/operations.py:DatabaseOperations._convert_field_to_tz",
+        "django/utils/timezone.py:_get_timezone_name",
+        "django/db/models/functions/datetime.py:TimezoneMixin.get_tzname",
+        "django/db/backends/postgresql/operations.py:DatabaseOperations"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14792.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13590",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13590.annotated.patch",
+      "patch_size": 8722,
+      "localized_functions": [
+        "django/db/models/sql/query.py:Query.resolve_lookup_value",
+        "tests/expressions/tests.py:IterableLookupInnerExpressionsTests.test_range_lookup_allows_F_expressions_and_expressions_for_integers",
+        "tests/custom_lookups/tests.py:LookupTests.test_div3_extract",
+        "django/db/models/sql/query.py:Query",
+        "tests/expressions/tests.py:IterableLookupInnerExpressionsTests"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13590.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14855",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14855.annotated.patch",
+      "patch_size": 899,
+      "localized_functions": [
+        "django/contrib/admin/helpers.py:AdminReadonlyField.contents",
+        "django/contrib/admin/helpers.py:AdminReadonlyField.get_admin_url",
+        "tests/admin_views/tests.py:CustomModelAdminTest.test_custom_admin_site_view",
+        "django/contrib/admin/helpers.py:AdminReadonlyField",
+        "tests/admin_views/customadmin.py:Admin2"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14855.annotated.json"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-20826",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/matplotlib__matplotlib-20826.annotated.patch",
+      "patch_size": 1579,
+      "localized_functions": [
+        "lib/matplotlib/axes/_base.py:_AxesBase.cla",
+        "lib/matplotlib/axis.py:Axis.clear",
+        "lib/matplotlib/axes/_subplots.py:SubplotBase._label_outer_xaxis",
+        "lib/matplotlib/axes/_subplots.py:SubplotBase._label_outer_yaxis",
+        "lib/matplotlib/axes/_base.py:_AxesBase"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_matplotlib__matplotlib-20826.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-13977",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-13977.annotated.patch",
+      "patch_size": 4816,
+      "localized_functions": [
+        "astropy/units/quantity.py:Quantity.__array_ufunc__",
+        "astropy/units/quantity_helper/converters.py:converters_and_unit",
+        "astropy/units/tests/test_quantity_ufuncs.py:TestUfuncReturnsNotImplemented.TestBinaryUfuncs.test_full",
+        "astropy/units/quantity.py:Quantity",
+        "astropy/units/tests/test_quantity_ufuncs.py:TestUfuncReturnsNotImplemented"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-13977.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9258",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9258.annotated.patch",
+      "patch_size": 7158,
+      "localized_functions": [
+        "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+        "sphinx/domains/python.py:PyXrefMixin.make_xref",
+        "sphinx/util/docfields.py:DocFieldTransformer.transform",
+        "sphinx/domains/python.py:PyXrefMixin",
+        "sphinx/domains/python.py:PyTypedField"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9258.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-12096",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-12096.annotated.patch",
+      "patch_size": 4360,
+      "localized_functions": [
+        "sympy/core/function.py:Function._eval_evalf",
+        "sympy/core/function.py:Function"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-12096.annotated.json"
+    },
+    {
+      "instance_id": "django__django-12325",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-12325.annotated.patch",
+      "patch_size": 3216,
+      "localized_functions": [
+        "django/db/models/base.py:ModelBase.__new__",
+        "django/db/models/options.py:Options._prepare",
+        "django/db/models/fields/related.py:ForeignObject.__init__",
+        "django/db/models/base.py:ModelBase",
+        "django/db/models/options.py:Options"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-12325.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9602",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9602.annotated.patch",
+      "patch_size": 4029,
+      "localized_functions": [
+        "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+        "sphinx/domains/python.py:_parse_annotation",
+        "sphinx/util/docfields.py:TypedField.make_field",
+        "sphinx/domains/python.py:PyXrefMixin",
+        "sphinx/domains/python.py:PyObject"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9602.annotated.json"
+    },
+    {
+      "instance_id": "pydata__xarray-3305",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pydata__xarray-3305.annotated.patch",
+      "patch_size": 1446,
+      "localized_functions": [
+        "xarray/core/dataarray.py:DataArray.quantile",
+        "xarray/core/dataset.py:Dataset.quantile",
+        "xarray/core/variable.py:Variable.quantile",
+        "xarray/core/dataarray.py:DataArray",
+        "xarray/core/dataset.py:Dataset"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pydata__xarray-3305.annotated.json"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-22871",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/matplotlib__matplotlib-22871.annotated.patch",
+      "patch_size": 2345,
+      "localized_functions": [
+        "lib/matplotlib/dates.py:ConciseDateFormatter.format_ticks",
+        "lib/matplotlib/dates.py:ConciseDateFormatter.__init__",
+        "lib/matplotlib/dates.py:ConciseDateFormatter.get_offset",
+        "lib/matplotlib/dates.py:ConciseDateFormatter",
+        "lib/matplotlib/tests/test_dates.py:module"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_matplotlib__matplotlib-22871.annotated.json"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-20488",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/matplotlib__matplotlib-20488.annotated.patch",
+      "patch_size": 3062,
+      "localized_functions": [
+        "lib/matplotlib/colors.py:_make_norm_from_scale.Norm",
+        "lib/matplotlib/image.py:_ImageBase._make_image",
+        "lib/matplotlib/colors.py:LogNorm.autoscale_None",
+        "lib/matplotlib/scale.py:LogTransform.transform_non_affine",
+        "lib/matplotlib/colors.py:Norm"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_matplotlib__matplotlib-20488.annotated.json"
+    },
+    {
+      "instance_id": "django__django-12125",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-12125.annotated.patch",
+      "patch_size": 3343,
+      "localized_functions": [
+        "django/db/models/fields/__init__.py:Field.deconstruct",
+        "django/db/migrations/serializer.py:TypeSerializer.serialize",
+        "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+        "django/db/models/fields/__init__.py:Field",
+        "django/db/migrations/serializer.py:TypeSerializer"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-12125.annotated.json"
+    },
+    {
+      "instance_id": "pydata__xarray-7229",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/pydata__xarray-7229.annotated.patch",
+      "patch_size": 3244,
+      "localized_functions": [
+        "xarray/core/computation.py:where",
+        "xarray/core/computation.py:apply_variable_ufunc",
+        "xarray/core/ops.py:where_method",
+        "xarray/core/dataset.py:_copy_attrs_from"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_pydata__xarray-7229.annotated.json"
+    },
+    {
+      "instance_id": "sympy__sympy-16766",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sympy__sympy-16766.annotated.patch",
+      "patch_size": 911,
+      "localized_functions": [
+        "sympy/printing/pycode.py:_print_Indexed",
+        "sympy/printing/tests/test_pycode.py:test_PythonCodePrinter",
+        "sympy/utilities/tests/test_lambdify.py:test_Indexed"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sympy__sympy-16766.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-8621",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-8621.annotated.patch",
+      "patch_size": 6036,
+      "localized_functions": [
+        "sphinx/builders/html/transforms.py:KeyboardTransform.run",
+        "sphinx/builders/html/transforms.py:KeyboardTransform.is_multiwords_key",
+        "sphinx/writers/html5.py:HTML5Translator.visit_literal",
+        "sphinx/builders/html/transforms.py:KeyboardTransform",
+        "sphinx/writers/html5.py:HTML5Translator"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-8621.annotated.json"
+    },
+    {
+      "instance_id": "django__django-14089",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-14089.annotated.patch",
+      "patch_size": 921,
+      "localized_functions": [
+        "django/utils/datastructures.py:__iter__",
+        "django/utils/datastructures.py:__reversed__",
+        "tests/utils_tests/test_datastructures.py:test_reversed"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-14089.annotated.json"
+    },
+    {
+      "instance_id": "sphinx-doc__sphinx-9461",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/sphinx-doc__sphinx-9461.annotated.patch",
+      "patch_size": 5382,
+      "localized_functions": [
+        "sphinx/ext/autodoc/__init__.py:PropertyDocumenter.can_document_member",
+        "sphinx/ext/autodoc/__init__.py:PropertyDocumenter.import_object",
+        "sphinx/ext/autodoc/__init__.py:PropertyDocumenter.add_directive_header",
+        "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+        "sphinx/ext/autodoc/importer.py:get_class_members"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_sphinx-doc__sphinx-9461.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13406",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13406.annotated.patch",
+      "patch_size": 4421,
+      "localized_functions": [
+        "django/db/models/query.py:QuerySet.query",
+        "django/db/models/query.py:QuerySet.values",
+        "django/db/models/query.py:QuerySet.values_list",
+        "django/db/models/sql/query.py:Query.set_values",
+        "django/db/models/query.py:QuerySet"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13406.annotated.json"
+    },
+    {
+      "instance_id": "django__django-15503",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-15503.annotated.patch",
+      "patch_size": 3508,
+      "localized_functions": [
+        "django/db/models/fields/json.py:HasKeyLookup.as_sql",
+        "django/db/models/fields/json.py:HasKeyLookup.as_sqlite",
+        "django/db/models/fields/json.py:HasKeyLookup.as_mysql",
+        "tests/model_fields/test_jsonfield.py:TestQuerying.test_has_key",
+        "tests/model_fields/test_jsonfield.py:TestQuerying.test_has_keys"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-15503.annotated.json"
+    },
+    {
+      "instance_id": "django__django-11149",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-11149.annotated.patch",
+      "patch_size": 4529,
+      "localized_functions": [
+        "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+        "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+        "django/contrib/admin/options.py:InlineModelAdmin.has_add_permission",
+        "django/contrib/admin/options.py:InlineModelAdmin.has_change_permission",
+        "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-11149.annotated.json"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-24177",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/matplotlib__matplotlib-24177.annotated.patch",
+      "patch_size": 1689,
+      "localized_functions": [
+        "lib/matplotlib/axes/_axes.py:Axes.hist",
+        "lib/matplotlib/axes/_base.py:_AxesBase._update_patch_limits",
+        "lib/matplotlib/tests/test_axes.py:test_hist_density",
+        "lib/matplotlib/tests/test_axes.py:test_hist_step",
+        "lib/matplotlib/axes/_axes.py:Axes"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_matplotlib__matplotlib-24177.annotated.json"
+    },
+    {
+      "instance_id": "django__django-13212",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-13212.annotated.patch",
+      "patch_size": 14917,
+      "localized_functions": [
+        "django/core/validators.py:RegexValidator.__call__",
+        "django/core/validators.py:BaseValidator.__call__",
+        "django/core/validators.py:EmailValidator.__call__",
+        "django/core/validators.py:URLValidator.__call__",
+        "django/contrib/postgres/validators.py:KeysValidator.__call__"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-13212.annotated.json"
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-25775",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/matplotlib__matplotlib-25775.annotated.patch",
+      "patch_size": 9552,
+      "localized_functions": [
+        "lib/matplotlib/text.py:Text.__init__",
+        "lib/matplotlib/text.py:Text.draw",
+        "lib/matplotlib/backends/backend_agg.py:RendererAgg.draw_text",
+        "lib/matplotlib/backends/backend_agg.py:RendererAgg.draw_mathtext",
+        "lib/matplotlib/mathtext.py:MathtextBackendAgg.render_glyph"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_matplotlib__matplotlib-25775.annotated.json"
+    },
+    {
+      "instance_id": "django__django-15022",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-15022.annotated.patch",
+      "patch_size": 1558,
+      "localized_functions": [
+        "django/contrib/admin/options.py:ModelAdmin.get_search_results",
+        "django/contrib/admin/options.py:ModelAdmin.get_search_results.construct_search",
+        "django/contrib/admin/views/main.py:ChangeList.get_queryset",
+        "django/contrib/admin/options.py:ModelAdmin",
+        "django/contrib/admin/views/main.py:ChangeList"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-15022.annotated.json"
+    },
+    {
+      "instance_id": "astropy__astropy-13453",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/astropy__astropy-13453.annotated.patch",
+      "patch_size": 2802,
+      "localized_functions": [
+        "astropy/io/ascii/html.py:HTML.write",
+        "astropy/io/ascii/core.py:BaseData._set_col_formats",
+        "astropy/io/ascii/ui.py:write",
+        "astropy/io/ascii/html.py:HTML",
+        "astropy/io/ascii/core.py:BaseData"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_astropy__astropy-13453.annotated.json"
+    },
+    {
+      "instance_id": "django__django-15563",
+      "config": "annotated",
+      "status": "success",
+      "patch_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/patches/django__django-15563.annotated.patch",
+      "patch_size": 6820,
+      "localized_functions": [
+        "django/db/models/sql/compiler.py:SQLUpdateCompiler.pre_sql_setup",
+        "django/db/models/sql/subqueries.py:UpdateQuery.get_related_updates",
+        "django/db/models/sql/subqueries.py:UpdateQuery.add_related_update",
+        "tests/model_inheritance/tests.py:ModelInheritanceTests.test_update_parent_filtering",
+        "django/db/models/sql/compiler.py:SQLUpdateCompiler"
+      ],
+      "output_file": "/home/zhihao/hdd/pa4agent/LocAgent/evaluation/generated_patches_verified/outputs/codex_django__django-15563.annotated.json"
+    }
+  ]
+}

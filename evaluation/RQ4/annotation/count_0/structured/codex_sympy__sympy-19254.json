@@ -1,0 +1,78 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/polys/factortools.py",
+    "sympy/polys/tests/test_factortools.py",
+    "sympy/polys/compatibility.py"
+  ],
+  "found_modules": [
+    "sympy/polys/compatibility.py:IPolys",
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+      "confidence": 0.93,
+      "confidence_reason": "Currently returns sqrt(n+1)*2**n*a*b (lines 272-279); this is exactly the implementation that needs to be replaced by the Knuth–Cohen bound for univariate polynomials."
+    },
+    {
+      "path": "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+      "confidence": 0.91,
+      "confidence_reason": "Multivariate analogue (lines 285-292) also uses the Mignotte expression and must be updated to the Knuth–Cohen generalization."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+      "confidence": 0.6,
+      "confidence_reason": "Wrapper around factortools.dup_zz_mignotte_bound (line 1833) that exposes the API to Poly rings; needs to remain consistent with any new naming or behavior."
+    },
+    {
+      "path": "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+      "confidence": 0.6,
+      "confidence_reason": "Multivariate wrapper (line 1838) mapping to dmp_zz_mignotte_bound, so any change in core logic or signature must be reflected here."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+      "confidence": 0.74,
+      "confidence_reason": "Asserts the exact constant 32 for 2*x**2+3*x+4 (lines 80-84); once the bound changes, this test needs new expectations."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+      "confidence": 0.74,
+      "confidence_reason": "Multivariate test (lines 86-92) also checks for 32 and will need updating."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+      "confidence": 0.55,
+      "confidence_reason": "Uses R.dmp_zz_mignotte_bound(w_1) inside the Wang algorithm test (lines 338-350); the new bound affects this computed prime and the test setup."
+    },
+    {
+      "path": "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail",
+      "confidence": 0.52,
+      "confidence_reason": "Similarly derives p = nextprime(R.dmp_zz_mignotte_bound(w_1)) (lines 387-395); behavior must stay valid with the Knuth–Cohen bound."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/polys/factortools.py:272-298",
+    "sympy/polys/compatibility.py:1833-1840",
+    "sympy/polys/tests/test_factortools.py:80-95",
+    "sympy/polys/tests/test_factortools.py:338-395"
+  ],
+  "found_entities": [
+    "sympy/polys/factortools.py:dup_zz_mignotte_bound",
+    "sympy/polys/factortools.py:dmp_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dup_zz_mignotte_bound",
+    "sympy/polys/compatibility.py:IPolys.dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dup_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_mignotte_bound",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang",
+    "sympy/polys/tests/test_factortools.py:test_dmp_zz_wang_fail",
+    "sympy/polys/compatibility.py:IPolys"
+  ]
+}

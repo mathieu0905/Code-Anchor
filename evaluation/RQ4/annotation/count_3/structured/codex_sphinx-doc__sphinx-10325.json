@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.87,
+      "confidence_reason": "Currently returns a single string (default 'object'); must be updated to parse comma-separated class names and keep special handling for 'None'."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.79,
+      "confidence_reason": "The nested `is_filtered_inherited_member` compares `cls.__name__ == self.options.inherited_members`, so it only skips one base; needs to accept multiple names when deciding which inherited members to drop."
+    },
+    {
+      "path": "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base",
+      "confidence": 0.55,
+      "confidence_reason": "Exercises :inherited-members: with a single ancestor string; should be expanded (or paired with a new test) to confirm lists like `list, tuple` are honored."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:246-270 documents the current single-class semantics.",
+    "sphinx/ext/autodoc/__init__.py:295-306 shows `inherited_members_option` returning a single string.",
+    "sphinx/ext/autodoc/__init__.py:1026-1044 (Documenter.filter_members) filters inherited members by comparing one classname."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "tests/test_ext_autodoc.py:test_autodoc_inherited_members_Base",
+    "sphinx/ext/autodoc/__init__.py:Documenter"
+  ]
+}

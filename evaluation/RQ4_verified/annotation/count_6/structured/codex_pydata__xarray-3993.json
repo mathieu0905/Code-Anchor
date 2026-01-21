@@ -1,0 +1,47 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/dataarray.py",
+    "xarray/tests/test_units.py",
+    "doc/whats-new.rst",
+    "xarray/core/dataset.py"
+  ],
+  "found_modules": [
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray",
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/dataarray.py:DataArray.integrate",
+      "confidence": 0.9,
+      "confidence_reason": "Method signature uses dim whereas the rest of the API (and Dataset.integrate) uses coord; renaming the parameter and adjusting its docstring/call site resolves the reported inconsistency."
+    },
+    {
+      "path": "xarray/core/dataset.py:Dataset.integrate",
+      "confidence": 0.45,
+      "confidence_reason": "Receives coord from DataArray.integrate; ensure any interface notes or helper logic stay aligned with the renamed argument and possibly accept deprecated aliases if needed."
+    },
+    {
+      "path": "xarray/tests/test_units.py:TestDataArray.test_computation",
+      "confidence": 0.58,
+      "confidence_reason": "Parametrization currently does method(\"integrate\", dim=\"x\"); this must be switched to coord to keep the tests in sync with the new API contract."
+    }
+  ],
+  "raw_output_loc": [
+    "xarray/core/dataarray.py:3993-4042 shows DataArray.integrate defined with dim parameter.",
+    "xarray/tests/test_units.py:4216-4245 parametrizes method(\"integrate\", dim=\"x\") inside TestDataArray.test_computation.",
+    "doc/whats-new.rst:1380-1390 discusses integrate additions and is the usual place to document API tweaks."
+  ],
+  "found_entities": [
+    "xarray/core/dataarray.py:DataArray.integrate",
+    "xarray/core/dataset.py:Dataset.integrate",
+    "xarray/tests/test_units.py:TestDataArray.test_computation",
+    "xarray/core/dataarray.py:DataArray",
+    "xarray/core/dataset.py:Dataset",
+    "xarray/tests/test_units.py:TestDataArray"
+  ]
+}

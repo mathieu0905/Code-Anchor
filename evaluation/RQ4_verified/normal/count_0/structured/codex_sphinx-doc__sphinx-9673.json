@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/typehints.py",
+    "sphinx/ext/napoleon/docstring.py",
+    "tests/test_ext_autodoc_configs.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/typehints.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:module",
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:merge_typehints",
+      "confidence": 0.7,
+      "confidence_reason": "Connects recorded annotations with the rendered field list; any filtering or field-name assumptions here determine whether return hints reach descriptions."
+    },
+    {
+      "path": "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+      "confidence": 0.9,
+      "confidence_reason": "Decides if existing fields count as documented; it only checks for 'return' and misses Napoleon’s 'returns', directly explaining the missing rtype output."
+    },
+    {
+      "path": "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+      "confidence": 0.58,
+      "confidence_reason": "Generates the ':returns:' nodes from Google-style docstrings; ensuring it tags the field in a way autodoc recognizes (or vice versa) is central to the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/typehints.py:130-160 only add has_description for fields named 'return', so Napoleon’s ':returns:' is never treated as documented.",
+    "sphinx/ext/napoleon/docstring.py:769-802 formats Google Returns sections into ':returns:' and optional ':rtype:', which autodoc currently fails to interpret when target='documented'.",
+    "tests/test_ext_autodoc_configs.py:839-915 already exercise autodoc_typehints_description_target behaviors and is the natural place to add a Napoleon-based regression test."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/typehints.py:merge_typehints",
+    "sphinx/ext/autodoc/typehints.py:augment_descriptions_with_types",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring._parse_returns_section",
+    "sphinx/ext/autodoc/typehints.py:typehints",
+    "sphinx/ext/napoleon/docstring.py:GoogleDocstring",
+    "tests/test_ext_autodoc_configs.py:module"
+  ]
+}

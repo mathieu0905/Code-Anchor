@@ -1,0 +1,75 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index 7d22695..3f8e7d8 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -90,14 +90,44 @@ class DeconstructableSerializer(BaseSerializer):
+ 
+     @staticmethod
+     def _serialize_path(path):
++        """
++        Split an import path into the expression used in the migration
++        and the imports required to make it work.
++
++        The `path` argument is usually of the form
++        "<module>.<qualname>". For Django's own fields and other objects
++        in ``django.db.models`` we keep using the short
++        ``from django.db import models`` form. For everything else we
++        import the actual module that contains the object and return the
++        full dotted path, including any inner classes.
++        """
+         module, name = path.rsplit(".", 1)
+         if module == "django.db.models":
+             imports = {"from django.db import models"}
+             name = "models.%s" % name
+-        else:
+-            imports = {"import %s" % module}
+-            name = path
+-        return name, imports
++            return name, imports
++
++        # For third-party or user code, ``path`` may include inner classes,
++        # e.g. "myapp.models.Outer.Inner". In that case ``module`` computed
++        # above ("myapp.models.Outer") isn't importable. Work backwards
++        # through the dotted path to find the longest prefix that can be
++        # imported as a module and import that. The expression itself always
++        # uses the full dotted path.
++        from importlib import import_module
++
++        parts = path.split(".")
++        module_to_import = module
++        for i in range(len(parts) - 1, 0, -1):
++            candidate = ".".join(parts[:i])
++            try:
++                import_module(candidate)
++            except ImportError:
++                continue
++            else:
++                module_to_import = candidate
++                break
++        imports = {"import %s" % module_to_import}
++        return path, imports
+ 
+     def serialize(self):
+         return self.serialize_deconstructed(*self.value.deconstruct())
+@@ -266,10 +296,19 @@ class TypeSerializer(BaseSerializer):
+                 return string, set(imports)
+         if hasattr(self.value, "__module__"):
+             module = self.value.__module__
++            qualname = getattr(self.value, "__qualname__", self.value.__name__)
+             if module == builtins.__name__:
++                # Builtins (int, list, etc.) are available by name.
+                 return self.value.__name__, set()
+-            else:
+-                return "%s.%s" % (module, self.value.__name__), {"import %s" % module}
++            # Use the full qualname so inner classes are referenced
++            # correctly, e.g. ``app.models.Outer.Inner`` instead of just
++            # ``app.models.Inner``. Classes defined inside functions have
++            # ``<locals>`` in their qualname; fall back to the simple name
++            # to preserve existing (albeit not importable) behavior for
++            # those.
++            if "<locals>" in qualname:
++                qualname = self.value.__name__
++            return "%s.%s" % (module, qualname), {"import %s" % module}
+ 
+ 
+ class UUIDSerializer(BaseSerializer):

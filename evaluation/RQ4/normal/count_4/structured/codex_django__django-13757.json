@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/db/models/fields/json.py\",\"confidence\":0.79,\"confidence_reason\":\"Contains JSONField lookup implementations; KeyTransformIsNull lives here and currently delegates to IsNull for SQLite/Oracle, which causes JSON nulls to be treated like missing keys.\"},{\"path\":\"tests/model_fields/test_jsonfield.py\",\"confidence\":0.64,\"confidence_reason\":\"Holds TestQuerying.test_isnull_key that needs to be tightened (value__j) to expose the regression and verify the fix.\"},{\"path\":\"django/db/models/lookups.py\",\"confidence\":0.37,\"confidence_reason\":\"Defines the base IsNull lookup that KeyTransformIsNull inherits; understanding or overriding this logic is key to ensuring JSON key semantics are correct on all backends.\"],\"found_modules\":[{\"path\":\"django/db/models/fields/json.py:KeyTransformIsNull\",\"confidence\":0.84,\"confidence_reason\":\"Subclass orchestrates key__isnull SQL generation; its SQLite/Oracle overrides must change so that isnull=True is equivalent to NOT has_key rather than naive IS NULL.\"},{\"path\":\"django/db/models/fields/json.py:HasKey\",\"confidence\":0.58,\"confidence_reason\":\"Provides backend-specific SQL for key existence that KeyTransformIsNull should reuse/negate when implementing isnull semantics on SQLite and Oracle.\"},{\"path\":\"tests/model_fields/test_jsonfield.py:TestQuerying\",\"confidence\":0.55,\"confidence_reason\":\"Test suite for JSONField queries; test_isnull_key needs updated expectations (value__j) to fail on current behavior and pass after the fix.\"],\"found_functions\":[{\"path\":\"django/db/models/fields/json.py:KeyTransformIsNull.as_sqlite\",\"confidence\":0.86,\"confidence_reason\":\"Currently returns plain IsNull SQL when rhs=True, causing JSON null to count as missing on SQLite; must instead build SQL based on NOT HasKey.\"},{\"path\":\"django/db/models/fields/json.py:KeyTransformIsNull.as_oracle\",\"confidence\":0.81,\"confidence_reason\":\"Same flaw as SQLite path—delegating to generic IsNull for rhs=True allows JSON null to match; needs Oracle-specific NOT JSON_EXISTS logic.\"},{\"path\":\"tests/model_fields/test_jsonfield.py:TestQuerying.test_isnull_key\",\"confidence\":0.63,\"confidence_reason\":\"Assertion should switch from value__a to value__j to ensure JSON null values don’t satisfy isnull=True, guarding the fix.\"}],\"raw_output_loc\":[\"Issue repro: tests/model_fields/test_jsonfield.py:585; KeyTransformIsNull definition: django/db/models/fields/json.py:366\"]}"
+  ],
+  "found_files": [
+    "django/db/models/fields/json.py",
+    "tests/model_fields/test_jsonfield.py",
+    "django/db/models/lookups.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/json.py:KeyTransformIsNull",
+    "django/db/models/fields/json.py:HasKey",
+    "tests/model_fields/test_jsonfield.py:TestQuerying"
+  ],
+  "found_entities": [
+    "django/db/models/fields/json.py:as_sqlite",
+    "django/db/models/fields/json.py:as_oracle",
+    "tests/model_fields/test_jsonfield.py:test_isnull_key"
+  ]
+}

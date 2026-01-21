@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/axes/_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/axis.py:_set_lim",
+      "confidence": 0.9,
+      "confidence_reason": "Loops over shared axes and calls other._axis_map[name]._set_lim(... emit=False); this is precisely where sibling callbacks get suppressed, so fix likely central here."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:set_xlim",
+      "confidence": 0.74,
+      "confidence_reason": "Delegates to Axis._set_lim and controls the emit argument; changes to when callbacks run may require alterations in this setter."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:sharex",
+      "confidence": 0.58,
+      "confidence_reason": "Sets up shared axes and invokes set_xlim on siblings with emit=False; might need to adjust how callbacks propagate once the bug is addressed."
+    }
+  ],
+  "raw_output_loc": [
+    "Axis._set_lim snippet shows emit-conditioned callback and sibling update logic causing the reported behavior: lib/matplotlib/axis.py:1179-1225"
+  ],
+  "found_entities": [
+    "lib/matplotlib/axis.py:_set_lim",
+    "lib/matplotlib/axes/_base.py:set_xlim",
+    "lib/matplotlib/axes/_base.py:sharex",
+    "lib/matplotlib/axis.py:Axis",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_axes.py:Axes"
+  ]
+}

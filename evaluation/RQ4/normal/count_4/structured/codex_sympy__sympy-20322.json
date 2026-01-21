@@ -1,0 +1,41 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/core/sympify.py"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.78,
+      "confidence_reason": "The method rewrites subtraction into Add(...,-1*right) with evaluate=False and denests Add/Mul. For nested calls like ceiling(...) the current logic leaks the constant term outside; adjusting this visit logic should restore correct grouping."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.62,
+      "confidence_reason": "This helper drives the AST rewrite when evaluate=False is requested; guarding which subexpressions get transformed or how they are wrapped would stop arguments from being torn out of ceiling."
+    },
+    {
+      "path": "sympy/core/sympify.py:sympify",
+      "confidence": 0.47,
+      "confidence_reason": "sympify() is the user-facing API that applies the evaluateFalse transformer; coordinating any changes (or adding safeguards/tests here) ensures sympify('4*ceiling(...)', evaluate=False) no longer produces different math than evaluate=True."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro: parse_expr('ceiling(x/4 - 3/4)', evaluate=False) -> ceiling(x/4) - 3/4, showing subtraction escaped the ceiling."
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/core/sympify.py:sympify",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/sympy_parser.py:parse_expr"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/migrations/serializer.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/migrations/serializer.py:ModelFieldSerializer",
+    "django/db/migrations/serializer.py:ModelManagerSerializer",
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+    "django/db/migrations/serializer.py:ModelFieldSerializer.serialize"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+      "confidence": 0.82,
+      "confidence_reason": "This helper currently splits the `path` at the last dot which truncates `Outer.Inner` into `Outer`; it needs logic aware of `__qualname__` or similar to keep nested class names intact."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+      "confidence": 0.72,
+      "confidence_reason": "It calls `_serialize_path()` and could be extended to pass the originating object/class so the helper can determine the correct module/qualname boundary."
+    },
+    {
+      "path": "django/db/migrations/serializer.py:ModelFieldSerializer.serialize",
+      "confidence": 0.66,
+      "confidence_reason": "This method obtains `(name, path, args, kwargs)` from `Field.deconstruct()` and immediately delegates to `serialize_deconstructed()`; adjusting what it passes (e.g., the field class) would allow nested paths to be preserved."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduced by examining `django/db/migrations/serializer.py` via sed at lines 1-220 and 200-340."
+  ],
+  "found_entities": [
+    "django/db/migrations/serializer.py:DeconstructableSerializer._serialize_path",
+    "django/db/migrations/serializer.py:DeconstructableSerializer.serialize_deconstructed",
+    "django/db/migrations/serializer.py:ModelFieldSerializer.serialize",
+    "django/db/migrations/serializer.py:DeconstructableSerializer",
+    "django/db/migrations/serializer.py:ModelFieldSerializer",
+    "django/db/migrations/serializer.py:ModelManagerSerializer"
+  ]
+}

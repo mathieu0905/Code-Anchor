@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/concrete/summations.py",
+    "sympy/concrete/delta.py",
+    "sympy/functions/elementary/piecewise.py"
+  ],
+  "found_modules": [
+    "sympy/concrete/summations.py:Sum",
+    "sympy/concrete/delta.py:delta",
+    "sympy/functions/elementary/piecewise.py:Piecewise",
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/functions/elementary/piecewise.py:Piecewise._eval_simplify"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/concrete/delta.py:deltasummation",
+      "confidence": 0.72,
+      "confidence_reason": "This function computes Sum(KroneckerDelta(...), limit) and emits the Piecewise result seen in the bug; it should better account for subsequent limits (e.g., allow repeated elimination without reverting to zero)."
+    },
+    {
+      "path": "sympy/concrete/summations.py:eval_sum",
+      "confidence": 0.78,
+      "confidence_reason": "eval_sum decides when to call deltasummation and how to deal with Piecewise terms; augmenting it to recognize that the Piecewise condition matches the outer limits would make the overall sum return n."
+    },
+    {
+      "path": "sympy/functions/elementary/piecewise.py:Piecewise._eval_simplify",
+      "confidence": 0.54,
+      "confidence_reason": "Simplifying the inner Piecewise so that the condition collapses to True under the same summation bounds is necessary for the outer Sum to see a constant 1 and produce n."
+    }
+  ],
+  "raw_output_loc": [
+    "python - <<'PY' ... Sum(Sum(KroneckerDelta(i, j), (i, 0, n-1)), (j, 0, n-1)).doit() -> Sum(Piecewise((1, (j >= 0) & (j <= n - 1)), (0, True)), (j, 0, n - 1))"
+  ],
+  "found_entities": [
+    "sympy/concrete/delta.py:deltasummation",
+    "sympy/concrete/summations.py:eval_sum",
+    "sympy/functions/elementary/piecewise.py:Piecewise._eval_simplify",
+    "sympy/concrete/summations.py:Sum",
+    "sympy/concrete/delta.py:delta",
+    "sympy/functions/elementary/piecewise.py:Piecewise"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/message.py:forbid_multi_line_headers",
+    "django/core/mail/utils.py:CachedDnsName",
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.86,
+      "confidence_reason": "Line ~320 sets msg['Message-ID']=make_msgid(domain=DNS_NAME); this is the precise code path that needs punycode conversion before header creation."
+    },
+    {
+      "path": "django/core/mail/message.py:forbid_multi_line_headers",
+      "confidence": 0.69,
+      "confidence_reason": "The stack trace shows the crash inside this function when Message-ID contains non-ASCII; the fix must ensure inputs here are ASCII-safe."
+    },
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.6,
+      "confidence_reason": "Produces DNS_NAME by calling socket.getfqdn(); converting or re-converting to punycode at this stage would prevent Unicode from propagating into make_msgid."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/message.py:forbid_multi_line_headers",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName"
+  ]
+}

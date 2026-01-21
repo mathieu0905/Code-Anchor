@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "doc/en/tmpdir.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user",
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+      "confidence": 0.72,
+      "confidence_reason": "This method constructs rootdir = temproot.joinpath(f\"pytest-of-{user}\"); adding character filtering or normalization before mkdir will stop FileNotFoundError when usernames include '\\\\' or other illegal characters."
+    },
+    {
+      "path": "src/_pytest/tmpdir.py:get_user",
+      "confidence": 0.64,
+      "confidence_reason": "Currently returns getpass.getuser() verbatim and needs to normalize/replace illegal path characters (\\, /, :, etc.) or fall back to a safe placeholder to avoid invalid basetemp paths."
+    },
+    {
+      "path": "testing/test_tmpdir.py:test_get_user",
+      "confidence": 0.35,
+      "confidence_reason": "Updating or complementing this test to simulate a domain-style username will verify that get_user or getbasetemp sanitizes disallowed characters correctly on Windows."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:TempPathFactory.getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_get_user",
+    "src/_pytest/tmpdir.py:TempPathFactory"
+  ]
+}

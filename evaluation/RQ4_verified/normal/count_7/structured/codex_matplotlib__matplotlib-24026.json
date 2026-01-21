@@ -1,0 +1,38 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/tests/test_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.86,
+      "confidence_reason": "Contains the problematic `axes.set_prop_cycle(color=colors)` block that prohibits cycle references and alters the axes cycler; direct fix occurs here."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.55,
+      "confidence_reason": "Exposes stackplot to users; must remain compatible with any change to color handling (e.g., by documenting behavior or ensuring preprocessing doesn’t reintroduce cycler changes)."
+    },
+    {
+      "path": "lib/matplotlib/tests/test_axes.py:test_stackplot",
+      "confidence": 0.4,
+      "confidence_reason": "Needs to validate the corrected behavior (CN colors accepted, axes cycle unaffected), ensuring regression coverage for the reported issue."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/tests/test_axes.py:test_stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/importer.py",
+    "sphinx/ext/autodoc/directive.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter",
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+      "confidence": 0.76,
+      "confidence_reason": "Lines 894‑912 look up attr_docs only under key ('.'.join(self.objpath[:-1]), self.objpath[-1]); for inherited attributes the base class’s qualname is different, so autodoc never pulls the cached comment."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.71,
+      "confidence_reason": "Lines 992‑1066 similarly gate attribute detection on (namespace, membername) in attr_docs where namespace is '.'.join(self.objpath); inherited members therefore fail the attribute test and are filtered out despite having docstrings."
+    },
+    {
+      "path": "sphinx/ext/autodoc/importer.py:get_class_members",
+      "confidence": 0.46,
+      "confidence_reason": "The helper (lines 335‑377) walks the MRO but only attaches analyzer attr_docs when ns == qualname of the currently inspected class; when called for a derived class via objpath, it never considers the base-class namespace that actually contains the cached docstring."
+    }
+  ],
+  "raw_output_loc": [
+    "sphinx/ext/autodoc/__init__.py:894-912",
+    "sphinx/ext/autodoc/__init__.py:992-1085",
+    "sphinx/ext/autodoc/importer.py:271-377"
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:Documenter.add_content",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/importer.py:get_class_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/__init__.py:AttributeDocumenter"
+  ]
+}

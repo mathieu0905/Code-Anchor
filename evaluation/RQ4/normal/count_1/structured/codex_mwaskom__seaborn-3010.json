@@ -1,0 +1,33 @@
+{
+  "status": "done",
+  "found_files": [
+    "seaborn/_stats/regression.py",
+    "tests/_stats/test_regression.py",
+    "seaborn/_core/plot.py"
+  ],
+  "found_modules": [
+    "seaborn/_stats/regression.py:PolyFit",
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit._fit_predict",
+      "confidence": 0.9,
+      "confidence_reason": "The failing line is inside this method; it should sanitize x/y before calling numpy.polyfit."
+    },
+    {
+      "path": "seaborn/_stats/regression.py:PolyFit.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "Determines how data batches are sent into _fit_predict; may need to enforce NA filtering per group."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproducer hits seaborn/_stats/regression.py line inside PolyFit._fit_predict."
+  ],
+  "found_entities": [
+    "seaborn/_stats/regression.py:PolyFit._fit_predict",
+    "seaborn/_stats/regression.py:PolyFit.__call__",
+    "seaborn/_stats/regression.py:PolyFit"
+  ]
+}

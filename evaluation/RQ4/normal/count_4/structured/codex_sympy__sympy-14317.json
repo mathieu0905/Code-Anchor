@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/latex.py",
+    "sympy/polys/polytools.py",
+    "sympy/polys/polyutils.py"
+  ],
+  "found_modules": [
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/polys/polyutils.py:module",
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/polys/polyutils.py:expr_from_dict"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/latex.py:LatexPrinter._print_Poly",
+      "confidence": 0.73,
+      "confidence_reason": "Currently builds the latex text with `poly.as_expr()` so it inherits the default Add ordering; mirroring the logic from `StrPrinter._print_Poly` (iterating `poly.terms()` before formatting) would restore the expected monomial order."
+    },
+    {
+      "path": "sympy/polys/polytools.py:Poly.as_expr",
+      "confidence": 0.55,
+      "confidence_reason": "This method converts Poly to an Add via `basic_from_dict` without preserving degree order; having it iterate through `poly.terms(order=...)` before constructing the Add would automatically feed a correctly ordered expression to every printer."
+    },
+    {
+      "path": "sympy/polys/polyutils.py:expr_from_dict",
+      "confidence": 0.36,
+      "confidence_reason": "`expr_from_dict` currently loops over `rep.items()` so the resulting Add follows dict order; sorting the `(monom, coeff)` pairs here (e.g., using `monomial_key`/`Poly.terms`) would keep monomials in the natural descending order for all consumers, including latex."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/latex.py:LatexPrinter._print_Poly",
+    "sympy/polys/polytools.py:Poly.as_expr",
+    "sympy/polys/polyutils.py:expr_from_dict",
+    "sympy/printing/latex.py:LatexPrinter",
+    "sympy/polys/polytools.py:Poly",
+    "sympy/polys/polyutils.py:module"
+  ]
+}

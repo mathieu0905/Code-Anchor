@@ -1,0 +1,26 @@
+{
+  "status": "done",
+  "found_files": [
+    "sklearn/model_selection/_split.py"
+  ],
+  "found_modules": [
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold",
+    "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__"
+  ],
+  "found_functions": [
+    {
+      "path": "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__",
+      "confidence": 0.67,
+      "confidence_reason": "Provides the expected repr via _build_repr; repeated splitters currently do not use this implementation, so referencing or invoking it is central to the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sklearn/model_selection/_split.py:BaseCrossValidator.__repr__",
+    "sklearn/model_selection/_split.py:_RepeatedSplits",
+    "sklearn/model_selection/_split.py:RepeatedKFold",
+    "sklearn/model_selection/_split.py:RepeatedStratifiedKFold"
+  ]
+}

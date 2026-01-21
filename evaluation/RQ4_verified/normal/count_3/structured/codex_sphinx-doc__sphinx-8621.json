@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sphinx/builders/html/transforms.py\",\"confidence\":0.9,\"confidence_reason\":\"Contains the KeyboardTransform post-transform (lines 20‑60) whose regex r'(-|\\\\+|\\\\^|\\\\s+)' naively splits :kbd: content and creates empty <kbd> nodes whenever -, +, or ^ appear as keys, matching the reported HTML output.\"},{\"path\":\"tests/test_markup.py\",\"confidence\":0.63,\"confidence_reason\":\"Holds the parameterized inline-markup regression tests (lines 200‑300) that currently only cover ordinary :kbd: sequences; new cases for '-', '+', and 'Shift-+' need to be added here to lock in the fix.\"},{\"path\":\"tests/test_build_html.py\",\"confidence\":0.42,\"confidence_reason\":\"The builder integration test for markup.html (e.g. assertions around line 190) inspects :kbd: output; expectations will need to change once the transform stops emitting blank keys.\"],\"found_modules\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform\",\"confidence\":0.9,\"confidence_reason\":\"This class drives the :kbd: rewriting for HTML builders and must learn to distinguish separators from literal keys so '-' or '+' keystrokes render correctly.\"},{\"path\":\"tests/test_markup.py:test_inline\",\"confidence\":0.58,\"confidence_reason\":\"The @pytest.mark.parametrize block feeding test_inline defines the expected HTML for :kbd: role usages; updating it with the new cases will ensure the bug stays fixed.\"},{\"path\":\"tests/test_build_html.py:test_html4_output\",\"confidence\":0.41,\"confidence_reason\":\"This integration test inspects the rendered markup.html sample and includes checks for inline roles like :kbd:, so it likely needs its assertions refreshed after the transform change.\"],\"found_functions\":[{\"path\":\"sphinx/builders/html/transforms.py:KeyboardTransform.run\",\"confidence\":0.91,\"confidence_reason\":\"run() currently splits the Text child using the broad separator regex without context, directly yielding the erroneous nested structure seen in the bug report; it should implement smarter tokenization/escaping.\"},{\"path\":\"tests/test_markup.py:test_inline\",\"confidence\":0.55,\"confidence_reason\":\"test_inline drives the HTML/Latex expectation table for inline roles and must gain scenarios covering :kbd:`-`, :kbd:`+`, and :kbd:`Shift-+` to verify the transform fix.\"},{\"path\":\"tests/test_build_html.py:test_html4_output\",\"confidence\":0.4,\"confidence_reason\":\"This test loads the built markup.html and checks elements like .//li/p/kbd (lines ~200); its expectations will change when :kbd: sequences stop creating empty inner <kbd> nodes.\"],\"raw_output_loc\":[\"sphinx/builders/html/transforms.py:22-55 – KeyboardTransform currently splits :kbd: content on -,+,^, producing blank literal children for bare separators.\",\"tests/test_markup.py:237-267 – Existing :kbd: test cases that expect the current broken HTML need to be updated/extended.\",\"tests/test_build_html.py:188-212 – markup.html assertions include .//li/p/kbd checks that rely on the current transform output.\"]}"
+  ],
+  "found_files": [
+    "sphinx/builders/html/transforms.py",
+    "tests/test_markup.py",
+    "tests/test_build_html.py"
+  ],
+  "found_modules": [
+    "sphinx/builders/html/transforms.py:KeyboardTransform",
+    "tests/test_markup.py:test_inline",
+    "tests/test_build_html.py:test_html4_output"
+  ],
+  "found_entities": [
+    "sphinx/builders/html/transforms.py:run",
+    "tests/test_markup.py:test_inline",
+    "tests/test_build_html.py:test_html4_output"
+  ]
+}

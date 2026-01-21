@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/contrib/admin/options.py",
+    "django/contrib/admin/helpers.py",
+    "tests/admin_inlines/tests.py"
+  ],
+  "found_modules": [
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions",
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+      "confidence": 0.72,
+      "confidence_reason": "This helper chooses which related model’s perms govern auto-created through models; an incorrect target (e.g., requiring perms on the non-parent side) would allow edits for users with only view rights."
+    },
+    {
+      "path": "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+      "confidence": 0.67,
+      "confidence_reason": "Enforces that inline formsets are disabled when the parent model isn’t editable; any gap here would let view-only users keep add/delete rows visible."
+    },
+    {
+      "path": "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+      "confidence": 0.59,
+      "confidence_reason": "Iterates through existing/extra inline forms and respects has_add_permission/has_change_permission; failing to gate extra forms is exactly how view-only users can still add/remove."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "django/contrib/admin/options.py:InlineModelAdmin._has_any_perms_for_target_model",
+    "django/contrib/admin/options.py:ModelAdmin.get_inline_formsets",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet.__iter__",
+    "django/contrib/admin/options.py:InlineModelAdmin",
+    "django/contrib/admin/options.py:ModelAdmin",
+    "django/contrib/admin/helpers.py:InlineAdminFormSet",
+    "tests/admin_inlines/tests.py:TestInlinePermissions"
+  ]
+}

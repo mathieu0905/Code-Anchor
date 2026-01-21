@@ -1,0 +1,53 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/servers/basehttp.py",
+    "django/test/testcases.py",
+    "tests/servers/test_liveserverthread.py"
+  ],
+  "found_modules": [
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "django/test/testcases.py:LiveServerTestCase",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest",
+    "django/test/testcases.py:LiveServerThread.run",
+    "django/test/testcases.py:LiveServerThread.terminate",
+    "django/test/testcases.py:LiveServerTestCase._tearDownClassInternal",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections"
+  ],
+  "found_functions": [
+    {
+      "path": "django/test/testcases.py:LiveServerThread.run",
+      "confidence": 0.74,
+      "confidence_reason": "run() initializes the ThreadedWSGIServer and currently only calls connections.close_all() for the server thread; it needs to ensure that worker threads (spawned by ThreadedWSGIServer) also close their database connections before the server stops."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerThread.terminate",
+      "confidence": 0.68,
+      "confidence_reason": "terminate() (lines 1523-1528) merely calls shutdown()/server_close(); to fix the race it likely must wait until ThreadedWSGIServer has joined worker threads or otherwise coordinate their completion."
+    },
+    {
+      "path": "django/test/testcases.py:LiveServerTestCase._tearDownClassInternal",
+      "confidence": 0.62,
+      "confidence_reason": "This teardown hook (lines 1592-1601) calls server_thread.terminate() and immediately decrements thread sharing; any new logic to ensure that no worker threads are still using the DB must be inserted here."
+    },
+    {
+      "path": "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+      "confidence": 0.44,
+      "confidence_reason": "This test currently asserts closure for a single connection but doesn’t exercise the threaded server; extending it to create concurrent requests would capture the reported regression and drive the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Python’s socketserver.ThreadingMixIn (see stdlib source) shows daemon_threads=True prevents server_close() from waiting for worker threads, tying the issue directly to ThreadedWSGIServer’s configuration."
+  ],
+  "found_entities": [
+    "django/test/testcases.py:LiveServerThread.run",
+    "django/test/testcases.py:LiveServerThread.terminate",
+    "django/test/testcases.py:LiveServerTestCase._tearDownClassInternal",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest.test_closes_connections",
+    "django/core/servers/basehttp.py:ThreadedWSGIServer",
+    "django/test/testcases.py:LiveServerThread",
+    "django/test/testcases.py:LiveServerTestCase",
+    "tests/servers/test_liveserverthread.py:LiveServerThreadTest"
+  ]
+}

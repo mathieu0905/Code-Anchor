@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/typing.py",
+    "tests/test_domain_py.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/util/typing.py:restify",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.78,
+      "confidence_reason": "During signature parsing every `nodes.Text` item (including literal constants) is turned into `type_to_xref`, so Literal arguments become nitpicky references; this function must stop wrapping literal values into xrefs."
+    },
+    {
+      "path": "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+      "confidence": 0.66,
+      "confidence_reason": "For doc fields and autodoc-injected type strings, this method tokenizes `Literal[...]` and sends each piece through `make_xref`; it needs to detect when it is inside a Literal literal clause and emit raw text instead."
+    },
+    {
+      "path": "sphinx/domains/python.py:type_to_xref",
+      "confidence": 0.52,
+      "confidence_reason": "Controls the creation of `pending_xref` nodes for annotation bits; extending it to skip or downgrade literal values (True/False/numbers/strings) would directly remove the stray `py:class` lookups that trigger nitpick errors."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:PyXrefMixin.make_xrefs",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/domains/python.py:PyXrefMixin",
+    "sphinx/util/typing.py:restify"
+  ]
+}

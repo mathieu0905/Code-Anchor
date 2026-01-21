@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mul.py",
+    "sympy/functions/elementary/integers.py",
+    "sympy/parsing/sympy_parser.py",
+    "sympy/simplify/radsimp.py"
+  ],
+  "found_modules": [
+    "sympy/core/mul.py:Mul",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/core/mul.py:_eval_is_integer",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mul.py:_eval_is_integer",
+      "confidence": 0.85,
+      "confidence_reason": "Direct inspection showed this method returns True for `Mul(-1, Mul(3, Pow(4,-1)), evaluate=False)` because it trusts `fraction(..., exact=True)` to provide an integer numerator; fixing the guard here would keep the ceiling argument intact."
+    },
+    {
+      "path": "sympy/functions/elementary/integers.py:RoundFunction.eval",
+      "confidence": 0.73,
+      "confidence_reason": "This method iterates over `Add.make_args(arg)` and adds terms with `t.is_integer` to `ipart`, which for the bugged input moves `-3/4` outside the `ceiling`; updating it to double-check the term is really an integer would restore consistent simplification."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.55,
+      "confidence_reason": "In the evaluate=False path subtraction is turned into `Add(left, Mul(-1,right))` without flattening, leaving nested unevaluated products that later defeat `_eval_is_integer`; adjusting this visitor keeps the parse tree from triggering the bug."
+    }
+  ],
+  "raw_output_loc": [
+    "Reproduced locally via `python - <<'PY' ... sympy.sympify(\"4*ceiling(x/4 - 3/4)\", evaluate=False)` which immediately yielded `4*(ceiling(x/4) + (-1)*3*1/4)` while the evaluate=True path stayed at `4*ceiling(x/4 - 3/4)`; inspecting `_eval_is_integer` and `fraction` on `Mul(-1, Mul(3, Pow(4,-1)))` showed the false integer classification."
+  ],
+  "found_entities": [
+    "sympy/core/mul.py:_eval_is_integer",
+    "sympy/functions/elementary/integers.py:RoundFunction.eval",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/core/mul.py:Mul",
+    "sympy/functions/elementary/integers.py:RoundFunction",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/expr.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/expr.py:Expr",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod._eval_is_integer",
+    "sympy/core/expr.py:Expr.__mod__"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.94,
+      "confidence_reason": "Eval’s inner heuristics (lines 34-75) decide when to immediately return Zero; it needs to check q.is_integer (or similar) before simplifying Mod(q**n, q), so this function is the primary fix location."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod._eval_is_integer",
+      "confidence": 0.55,
+      "confidence_reason": "Once Mod reduction is restricted to integer divisors, the logic determining when a Mod expression is known integer must remain consistent with the new assumption checks, so this helper likely needs review."
+    },
+    {
+      "path": "sympy/core/expr.py:Expr.__mod__",
+      "confidence": 0.41,
+      "confidence_reason": "The operator overload (lines 170-178) funnels expressions into Mod; ensuring no other shortcut besides Mod.eval triggers the incorrect simplification helps guarantee the fix works for all Expr subclasses."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/mod.py:34-75 describes the zero-return heuristic that currently ignores whether q (and the Pow base) are integer.",
+    "sympy/core/tests/test_arit.py:1500-1595 enumerates Mod regression tests; add a case covering Mod(x**2, x) with non-integer substitutions here."
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod._eval_is_integer",
+    "sympy/core/expr.py:Expr.__mod__",
+    "sympy/core/mod.py:Mod",
+    "sympy/core/expr.py:Expr"
+  ]
+}

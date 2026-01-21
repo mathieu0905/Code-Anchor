@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/core/sympify.py\",\"confidence\":0.94,\"confidence_reason\":\"The crashing helper `kernS` is defined here; reviewing the control flow shows `kern` only assigned inside the `' ' in s` branch yet used unconditionally later, explaining the UnboundLocalError seen when passing strings with no spaces.\"},{\"path\":\"sympy/core/tests/test_sympify.py\",\"confidence\":0.68,\"confidence_reason\":\"Contains `test_kernS`; needs an added regression that covers inputs like \\\"(2*x)/(x-1)\\\" to verify the fix and prevent regressions.\"},{\"path\":\"sympy/core/__init__.py\",\"confidence\":0.32,\"confidence_reason\":\"Exports convenience APIs such as `kernS`; if the fix tweaks behavior or signatures, this re-export (and any related documentation) may require verification even though it's less likely to change.\"],\"found_modules\":[{\"path\":\"sympy/core/sympify.py:kernS\",\"confidence\":0.95,\"confidence_reason\":\"This module-level helper embodies the buggy logic; `kern` should be initialized even when no spaces exist before it is referenced later.\"},{\"path\":\"sympy/core/sympify.py:kernS._clear\",\"confidence\":0.56,\"confidence_reason\":\"Nested helper that removes the injected sentinel Symbol; once `kern` handling changes, its substitution map and cleanup behavior should be checked to ensure the sentinel is still removed safely.\"},{\"path\":\"sympy/core/tests/test_sympify.py:test_kernS\",\"confidence\":0.74,\"confidence_reason\":\"Regression tests covering `kernS` live here; adding a case without spaces will confirm the corrected control flow and catch future regressions.\"],\"found_functions\":[{\"path\":\"sympy/core/sympify.py:kernS\",\"confidence\":0.95,\"confidence_reason\":\"Root cause is the unconditional `hit = kern in s` despite `kern` only being defined when spaces exist; adjusting initialization or guarding this use belongs directly in this function.\"},{\"path\":\"sympy/core/sympify.py:kernS._clear\",\"confidence\":0.53,\"confidence_reason\":\"Substitutes the sentinel Symbol introduced by `kernS`; ensuring it still knows which sentinel to remove after fixing `kern` creation keeps the post-processing consistent.\"},{\"path\":\"sympy/core/tests/test_sympify.py:test_kernS\",\"confidence\":0.74,\"confidence_reason\":\"Needs an additional assertion simulating strings like \\\"(2*x)/(x-1)\\\" to reproduce the UnboundLocalError and verify the fix.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "sympy/core/sympify.py",
+    "sympy/core/tests/test_sympify.py",
+    "sympy/core/__init__.py"
+  ],
+  "found_modules": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:_clear",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ],
+  "found_entities": [
+    "sympy/core/sympify.py:kernS",
+    "sympy/core/sympify.py:_clear",
+    "sympy/core/tests/test_sympify.py:test_kernS"
+  ]
+}

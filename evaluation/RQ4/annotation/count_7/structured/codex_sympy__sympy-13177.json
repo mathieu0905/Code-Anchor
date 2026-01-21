@@ -1,0 +1,46 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/core/mod.py",
+    "sympy/core/tests/test_arit.py",
+    "sympy/core/tests/test_assumptions.py"
+  ],
+  "found_modules": [
+    "sympy/core/mod.py:Mod",
+    "sympy/core/tests/test_arit.py:<module>",
+    "sympy/core/tests/test_assumptions.py:<module>",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/tests/test_arit.py:test_Mod"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.92,
+      "confidence_reason": "Main evaluation hook; condition at lines 79‑84 simplifies p=q**n without checking q.is_integer, so fix needs to adjust this method."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval.doit",
+      "confidence": 0.78,
+      "confidence_reason": "Helper nested inside eval that performs numeric reductions and the problematic pow/divisor shortcut; guard for integer divisors must be inserted here."
+    },
+    {
+      "path": "sympy/core/tests/test_arit.py:test_Mod",
+      "confidence": 0.7,
+      "confidence_reason": "Existing regression test validates Mod simplifications; adding a case for Mod(x**2, x) preventing premature zero simplification fits in this function."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/core/mod.py:79-84 shows zero-return branch lacking q.is_integer check.",
+    "sympy/core/tests/test_arit.py:1877-1985 enumerates Mod regression cases needing a new non-integer base test.",
+    "sympy/core/tests/test_assumptions.py:1318-1324 deals with Mod assumptions and may require adjustments to cover the integer prerequisite."
+  ],
+  "found_entities": [
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/mod.py:Mod.eval.doit",
+    "sympy/core/tests/test_arit.py:test_Mod",
+    "sympy/core/mod.py:Mod",
+    "sympy/core/tests/test_arit.py:<module>",
+    "sympy/core/tests/test_assumptions.py:<module>"
+  ]
+}

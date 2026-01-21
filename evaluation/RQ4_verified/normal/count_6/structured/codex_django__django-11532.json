@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/mail/message.py",
+    "django/core/mail/utils.py",
+    "tests/mail/tests.py"
+  ],
+  "found_modules": [
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests",
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "tests/mail/tests.py:MailTests.test_unicode_dns"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/mail/message.py:EmailMessage.message",
+      "confidence": 0.72,
+      "confidence_reason": "Line ~259 sets msg['Message-ID'] = make_msgid(domain=DNS_NAME); here we should convert DNS_NAME to its IDNA form before assigning to avoid encoding errors."
+    },
+    {
+      "path": "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+      "confidence": 0.57,
+      "confidence_reason": "This method currently returns socket.getfqdn() verbatim; adjusting it (or __str__) to encode/decode via 'idna' would ensure all consumers, including make_msgid, get an ASCII-safe hostname."
+    },
+    {
+      "path": "tests/mail/tests.py:MailTests.test_unicode_dns",
+      "confidence": 0.39,
+      "confidence_reason": "The issue description proposes a new test that patches DNS_NAME to a Unicode string and asserts Message-ID contains the punycoded form; this test method needs to be added under MailTests."
+    }
+  ],
+  "raw_output_loc": [
+    "Traceback references django/core/mail/message.py lines 157 and 260, confirming the failure occurs when EmailMessage.message() builds the Message-ID header using DNS_NAME."
+  ],
+  "found_entities": [
+    "django/core/mail/message.py:EmailMessage.message",
+    "django/core/mail/utils.py:CachedDnsName.get_fqdn",
+    "tests/mail/tests.py:MailTests.test_unicode_dns",
+    "django/core/mail/message.py:EmailMessage",
+    "django/core/mail/utils.py:CachedDnsName",
+    "tests/mail/tests.py:MailTests"
+  ]
+}

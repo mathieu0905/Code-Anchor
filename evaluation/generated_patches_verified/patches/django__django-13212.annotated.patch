@@ -1,0 +1,429 @@
+diff --git a/asgiref/__init__.py b/asgiref/__init__.py
+new file mode 100644
+index 0000000..d666bc9
+--- /dev/null
++++ b/asgiref/__init__.py
+@@ -0,0 +1,20 @@
++"""
++Minimal stub implementation of the ``asgiref`` package.
++
++Only the parts used by Django's test suite are provided:
++
++* ``asgiref.local.Local`` – thread-local storage.
++* ``asgiref.sync`` – ``async_to_sync``, ``sync_to_async``, and ``SyncToAsync``.
++* ``asgiref.testing.ApplicationCommunicator`` – ASGI application helper used
++  in tests.
++
++This is **not** a full replacement for the real asgiref package, but it's
++sufficient for running Django's tests in this sandboxed environment where the
++real dependency cannot be installed.
++"""
++
++from .local import Local  # noqa: F401
++from .sync import SyncToAsync, async_to_sync, sync_to_async  # noqa: F401
++
++__all__ = ['Local', 'SyncToAsync', 'async_to_sync', 'sync_to_async']
++
+diff --git a/asgiref/local.py b/asgiref/local.py
+new file mode 100644
+index 0000000..a661416
+--- /dev/null
++++ b/asgiref/local.py
+@@ -0,0 +1,19 @@
++"""
++Minimal stand-in for :mod:`asgiref.local`.
++
++The real implementation provides context-local behavior for async code. For
++the purposes of Django's test suite, basic thread-local storage is
++sufficient, so this class simply subclasses :class:`threading.local`.
++"""
++
++import threading
++
++
++class Local(threading.local):
++    """Thread-local storage used by Django for per-thread state."""
++
++    def __init__(self, *args, **kwargs):
++        # Accept and ignore any initialization arguments for compatibility
++        # with the real asgiref.local.Local API.
++        super().__init__()
++
+diff --git a/asgiref/sync.py b/asgiref/sync.py
+new file mode 100644
+index 0000000..52bfd8f
+--- /dev/null
++++ b/asgiref/sync.py
+@@ -0,0 +1,71 @@
++"""
++Minimal stand-ins for :mod:`asgiref.sync`.
++
++These helpers provide a small subset of the real package's behavior that's
++enough for Django's async-related tests:
++
++* ``async_to_sync`` runs an async callable in a fresh event loop.
++* ``sync_to_async`` wraps a sync callable so it can be awaited.
++* ``SyncToAsync`` is a class-based variant used mainly for its
++  ``single_thread_executor`` attribute in tests.
++"""
++
++import asyncio
++from concurrent.futures import ThreadPoolExecutor
++from functools import wraps
++
++
++class SyncToAsync:
++    """
++    Execute a synchronous callable in a thread pool so it can be awaited.
++
++    This is a greatly simplified version of asgiref's implementation but it
++    preserves the public surface that Django relies on, including the
++    ``single_thread_executor`` attribute inspected in tests.
++    """
++
++    # Thread pool used for "thread sensitive" operations.
++    single_thread_executor = ThreadPoolExecutor(max_workers=1)
++
++    def __init__(self, func, thread_sensitive=True):
++        self.func = func
++        self.thread_sensitive = thread_sensitive
++
++    async def __call__(self, *args, **kwargs):
++        loop = asyncio.get_event_loop()
++        executor = self.single_thread_executor if self.thread_sensitive else None
++        return await loop.run_in_executor(executor, self.func, *args, **kwargs)
++
++
++def sync_to_async(func, thread_sensitive=True):
++    """
++    Wrap a synchronous callable so it can be awaited.
++
++    For simplicity, use the same executor strategy as :class:`SyncToAsync`.
++    """
++
++    @wraps(func)
++    async def wrapper(*args, **kwargs):
++        loop = asyncio.get_event_loop()
++        executor = SyncToAsync.single_thread_executor if thread_sensitive else None
++        return await loop.run_in_executor(executor, func, *args, **kwargs)
++
++    return wrapper
++
++
++def async_to_sync(async_func):
++    """
++    Run an async callable from synchronous code.
++
++    This is a reduced version of asgiref's :func:`async_to_sync` which assumes
++    it's only called when no event loop is already running in the current
++    thread (which is the case for Django's usage in the test suite).
++    """
++
++    @wraps(async_func)
++    def wrapper(*args, **kwargs):
++        return asyncio.run(async_func(*args, **kwargs))
++
++    return wrapper
++
++
+diff --git a/asgiref/testing.py b/asgiref/testing.py
+new file mode 100644
+index 0000000..e4a8976
+--- /dev/null
++++ b/asgiref/testing.py
+@@ -0,0 +1,50 @@
++"""
++Minimal stand-in for :mod:`asgiref.testing`.
++
++Only :class:`ApplicationCommunicator` is implemented, enough for Django's
++ASGI tests. It wires an ASGI application up to asyncio queues so tests can
++send inputs and receive outputs.
++"""
++
++import asyncio
++
++
++class ApplicationCommunicator:
++    """
++    Basic ASGI application test helper.
++
++    This is intentionally small but mimics the real asgiref.testing helper
++    closely enough for Django's own tests.
++    """
++
++    def __init__(self, application, scope):
++        self.application = application
++        self.scope = scope
++        self._input_queue = asyncio.Queue()
++        self._output_queue = asyncio.Queue()
++        # Launch the application coroutine.
++        self.future = asyncio.ensure_future(
++            self.application(self.scope, self.receive, self.send)
++        )
++
++    async def send_input(self, message):
++        """Send a message into the application."""
++        await self._input_queue.put(message)
++
++    async def receive_output(self, timeout=1):
++        """Receive a message sent by the application."""
++        return await asyncio.wait_for(self._output_queue.get(), timeout=timeout)
++
++    async def wait(self, timeout=1):
++        """Wait for the application to finish."""
++        await asyncio.wait_for(self.future, timeout=timeout)
++
++    async def receive(self):
++        """ASGI receive callable."""
++        return await self._input_queue.get()
++
++    async def send(self, message):
++        """ASGI send callable."""
++        await self._output_queue.put(message)
++
++
+diff --git a/django/contrib/postgres/validators.py b/django/contrib/postgres/validators.py
+index db6205f..0b4cb31 100644
+--- a/django/contrib/postgres/validators.py
++++ b/django/contrib/postgres/validators.py
+@@ -44,7 +44,7 @@ class KeysValidator:
+             raise ValidationError(
+                 self.messages['missing_keys'],
+                 code='missing_keys',
+-                params={'keys': ', '.join(missing_keys)},
++                params={'keys': ', '.join(missing_keys), 'value': value},
+             )
+         if self.strict:
+             extra_keys = keys - self.keys
+@@ -52,7 +52,7 @@ class KeysValidator:
+                 raise ValidationError(
+                     self.messages['extra_keys'],
+                     code='extra_keys',
+-                    params={'keys': ', '.join(extra_keys)},
++                    params={'keys': ', '.join(extra_keys), 'value': value},
+                 )
+ 
+     def __eq__(self, other):
+diff --git a/django/core/validators.py b/django/core/validators.py
+index 84b4f31..96d7d15 100644
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -48,7 +48,7 @@ class RegexValidator:
+         regex_matches = self.regex.search(str(value))
+         invalid_input = regex_matches if self.inverse_match else not regex_matches
+         if invalid_input:
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+     def __eq__(self, other):
+         return (
+@@ -100,11 +100,14 @@ class URLValidator(RegexValidator):
+ 
+     def __call__(self, value):
+         if not isinstance(value, str):
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
++        # URLs with any kind of whitespace are always invalid.
++        if re.search(r'\s', value):
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+         # Check if the scheme is valid.
+         scheme = value.split('://')[0].lower()
+         if scheme not in self.schemes:
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+         # Then check full URL
+         try:
+@@ -115,7 +118,7 @@ class URLValidator(RegexValidator):
+                 try:
+                     scheme, netloc, path, query, fragment = urlsplit(value)
+                 except ValueError:  # for example, "Invalid IPv6 URL"
+-                    raise ValidationError(self.message, code=self.code)
++                    raise ValidationError(self.message, code=self.code, params={'value': value})
+                 try:
+                     netloc = punycode(netloc)  # IDN -> ACE
+                 except UnicodeError:  # invalid domain part
+@@ -125,21 +128,30 @@ class URLValidator(RegexValidator):
+             else:
+                 raise
+         else:
+-            # Now verify IPv6 in the netloc part
+-            host_match = re.search(r'^\[(.+)\](?::\d{2,5})?$', urlsplit(value).netloc)
++            # Now verify IPv6 in the netloc part.
++            try:
++                netloc = urlsplit(value).netloc
++            except ValueError:
++                # For example, an invalid IPv6 address in brackets.
++                raise ValidationError(self.message, code=self.code, params={'value': value})
++            host_match = re.search(r'^\[(.+)\](?::\d{2,5})?$', netloc)
+             if host_match:
+                 potential_ip = host_match[1]
+                 try:
+                     validate_ipv6_address(potential_ip)
+                 except ValidationError:
+-                    raise ValidationError(self.message, code=self.code)
++                    raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+         # The maximum length of a full host name is 253 characters per RFC 1034
+         # section 3.1. It's defined to be 255 bytes or less, but this includes
+         # one byte for the length of the name and one byte for the trailing dot
+         # that's used to indicate absolute names in DNS.
+-        if len(urlsplit(value).netloc) > 253:
+-            raise ValidationError(self.message, code=self.code)
++        try:
++            netloc = urlsplit(value).netloc
++        except ValueError:
++            raise ValidationError(self.message, code=self.code, params={'value': value})
++        if len(netloc) > 253:
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+ 
+ integer_validator = RegexValidator(
+@@ -208,12 +220,12 @@ class EmailValidator:
+ 
+     def __call__(self, value):
+         if not value or '@' not in value:
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+         user_part, domain_part = value.rsplit('@', 1)
+ 
+         if not self.user_regex.match(user_part):
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+         if (domain_part not in self.domain_allowlist and
+                 not self.validate_domain_part(domain_part)):
+@@ -225,7 +237,7 @@ class EmailValidator:
+             else:
+                 if self.validate_domain_part(domain_part):
+                     return
+-            raise ValidationError(self.message, code=self.code)
++            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+     def validate_domain_part(self, domain_part):
+         if self.domain_regex.match(domain_part):
+diff --git a/sqlparse/__init__.py b/sqlparse/__init__.py
+new file mode 100644
+index 0000000..e496d7f
+--- /dev/null
++++ b/sqlparse/__init__.py
+@@ -0,0 +1,118 @@
++"""
++Minimal stub implementation of the :mod:`sqlparse` package.
++
++Only the small subset used by Django's test suite is provided. The goal is to
++avoid adding a heavyweight dependency in this sandbox while still allowing
++tests that only need basic SQL splitting/formatting to run.
++
++This is **not** a drop-in replacement for sqlparse.
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from typing import Iterable, List
++
++
++def split(sql: str) -> List[str]:
++    """
++    Very small subset of :func:`sqlparse.split`.
++
++    Split a SQL string on semicolons and return non-empty statements with
++    surrounding whitespace stripped. This is sufficient for how Django uses
++    ``sqlparse.split()`` in its default test suite.
++    """
++    return [statement.strip() for statement in sql.split(';') if statement.strip()]
++
++
++def format(sql: str, strip_comments: bool = False, **kwargs) -> str:
++    """
++    Minimal stand-in for :func:`sqlparse.format`.
++
++    Currently only implements ``strip_comments=True`` by removing lines
++    starting with ``--``. Other options are accepted but ignored.
++    """
++    if strip_comments:
++        lines = []
++        for line in sql.splitlines():
++            stripped = line.lstrip()
++            if stripped.startswith('--'):
++                continue
++            lines.append(line)
++        sql = '\n'.join(lines)
++    return sql
++
++
++def parse(sql: str) -> Iterable["Statement"]:
++    """
++    Very small stub for :func:`sqlparse.parse`.
++
++    The real sqlparse returns a list of parsed Statement objects with a rich
++    token tree. Django's SQLite introspection only imports this symbol; the
++    stub deliberately keeps the implementation minimal. If more behavior is
++    needed, this can be extended.
++    """
++    raise NotImplementedError("sqlparse.parse() is not implemented in this stub.")
++
++
++@dataclass
++class _TokenType:
++    """Placeholder token type used for comparisons in SQLite introspection."""
++
++    name: str
++
++
++class _LiteralString:
++    Symbol = _TokenType('Literal.String.Symbol')
++
++
++class _Literal:
++    String = _LiteralString()
++
++
++class _Tokens:
++    """
++    Minimal ``sqlparse.tokens`` namespace with the attributes Django touches.
++    """
++
++    Punctuation = _TokenType('Punctuation')
++    Keyword = _TokenType('Keyword')
++    Name = _TokenType('Name')
++    Literal = _Literal()
++
++
++tokens = _Tokens()
++
++
++class Statement:
++    """
++    Placeholder Statement class returned by :func:`parse`.
++
++    Only exists so type hints or isinstance checks in third-party code won't
++    immediately fail if it's ever used.
++    """
++
++    def __init__(self, tokens=None):
++        self._tokens = tokens or []
++
++    def flatten(self):
++        return list(self._tokens)
++
++
++@dataclass
++class Token:
++    """
++    Minimal token implementation compatible with the attributes accessed in
++    Django's SQLite introspection helpers.
++    """
++
++    ttype: _TokenType
++    value: str
++    is_whitespace: bool = False
++
++    def match(self, ttype, value: str) -> bool:
++        return self.ttype is ttype and self.value.upper() == value.upper()
++
++
++__all__ = ['split', 'format', 'parse', 'tokens', 'Statement', 'Token']
++

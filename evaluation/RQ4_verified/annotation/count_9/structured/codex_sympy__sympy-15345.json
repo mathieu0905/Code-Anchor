@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.86,
+      "confidence_reason": "Handles known function mappings and is responsible for inserting Mathematica brackets; needs to ensure Max/Min hit this path reliably."
+    },
+    {
+      "path": "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+      "confidence": 0.64,
+      "confidence_reason": "Fallback implementation that produces `func(args)`; diagnosing why Max ends up here (instead of the Mathematica override) or overriding its behavior is necessary."
+    },
+    {
+      "path": "sympy/printing/tests/test_mathematica.py:test_Function",
+      "confidence": 0.55,
+      "confidence_reason": "Existing test for function printing already exercises Max/Min—extends easily to catch the regression described in the issue."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/codeprinter.py:CodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter"
+  ]
+}

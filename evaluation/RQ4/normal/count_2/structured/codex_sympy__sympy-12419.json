@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/matrices/expressions/matexpr.py"
+  ],
+  "found_modules": [
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement",
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:Identity._entry",
+      "confidence": 0.94,
+      "confidence_reason": "This function currently returns S.One when i == j (object equality) and S.Zero otherwise. With symbolic indices such as different symbols i and j, the equality test is False even when they denote the same summation value, so every off-diagonal symbolic entry becomes 0 and the double sum evaluates to 0. Replacing this logic with KroneckerDelta(i, j) (or a Piecewise condition) will give the correct symbolic behavior."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+      "confidence": 0.56,
+      "confidence_reason": "This method (around lines 240‑300) controls how matrix entries are retrieved for symbolic indices. It already allows symbolic i and j, but any change to Identity._entry should be validated here to ensure indices are not simplified or rejected before reaching the new KroneckerDelta logic."
+    },
+    {
+      "path": "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+      "confidence": 0.53,
+      "confidence_reason": "Since MatrixElement objects are what appear inside Sum, their doit method needs to return the corrected entry value. Ensuring MatrixElement continues to call parent[i,j] after Identity._entry is amended preserves the intended flow from matrix expressions to scalar expressions in summations."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro script from issue statement demonstrates Identity(n)[i,j] returning 0 for symbolic i≠j, causing the nested Sum to yield 0 instead of n."
+  ],
+  "found_entities": [
+    "sympy/matrices/expressions/matexpr.py:Identity._entry",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr.__getitem__",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement.doit",
+    "sympy/matrices/expressions/matexpr.py:Identity",
+    "sympy/matrices/expressions/matexpr.py:MatrixExpr",
+    "sympy/matrices/expressions/matexpr.py:MatrixElement"
+  ]
+}

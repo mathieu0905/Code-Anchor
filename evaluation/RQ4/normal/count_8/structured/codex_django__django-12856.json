@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/base.py",
+    "tests/invalid_models_tests/test_models.py",
+    "docs/ref/checks.txt"
+  ],
+  "found_modules": [
+    "django/db/models/base.py:ModelBase",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "tests/invalid_models_tests/test_models.py:UniqueTogetherTests",
+    "django/db/models/base.py:_check_constraints",
+    "django/db/models/base.py:_check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/base.py:_check_constraints",
+      "confidence": 0.86,
+      "confidence_reason": "Needs to iterate over UniqueConstraint entries and invoke _check_local_fields (and reject M2M/non-local fields) before backend capability checks."
+    },
+    {
+      "path": "django/db/models/base.py:_check_local_fields",
+      "confidence": 0.55,
+      "confidence_reason": "Already enforces E012/E013/E016 for other options; ensuring it’s reused (or slightly adjusted) for constraints guarantees consistent error reporting."
+    },
+    {
+      "path": "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+      "confidence": 0.42,
+      "confidence_reason": "This existing test exercises UniqueConstraint validation; adding adjacent tests (e.g., missing field) within the same class ensures the new check is covered."
+    }
+  ],
+  "raw_output_loc": [
+    "models.E012 currently documented for indexes/index_together/unique_together only at docs/ref/checks.txt:311."
+  ],
+  "found_entities": [
+    "django/db/models/base.py:_check_constraints",
+    "django/db/models/base.py:_check_local_fields",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests.test_unique_constraint_with_condition",
+    "django/db/models/base.py:ModelBase",
+    "tests/invalid_models_tests/test_models.py:ConstraintsTests",
+    "tests/invalid_models_tests/test_models.py:UniqueTogetherTests"
+  ]
+}

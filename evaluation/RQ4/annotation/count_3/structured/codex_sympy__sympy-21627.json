@@ -1,0 +1,61 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py",
+    "sympy/functions/elementary/complexes.py",
+    "sympy/core/mod.py",
+    "sympy/core/power.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/core/mod.py:Mod",
+    "sympy/core/power.py:Pow",
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative",
+    "sympy/functions/elementary/complexes.py:Abs.eval",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/power.py:Pow._eval_power"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+      "confidence": 0.55,
+      "confidence_reason": "Stack trace shows this method executing before the recursion starts; its use of y % (2*pi) on non-real arguments is the trigger, so adding guards or simpler logic here would stop the crash."
+    },
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative",
+      "confidence": 0.38,
+      "confidence_reason": "AskZero queries nonnegativity as well, and this sibling method uses the same y % (2*pi) pattern that can create the same recursion, so it likely needs the same fix."
+    },
+    {
+      "path": "sympy/functions/elementary/complexes.py:Abs.eval",
+      "confidence": 0.43,
+      "confidence_reason": "Every loop iteration in the traceback passes through Abs.eval returning sqrt(arg*conj), so modifying this function to avoid self-recursive sqrt/abs expansions for complicated arguments would resolve the failure."
+    },
+    {
+      "path": "sympy/core/mod.py:Mod.eval",
+      "confidence": 0.34,
+      "confidence_reason": "This method’s doit() helper eagerly computes abs(p) and abs(q); when p is the huge imaginary part returned by acos.as_real_imag, the abs computation never terminates, so this is another critical fix point."
+    },
+    {
+      "path": "sympy/core/power.py:Pow._eval_power",
+      "confidence": 0.27,
+      "confidence_reason": "While evaluating sqrt expressions produced by Abs.eval, Pow._eval_power hits the branch that calls abs(b), re-triggering Abs.eval; tightening this logic would break the recursion."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro command: python - <<'PY' from repo root; see stack from expr = sympify(\"cosh(acos(-i + acosh(-g + i)))\"); expr.is_zero -> RecursionError involving hyperbolic.py:757 (cosh._eval_is_positive), complex.py:943 (Abs.eval), mod.py:141 (Mod.eval), power.py:590 (Pow._eval_power)."
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_positive",
+    "sympy/functions/elementary/hyperbolic.py:cosh._eval_is_nonnegative",
+    "sympy/functions/elementary/complexes.py:Abs.eval",
+    "sympy/core/mod.py:Mod.eval",
+    "sympy/core/power.py:Pow._eval_power",
+    "sympy/functions/elementary/hyperbolic.py:cosh",
+    "sympy/functions/elementary/complexes.py:Abs",
+    "sympy/core/mod.py:Mod",
+    "sympy/core/power.py:Pow"
+  ]
+}

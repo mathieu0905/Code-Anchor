@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"lib/matplotlib/stackplot.py\",\"confidence\":0.86,\"confidence_reason\":\"The stackplot helper explicitly calls `axes.set_prop_cycle(color=colors)` (around line 55), which both mutates the Axes-wide cycler and triggers the reported ValueError when the supplied colors include `C#` references. Any fix must adjust this file to avoid touching the global prop cycle and to consume the provided colors locally.\"},{\"path\":\"lib/matplotlib/axes/_axes.py\",\"confidence\":0.54,\"confidence_reason\":\"`Axes.stackplot` is defined here as a thin wrapper around `matplotlib.stackplot.stackplot`. If the underlying color-handling semantics change, the Axes method may also need updates (documentation tweaks, argument handling, or passthrough logic) to reflect the new behavior.\"},{\"path\":\"lib/matplotlib/pyplot.py\",\"confidence\":0.32,\"confidence_reason\":\"`pyplot.stackplot` exposes the user-facing API. If the color-handling contract changes or needs clarification, this shim (auto-generated near line 3873) is the place where docstrings or keyword defaults must stay synchronized.\"],\"found_modules\":[{\"path\":\"lib/matplotlib/axes/_axes.py:Axes\",\"confidence\":0.54,\"confidence_reason\":\"`Axes.stackplot` belongs to the `Axes` class; any change in how stack plots draw or consume colors should leave this method consistent with other Axes plotting methods.\"},{\"path\":\"lib/matplotlib/pyplot.py:module\",\"confidence\":0.32,\"confidence_reason\":\"The pyplot module re-exports `Axes.stackplot`; documentation or behavioral notes about color cycling may need to be updated here to match the corrected implementation.\"},{\"path\":\"lib/matplotlib/stackplot.py:module\",\"confidence\":0.28,\"confidence_reason\":\"The standalone module controls stackplot default behavior and imports; clarifying module-level handling (e.g., of `_api.check_in_list` or color utilities) may be part of the fix.\"}],\"found_functions\":[{\"path\":\"lib/matplotlib/stackplot.py:stackplot\",\"confidence\":0.86,\"confidence_reason\":\"This function directly implements stackplot by calling `axes.set_prop_cycle(color=colors)` and `axes._get_lines.get_next_color()`. Preventing the function from mutating the Axes cycler and from rejecting `C#` color strings requires editing this code.\"},{\"path\":\"lib/matplotlib/axes/_axes.py:Axes.stackplot\",\"confidence\":0.54,\"confidence_reason\":\"The Axes wrapper controls preprocessing of `data=` mappings and participates in color cycling through `_preprocess_data`; confirming it doesn’t inadvertently reset the cycler after the core fix may require touching this method.\"},{\"path\":\"lib/matplotlib/pyplot.py:stackplot\",\"confidence\":0.32,\"confidence_reason\":\"The pyplot shim forwards keyword arguments such as `colors=`; if behavior or documentation around acceptable color inputs changes, this function should be updated accordingly to keep the public API accurate.\"}],\"raw_output_loc\":[]}"
+  ],
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/pyplot.py:module",
+    "lib/matplotlib/stackplot.py:module"
+  ],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_axes.py:stackplot",
+    "lib/matplotlib/pyplot.py:stackplot"
+  ]
+}

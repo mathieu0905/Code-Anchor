@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/domains/python.py",
+    "sphinx/util/typing.py",
+    "tests/test_domain_py.py"
+  ],
+  "found_modules": [
+    "sphinx/domains/python.py:module",
+    "sphinx/util/typing.py:module",
+    "tests/test_domain_py.py:module",
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/util/typing.py:restify"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/domains/python.py:_parse_annotation",
+      "confidence": 0.85,
+      "confidence_reason": "`_parse_annotation()` (≈258‑338) walks the AST of annotation strings and wraps plain text tokens with `pending_xref`; without extra handling, Literal arguments such as `True` become cross‑references, so this routine likely needs to detect `typing.Literal` subscripts and emit literal/keyword nodes instead."
+    },
+    {
+      "path": "sphinx/domains/python.py:type_to_xref",
+      "confidence": 0.66,
+      "confidence_reason": "`type_to_xref()` (≈210‑248) converts each text token from `_parse_annotation` into a `py:class` or `py:obj` pending_xref; literals currently fall through and get tagged as classes, so adjusting the reftype logic here would prevent nitpick errors even if upstream parsing misses them."
+    },
+    {
+      "path": "sphinx/util/typing.py:restify",
+      "confidence": 0.38,
+      "confidence_reason": "`restify()` (≈167‑285) builds the reST strings autodoc inserts whenever it restifies type hints; its Literal branch currently appends raw `repr()` values next to a `:py:obj:` role, which may be interpreted as nested class references in some contexts, so this helper is another likely adjustment point."
+    }
+  ],
+  "raw_output_loc": [
+    "tests/test_domain_py.py:552-569 already documents Literal rendering expectations; extend it so nitpicky builds cover Literal values like True/False."
+  ],
+  "found_entities": [
+    "sphinx/domains/python.py:_parse_annotation",
+    "sphinx/domains/python.py:type_to_xref",
+    "sphinx/util/typing.py:restify",
+    "sphinx/domains/python.py:module",
+    "sphinx/util/typing.py:module",
+    "tests/test_domain_py.py:module"
+  ]
+}

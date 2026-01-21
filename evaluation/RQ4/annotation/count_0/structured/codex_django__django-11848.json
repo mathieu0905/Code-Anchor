@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"django/utils/http.py\",\"confidence\":0.93,\"confidence_reason\":\"contains parse_http_date implementation (django/utils/http.py:245-266) with the hard-coded 0–69/70–99 cutoff that must be rewritten to follow the RFC7231 rolling-50-year rule.\"},{\"path\":\"tests/utils_tests/test_http.py\",\"confidence\":0.78,\"confidence_reason\":\"HttpDateProcessingTests (tests/utils_tests/test_http.py:603-646) is the regression suite for parse_http_date; new scenarios covering future-dated two-digit years belong here.\"},{\"path\":\"docs/ref/utils.txt\",\"confidence\":0.46,\"confidence_reason\":\"Documentation for django.utils.http (docs/ref/utils.txt:679-720) should mention parse_http_date’s RFC7231-compliant behavior, so this reference page likely needs a note about the rolling-50-year interpretation.\"],\"found_modules\":[{\"path\":\"django/utils/http.py\",\"confidence\":0.9,\"confidence_reason\":\"module defines the regexes and helpers used by parse_http_date; any change to year interpretation must be applied here.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests\",\"confidence\":0.74,\"confidence_reason\":\"class hosts all existing parse_http_date behavioral tests; adding/adjusting methods here ensures the new RFC7231 rule is enforced.\"},{\"path\":\"docs/ref/utils.txt:django.utils.http\",\"confidence\":0.42,\"confidence_reason\":\"module-level section documenting django.utils.http functions should be updated to describe the revised parsing semantics.\"],\"found_functions\":[{\"path\":\"django/utils/http.py:parse_http_date\",\"confidence\":0.95,\"confidence_reason\":\"current logic (django/utils/http.py:245-266) adds 1900/2000 based solely on <70/<100; this is the precise code that must switch to a current-year comparison to satisfy RFC7231.\"},{\"path\":\"django/utils/http.py:parse_http_date_safe\",\"confidence\":0.6,\"confidence_reason\":\"wrapper (django/utils/http.py:285-291) exposes parse_http_date to middleware; once the core parser changes, this function should continue to propagate the new behavior and may need updated error handling or tests.\"},{\"path\":\"tests/utils_tests/test_http.py:HttpDateProcessingTests.test_parsing_rfc850\",\"confidence\":0.69,\"confidence_reason\":\"test at tests/utils_tests/test_http.py:623-629 covers two-digit RFC850 dates (e.g., '06-Nov-94'); it should be expanded to cover the >50-years-in-future rule to prevent regressions.\"}],\"raw_output_loc\":[\"RFC7231 §7.1.1.1 two-digit-year rule quoted in issue statement; parse_http_date implementation at django/utils/http.py:245-266; tests in tests/utils_tests/test_http.py:603-646; docs reference at docs/ref/utils.txt:679-720.\"]}"
+  ],
+  "found_files": [
+    "django/utils/http.py",
+    "tests/utils_tests/test_http.py",
+    "docs/ref/utils.txt"
+  ],
+  "found_modules": [
+    "django/utils.py:http",
+    "tests/utils_tests/test_http.py:HttpDateProcessingTests",
+    "docs/ref/utils.txt:http"
+  ],
+  "found_entities": [
+    "django/utils/http.py:parse_http_date",
+    "django/utils/http.py:parse_http_date_safe",
+    "tests/utils_tests/test_http.py:test_parsing_rfc850"
+  ]
+}

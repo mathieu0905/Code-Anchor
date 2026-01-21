@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/parsing/sympy_parser.py",
+    "sympy/parsing/tests/test_sympy_parser.py",
+    "doc/src/modules/parsing.rst"
+  ],
+  "found_modules": [
+    "sympy/parsing/sympy_parser.py:module",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/tests/test_sympy_parser.py:module",
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/parsing/sympy_parser.py:parse_expr",
+      "confidence": 0.87,
+      "confidence_reason": "When evaluate=False it runs evaluateFalse(code), so any fix must ensure this function compiles comparison expressions into unevaluated SymPy relationals."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:evaluateFalse",
+      "confidence": 0.84,
+      "confidence_reason": "This helper builds the AST that injects evaluate=False flags; it currently never rewrites ast.Compare nodes, which is why relationals still evaluate."
+    },
+    {
+      "path": "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+      "confidence": 0.8,
+      "confidence_reason": "This method is where operators are mapped to SymPy constructors; extending it (or adding visit_Compare) to cover `<`, `<=`, etc. will stop early boolean evaluation."
+    }
+  ],
+  "raw_output_loc": [
+    "sympy/parsing/sympy_parser.py:1071-1230 parse_expr/evaluateFalse/EvaluateFalseTransformer code path",
+    "sympy/parsing/tests/test_sympy_parser.py:206-246 evaluate=False regression tests"
+  ],
+  "found_entities": [
+    "sympy/parsing/sympy_parser.py:parse_expr",
+    "sympy/parsing/sympy_parser.py:evaluateFalse",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer.visit_BinOp",
+    "sympy/parsing/sympy_parser.py:module",
+    "sympy/parsing/sympy_parser.py:EvaluateFalseTransformer",
+    "sympy/parsing/tests/test_sympy_parser.py:module"
+  ]
+}

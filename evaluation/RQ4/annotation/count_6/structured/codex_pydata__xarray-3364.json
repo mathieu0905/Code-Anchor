@@ -1,0 +1,56 @@
+{
+  "status": "done",
+  "found_files": [
+    "xarray/core/concat.py",
+    "xarray/tests/test_concat.py",
+    "xarray/core/combine.py"
+  ],
+  "found_modules": [
+    "xarray/core/concat.py:<module>",
+    "xarray/tests/test_concat.py:TestConcatDataset",
+    "xarray/core/combine.py:<module>",
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over",
+    "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors",
+    "xarray/core/combine.py:combine_nested"
+  ],
+  "found_functions": [
+    {
+      "path": "xarray/core/concat.py:concat",
+      "confidence": 0.83,
+      "confidence_reason": "Public API entry point where a new option/default to ignore missing variables would be added and documented before being passed to the lower-level helpers."
+    },
+    {
+      "path": "xarray/core/concat.py:_dataset_concat",
+      "confidence": 0.84,
+      "confidence_reason": "Contains the checks that currently raise when `variables_to_merge` or `concat_over` variables are absent in some datasets; logic here must be changed to create fill-value placeholders instead."
+    },
+    {
+      "path": "xarray/core/concat.py:_calc_concat_over",
+      "confidence": 0.71,
+      "confidence_reason": "Determines which data/coord variables are concatenated vs. merged; to implement an outer-style union it must learn to treat missing variables differently."
+    },
+    {
+      "path": "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors",
+      "confidence": 0.56,
+      "confidence_reason": "Explicitly checks that concat fails when a variable exists in only some inputs (`present in some datasets`), so this test must be rewritten to expect the new, more permissive behavior."
+    },
+    {
+      "path": "xarray/core/combine.py:combine_nested",
+      "confidence": 0.34,
+      "confidence_reason": "One of the main combine helpers that repeatedly calls `concat`; once concat supports ignoring missing variables, this function must surface and relay the option to keep multi-file workflows consistent."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "xarray/core/concat.py:concat",
+    "xarray/core/concat.py:_dataset_concat",
+    "xarray/core/concat.py:_calc_concat_over",
+    "xarray/tests/test_concat.py:TestConcatDataset.test_concat_errors",
+    "xarray/core/combine.py:combine_nested",
+    "xarray/core/concat.py:<module>",
+    "xarray/tests/test_concat.py:TestConcatDataset",
+    "xarray/core/combine.py:<module>"
+  ]
+}

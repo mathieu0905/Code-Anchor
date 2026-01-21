@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/capture.py\",\"confidence\":0.87,\"confidence_reason\":\"The entire capfd fixture stack—CaptureFixture (lines 542‑618), capfd definition (476‑515), FDCapture/FDCaptureBinary (852‑995), and the EncodedFile helpers (660‑706)—resides here, so any fix that preserves carriage returns must adjust this module.\"},{\"path\":\"testing/test_capture.py\",\"confidence\":0.55,\"confidence_reason\":\"Regression tests for capfd/capsys already live in this file (see TestCaptureFixture/TestFDCapture sections), making it the natural place to encode a reproducer that ensures captured text still contains '\\\\r'.\"},{\"path\":\"doc/en/capture.rst\",\"confidence\":0.31,\"confidence_reason\":\"User noted the behavior change isn’t documented; this reference guide explains capture semantics, so if the fix reaffirms that capfd preserves raw output, this doc should mention it.\"],\"found_modules\":[{\"path\":\"src/_pytest/capture.py:CaptureFixture\",\"confidence\":0.78,\"confidence_reason\":\"CaptureFixture.readouterr() (585‑597) is what powers capfd.readouterr(), so if carriage returns get normalized this is the highest-level hook to double-check and adjust.\"},{\"path\":\"src/_pytest/capture.py:FDCapture\",\"confidence\":0.7,\"confidence_reason\":\"FDCapture (971‑995) is the concrete Capture class used by capfd; it decodes the tmpfile contents in snap(), which is the most likely spot to lose '\\\\r' during conversion from bytes to text.\"},{\"path\":\"src/_pytest/capture.py:EncodedFile\",\"confidence\":0.52,\"confidence_reason\":\"EncodedFile (660‑706) is the wrapper used as sys.stdout/sys.stderr when capfd is active; its write/encoding behavior controls what actually gets stored, so any unwanted newline translation likely originates here.\"],\"found_functions\":[{\"path\":\"src/_pytest/capture.py:CaptureFixture.readouterr\",\"confidence\":0.78,\"confidence_reason\":\"This method aggregates and returns the captured strings for capfd, so it is where we would ensure that the data returned to tests still contains carriage returns rather than normalized newlines.\"},{\"path\":\"src/_pytest/capture.py:FDCapture.snap\",\"confidence\":0.69,\"confidence_reason\":\"snap() (lines 990‑995) performs the bytes→str decoding for FD-based capture; if decoding parameters changed between 5.x and 6.0 it could easily convert '\\\\r' to '\\\\n', making this method a prime suspect.\"},{\"path\":\"src/_pytest/capture.py:EncodedFile.write\",\"confidence\":0.52,\"confidence_reason\":\"write() (672‑679) is the code path used when print() writes to sys.stdout during capfd; if the wrapper performs any implicit newline handling, updating it would keep '\\\\r' intact before the data reaches the tmpfile.\"],\"raw_output_loc\":[\"Issue repro script: test_cafd_includes_carriage_return from the problem statement illustrates the failing capfd behavior.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/capture.py",
+    "testing/test_capture.py",
+    "doc/en/capture.rst"
+  ],
+  "found_modules": [
+    "src/_pytest/capture.py:CaptureFixture",
+    "src/_pytest/capture.py:FDCapture",
+    "src/_pytest/capture.py:EncodedFile"
+  ],
+  "found_entities": [
+    "src/_pytest/capture.py:readouterr",
+    "src/_pytest/capture.py:snap",
+    "src/_pytest/capture.py:write"
+  ]
+}

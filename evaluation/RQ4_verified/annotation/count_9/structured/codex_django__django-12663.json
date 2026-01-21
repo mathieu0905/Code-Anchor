@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/fields/related_lookups.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/fields/__init__.py"
+  ],
+  "found_modules": [
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/__init__.py:Field",
+    "django/db/models/fields/related_lookups.py:get_normalized_value",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/fields/__init__.py:Field.get_prep_value"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/fields/related_lookups.py:get_normalized_value",
+      "confidence": 0.69,
+      "confidence_reason": "This helper tests isinstance(value, Model) to pull out PKs; SimpleLazyObject instances fail that test, so they never get normalized and instead reach IntegerField.get_prep_value(), exactly matching the regression."
+    },
+    {
+      "path": "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+      "confidence": 0.6,
+      "confidence_reason": "The mixin calls get_normalized_value() and then target_field.get_prep_value(); adding lazy-object handling here (e.g., forcing evaluation before normalization) would keep relational lookups working for lazy users even when they originate from nested subqueries."
+    },
+    {
+      "path": "django/db/models/sql/query.py:Query.resolve_lookup_value",
+      "confidence": 0.52,
+      "confidence_reason": "All filter values go through this method before lookups are built; plugging a SimpleLazyObject-to-real-value conversion here would ensure annotations and regular fields behave the same and that lazy RHS values never hit Field.get_prep_value()."
+    },
+    {
+      "path": "django/db/models/fields/__init__.py:Field.get_prep_value",
+      "confidence": 0.4,
+      "confidence_reason": "The stack trace ends inside this method when it tries to int() the SimpleLazyObject; adding a guard to detect LazyObject and unwrap/force evaluation before numeric coercion would eliminate the crash even if earlier layers don't normalize it."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace cited in the issue terminates at django/db/models/fields/__init__.py:968 inside Field.get_prep_value(), highlighting where the lazy RHS currently fails to convert."
+  ],
+  "found_entities": [
+    "django/db/models/fields/related_lookups.py:get_normalized_value",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin.get_prep_lookup",
+    "django/db/models/sql/query.py:Query.resolve_lookup_value",
+    "django/db/models/fields/__init__.py:Field.get_prep_value",
+    "django/db/models/fields/related_lookups.py:RelatedLookupMixin",
+    "django/db/models/sql/query.py:Query",
+    "django/db/models/fields/__init__.py:Field"
+  ]
+}

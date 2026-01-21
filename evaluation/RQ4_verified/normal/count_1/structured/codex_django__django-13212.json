@@ -1,0 +1,92 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/tests.py",
+    "docs/ref/validators.txt"
+  ],
+  "found_modules": [
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:DecimalValidator",
+    "django/core/validators.py:FileExtensionValidator",
+    "django/core/validators.py:ProhibitNullCharactersValidator",
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:validate_ipv46_address",
+    "django/core/validators.py:DecimalValidator.__call__",
+    "django/core/validators.py:FileExtensionValidator.__call__",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.84,
+      "confidence_reason": "When the regex fails (or inverse_match succeeds) the ValidationError is raised without params, so overriding message to include %(value)s fails."
+    },
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.8,
+      "confidence_reason": "Every ValidationError raised inside URLValidator.__call__ (type check, scheme check, IDN processing, IPv6 validation, host-length) lacks params={'value': value}."
+    },
+    {
+      "path": "django/core/validators.py:EmailValidator.__call__",
+      "confidence": 0.76,
+      "confidence_reason": "EmailValidator.__call__ has multiple ValidationError branches but none supply the rejected address in params, so %(value)s placeholders cannot work."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv4_address",
+      "confidence": 0.67,
+      "confidence_reason": "This helper raises ValidationError(_('Enter a valid IPv4 address.')) without including the invalid address, blocking message overrides using %(value)s."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv6_address",
+      "confidence": 0.66,
+      "confidence_reason": "Like the IPv4 helper, validate_ipv6_address raises ValidationError when the string isn’t a valid IPv6 address but drops the original value."
+    },
+    {
+      "path": "django/core/validators.py:validate_ipv46_address",
+      "confidence": 0.64,
+      "confidence_reason": "This combined validator raises ValidationError after both IPv4 and IPv6 checks fail, yet its ValidationError call never includes the rejected input."
+    },
+    {
+      "path": "django/core/validators.py:DecimalValidator.__call__",
+      "confidence": 0.62,
+      "confidence_reason": "Each ValidationError raised for max digits/decimals limits only includes limit params; to support %(value)s the value argument must be added to those params dicts."
+    },
+    {
+      "path": "django/core/validators.py:FileExtensionValidator.__call__",
+      "confidence": 0.55,
+      "confidence_reason": "When an extension isn’t allowed the ValidationError includes extension info but omits the actual file value, so %(value)s placeholders remain unusable."
+    },
+    {
+      "path": "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+      "confidence": 0.49,
+      "confidence_reason": "Raises ValidationError if the string contains '\\x00' but doesn’t pass the offending value to params, preventing validators using %(value)s from working."
+    }
+  ],
+  "raw_output_loc": [
+    "docs/ref/validators.txt:24-33 already documents a custom validator that raises ValidationError with params={'value': value}, highlighting the mismatch with current built-ins."
+  ],
+  "found_entities": [
+    "django/core/validators.py:RegexValidator.__call__",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:EmailValidator.__call__",
+    "django/core/validators.py:validate_ipv4_address",
+    "django/core/validators.py:validate_ipv6_address",
+    "django/core/validators.py:validate_ipv46_address",
+    "django/core/validators.py:DecimalValidator.__call__",
+    "django/core/validators.py:FileExtensionValidator.__call__",
+    "django/core/validators.py:ProhibitNullCharactersValidator.__call__",
+    "django/core/validators.py:RegexValidator",
+    "django/core/validators.py:URLValidator",
+    "django/core/validators.py:EmailValidator",
+    "django/core/validators.py:DecimalValidator",
+    "django/core/validators.py:FileExtensionValidator",
+    "django/core/validators.py:ProhibitNullCharactersValidator"
+  ]
+}

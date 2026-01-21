@@ -1,0 +1,51 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/_pytest/python.py",
+    "src/_pytest/main.py",
+    "testing/test_collection.py"
+  ],
+  "found_modules": [
+    "src/_pytest/python.py:module",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session",
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/python.py:Package._collectfile",
+    "src/_pytest/main.py:Session._collect"
+  ],
+  "found_functions": [
+    {
+      "path": "src/_pytest/python.py:pytest_collect_file",
+      "confidence": 0.86,
+      "confidence_reason": "At lines ≈283‑296 this hook now appends `\"__init__.py\"` to the user’s `python_files` patterns before filtering, which explains why every `__init__.py` under the root started being imported in 5.2.3."
+    },
+    {
+      "path": "src/_pytest/python.py:Package.collect",
+      "confidence": 0.72,
+      "confidence_reason": "Around lines ≈900‑930 this method decides if a package’s own `__init__.py` should be collected based on `python_files`; moving the special casing here would eliminate the need to treat all `__init__.py` as tests."
+    },
+    {
+      "path": "src/_pytest/python.py:Package._collectfile",
+      "confidence": 0.64,
+      "confidence_reason": "This helper (≈870‑900) processes each file discovered under a package, including the package’s `__init__.py`; adding logic here to skip non-test `__init__` files would also solve the regression."
+    },
+    {
+      "path": "src/_pytest/main.py:Session._collect",
+      "confidence": 0.65,
+      "confidence_reason": "In lines ≈640‑730 this method recursively walks directories, creates `Package` nodes for every `__init__.py`, and feeds them to `pytest_collect_file`; gating that traversal is another natural fix point."
+    }
+  ],
+  "raw_output_loc": [
+    "Repro from issue: create `foobar/__init__.py` containing `assert False`, run pytest 5.2.3 with default settings, and it errors during collection because the package’s `__init__.py` now gets imported."
+  ],
+  "found_entities": [
+    "src/_pytest/python.py:pytest_collect_file",
+    "src/_pytest/python.py:Package.collect",
+    "src/_pytest/python.py:Package._collectfile",
+    "src/_pytest/main.py:Session._collect",
+    "src/_pytest/python.py:module",
+    "src/_pytest/python.py:Package",
+    "src/_pytest/main.py:Session"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"sympy/printing/mathematica.py\",\"confidence\":0.78,\"confidence_reason\":\"`mathematica_code` uses `MCodePrinter`, and the class overrides `_print_Function` but does not also override `_print_Expr`, so `Max` (an `Expr`, not a `Function`) is still printed with the base CodePrinter semantics, giving `Max(2, x)`.\"},{\"path\":\"sympy/printing/codeprinter.py\",\"confidence\":0.58,\"confidence_reason\":\"Here `_print_Expr` is permanently aliased to `CodePrinter._print_Function`, which explains why subclasses like `MCodePrinter` that change `_print_Function` do not affect `Expr` subclasses such as `Max`; a fix could either adjust this aliasing or be worked around in the Mathematica printer.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py\",\"confidence\":0.46,\"confidence_reason\":\"The regression needs coverage; extending the Mathematica printer tests to assert `mathematica_code(Max(x, 2)) == \\\"Max[x, 2]\\\"` will lock in the expected behavior.\"],\"found_modules\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter\",\"confidence\":0.78,\"confidence_reason\":\"This printer is responsible for translating SymPy expressions to Mathematica syntax; its handling of generic Exprs must be updated so Max/Min use square-bracket function calls.\"},{\"path\":\"sympy/printing/codeprinter.py:CodePrinter\",\"confidence\":0.57,\"confidence_reason\":\"The base class defines `_print_Expr = _print_Function`, so unless a subclass also rebinds `_print_Expr`, overriding `_print_Function` alone has no effect on Expr subclasses. Understanding or adjusting this coupling is key to fixing the bug.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py\",\"confidence\":0.46,\"confidence_reason\":\"This module already exercises `mathematica_code`; adding a Max-specific assertion here will demonstrate and guard the corrected printing.\"],\"found_functions\":[{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_Function\",\"confidence\":0.78,\"confidence_reason\":\"Needs to be effectively applied to all Expr subclasses as well, since it already emits Mathematica-style square brackets; currently Max bypasses it.\"},{\"path\":\"sympy/printing/mathematica.py:MCodePrinter._print_Expr\",\"confidence\":0.70,\"confidence_reason\":\"An override (or explicit assignment to `_print_Function`) should be added so Expr subclasses like `Max` are printed with Mathematica brackets instead of the default `expr.func(...)` style.\"},{\"path\":\"sympy/printing/tests/test_mathematica.py:test_Function\",\"confidence\":0.46,\"confidence_reason\":\"This test covers generic function printing and is the natural place to add a regression asserting `mcode(Max(x, 2))` returns `Max[x, 2]`.\"],\"raw_output_loc\":[\"Issue reproduction: `mathematica_code(Max(x,2))` currently yields `Max(2, x)` instead of expected Mathematica syntax `Max[x, 2]`.\"]}"
+  ],
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/tests/test_mathematica.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/codeprinter.py:CodePrinter",
+    "sympy/printing/tests.py:test_mathematica"
+  ],
+  "found_entities": [
+    "sympy/printing/mathematica.py:_print_Function",
+    "sympy/printing/mathematica.py:_print_Expr",
+    "sympy/printing/tests/test_mathematica.py:test_Function"
+  ]
+}

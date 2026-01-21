@@ -1,0 +1,40 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/printing/mathematica.py",
+    "sympy/printing/tests/test_mathematica.py",
+    "sympy/functions/elementary/miscellaneous.py"
+  ],
+  "found_modules": [
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/functions/elementary/miscellaneous.py:Max",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Max",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Max",
+      "confidence": 0.9,
+      "confidence_reason": "Implementing this (and possibly `_print_Min`) to emit `Max[…]` is the direct fix; the lack of such a method causes the current fallback to StrPrinter’s parentheses."
+    },
+    {
+      "path": "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+      "confidence": 0.62,
+      "confidence_reason": "If updating `_print_Max` is undesirable, enhancing `_print_Function` to recognize Application subclasses like Max would also ensure correct bracket syntax, so this method must be examined."
+    },
+    {
+      "path": "sympy/printing/tests/test_mathematica.py:test_Function",
+      "confidence": 0.5,
+      "confidence_reason": "Extending this (or adding a nearby dedicated test function) to assert `mathematica_code(Max(...)) == 'Max[…]'` is needed to confirm the bug and validate the fix."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "sympy/printing/mathematica.py:MCodePrinter._print_Max",
+    "sympy/printing/mathematica.py:MCodePrinter._print_Function",
+    "sympy/printing/tests/test_mathematica.py:test_Function",
+    "sympy/printing/mathematica.py:MCodePrinter",
+    "sympy/functions/elementary/miscellaneous.py:Max"
+  ]
+}

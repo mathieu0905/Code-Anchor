@@ -1,0 +1,49 @@
+{
+  "status": "done",
+  "found_files": [
+    "lib/matplotlib/stackplot.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/axes/_axes.py"
+  ],
+  "found_modules": [
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_base.py:_process_plot_var_args",
+    "lib/matplotlib/axes/_axes.py:Axes",
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:_AxesBase.set_prop_cycle",
+    "lib/matplotlib/axes/_base.py:_process_plot_var_args.set_prop_cycle",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot"
+  ],
+  "found_functions": [
+    {
+      "path": "lib/matplotlib/stackplot.py:stackplot",
+      "confidence": 0.9,
+      "confidence_reason": "Function explicitly calls axes.set_prop_cycle(color=colors) and then consumes colors via _get_lines.get_next_color, causing the failing CN validation and changing the Axes cycle; it must instead manage a local color iterator."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_AxesBase.set_prop_cycle",
+      "confidence": 0.64,
+      "confidence_reason": "This method validates incoming colors and throws the ValueError seen in the traceback; stackplot shouldn’t call it for CN references, so understanding or bypassing it is part of the fix."
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py:_process_plot_var_args.set_prop_cycle",
+      "confidence": 0.56,
+      "confidence_reason": "Controls the color cycling used by _get_lines.get_next_color; since stackplot relies on that generator, the proper way to inject custom colors without touching the shared cycler must account for this function."
+    },
+    {
+      "path": "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+      "confidence": 0.51,
+      "confidence_reason": "Axes.stackplot (defined via the decorator near line 8576) is the public method calling matplotlib.stackplot.stackplot; ensuring the updated color-handling semantics flow through this wrapper is necessary."
+    }
+  ],
+  "raw_output_loc": [],
+  "found_entities": [
+    "lib/matplotlib/stackplot.py:stackplot",
+    "lib/matplotlib/axes/_base.py:_AxesBase.set_prop_cycle",
+    "lib/matplotlib/axes/_base.py:_process_plot_var_args.set_prop_cycle",
+    "lib/matplotlib/axes/_axes.py:Axes.stackplot",
+    "lib/matplotlib/axes/_base.py:_AxesBase",
+    "lib/matplotlib/axes/_base.py:_process_plot_var_args",
+    "lib/matplotlib/axes/_axes.py:Axes"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "raw_output_loc": [
+    "{\"status\":\"done\",\"found_files\":[{\"path\":\"src/_pytest/tmpdir.py\",\"confidence\":0.91,\"confidence_reason\":\"TempPathFactory.getbasetemp (around lines 150‑180) builds pytest-of-{user} using get_user() without sanitizing path separators, which triggers the reported FileNotFoundError on Windows domain usernames.\"},{\"path\":\"testing/test_tmpdir.py\",\"confidence\":0.67,\"confidence_reason\":\"Contains existing tmpdir/get_user regression tests (lines ~300‑370); adding a case for usernames with illegal path characters belongs here to lock the fix.\"},{\"path\":\"CHANGELOG.rst\",\"confidence\":0.41,\"confidence_reason\":\"User-visible bugfixes like tmpdir handling of domain usernames are normally documented for releases, so this file likely needs an entry.\"],\"found_modules\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory\",\"confidence\":0.88,\"confidence_reason\":\"Class responsible for creating tmp/tmp_path factories; its getbasetemp logic embeds the unsanitized username into the directory hierarchy.\"},{\"path\":\"src/_pytest/tmpdir.py:<module>\",\"confidence\":0.74,\"confidence_reason\":\"Module-level helper get_user() currently proxies getpass.getuser() without filtering characters, so adjustments/sanitization should be made here.\"},{\"path\":\"testing/test_tmpdir.py:<module>\",\"confidence\":0.58,\"confidence_reason\":\"Module hosts fixtures/tests exercising tmpdir/tmp_path behavior; adding a regression test for domain-style usernames will live alongside existing tests.\"],\"found_functions\":[{\"path\":\"src/_pytest/tmpdir.py:TempPathFactory.getbasetemp\",\"confidence\":0.90,\"confidence_reason\":\"Creates rootdir via temproot.joinpath(f\\\"pytest-of-{user}\\\") and calls mkdir(exist_ok=True); the slash in domain usernames causes the parent not to exist, so sanitizing or altering directory creation here fixes the crash.\"},{\"path\":\"src/_pytest/tmpdir.py:get_user\",\"confidence\":0.86,\"confidence_reason\":\"Wraps getpass.getuser(); needs to catch usernames with os.sep/os.altsep or other invalid characters and normalize them before getbasetemp consumes the value.\"},{\"path\":\"testing/test_tmpdir.py:test_tmpdir_fallback_tox_env\",\"confidence\":0.55,\"confidence_reason\":\"Nearest existing regression test verifying tmpdir robustness when user lookup misbehaves; extending or adding a similar test here to simulate LOGNAME='contoso\\\\\\\\john_doe' would guard the new behavior.\"],\"raw_output_loc\":[\"src/_pytest/tmpdir.py:152-170 shows rootdir = temproot.joinpath(f\\\"pytest-of-{user}\\\") followed by mkdir(exist_ok=True) which fails if user contains '\\\\\\\\'.\"]}"
+  ],
+  "found_files": [
+    "src/_pytest/tmpdir.py",
+    "testing/test_tmpdir.py",
+    "CHANGELOG/rst.py"
+  ],
+  "found_modules": [
+    "src/_pytest/tmpdir.py:TempPathFactory",
+    "src/_pytest/tmpdir.py:<module>",
+    "testing/test_tmpdir.py:<module>"
+  ],
+  "found_entities": [
+    "src/_pytest/tmpdir.py:getbasetemp",
+    "src/_pytest/tmpdir.py:get_user",
+    "testing/test_tmpdir.py:test_tmpdir_fallback_tox_env"
+  ]
+}

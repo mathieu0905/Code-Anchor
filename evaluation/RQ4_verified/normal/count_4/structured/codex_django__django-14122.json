@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/db/models/sql/compiler.py",
+    "django/db/models/sql/query.py",
+    "tests/queries/tests.py"
+  ],
+  "found_modules": [
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:Queries5Tests",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.as_sql"
+  ],
+  "found_functions": [
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+      "confidence": 0.86,
+      "confidence_reason": "This method (django/db/models/sql/compiler.py:63-137) unconditionally appends order_by expressions to the GROUP BY list, so it’s the precise place to skip terms originating from Meta.ordering."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+      "confidence": 0.54,
+      "confidence_reason": "get_order_by() (django/db/models/sql/compiler.py:271-405) is where _meta_ordering is set when model defaults are used; it likely needs to flag those expressions so get_group_by() can ignore them."
+    },
+    {
+      "path": "django/db/models/sql/compiler.py:SQLCompiler.as_sql",
+      "confidence": 0.49,
+      "confidence_reason": "as_sql() (django/db/models/sql/compiler.py:520-617) removes ORDER BY when _meta_ordering is set, but the GROUP BY has already been computed; coordinating this logic or passing filtered order_by data through pre_sql_setup/as_sql is part of the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "Meta ordering flag currently set in SQLCompiler.get_order_by (django/db/models/sql/compiler.py:288) yet not respected when building GROUP BY."
+  ],
+  "found_entities": [
+    "django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.get_order_by",
+    "django/db/models/sql/compiler.py:SQLCompiler.as_sql",
+    "django/db/models/sql/compiler.py:SQLCompiler",
+    "django/db/models/sql/query.py:Query",
+    "tests/queries/tests.py:Queries5Tests"
+  ]
+}

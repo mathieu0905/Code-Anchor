@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/management/templates.py",
+    "django/core/management/commands/startapp.py",
+    "tests/admin_scripts/tests.py"
+  ],
+  "found_modules": [
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp",
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.handle",
+      "confidence": 0.86,
+      "confidence_reason": "Inside the `target is not None` block, the method calls `self.validate_name(os.path.basename(target), 'directory')` without trimming an OS separator, which incorrectly sends an empty string when target ends in `/`."
+    },
+    {
+      "path": "django/core/management/templates.py:TemplateCommand.validate_name",
+      "confidence": 0.64,
+      "confidence_reason": "This method enforces identifier rules and raises the error seen by users; once handle strips trailing slashes, validate_name should continue to operate on the cleaned name."
+    },
+    {
+      "path": "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+      "confidence": 0.58,
+      "confidence_reason": "This test already asserts the CommandError message for illegal directories; it is the logical place to add a case proving that a trailing slash (e.g., 'valid_dir/') passes after the fix."
+    }
+  ],
+  "raw_output_loc": [
+    "django/core/management/templates.py:75-95 shows the basename validation that fails with trailing slashes.",
+    "tests/admin_scripts/tests.py:2177-2221 contains the StartApp test methods that validate directory inputs."
+  ],
+  "found_entities": [
+    "django/core/management/templates.py:TemplateCommand.handle",
+    "django/core/management/templates.py:TemplateCommand.validate_name",
+    "tests/admin_scripts/tests.py:StartApp.test_invalid_target_name",
+    "django/core/management/templates.py:TemplateCommand",
+    "django/core/management/commands/startapp.py:Command",
+    "tests/admin_scripts/tests.py:StartApp"
+  ]
+}

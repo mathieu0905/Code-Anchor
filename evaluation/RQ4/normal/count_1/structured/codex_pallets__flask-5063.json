@@ -1,0 +1,42 @@
+{
+  "status": "done",
+  "found_files": [
+    "src/flask/cli.py",
+    "tests/test_cli.py",
+    "docs/cli.rst"
+  ],
+  "found_modules": [
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface",
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "tests/test_cli.py:TestRoutes.test_sort"
+  ],
+  "found_functions": [
+    {
+      "path": "src/flask/cli.py:routes_command",
+      "confidence": 0.81,
+      "confidence_reason": "Responsible for building the table shown by `flask routes`; must inspect each `Rule`’s `host`/`subdomain` and include a computed domain column in the headers and rows."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_simple",
+      "confidence": 0.63,
+      "confidence_reason": "Asserts the textual output of the routes table, so it needs to be rewritten to account for the new domain column before comparing row prefixes."
+    },
+    {
+      "path": "tests/test_cli.py:TestRoutes.test_sort",
+      "confidence": 0.61,
+      "confidence_reason": "Verifies different sort orders by comparing `flask routes` output; the expected strings must include the domain column so the assertions remain valid."
+    }
+  ],
+  "raw_output_loc": [
+    "src/flask/cli.py:1001-1045 shows current route table formatting; tests/test_cli.py:420-505 exercises the command output."
+  ],
+  "found_entities": [
+    "src/flask/cli.py:routes_command",
+    "tests/test_cli.py:TestRoutes.test_simple",
+    "tests/test_cli.py:TestRoutes.test_sort",
+    "tests/test_cli.py:TestRoutes",
+    "docs/cli.rst:CommandLineInterface"
+  ]
+}

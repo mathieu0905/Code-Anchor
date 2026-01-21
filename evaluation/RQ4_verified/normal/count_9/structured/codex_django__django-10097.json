@@ -1,0 +1,44 @@
+{
+  "status": "done",
+  "found_files": [
+    "django/core/validators.py",
+    "tests/validators/invalid_urls.txt",
+    "tests/validators/tests.py"
+  ],
+  "found_modules": [
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestSimpleValidators",
+    "tests/validators/tests.py:TEST_DATA",
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:create_simple_test_method"
+  ],
+  "found_functions": [
+    {
+      "path": "django/core/validators.py:URLValidator.__call__",
+      "confidence": 0.74,
+      "confidence_reason": "Method orchestrates scheme parsing, regex validation, and netloc checks; if regex changes aren’t sufficient it’s the hook to enforce userinfo constraints before accepting the URL."
+    },
+    {
+      "path": "django/core/validators.py:RegexValidator.__call__",
+      "confidence": 0.46,
+      "confidence_reason": "URLValidator ultimately relies on this method to evaluate its regex; modifications to the regex or additional guard logic flow through here."
+    },
+    {
+      "path": "tests/validators/tests.py:create_simple_test_method",
+      "confidence": 0.41,
+      "confidence_reason": "Factory that turns each TEST_DATA entry into an executable test, so any new invalid URL cases rely on this function to assert URLValidator rejects them."
+    }
+  ],
+  "raw_output_loc": [
+    "RFC 1738 §3.1 disallows ':', '/', and '@' in userinfo unless percent-encoded; example failure case given: http://foo/bar@example.com."
+  ],
+  "found_entities": [
+    "django/core/validators.py:URLValidator.__call__",
+    "django/core/validators.py:RegexValidator.__call__",
+    "tests/validators/tests.py:create_simple_test_method",
+    "django/core/validators.py:URLValidator",
+    "tests/validators/tests.py:TestSimpleValidators",
+    "tests/validators/tests.py:TEST_DATA"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "status": "done",
+  "found_files": [
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/ext/autodoc/directive.py",
+    "doc/usage/extensions/autodoc.rst",
+    "tests/test_ext_autodoc.py",
+    "tests/test_ext_autodoc_autoclass.py",
+    "sphinx/ext.py"
+  ],
+  "found_modules": [
+    "sphinx/ext/autodoc/__init__.py:sphinx.ext.autodoc",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/directive.py:AutodocDirective",
+    "sphinx/ext.py:autodoc",
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/directive.py:process_documenter_options"
+  ],
+  "found_functions": [
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+      "confidence": 0.9,
+      "confidence_reason": "Currently returns `'object'` or the raw string argument, so :inherited-members: can represent at most one class; it needs to parse and normalize comma-separated lists so downstream logic can ignore multiple bases."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+      "confidence": 0.84,
+      "confidence_reason": "The nested `is_filtered_inherited_member` checks `cls.__name__ == self.options.inherited_members`, preventing filtering of more than one base. Must iterate over a collection of class names."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+      "confidence": 0.73,
+      "confidence_reason": "This method treats `self.options.inherited_members` as a simple truthy flag when deciding to include inherited members; it needs to respect per-base exclusions and ensure member lists obey the provided class set."
+    },
+    {
+      "path": "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+      "confidence": 0.71,
+      "confidence_reason": "Parallel to Documenter’s version but specific to classes; must update to handle multiple excluded bases when `want_all` is true."
+    },
+    {
+      "path": "sphinx/ext/autodoc/directive.py:process_documenter_options",
+      "confidence": 0.55,
+      "confidence_reason": "Responsible for normalizing directive options (including config defaults); must ensure lists (possibly merged via `+`) survive so ClassDocumenter receives the intended set of base names."
+    }
+  ],
+  "raw_output_loc": [
+    "doc/usage/extensions/autodoc.rst:244-265 explains current :inherited-members: behaviour and will need new guidance/examples for lists.",
+    "tests/test_ext_autodoc.py:1112-1150 exercise existing inherited-member semantics and highlight where new multi-class cases should be added."
+  ],
+  "found_entities": [
+    "sphinx/ext/autodoc/__init__.py:inherited_members_option",
+    "sphinx/ext/autodoc/__init__.py:Documenter.filter_members",
+    "sphinx/ext/autodoc/__init__.py:Documenter.get_object_members",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter.get_object_members",
+    "sphinx/ext/autodoc/directive.py:process_documenter_options",
+    "sphinx/ext.py:autodoc",
+    "sphinx/ext/autodoc/__init__.py:Documenter",
+    "sphinx/ext/autodoc/__init__.py:ClassDocumenter",
+    "sphinx/ext/autodoc/directive.py:AutodocDirective"
+  ]
+}

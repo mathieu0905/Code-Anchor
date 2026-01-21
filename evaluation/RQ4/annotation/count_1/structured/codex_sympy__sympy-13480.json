@@ -1,0 +1,24 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/functions/elementary/hyperbolic.py"
+  ],
+  "found_modules": [
+    "sympy/functions/elementary/hyperbolic.py:coth",
+    "sympy/functions/elementary/hyperbolic.py:coth.eval"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/functions/elementary/hyperbolic.py:coth.eval",
+      "confidence": 0.96,
+      "confidence_reason": "Inside coth.eval the branch after _peeloff_ipi sets cothm = coth(m) but mistakenly checks cotm, causing the NameError observed in the issue when evaluating coth(log(tan(x))).sub(s)."
+    }
+  ],
+  "raw_output_loc": [
+    "Stack trace: sympy/functions/elementary/hyperbolic.py line ~590 in coth.eval"
+  ],
+  "found_entities": [
+    "sympy/functions/elementary/hyperbolic.py:coth.eval",
+    "sympy/functions/elementary/hyperbolic.py:coth"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "done",
+  "found_files": [
+    "sympy/solvers/polysys.py",
+    "sympy/solvers/tests/test_polysys.py",
+    "doc/src/modules/polys/basics.rst"
+  ],
+  "found_modules": [
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+    "sympy/solvers/polysys.py:_solve_reduced_system"
+  ],
+  "found_functions": [
+    {
+      "path": "sympy/solvers/polysys.py:_solve_reduced_system",
+      "confidence": 0.92,
+      "confidence_reason": "Nested solver at 282-337 selects univariate polynomials; adding len(gens)==1 ensures infinite families like (y-1, x,y) raise NotImplemented rather than returning partial tuples."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_generic",
+      "confidence": 0.74,
+      "confidence_reason": "Calls _solve_reduced_system and handles its None/[] returns; may need adjustments if new NotImplemented pathways propagate differently."
+    },
+    {
+      "path": "sympy/solvers/polysys.py:solve_poly_system",
+      "confidence": 0.68,
+      "confidence_reason": "Entry function surfaces NotImplemented to users; behavior for requests with unused generators might require explicit handling or documentation."
+    },
+    {
+      "path": "sympy/solvers/tests/test_polysys.py:test_solve_poly_system",
+      "confidence": 0.55,
+      "confidence_reason": "Needs regression cases verifying solve_poly_system((x-1,), x, y) and ((y-1,), x, y) raise NotImplemented to prevent silent infinite-solution outputs."
+    }
+  ],
+  "raw_output_loc": [
+    "Issue reproduction: solve_poly_system((x - 1,), x, y) should raise NotImplemented for infinite solutions but currently returns [(1,)] (see problem statement)."
+  ],
+  "found_entities": [
+    "sympy/solvers/polysys.py:_solve_reduced_system",
+    "sympy/solvers/polysys.py:solve_generic",
+    "sympy/solvers/polysys.py:solve_poly_system",
+    "sympy/solvers/tests/test_polysys.py:test_solve_poly_system"
+  ]
+}
