@@ -3,9 +3,9 @@
 - There is an MCP server named `callgraph` exposing a tool `find_callers` that returns callers of functions/classes/files using a precomputed call graph JSON.
 - BEFORE you write analysis or a final answer, you MUST invoke `find_callers` at least once to answer “who calls X”. Do not guess; call the tool first.
 - repo_id (fixed for this run): `astropy__astropy-12907`
-- graph_root (default): `/home/zhihao/hdd/pa4agent/LocAgent/index_data/SWE-bench_Lite/graph_index_v2.3_json` (expects `<repo_id>.json` inside; e.g., `/home/zhihao/hdd/pa4agent/LocAgent/index_data/SWE-bench_Lite/graph_index_v2.3_json/astropy__astropy-12907.json`)
+- graph_root (default): `<repo-root>/index_data/SWE-bench_Lite/graph_index_v2.3_json` (expects `<repo_id>.json` inside; e.g., `<repo-root>/index_data/SWE-bench_Lite/graph_index_v2.3_json/astropy__astropy-12907.json`)
 - Tool signature (on server `callgraph`): find_callers(repo_id, target_entities, pattern=None, traversal_depth=2, max_results=50, graph_root=None, graph_path=None).
-- Typical call for this instance: find_callers(repo_id="astropy__astropy-12907", target_entities=["path/to/file.py:QualifiedName"], traversal_depth=2, max_results=20, graph_path="/home/zhihao/hdd/pa4agent/LocAgent/index_data/SWE-bench_Lite/graph_index_v2.3_json/astropy__astropy-12907.json").
+- Typical call for this instance: find_callers(repo_id="astropy__astropy-12907", target_entities=["path/to/file.py:QualifiedName"], traversal_depth=2, max_results=20, graph_path="<repo-root>/index_data/SWE-bench_Lite/graph_index_v2.3_json/astropy__astropy-12907.json").
 - Behavioral rule:
   - Whenever you need to know “who calls X” for any function/class/method/file, first identify a concrete entity id like `astropy/modeling/separable.py:separability_matrix`.
   - Then call `find_callers` with that id in `target_entities` before reasoning about its callers.

@@ -21,8 +21,8 @@ RQ3 uses a file-distance-to-target metric based on the static analysis graph $G_
 
 For SWE-bench Lite:
 ```bash
-cd /home/zhihao/hdd/pa4agent/LocAgent/evaluation
-./run_lexical_similarity_lite.sh
+cd evaluation
+bash run_lexical_similarity_lite.sh
 ```
 
 For SWE-bench Verified:

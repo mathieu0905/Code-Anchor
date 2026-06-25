@@ -3,7 +3,7 @@
 Simple dispatcher that launches multiple swe_bench_codex.py runs in parallel.
 
 Example:
-    python swe_bench_codex_batch.py --dataset swe-bench-lite --split test \
+    python scripts/swe_bench_codex_batch.py --dataset swe-bench-lite --split test \
         --prompt-mode swebenchlite --instances 0 1 2 --max-workers 2
 """
 
@@ -25,6 +25,8 @@ from swe_bench_codex import (
     load_instances,
     select_instance_by_index,
 )
+
+SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 @dataclass
@@ -173,7 +175,7 @@ def parse_args() -> argparse.Namespace:
 def build_base_cmd(args: argparse.Namespace) -> List[str]:
     cmd = [
         args.python_exe,
-        "swe_bench_codex.py",
+        str(SCRIPT_DIR / "swe_bench_codex.py"),
         "--dataset",
         args.dataset,
         "--split",

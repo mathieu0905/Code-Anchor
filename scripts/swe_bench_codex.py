@@ -42,7 +42,7 @@ Problem description:
     general_prompt = _GeneralPromptFallback()
 
 
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 MODEL_NAME = "codex-cli"
 DATASET_DIR = REPO_ROOT / "dataset"
 DEFAULT_MANIFEST_PATH = DATASET_DIR / "annotated_repo_pairs.json"

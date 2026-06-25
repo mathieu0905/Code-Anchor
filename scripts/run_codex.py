@@ -15,7 +15,7 @@ import re
 import unicodedata
 import threading
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_HF_CACHE = ROOT / "workspace" / "shared" / "datasets" / "hf_datasets"
 DEFAULT_MANIFEST = ROOT / "dataset" / "annotated_repo_pairs.json"
 MODEL_NAME = "codex-cli"
