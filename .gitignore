@@ -173,6 +173,7 @@ deprecated/
 test_*.py
 
 .idea
+.vscode/
 .DS_Store
 
 baselines/
@@ -188,6 +189,7 @@ wandb/
 
 history/
 CodeAnchor/
+*.ipynb
 
 outputs_annotation_easy/
 predictions_annotation_easy/
@@ -199,6 +201,16 @@ outputs_annotation_full/
 predictions_annotation_full/
 outputs_*/
 predictions_*/
+RQ3/
+RQ4/
+RQ4_verified/
+generated_patches_verified/
+evaluation/RQ3/
+evaluation/RQ4/
+evaluation/RQ4_verified/
+evaluation/generated_patches_verified/
+evaluation/loc_output/
+evaluation/sb_reports/
 
 dataset/
 dependency_graph/

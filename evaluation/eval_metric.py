@@ -14,7 +14,10 @@ PROJECT_ROOT = os.path.abspath(os.path.join(EVAL_DIR, os.pardir))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from util.utils import load_jsonl
+
+def load_jsonl(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
 
 filtered_instances=[
 #     'pytest-dev__pytest-5227',
@@ -274,7 +277,7 @@ def cal_metrics_w_file(gt_file, loc_file, key,
                         func_n = func_n[:(len(func_n)-len('.__init__'))]
                     pred_funcs[i] = f"{fle}.py:{func_n.strip('/').replace('/', '.')}"
                 elif level == 'module':
-                    module_name = f'{fle}.py:{func_n.strip('/').split('/')[0]}'
+                    module_name = f"{fle}.py:{func_n.strip('/').split('/')[0]}"
                     if module_name not in pred_modules:
                         pred_modules.append(module_name)
                     pred_dict[ins] = pred_modules
@@ -419,9 +422,9 @@ def cal_metrics_w_dataset(loc_file, key,
                 if eval_level == 'function':
                     if func_n.endswith('.__init__'):
                         func_n = func_n[:(len(func_n)-len('.__init__'))]
-                    pred_funcs[i] = f'{fle}.py:{func_n.strip('/').replace('/', '.')}'
+                    pred_funcs[i] = f"{fle}.py:{func_n.strip('/').replace('/', '.')}"
                 elif eval_level == 'module':
-                    module_name = f'{fle}.py:{func_n.strip('/').split('/')[0]}'
+                    module_name = f"{fle}.py:{func_n.strip('/').split('/')[0]}"
                     if module_name not in pred_modules:
                         pred_modules.append(module_name)
                     pred_dict[ins] = pred_modules

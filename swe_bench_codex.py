@@ -26,7 +26,20 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 from datasets import load_dataset
 
-from util.prompts import general_prompt
+try:
+    from util.prompts import general_prompt  # type: ignore
+except ModuleNotFoundError:
+    class _GeneralPromptFallback:
+        PR_TEMPLATE = """We need solve the following problem. Please inspect the repository, identify the files and functions that must change, and produce a patch.
+
+Problem title:
+{title}
+
+Problem description:
+{description}
+"""
+
+    general_prompt = _GeneralPromptFallback()
 
 
 REPO_ROOT = Path(__file__).resolve().parent
