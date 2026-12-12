@@ -1,0 +1,1 @@
+{"file_path":"pricing.py","semantic":{"file":{"comment":"Price calculation helpers."},"functions":[{"name":"amount","qualname_hint":"DoublePrice.amount","comment":"Charge two units per item."}]}}

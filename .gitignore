@@ -212,8 +212,14 @@ evaluation/generated_patches_verified/
 evaluation/loc_output/
 evaluation/sb_reports/
 
-dataset/
-dependency_graph/
+/dataset/*
+!/dataset/annotated_repo_pairs.json
+!/dataset/lite.json
+!/dataset/lite_graph_inventory.txt
+/output/
+/lite-rebuild/
+/plan-demo/
+/run/
 
 frontend/
 

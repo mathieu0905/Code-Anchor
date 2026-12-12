@@ -1,0 +1,1 @@
+{"file_path":"pricing.py","module":"pricing","relations":{"file":{"imported_by":["shop"]},"functions":[{"qualname":"total","calls":["pricing:DoublePrice.amount"],"called_by":["shop:checkout"],"called_by_tests":[],"aliased_as":[]}]}}

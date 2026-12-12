@@ -256,13 +256,13 @@ def run_single_target(args, config, *, index: Optional[int], instance_id: Option
             ]
             inputs = [p for p in cand if os.path.exists(p)]
             if inputs:
-                cmd_apply = [sys.executable, os.path.abspath("scripts/apply_annotation_plans.py"), "--dest", repo_cwd, "--inputs", *inputs]
+                cmd_apply = [sys.executable, str(ROOT / "scripts" / "apply_annotation_plans.py"), "--dest", repo_cwd, "--inputs", *inputs]
                 print("Applying structured annotations:", " ".join(cmd_apply))
-                run(cmd_apply, cwd=None, check=False)
+                print(run(cmd_apply).stdout.strip())
             else:
                 print("[Annotation] No plan files found under 'annotation/<id>/', skip applying.")
         except Exception as exc:
-            print(f"[Annotation] Failed to apply structured annotations: {exc}")
+            raise RuntimeError(f"Failed to apply structured annotations: {exc}") from exc
 
     print("Running Codex .....")
 
